@@ -1,6 +1,6 @@
 # Checklist Operativo — Creación (`synth:new`) y Migración Zero-JUCE
 
-> **Tipo:** Runbook / Checklist Verificable · **Alcance:** Creación de nuevos sintes y migración de flota existente (`ADR-010` + `ADR-012`) · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Runbook / Checklist Verificable · **Alcance:** Creación de nuevos sintes y migración de flota existente (`ADR-010` + `ADR-012`) · **Estado:** Vigente (`2026-12-26`)
 
 Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El detalle normativo de cada capa vive en [Visión General Synth Factory v3](README.md) y en [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md).
 
@@ -67,8 +67,8 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
 2. **Colapso de guardas condicionales en cabeceras/fuentes activas:**
    - Hacer incondicional el camino C++20 puro (`*_PURE_CORE` / `*_NO_JUCE`), eliminando ramas `#ifndef` con `JuceHeader.h` o `juce::`.
 3. **Unificación de builds CMake (Nativo `dry/` + `wasm/` + raíz):**
-   - `CMakeLists.txt` raíz delega en `dry/CMakeLists.txt` (`ABDShared::PluginWrapper` -> `.clap`, `.vst3`, `.au`, `.dll`, `.exe`) y habilita `enable_testing()` para `DrySmoke` / tests headless.
-   - `wasm/CMakeLists.txt` compila la misma lista `DspSources.cmake` en C++20 puro (`0` `JUCE_MODULES`, `0` `juce_shim`).
+   - `dry/CMakeLists.txt` y `wasm/CMakeLists.txt` nacen desde `ABDRSynthTemplate.cmake` (`abd_synth_template_dry` / `abd_synth_template_wasm`) sobre `ABDShared::PluginWrapper` (`->` `.clap`, `.vst3`, `.au`, `.dll`, `.exe`) y habilitan `enable_testing()` para `DrySmoke` / tests headless. `wasm/CMakeLists.txt` compila la misma lista `DspSources.cmake` en C++20 puro (`0` `JUCE_MODULES`, `0` `juce_shim`).
+   - `CMakeLists.txt` raíz es todavía una entrada independiente heredada (headless `DrySmoke` + tests de adaptador) y **no** delega en `dry/`: la convergencia a una única entrada es trabajo pendiente, no estado actual.
 4. **Purga de wrappers muertos de JUCE:**
    - Confirmar que ningún build activo incluye `PluginProcessor*`, `PluginEditor*`, `APVTS`, `JuceHeader.h` ni tests ligados a JUCE, y eliminarlos del repositorio.
 5. **Convergencia *Thin-Shell* y Certificación:**

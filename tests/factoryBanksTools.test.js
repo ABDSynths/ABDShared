@@ -35,8 +35,15 @@ function readZipEntry(zipBytes, entryName) {
   return null;
 }
 
+const hasFactoryBanks = fs.existsSync(path.resolve(import.meta.dirname, '../../ABDFactoryBanks/factory_banks_catalog.json'));
+const hasSiblingBankIndexes = hasFactoryBanks
+  && fs.existsSync(path.resolve(import.meta.dirname, '../../ABDRD110/Banks/index.json'))
+  && fs.existsSync(path.resolve(import.meta.dirname, '../../ABDRMT32/Banks/index.json'))
+  && fs.existsSync(path.resolve(import.meta.dirname, '../../ABDPro008/DOCS/sysex_manifest.json'))
+  && fs.existsSync(path.resolve(import.meta.dirname, '../../ABDRJV880/WebUI/public/banks/jv880/index.json'));
+
 describe('ABDFactoryBanks & CLI de bancos (F1.3)', () => {
-  it('ABDFactoryBanks/factory_banks_catalog.json tiene hashes SHA-256 reales para todas las semillas light', () => {
+  it.skipIf(!hasFactoryBanks)('ABDFactoryBanks/factory_banks_catalog.json tiene hashes SHA-256 reales para todas las semillas light', () => {
     const fbDir = path.resolve('..', 'ABDFactoryBanks');
     const catalog = JSON.parse(fs.readFileSync(path.join(fbDir, 'factory_banks_catalog.json'), 'utf8'));
     expect(catalog.seeds.length).toBeGreaterThanOrEqual(2);
@@ -73,7 +80,7 @@ describe('ABDFactoryBanks & CLI de bancos (F1.3)', () => {
     expect(manifest.drumKits).toHaveLength(1);
   });
 
-  it('hydrateFactoryBanks hidrata, verifica y detecta corrupción SHA-256 en un workspace temporal', () => {
+  it.skipIf(!hasFactoryBanks)('hydrateFactoryBanks hidrata, verifica y detecta corrupción SHA-256 en un workspace temporal', () => {
     const wsDir = makeTmpDir('abd-ws-');
     const fbDir = path.resolve('..', 'ABDFactoryBanks');
     const first = hydrateFactoryBanks({ workspaceDir: wsDir, factoryRepoDir: fbDir, tier: 'light' });
@@ -92,7 +99,7 @@ describe('ABDFactoryBanks & CLI de bancos (F1.3)', () => {
     expect(broken.results[0].status).toBe('hash_mismatch');
   });
 
-  it('valida los 36 bancos del catalogo (incluidos local_only, SR-JV80 y S760), factory_tools sin PENDING bajo dist/ y hashes .syx', () => {
+  it.skipIf(!hasSiblingBankIndexes)('valida los 36 bancos del catalogo (incluidos local_only, SR-JV80 y S760), factory_tools sin PENDING bajo dist/ y hashes .syx', () => {
     const fbDir = path.resolve('..', 'ABDFactoryBanks');
     const catalog = JSON.parse(fs.readFileSync(path.join(fbDir, 'factory_banks_catalog.json'), 'utf8'));
     expect(catalog.seeds.length).toBeGreaterThanOrEqual(35);

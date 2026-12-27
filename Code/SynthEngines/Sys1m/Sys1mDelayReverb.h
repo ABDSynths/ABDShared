@@ -80,10 +80,10 @@ public:
         l += wet * dL;
         r += wet * dL;
 
-        static constexpr std::array<float, 5> kRevDamp{ 0.07f, 0.06f, 0.05f, 0.04f, 0.06f };
+        static constexpr std::array<float, 5> kRevDamp{ 0.07f, 0.06f, 0.025f, 0.04f, 0.06f };
         const std::size_t rt = static_cast<std::size_t>(std::clamp(reverbType, 0, 4));
         const float revU = std::clamp(reverbLevel01, 0.0f, 1.0f);
-        const float revFb = 0.918f + 0.016f * revU;
+        const float revFb = 0.9295f;
         const float revDamp = kRevDamp[rt];
 
         float revIn = 0.5f * (l + r);
@@ -121,7 +121,7 @@ public:
             rvR = bR - 0.5f * rvR;
             apIdx_[a] = (idx + 1) % apLen_[a];
         }
-        const float revWet = 0.40f * std::pow(revU, 2.6f);
+        const float revWet = 0.36f * std::pow(revU, 2.45f);
         l += revWet * rvL;
         r += revWet * rvR;
     }

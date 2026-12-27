@@ -1,6 +1,6 @@
 # Guía Maestra de Creación de Sintetizadores `ABDSynths`
 
-> **Tipo:** Blueprint · **Alcance:** Creación de sintetizadores, motores embebibles, efectos y aplicaciones de audio en `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Blueprint · **Alcance:** Creación de sintetizadores, motores embebibles, efectos y aplicaciones de audio en `ABDSynths` · **Estado:** Vigente (`2026-12-25`)
 
 Blueprint reutilizable para crear instrumentos virtuales de la suite **`ABDSynths`** sobre **`ABDShared::PluginWrapper`** (`CLAP` + `clap-wrapper` VST3/AUv2 + `Vst2Wrapper` + `CHOC WebView` + `miniaudio` + `libremidi`), motores `ISoundEngine` en `ABDShared/Code/SynthEngines/<Modelo>/`, `UnitKit v2` en `WebUI/` y compilación `WASM` AudioWorklet (**0 % JUCE**, [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)).
 
@@ -77,7 +77,7 @@ ABD<SYNTH_NAME>/
 ├── DspSources.cmake                     # Lista única de fuentes C++20 (compartida por dry/ y wasm/)
 ├── README.md / CHANGELOG.md / HANDOFF.md / ROADMAP.md
 ├── dry/
-│   └── CMakeLists.txt                   # `abd_declare_synth_engine` + `abd_declare_synth_plugin_from_manifest` + `abd_add_synth_tier1_gate`
+│   └── CMakeLists.txt                   # `ABDRSynthTemplate.cmake` (`abd_synth_template_dry`); `SynthFactory.cmake` (`abd_declare_synth_engine` + `abd_declare_synth_plugin_from_manifest` + `abd_add_synth_tier1_gate`) es la capa inferior que la plantilla invoca, no la API de creación
 ├── Source/
 │   ├── Engine/                          # Voice Blueprint C++20 (o enlace a ABDShared::*Synth)
 │   ├── Generated/ParameterRegistry.gen.h# [GENERADO por ABDShared/Scripts/registry/cli.mjs desde Contracts/]
@@ -198,7 +198,7 @@ using PhaseReal = double;
 > **Implementación de referencia vigente (`2026-12-22`):** consultar `ABDRD50` como modelo certificado actual (`0 %` JUCE, `PluginEngineBase`, `AudioPatchMailbox`, `suiteCompliance.test.js`, `DrySmoke` + `NativeParity` + `WasmParity`, y `dry/CMakeLists.txt` + `vite.config.js` autocontenidos para clon limpio).
 
 ### Fase 0: Infraestructura
-1. Crear `dry/CMakeLists.txt` con `abd_add_synth_plugin(...)` enlazando `ABDShared::PluginWrapper`.
+1. Crear `dry/CMakeLists.txt` con `abd_synth_template_dry(...)` desde `ABDRSynthTemplate.cmake` (la plantilla única; no llamar directamente a las funciones de `SynthFactory.cmake`).
 2. Definir contrato en `ABDShared/Contracts/<modelo>_parameter_spec.json` y generar artefactos con `ABDShared/Scripts/registry/cli.mjs`.
 3. Crear `build.bat` (desde `Docs/templates/build.bat.template`), `start.bat` (puerto dedicado + `nobrowser`), `README.md`, `ROADMAP.md`, `CHANGELOG.md`, `HANDOFF.md`.
 4. Tests: `cli.mjs --check`, `registry.test.js`, compilación base y `ctest`.

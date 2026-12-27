@@ -1,6 +1,6 @@
 # Guía Maestra de Calidad VST3/CLAP y Estándares de Ingeniería `ABDSynths`
 
-> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (plugins CLAP, VST3, VST2, AUv2 y Standalone) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (plugins CLAP, VST3, VST2, AUv2 y Standalone) · **Estado:** Vigente (`2026-12-21`)
 
 Estándar de ingeniería en tiempo real (RT-safety), estabilidad numérica, ciclo de vida de plugin y adopción de `ABDShared` sobre **`ABDShared::PluginWrapper`** (`CLAP` + `clap-wrapper` VST3/AUv2 + `Vst2Wrapper` + `CHOC WebView`, 0 % JUCE, [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)).
 

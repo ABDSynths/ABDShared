@@ -1,6 +1,6 @@
 # Estado Maestro de la Suite ABDSynths y Backlog Vivo
 
-> **Tipo:** Seguimiento y estado maestro de flota · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, 18 sintes dedicados, 2 hosts, 4 herramientas y 3 repositorios de plataforma) · **Estado:** ✅ Vigente (`2026-12-25`) — alineado con [`01_ROADMAP_SYNTH_FACTORY.md`](../factory/01_ROADMAP_SYNTH_FACTORY.md) (`F0–F6`) y [`12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md`](../factory/12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md) (`T1–T6`)
+> **Tipo:** Seguimiento y estado maestro de flota · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, 18 sintes dedicados, 2 hosts, 4 herramientas y 3 repositorios de plataforma) · **Estado:** Vigente (`2026-12-25`) — alineado con [`01_ROADMAP_SYNTH_FACTORY.md`](../factory/01_ROADMAP_SYNTH_FACTORY.md) (`F0–F6`) y [`12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md`](../factory/12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md) (`T1–T6`)
 
 ---
 
@@ -11,6 +11,8 @@
 - **Auditoría determinista (`suite:audit --scope suite --min-severity medium`):** `23` repositorios, **`0` hallazgos**.
 - **Web Hub (`http://127.0.0.1:5300/` + `/admin/`):** `26/26` aplicaciones verificadas en Chromium real con `0` errores de consola, `0` HTTP `404` y `0` imágenes rotas.
 - **WASM (`wasm:stamp --all --check`):** los `14` binarios AudioWorklet estampados y alineados con `ABDShared`.
+
+> **Cómo se midieron estas cifras:** ejecuciones en máquina local con `WORKING FOLDER` hidratado (2026-12-25). La reproducibilidad desde clon limpio —tests ON por defecto, gate WASM, cifras CTest reales— es el objeto de la Fase 3.
 
 ---
 
@@ -60,3 +62,4 @@
 | **1. Alta** | **Despliegue CI/Release Multi-OS (`0 €`)** | Cerrar verde en Windows/macOS/Linux del piloto `ABDRD50` (`reusable-synth-ci.yml`) y propagar workflows con `abd-tools ci:sync-workflows --all` al resto de la flota | [`PLUGINVAL_Y_CONVENCIONES_CI.md`](../architecture/PLUGINVAL_Y_CONVENCIONES_CI.md) |
 | **2. Media** | **Módulos CV y motores `DspEffects` en `ABDModular`** | Evaluar qué motores del Grupo A (`DspMoodFilter`, `DspNeuronSilverFilter`, `DspVirusPhaser`, `DspStereoDelay`, etc.) pasan a módulos Eurorack con CV | [`PENDIENTES_REVISION_MOTORES_DSPEFFECTS_Y_MODULOS_CV.md`](PENDIENTES_REVISION_MOTORES_DSPEFFECTS_Y_MODULOS_CV.md) |
 | **3. Baja** | **Convergencia opcional de fachadas clásicas** | Unificar progresivamente fachadas DSP internas de los 6 clásicos (`ABDAxionikVS`, `ABDCZ101`, `ABDEep`, `ABDJUNiO601`, `ABDMS2000`, `ABDNeural`) solo cuando reciban cambios funcionales | [`09_CHECKLIST_CREACION_Y_MIGRACION_ZERO_JUCE.md`](../factory/09_CHECKLIST_CREACION_Y_MIGRACION_ZERO_JUCE.md) |
+| **4. Media** | **Regla DOC-002 de auditoría documental** | Que `suite:audit` compruebe los docs contra el árbol (ejemplos de manifiesto con campos obligatorios, nombres de funciones CMake citadas, sitios de versión, emojis en `Docs/`) para que la deriva doc-árbol la pille el CI y no una revisión a mano. Requiere decidir antes si el invariante de cero emojis admite marcadores semánticos (🟡/🔵 en `ANALOG_FILTERS`) o se pasan a texto | [`08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md`](../factory/08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md) |

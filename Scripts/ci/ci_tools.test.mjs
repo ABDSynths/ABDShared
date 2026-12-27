@@ -18,7 +18,9 @@ describe('CI bootstrap & workflow sync', () => {
     }
   });
 
-  it('ci:bootstrap --check pasa sobre el workspace local sin tocar pnpm-workspace.yaml', () => {
+  const hasSiblingWorkspace = fs.existsSync(path.resolve(import.meta.dirname, '../../../ABDRD50/synth.manifest.json'));
+
+  it.skipIf(!hasSiblingWorkspace)('ci:bootstrap --check pasa sobre el workspace local sin tocar pnpm-workspace.yaml', () => {
     const logs = [];
     const code = runBootstrapCiWorkspace(['--repo', 'ABDRD50', '--check'], {
       log: (m) => logs.push(m),
@@ -42,7 +44,7 @@ describe('CI bootstrap & workflow sync', () => {
     }
   });
 
-  it('ci:sync-workflows --repo ABDRD50 --check pasa y genera ci.yml + release.yml validos', () => {
+  it.skipIf(!hasSiblingWorkspace)('ci:sync-workflows --repo ABDRD50 --check pasa y genera ci.yml + release.yml validos', () => {
     const ciYml = renderSynthCiYml({ repoName: 'ABDRD50' });
     expect(ciYml).toContain('reusable-synth-ci.yml@main');
     expect(ciYml).toContain('synth_repo: ABDRD50');

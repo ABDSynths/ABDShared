@@ -1,6 +1,6 @@
 # Hub Web Único, Compilación Multiplataforma, CMake Declarativo y Testing
 
-> **Tipo:** Estándar de Infraestructura `F4` / `T5` · **Alcance:** Dev server unificado, `build.bat`/multiplataforma, `SynthFactory.cmake`, CI `0 €` y estrategia `Vitest` + `CTest` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Estándar de Infraestructura `F4` / `T5` · **Alcance:** Dev server unificado, `build.bat`/multiplataforma, `SynthFactory.cmake`, CI `0 €` y estrategia `Vitest` + `CTest` · **Estado:** Vigente (`2026-12-25`)
 
 Documenta la infraestructura operativa unificada de desarrollo, compilación, trazabilidad WASM y pruebas continuas de `Synth Factory v3` ([01_ROADMAP_SYNTH_FACTORY.md](01_ROADMAP_SYNTH_FACTORY.md) y [12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md](12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md)).
 
@@ -31,11 +31,11 @@ Documenta la infraestructura operativa unificada de desarrollo, compilación, tr
 
 ## 3. Estructura Dual CMake Uniforme (`SynthFactory.cmake`)
 
-Todo sintetizador *Thin-Shell* generado con `synth:new` (patrón `ABDRD50`) mantiene una estructura dual limpia delegando en `ABDShared/Code/PluginWrapper/SynthFactory.cmake`:
+Todo sintetizador *Thin-Shell* generado con `synth:new` (patrón `ABDRD50`) mantiene una estructura dual limpia sobre `ABDShared/Code/PluginWrapper/ABDRSynthTemplate.cmake` (`abd_synth_template_headless` / `abd_synth_template_dry` / `abd_synth_template_wasm`), que delega a su vez en `SynthFactory.cmake`:
 
 - **`CMakeLists.txt` raíz (headless tests):** desactiva `ABDSHARED_BUILD_PLUGINWRAPPER=OFF` y registra tests C++20 puros con `abd_add_synth_headless_test(...)`.
-- **`dry/CMakeLists.txt` (targets nativos + `Tier1Gate`):** invoca `abd_init_dry_project()`, declara el motor con `abd_declare_synth_engine(...)`, registra `CLAP`/`VST3`/`AUv2`/`Standalone` (`/MT`) leyendo `synth.manifest.json` + `Contracts/suite_products.json` mediante `abd_declare_synth_plugin_from_manifest(...)`, y añade el gate obligatorio con `abd_add_synth_tier1_gate(...)` (`CLAP Strictness-10` + `RtAllocationGuard` + `State Envelope v2` + `GoldenAudioRegression`).
-- **`wasm/CMakeLists.txt` (AudioWorklet):** consume el mismo `DspSources.cmake` con `abd_add_wasm_plugin(...)` (`WasmWrapper.cmake`).
+- **`dry/CMakeLists.txt` (targets nativos + `Tier1Gate`):** invoca `abd_synth_template_dry(...)` (`ABDRSynthTemplate.cmake`), que a su vez invoca `abd_init_dry_project()`, declara el motor con `abd_declare_synth_engine(...)`, registra `CLAP`/`VST3`/`AUv2`/`Standalone` (`/MT`) leyendo `synth.manifest.json` + `Contracts/suite_products.json` mediante `abd_declare_synth_plugin_from_manifest(...)`, y añade el gate obligatorio con `abd_add_synth_tier1_gate(...)` (`CLAP Strictness-10` + `RtAllocationGuard` + `State Envelope v2` + `GoldenAudioRegression`).
+- **`wasm/CMakeLists.txt` (AudioWorklet):** invoca `abd_synth_template_wasm(...)` (`ABDRSynthTemplate.cmake`), que consume el mismo `DspSources.cmake` con `abd_add_wasm_plugin(...)` (`WasmWrapper.cmake`).
 
 ---
 

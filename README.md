@@ -73,11 +73,16 @@ Guía de consumo y referencias: [`Docs/dsp/LFO_ANALOG_INTEGRATION_GUIDE.md`](Doc
 
 ---
 
-## 🧪 Tests y lint
+## 🧪 Tests, lint y CI
 
-La suite JS, el linter y los tests C++ se pueden lanzar en local; el workflow
-[`.github/workflows/tests.yml`](.github/workflows/tests.yml) ejecuta los tres en
-cada push y pull request.
+[![Tests](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml)
+[![Synth Factory Gate](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml)
+
+El workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) y [`synth-factory-gate.yml`](.github/workflows/synth-factory-gate.yml) ejecutan y bloquean en rojo sin `continue-on-error` ante cualquier fallo:
+- **Build C++20 + CTest (MSVC Windows)** sobre `DspCore`, `SynthCore`, `DspEffects`, `LutDSP`, `P4Core` y `BanksWorkspace`.
+- **Suite JS (`vitest`)** y **ESLint (`eslint.config.js`)**.
+- **Documentación y gobernanza**: `docs:check` y `audit:orphans --report`.
+- **En cada sinte** ([`reusable-synth-ci.yml`](.github/workflows/reusable-synth-ci.yml)): `suite:audit`, `wasm:stamp` (verificación de frescura C++↔WASM sin recompilar Emscripten por defecto), `synth:build` (CMake + CTest), `audio:baseline --check` y `sanitize-linux` (ASan + UBSan).
 
 Ni `vitest`/`jsdom` ni `eslint` se instalan con `npm install` en la raíz: el
 manifiesto declara `@abdsynths/i18n` y `@abdsynths/scope` como `workspace:*`, un

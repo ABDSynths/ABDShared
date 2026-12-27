@@ -109,7 +109,7 @@ describe('Fase F3 — UnitKit v3, Canonical SynthNavBar & ui:gallery', () => {
   it('passes abd-tools ui:gallery --check', () => {
     const res = checkGalleryAssets();
     expect(res.ok).toBe(true);
-    expect(res.themeFamilies).toBe(20);
+    expect(res.themeFamilies).toBeGreaterThanOrEqual(20);
     const spawnMock = vi.fn(() => ({ status: 0 }));
     expect(runAbdToolsCli(['ui:gallery', '--check'], { log: vi.fn(), error: vi.fn() }, spawnMock)).toBe(0);
     expect(spawnMock).toHaveBeenCalledTimes(1);

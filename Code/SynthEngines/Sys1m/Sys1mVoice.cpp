@@ -266,7 +266,8 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     filter_.setTopology(hpfHz, patch.lpf12dB);
     const float filtered = filter_.processSample(mix, cutoffHz, resEff);
 
-    const float tremolo = abd::dsp::exp2((patch.lfoAmpDepthPct * 0.01f) * 4.0f * lfo);
+    const float d = std::clamp(patch.lfoAmpDepthPct * 0.01f, -1.0f, 1.0f);
+    const float tremolo = std::max(0.0f, 1.0f + d * lfo);
     const float effAmpEnv = (monoJacks && patch.ampEnvIn != Sys1mPatch::JackSource::Normalled)
                                 ? std::clamp(pickLiveJack(patch.ampEnvIn, aEnv), 0.0f, 1.0f)
                                 : aEnv;

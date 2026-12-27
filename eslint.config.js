@@ -98,6 +98,12 @@ const browserGlobals = {
   MessagePort: 'readonly',
   Worker: 'readonly',
   Notification: 'readonly',
+  HTMLDialogElement: 'readonly',
+  EventTarget: 'readonly',
+  FocusEvent: 'readonly',
+  PageTransitionEvent: 'readonly',
+  WebAssembly: 'readonly',
+  XMLHttpRequest: 'readonly',
   DOMRectReadOnly: 'readonly',
   btoa: 'readonly',
   atob: 'readonly',
@@ -127,12 +133,12 @@ const browserGlobals = {
 
 export default [
   {
-    ignores: ['node_modules/**', 'build*/**', 'dist/**', 'Assets/**', '**/*.min.js'],
+    ignores: ['node_modules/**', 'build*/**', 'dist/**', 'Assets/**', '**/*.min.js', 'Code/SamplerFormats/sfark/sfarkEngine.js'],
   },
   {
     files: ['**/*.js'],
     languageOptions: {
-      ecmaVersion: 2024,
+      ecmaVersion: 'latest',
       sourceType: 'module',
       globals: browserGlobals,
     },

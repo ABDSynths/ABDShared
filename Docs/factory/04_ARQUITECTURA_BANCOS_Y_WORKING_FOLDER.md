@@ -1,6 +1,6 @@
 # Arquitectura de Bancos, Curación (`_pending/`) y `WORKING FOLDER`
 
-> **Tipo:** Estándar arquitectónico · **Alcance:** Gestión de bancos, flujo de curación y distribución escalable a samplers (`100+ GB`) · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Estándar arquitectónico · **Alcance:** Gestión de bancos, flujo de curación y distribución escalable a samplers (`100+ GB`) · **Estado:** Vigente (`2026-12-22`)
 
 Establece cómo conviven el directorio de trabajo del usuario (`WORKING FOLDER`), los bancos pendientes de curación y las semillas de fábrica a medida que la suite incorpora samplers pesados. Amplía [WORKSPACE_DISK_FIRST_STANDARD.md](../architecture/WORKSPACE_DISK_FIRST_STANDARD.md) y [BANK_MANAGER_INTEGRATION.md](../integration/BANK_MANAGER_INTEGRATION.md).
 

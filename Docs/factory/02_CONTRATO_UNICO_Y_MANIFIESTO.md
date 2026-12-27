@@ -1,6 +1,6 @@
 # Especificación del Contrato Único y Manifiesto de Sintetizador
 
-> **Tipo:** Especificación arquitectónica · **Alcance:** Contratos declarativos de producto, parámetros, LUTs, MIDI y UI en `Synth Factory v3` · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Especificación arquitectónica · **Alcance:** Contratos declarativos de producto, parámetros, LUTs, MIDI y UI en `Synth Factory v3` · **Estado:** Vigente (`2026-12-22`)
 
 Define los tres archivos declarativos que describen un sintetizador sin duplicar información entre repositorios. Amplía [COMMON_DATA_DICTIONARY_AND_INTEGRATION.md](../specs/COMMON_DATA_DICTIONARY_AND_INTEGRATION.md) y [REGISTRY_CODEGEN.md](../integration/REGISTRY_CODEGEN.md).
 
@@ -83,6 +83,7 @@ Archivo ligero en la raíz del repositorio del sintetizador (~40 líneas) que co
 ```json
 {
   "schemaVersion": "1.0.0",
+  "version": "0.1.1",
   "productId": "abdrd50",
   "archetype": "dedicated_synth",
   "brand": { "title": "ABDRD50", "subtitle": "ROLAND D-50 LINEAR ARITHMETIC" },
@@ -101,6 +102,9 @@ Archivo ligero en la raíz del repositorio del sintetizador (~40 líneas) que co
     "graduatesFromBaseRompler": true,
     "factoryBankId": "Roland_D50.abdbank",
     "fixturePath": "Tests/fixtures/Roland_D50.abdbank"
+  },
+  "workspace": {
+    "requiredRepos": ["ABDShared", "ABDFactoryBanks"]
   },
   "fxRack": ["roland_tone_eq", "roland_multi_chorus", "roland_boss_reverb"],
   "hardwareBridge": {
@@ -121,6 +125,8 @@ Archivo ligero en la raíz del repositorio del sintetizador (~40 líneas) que co
 }
 ```
 
+- **Regla `version` (SSOT, Fase 1):** `version` es obligatoria en el manifiesto (semver, con prerelease opcional, p. ej. `0.1.0-alpha`) y es la fuente única de la versión del producto: se propaga y se verifica con `abd-tools synth:sync-version --check` (`package.json`, `CMakeLists.txt`, `HANDOFF.md`, `CHANGELOG.md`, Paso 0 del `README.md`). En `CMakeLists.txt` solo se usa la parte numérica, porque `project(VERSION)` no acepta sufijos de prerelease.
+- **Regla `workspace`:** `workspace.requiredRepos` declara los repositorios hermanos que el sinte exige en el workspace (típicamente `ABDShared` y `ABDFactoryBanks`); `workspace.requiredBanks` declara los bancos requeridos. Las rutas absolutas de máquina están prohibidas (`PATH-003`).
 - **Regla `graduatesFromBaseRompler`:** todo `dedicated_synth` que emula un instrumento graduado desde el rompler base debe marcar `"graduatesFromBaseRompler": true`.
 - **Correspondencia `tools` vs `extraActions`:** `mountStandaloneSynthApp` resuelve automáticamente `arpeggiator` (`openArpeggiator`), `pianoRoll` (`openPianoRoll`), `mpcPads` (`openMpcPads`), `midiLearn` (`openMidiLearn`), `openMidiEffects`, `openMidiMonitor`, `diagnosticProbe` y `audioMidiSettings`. Cualquier herramienta adicional (`importSyx`, `exportSyx`, `openWorkspaceBackup`, `factoryReset`, `openChordMemory`, `perfDeck`, `openScope`, `openRecordWav`) debe cablearse explícitamente en `extraActions`.
 

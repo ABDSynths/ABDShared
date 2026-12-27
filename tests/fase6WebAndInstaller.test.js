@@ -11,7 +11,7 @@ const SHARED_ROOT = path.resolve(import.meta.dirname, '..');
 const SUITE_ROOT = path.resolve(SHARED_ROOT, '..');
 
 describe('Fase 6: Web Declarativa, Packager y Suite Installer', () => {
-  it('compila el catalogo declarativo de los 24 productos', () => {
+  it.skipIf(!fs.existsSync(path.join(SUITE_ROOT, 'ABDRD50', 'Assets', 'icons', 'abdrd50_512.png')))('compila el catalogo declarativo de los 24 productos', () => {
     const catalog = compileSuiteCatalog(SHARED_ROOT);
     expect(catalog.length).toBe(24);
     const rd50 = catalog.find((p) => p.productId === 'abdrd50');

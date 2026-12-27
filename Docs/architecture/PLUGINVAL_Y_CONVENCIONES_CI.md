@@ -1,6 +1,6 @@
 # `pluginval` a strictness 10 y convenciones de merge del CI
 
-> **Tipo:** Criterio de CI · **Alcance:** Validación `pluginval` (strictness 10) y convenciones de merge CI en `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Criterio de CI · **Alcance:** Validación `pluginval` (strictness 10) y convenciones de merge CI en `ABDSynths` · **Estado:** Vigente (`2026-12-26`)
 
 Documento normativo de la suite: fija el criterio de validación de plugins con `pluginval` y las convenciones con las que un cambio de CI entra en la rama principal (`main` en todos los repositorios nuevos; los workflows escuchan `[main, master]` por compatibilidad con históricos). El criterio técnico detallado vive en [`CALIDAD_Y_ESTANDARES_VST3.md`](CALIDAD_Y_ESTANDARES_VST3.md) §10.
 

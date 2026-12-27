@@ -25,6 +25,16 @@ public:
         sampleRate_ = (sampleRate > static_cast<abd::synth::PhaseReal>(1000.0))
                           ? sampleRate : static_cast<abd::synth::PhaseReal>(48000.0);
         delayReverb_.prepare(sampleRate_);
+        const float sr = static_cast<float>(sampleRate_);
+        const float w0 = kTwoPi * 8000.0f / sr;
+        const float cosW = std::cos(w0);
+        const float alpha = std::sin(w0) / (2.0f * 1.5f);
+        const float a0 = 1.0f + alpha;
+        crushLpB0_ = ((1.0f - cosW) * 0.5f) / a0;
+        crushLpB1_ = (1.0f - cosW) / a0;
+        crushLpB2_ = crushLpB0_;
+        crushLpA1_ = (-2.0f * cosW) / a0;
+        crushLpA2_ = (1.0f - alpha) / a0;
         gainSmoother_.reset(static_cast<double>(sampleRate_), 0.005);
         panSmoother_.reset(static_cast<double>(sampleRate_), 0.005);
         reset();
@@ -35,6 +45,7 @@ public:
         tiltLpL_ = tiltLpR_ = 0.0f;
         crushHoldL_ = crushHoldR_ = 0.0f;
         crushCounter_ = 0;
+        crushLpZL1_ = crushLpZL2_ = crushLpZR1_ = crushLpZR2_ = 0.0f;
         gainSmoother_.setCurrentAndTargetValue(1.661f);
         panSmoother_.setCurrentAndTargetValue(0.0f);
         delayReverb_.reset();
@@ -66,8 +77,13 @@ public:
         const float tiltA = std::clamp(1.0f - std::exp(-kTwoPi * pivotHz / sr), 0.001f, 0.99f);
         const float lowGain = (tone_ == 0.0f) ? 1.0f : abd::dsp::exp2(-tone_ * 0.90f);
         const float highGain = (tone_ == 0.0f) ? 1.0f : abd::dsp::exp2(tone_ * 0.90f);
-        const int crushStep = (crusher_ <= 0.01f) ? 1 : (1 + static_cast<int>(crusher_ * crusher_ * 40.0f));
-        const float quantSteps = (crusher_ <= 0.01f) ? 0.0f : std::max(3.0f, 16.0f - 11.0f * crusher_);
+        const bool crushActive = (crusher_ > 0.01f);
+        const int crushStep = crushActive
+                                  ? (1 + static_cast<int>(std::lround(100.0f * std::pow(crusher_, 2.6f) * (sr / 96000.0f))))
+                                  : 1;
+        const float quantSteps = crushActive ? std::max(64.0f, 256.0f - 192.0f * crusher_) : 0.0f;
+        const float crushGain = crushActive ? 1.9f : 1.0f;
+        if (!crushActive) crushCounter_ = 0;
 
         for (int i = 0; i < numSamples; ++i)
         {
@@ -80,16 +96,29 @@ public:
                 l = lowGain * tiltLpL_ + highGain * (l - tiltLpL_);
                 r = lowGain * tiltLpR_ + highGain * (r - tiltLpR_);
             }
-            if (crushStep > 1)
+            if (crushActive)
             {
-                if (crushCounter_ == 0)
+                l *= crushGain;
+                r *= crushGain;
+                if (crushStep > 1)
                 {
-                    crushHoldL_ = std::round(l * quantSteps) / quantSteps;
-                    crushHoldR_ = std::round(r * quantSteps) / quantSteps;
+                    if (crushCounter_ == 0)
+                    {
+                        crushHoldL_ = std::round(l * quantSteps) / quantSteps;
+                        crushHoldR_ = std::round(r * quantSteps) / quantSteps;
+                    }
+                    crushCounter_ = (crushCounter_ + 1) % crushStep;
+                    l = crushHoldL_;
+                    r = crushHoldR_;
                 }
-                crushCounter_ = (crushCounter_ + 1) % crushStep;
-                l = crushHoldL_;
-                r = crushHoldR_;
+                const float lpL = crushLpB0_ * l + crushLpZL1_;
+                crushLpZL1_ = abd::dsp::flushDenorm(crushLpB1_ * l - crushLpA1_ * lpL + crushLpZL2_);
+                crushLpZL2_ = abd::dsp::flushDenorm(crushLpB2_ * l - crushLpA2_ * lpL);
+                const float lpR = crushLpB0_ * r + crushLpZR1_;
+                crushLpZR1_ = abd::dsp::flushDenorm(crushLpB1_ * r - crushLpA1_ * lpR + crushLpZR2_);
+                crushLpZR2_ = abd::dsp::flushDenorm(crushLpB2_ * r - crushLpA2_ * lpR);
+                l = lpL;
+                r = lpR;
             }
             delayReverb_.processSample(l, r, delayType_, delayLevel_, delayTimeSec_, delayLpfHz_,
                                        reverbType_, reverbLevel_, preDelayMs_);
@@ -108,6 +137,8 @@ private:
     float tiltLpL_{0.0f}, tiltLpR_{0.0f};
     float crushHoldL_{0.0f}, crushHoldR_{0.0f};
     int crushCounter_{0};
+    float crushLpB0_{0.0f}, crushLpB1_{0.0f}, crushLpB2_{0.0f}, crushLpA1_{0.0f}, crushLpA2_{0.0f};
+    float crushLpZL1_{0.0f}, crushLpZL2_{0.0f}, crushLpZR1_{0.0f}, crushLpZR2_{0.0f};
     abd::synth::LinearSmoother<float> gainSmoother_{1.661f};
     abd::synth::LinearSmoother<float> panSmoother_{0.0f};
     Sys1mDelayReverb delayReverb_;

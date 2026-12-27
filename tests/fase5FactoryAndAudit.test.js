@@ -42,7 +42,11 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(dspOnly.every((f) => f.domain === 'dsp')).toBe(true);
   });
 
-  it('suite:audit supports markdown output and synth:certify passes on ABDRD50', () => {
+  const hasSiblingSynths = fs.existsSync(path.join(SHARED_ROOT, '..', 'ABDRD50', 'synth.manifest.json'))
+    && fs.existsSync(path.join(SHARED_ROOT, '..', 'ABDRJV880', 'synth.manifest.json'))
+    && fs.existsSync(path.join(SHARED_ROOT, '..', 'ABDRD70', 'synth.manifest.json'));
+
+  it.skipIf(!hasSiblingSynths)('suite:audit supports markdown output and synth:certify passes on ABDRD50', () => {
     const mdLogs = [];
     expect(runSuiteAudit(['--scope', 'repo:abdrd50', '--format', 'markdown'], { log: (m) => mdLogs.push(m), error: (m) => mdLogs.push(m) })).toBe(0);
     expect(mdLogs[0]).toContain('# Informe suite:audit');
@@ -51,7 +55,7 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(certLogs.join('\n')).toContain('Zero-JUCE=OK');
   });
 
-  it('suite:audit passes with 0 medium+ findings on ABDRD50 and 0 dsp/webui findings (0 JUCE) on ABDRJV880', () => {
+  it.skipIf(!hasSiblingSynths)('suite:audit passes with 0 medium+ findings on ABDRD50 and 0 dsp/webui findings (0 JUCE) on ABDRJV880', () => {
     const d50Logs = [];
     expect(runSuiteAudit(['--scope', 'repo:abdrd50', '--fail-on', 'medium'], { log: (m) => d50Logs.push(m), error: (m) => d50Logs.push(m) })).toBe(0);
     expect(d50Logs[0]).toContain('Hallazgos: 0');
@@ -62,7 +66,7 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     }
   });
 
-  it('synth:doctor reports all 21 products with manifest=OK', () => {
+  it.skipIf(!hasSiblingSynths)('synth:doctor reports all 21 products with manifest=OK', () => {
     const logs = [];
     const code = runSynthDoctor(['--all'], { log: (m) => logs.push(m), error: (m) => logs.push(m) });
     expect(code).toBe(0);
@@ -80,7 +84,7 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(logs[0]).toContain('DRY-RUN OK');
   });
 
-  it('evaluateRepoRules detects PATH-003 and MAN-002 and syncRepoVersion checks ABDRD70', () => {
+  it.skipIf(!hasSiblingSynths)('evaluateRepoRules detects PATH-003 and MAN-002 and syncRepoVersion checks ABDRD70', () => {
     const repo = { repo: 'MockSynth', requiresManifest: true, hasManifest: true };
     const files = [
       { path: 'synth.manifest.json', content: JSON.stringify({ schemaVersion: '1.0.0', productId: 'mock' }) },

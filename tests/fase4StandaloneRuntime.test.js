@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -74,7 +75,7 @@ describe('Fase F4 Standalone Host Runtime & CLI Orchestrators', () => {
     bridge.destroy();
   });
 
-  it('web:hub --check, synth:build --dry-run, and synth:snapshot --check pass cleanly', () => {
+  it.skipIf(!fs.existsSync(path.resolve(SHARED_ROOT, '..', 'ABDRJV880', 'synth.manifest.json')))('web:hub --check, synth:build --dry-run, and synth:snapshot --check pass cleanly', () => {
     const logs = [];
     const io = { log: (m) => logs.push(m), error: (m) => logs.push(m) };
     expect(runWebHubCli(['--check'], io)).toBe(0);

@@ -1,6 +1,6 @@
 # Auditor Declarativo por Reglas (`suite:audit`) y Snapshots Locales (`synth:snapshot`)
 
-> **Tipo:** Arquitectura y Gobernanza · **Alcance:** Auditoría determinista multi-regla y copias locales reproducibles · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Arquitectura y Gobernanza · **Alcance:** Auditoría determinista multi-regla y copias locales reproducibles · **Estado:** Vigente (`2026-12-22`)
 
 Evaluación arquitectónica e implementación de dos herramientas complementarias para `Synth Factory v3`: un **auditor determinista por reglas** (`F5.3`) y un **empaquetador de snapshots locales reproducibles** (`F4` / `F5`).
 

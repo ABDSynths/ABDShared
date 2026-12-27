@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createWorkspaceStorageDriver,
@@ -7,7 +10,13 @@ import {
   migrateIndexedDbBanksToWorkspace,
 } from '../Utils/BanksStorage/index.js';
 import { clearPersistedDirHandleCache } from '../Utils/BanksStorage/webFsHandleStore.js';
-import {
+import { encodeSysexToSmf } from '../Code/BankManager/Core/index.js';
+import { allModelContracts } from '../Code/BankManager/Contracts/Models/index.ts';
+import { createContractSysexDetector } from '../Components/BankManager/contractBankHelper.js';
+
+const bmEntry = path.resolve(import.meta.dirname, '../../ABDBankManager/packages/workspace/src/index.js');
+const hasBankManager = fs.existsSync(bmEntry);
+const {
   base64ToBytes,
   buildCoverRelPath,
   buildOriginalRelPath,
@@ -27,12 +36,9 @@ import {
   scanWorkspace,
   smartImportFiles,
   writeZipStoreEntries,
-} from '../../ABDBankManager/packages/workspace/src/index.js';
-import { encodeSysexToSmf } from '../Code/BankManager/Core/index.js';
-import { allModelContracts } from '../Code/BankManager/Contracts/Models/index.ts';
-import { createContractSysexDetector } from '../Components/BankManager/contractBankHelper.js';
+} = hasBankManager ? await import(pathToFileURL(bmEntry).href) : {};
 
-describe('BanksStorage drivers & IndexedDB migrator', () => {
+describe.skipIf(!hasBankManager)('BanksStorage drivers & IndexedDB migrator', () => {
   afterEach(() => {
     clearPersistedDirHandleCache();
     delete globalThis.showDirectoryPicker;

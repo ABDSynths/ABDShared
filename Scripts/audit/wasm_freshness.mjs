@@ -47,7 +47,10 @@ export function computeFilesSha256(filePaths, baseRoot = SUITE_ROOT) {
     if (!fs.existsSync(fp) || !fs.statSync(fp).isFile()) continue;
     h.update(path.relative(baseRoot, fp).replace(/\\/g, '/'));
     h.update('\0');
-    h.update(fs.readFileSync(fp));
+    const data = /\.(h|hpp|c|cpp|cmake|json|js|mjs|ts)$/i.test(fp)
+      ? Buffer.from(fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n'), 'utf8')
+      : fs.readFileSync(fp);
+    h.update(data);
     h.update('\0');
   }
   return h.digest('hex');

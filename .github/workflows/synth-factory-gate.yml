@@ -14,21 +14,47 @@ jobs:
         with:
           path: ABDShared
 
+      - name: Cache ABDShared SDKs
+        uses: actions/cache@v4
+        with:
+          path: ABDShared/SDKs
+          key: abd-sdks-windows-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install dependencies
+      - name: Bootstrap SDKs
         working-directory: ABDShared
-        run: npm ci
+        run: node Scripts/abd-tools.mjs ci:bootstrap --skip-workspace
+
+      - name: Install test tools (isolated)
+        shell: pwsh
+        run: |
+          $deps = Join-Path $env:RUNNER_TEMP 'fg-deps'
+          New-Item -ItemType Directory -Force -Path $deps | Out-Null
+          npm install --no-save --no-package-lock --no-audit --no-fund --legacy-peer-deps --prefix $deps vitest@4.1.11 jsdom@24
+          if (-not (Test-Path 'ABDShared/node_modules')) {
+            New-Item -ItemType Junction -Path 'ABDShared/node_modules' -Target (Join-Path $deps 'node_modules') | Out-Null
+          }
+          New-Item -ItemType Directory -Force -Path 'ABDShared/node_modules/@abdsynths' | Out-Null
+          $sharedLink = 'ABDShared/node_modules/@abdsynths/shared'
+          if (-not (Test-Path $sharedLink)) {
+            New-Item -ItemType Junction -Path $sharedLink -Target (Resolve-Path 'ABDShared').Path | Out-Null
+          }
 
       - name: Run ABDShared Vitest & Obsidian Docs Check
         working-directory: ABDShared
+        shell: pwsh
         run: |
-          npm test
+          $vitest = Join-Path $env:RUNNER_TEMP 'fg-deps/node_modules/.bin/vitest.cmd'
+          & $vitest run --reporter=dot
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node Scripts/abd-tools.mjs docs:check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node Scripts/abd-tools.mjs suite:audit --scope shared --fail-on danger
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Verify Ephemeral Synth Generation (C++20 + Vitest)
         working-directory: ABDShared

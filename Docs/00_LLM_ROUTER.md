@@ -1,6 +1,6 @@
 # Router LLM — Punto de Entrada Rápido (`ABDShared/Docs`)
 
-> **Tipo:** Índice / Router LLM · **Alcance:** Toda la suite `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Índice / Router LLM · **Alcance:** Toda la suite `ABDSynths` · **Estado:** Vigente (`2026-12-26`)
 
 Lee **solo** este archivo primero antes de abrir documentación extensa. Enruta cada tarea de ingeniería a los 1–3 documentos propietarios (SSOT) vigentes sin cargar actas históricas (`decisions/`) ni documentación de otros productos (`projects/`).
 

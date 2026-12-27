@@ -63,8 +63,8 @@ describe('ABDShared CM-32L (cm32_synth) DRY Engine, Codec & Contract', () => {
     panel.destroy();
   });
 
-  it('parses extracted CM-32L SysEx banks and roland-cm32 BankManager contract', async () => {
-    const cm32Dir = path.resolve('D:/desarrollos/ABDSynths/ABDMCX0X/WebUI/public/banks/cm32');
+  const cm32Dir = path.resolve(import.meta.dirname, '../../ABDMCX0X/WebUI/public/banks/cm32');
+  it.skipIf(!fs.existsSync(path.join(cm32Dir, 'index.json')))('parses extracted CM-32L SysEx banks and roland-cm32 BankManager contract', async () => {
     const idx = JSON.parse(fs.readFileSync(path.join(cm32Dir, 'index.json'), 'utf-8'));
     expect(idx.length).toBeGreaterThanOrEqual(5);
 

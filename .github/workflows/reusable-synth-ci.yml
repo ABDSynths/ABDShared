@@ -20,13 +20,15 @@ on:
         default: false
 
 jobs:
+  # macos-latest omitido de la matrix por defecto por indisponibilidad prolongada de runners arm64 en GitHub Free;
+  # la frescura WASM se verifica en cada push con wasm:stamp (compilacion Emscripten opcional via run_wasm=true).
   certify-synth:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout synth repository
         uses: actions/checkout@v4
@@ -44,6 +46,12 @@ jobs:
         with:
           repository: ajabadia/ABDBankManager
           path: ABDBankManager
+
+      - name: Checkout ABDFactoryBanks
+        uses: actions/checkout@v4
+        with:
+          repository: ajabadia/ABDFactoryBanks
+          path: ABDFactoryBanks
 
       - name: Install Linux build dependencies
         if: runner.os == 'Linux'
@@ -95,6 +103,13 @@ jobs:
           CMAKE_OSX_ARCHITECTURES: ${{ runner.os == 'macOS' && 'x86_64;arm64' || '' }}
         run: node ABDShared/Scripts/abd-tools.mjs synth:build --repo ${{ inputs.synth_repo }} --skip-wasm --formats "${{ runner.os == 'macOS' && 'CLAP,VST3,AUv2,Standalone' || 'CLAP,VST3,Standalone' }}"
 
+      - name: Verify golden audio baseline (if present)
+        shell: bash
+        run: |
+          if [ -f "${{ inputs.synth_repo }}/Tests/fixtures/audio_baseline.json" ] || [ -f "${{ inputs.synth_repo }}/tests/fixtures/audio_baseline.json" ]; then
+            node ABDShared/Scripts/abd-tools.mjs audio:baseline --repo ${{ inputs.synth_repo }} --check
+          fi
+
       - name: Verify zero legacy / dynamic CRT DLL dependencies (Windows)
         if: runner.os == 'Windows'
         run: node ABDShared/Scripts/abd-tools.mjs binary:deps --product ${{ inputs.synth_repo }}
@@ -129,6 +144,12 @@ jobs:
           repository: ajabadia/ABDBankManager
           path: ABDBankManager
 
+      - name: Checkout ABDFactoryBanks
+        uses: actions/checkout@v4
+        with:
+          repository: ajabadia/ABDFactoryBanks
+          path: ABDFactoryBanks
+
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
@@ -160,6 +181,7 @@ jobs:
       - name: Bootstrap SDKs, workspace and WebUI dist
         run: |
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo ${{ inputs.synth_repo }}
+          node ABDShared/Scripts/abd-tools.mjs banks:micro-fixture --out ${{ inputs.synth_repo }}/Tests/fixtures/micro.abdbank
           pnpm install --no-frozen-lockfile
           pnpm --dir ${{ inputs.synth_repo }} exec vite build
 

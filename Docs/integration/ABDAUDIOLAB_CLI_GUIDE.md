@@ -1,6 +1,6 @@
 # Guía de Uso y Referencia Metrológica — `ABDAudioLab_Cli`
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDAudioLab_Cli`, contratos y verificación metrología DSP) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDAudioLab_Cli`, contratos y verificación metrología DSP) · **Estado:** Vigente (`2026-12-21`)
 
 > **Binario canónico (0% JUCE):** `ABDAudioLab/build-dry/Release/ABDAudioLab_Cli.exe` *(o `ABDAudioLab_Cli_Dry.exe` cuando `ABDAudioLab_Cli.exe` está bloqueado por el servidor MCP)*  
 > **Contratos SSOT:** `ABDShared/Contracts/<modelo>.json` y `ABDShared/Contracts/<modelo>_parameter_spec.json`  

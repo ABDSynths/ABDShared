@@ -8,8 +8,10 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
+const hasRd50Manifest = fs.existsSync(path.resolve(import.meta.dirname, '../../ABDRD50/synth.manifest.json'));
+
 describe('Fase F2: Contrato Único SSOT, synth.manifest, realtimeSync y ModMatrix v1.1', () => {
-  it('valida ABDRD50/synth.manifest.json contra synth_manifest.schema.json y suite_products.json', () => {
+  it.skipIf(!hasRd50Manifest)('valida ABDRD50/synth.manifest.json contra synth_manifest.schema.json y suite_products.json', () => {
     const manifestSchema = readJson(path.resolve('Contracts', 'synth_manifest.schema.json'));
     const manifest = readJson(path.resolve('..', 'ABDRD50', 'synth.manifest.json'));
 

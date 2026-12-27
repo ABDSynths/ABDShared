@@ -67,8 +67,8 @@ describe('ABDShared Super JV-880 (jv880_synth) Engine, Codec & Curated Banks', (
     expect(parsed[0].stateObj.patch.partials[0].waveId).toBe('w_0005');
   });
 
-  it('parses all curated JV-880 .syx banks and mounts panel browser + Export .syx', async () => {
-    const jvDir = path.resolve('D:/desarrollos/ABDSynths/ABDMCX0X/WebUI/public/banks/jv880');
+  const jvDir = path.resolve(import.meta.dirname, '../../ABDMCX0X/WebUI/public/banks/jv880');
+  it.skipIf(!fs.existsSync(path.join(jvDir, 'index.json')))('parses all curated JV-880 .syx banks and mounts panel browser + Export .syx', async () => {
     const idx = JSON.parse(fs.readFileSync(path.join(jvDir, 'index.json'), 'utf-8'));
     expect(idx.length).toBe(35);
 

@@ -55,7 +55,9 @@ describe('Tier-1 State Envelope v2, Registry clapId & WASM Freshness', () => {
       fs.writeFileSync(f, 'float tick() { return 2.0f; }\n', 'utf8');
       const h2 = computeFilesSha256([f], tmp);
       expect(h1).not.toBe(h2);
-      expect(runWasmFreshness(['--repo', path.resolve(ROOT, '..', 'ABDRD50'), '--check'], { log: () => {}, error: () => {} })).toBe(0);
+      if (fs.existsSync(path.resolve(ROOT, '..', 'ABDRD50', 'synth.manifest.json'))) {
+        expect(runWasmFreshness(['--repo', path.resolve(ROOT, '..', 'ABDRD50'), '--check'], { log: () => {}, error: () => {} })).toBe(0);
+      }
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

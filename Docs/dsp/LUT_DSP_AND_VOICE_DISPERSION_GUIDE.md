@@ -1,6 +1,6 @@
 # Guía de `LutDSP` y Dispersión Analógica de Voces
 
-> **Tipo:** Referencia técnica DSP · **Alcance:** `ABDShared/Code/LutDSP/` (`ABDShared::LutDSP`, namespace `abd::lutdsp`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Referencia técnica DSP · **Alcance:** `ABDShared/Code/LutDSP/` (`ABDShared::LutDSP`, namespace `abd::lutdsp`) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

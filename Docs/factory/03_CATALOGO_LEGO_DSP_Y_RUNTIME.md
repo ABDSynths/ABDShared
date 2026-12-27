@@ -1,6 +1,6 @@
 # Piezas LEGO DSP (`Voice Blueprint`) y *Standalone Host Runtime*
 
-> **Tipo:** Estándar arquitectónico · **Alcance:** Ensamblaje C++20 de voces DSP, Runtime Standalone (`PluginWrapper`/WebUI/WASM) y certificación automática · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Estándar arquitectónico · **Alcance:** Ensamblaje C++20 de voces DSP, Runtime Standalone (`PluginWrapper`/WebUI/WASM) y certificación automática · **Estado:** Vigente (`2026-12-25`)
 
 Define cómo se ensamblan las piezas DSP reutilizables sin perder rendimiento en tiempo real y cómo el *Runtime* de `ABDShared` absorbe todo el código de host, WebUI, WASM y pruebas. Complementa [CALIDAD_Y_ESTANDARES_VST3.md](../architecture/CALIDAD_Y_ESTANDARES_VST3.md) y [PLUGIN_WRAPPER_DRY_STANDARD.md](../architecture/PLUGIN_WRAPPER_DRY_STANDARD.md).
 
@@ -77,7 +77,7 @@ struct MyVaVoice {
   - `DiagnosticSignalProbe` (sonda 440 Hz), `MidiFxChain` y router CC/NRPN/SysEx guiado por contrato.
   - `StandaloneSynthTelemetry<128>` (`std::to_chars`), `BanksWorkspaceSeeder` y `StandaloneSynthRpc.h` (`handleCanonicalSynthRpc` con 19 métodos canónicos).
   - Hooks opcionales sobreescribiendo `handleCustomBridgeCall` / `handleRawMidi` para especialidades de un sinte concreto.
-- **CMake declarativo (`Code/PluginWrapper/SynthFactory.cmake`):** `abd_declare_synth_engine(...)` + `abd_declare_synth_plugin_from_manifest(...)` leen `synth.manifest.json` y `Contracts/suite_products.json` para registrar `CLAP`, `VST3`, `AUv2` (macOS) y `Standalone` (`/MT`), mientras `wasm/CMakeLists.txt` usa `abd_add_wasm_plugin(...)` (`WasmWrapper.cmake`).
+- **CMake declarativo (`Code/PluginWrapper/ABDRSynthTemplate.cmake`):** `abd_synth_template_dry(...)` —que delega en `SynthFactory.cmake` (`abd_declare_synth_engine(...)` + `abd_declare_synth_plugin_from_manifest(...)`)— lee `synth.manifest.json` y `Contracts/suite_products.json` para registrar `CLAP`, `VST3`, `AUv2` (macOS) y `Standalone` (`/MT`), mientras `wasm/CMakeLists.txt` usa `abd_synth_template_wasm(...)` sobre `abd_add_wasm_plugin(...)` (`WasmWrapper.cmake`).
 
 ### 3.2 Capa WebUI & WASM (`@abdsynths/shared/standalone-host`)
 - **`mountStandaloneSynthApp(rootEl, { manifest, createBridge, createPanel, ... })`:** monta el ciclo de vida completo (`WorkspaceGateModal`, `ThemeManager`, `StandaloneSynthShell`, `SynthNavBar`, `TopLcdBar`, `NoticeService`, `FileDropRouter`, `HistoryManager` Undo/Redo, `Compare A/B`, `GlobalSettingsModal`, `UnifiedBankModal`, `createBlockDrawer`, `MultiBusFxRack`, `MidiLearn`, `HardwareDiscovery`, `ToolsModals` y `@abdsynths/midi-keyb`), garantizando limpieza determinista en `destroy()`.

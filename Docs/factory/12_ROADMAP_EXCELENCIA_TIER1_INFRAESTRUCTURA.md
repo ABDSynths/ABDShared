@@ -1,6 +1,6 @@
 # Roadmap de Excelencia Tier-1 — Infraestructura `ABDShared` (`T1–T6`)
 
-> **Tipo:** Hoja de ruta técnica de infraestructura · **Alcance:** Núcleo `ABDShared` (WebUI/IPC, `PluginWrapper`/`ClapPluginInstance`, persistencia CDD, verificación DSP, CI multiplataforma a coste 0 €) y despliegue ordenado a la flota · **Estado:** ✅ Completado (`T1–T6` cerrados; rollout CI multi-OS activo, `2026-12-25`)
+> **Tipo:** Hoja de ruta técnica de infraestructura · **Alcance:** Núcleo `ABDShared` (WebUI/IPC, `PluginWrapper`/`ClapPluginInstance`, persistencia CDD, verificación DSP, CI multiplataforma a coste 0 €) y despliegue ordenado a la flota · **Estado:** Completado (`T1–T6` cerrados; rollout CI multi-OS activo, `2026-12-25`)
 
 Documento rector para llevar la fábrica de sintetizadores definida en [`01_ROADMAP_SYNTH_FACTORY.md`](01_ROADMAP_SYNTH_FACTORY.md) y [`ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md`](../status/ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md) desde un 8/10 arquitectónico hacia un estándar de producción **Tier-1**, priorizando **cero desperdicio** y **cero retrabajo**.
 

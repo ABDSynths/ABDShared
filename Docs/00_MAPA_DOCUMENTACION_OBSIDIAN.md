@@ -243,7 +243,7 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 | `architecture/` | 16 | 122 |
 | `decisions/` | 13 | 42 |
 | `dsp/` | 10 | 31 |
-| `factory/` | 13 | 82 |
+| `factory/` | 13 | 84 |
 | `integration/` | 23 | 135 |
 | `projects/` | 8 | 17 |
 | `specs/` | 6 | 27 |
