@@ -102,6 +102,32 @@ export function computeSynthWasmMeta(repoRoot) {
   };
 }
 
+export function verifySynthWasmFreshness(repoRoot) {
+  const actual = computeSynthWasmMeta(repoRoot);
+  if (!actual) return { ok: true, status: 'no_wasm', wasmFile: null, metaPath: null, reason: '' };
+  const metaPath = path.join(path.dirname(path.join(repoRoot, actual.wasmFile)), 'wasm-build-meta.json');
+  if (!fs.existsSync(metaPath)) {
+    return {
+      ok: false,
+      status: 'missing_meta',
+      wasmFile: actual.wasmFile,
+      metaPath,
+      reason: `Falta wasm-build-meta.json; ejecuta wasm/build_wasm.bat y abd-tools wasm:stamp --repo ${path.basename(repoRoot)} --write`,
+    };
+  }
+  const saved = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+  if (saved.wasmSha256 !== actual.wasmSha256 || saved.dspSourcesSha256 !== actual.dspSourcesSha256) {
+    return {
+      ok: false,
+      status: 'stale',
+      wasmFile: actual.wasmFile,
+      metaPath,
+      reason: `C++ DSP o .wasm desincronizado respecto a wasm-build-meta.json; regenera con wasm/build_wasm.bat y abd-tools wasm:stamp --repo ${path.basename(repoRoot)} --write`,
+    };
+  }
+  return { ok: true, status: 'fresh', wasmFile: actual.wasmFile, metaPath, reason: '', meta: actual };
+}
+
 export function runWasmFreshness(argv, io = { log: console.log, error: console.error }) {
   const opts = parseArgs(argv);
   const catalog = JSON.parse(fs.readFileSync(path.join(SHARED_ROOT, 'Contracts', 'suite_products.json'), 'utf8'));
@@ -121,14 +147,9 @@ export function runWasmFreshness(argv, io = { log: console.log, error: console.e
       fs.writeFileSync(metaPath, JSON.stringify(actual, null, 2) + '\n', 'utf8');
       io.log(`[wasm:stamp] Stamped ${path.basename(repoRoot)} (${actual.wasmFile}, shared=${actual.sharedCommit})`);
     } else {
-      if (!fs.existsSync(metaPath)) {
-        io.error(`[wasm:stamp] MISSING ${path.relative(SUITE_ROOT, metaPath)}`);
-        failures += 1;
-        continue;
-      }
-      const saved = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
-      if (saved.wasmSha256 !== actual.wasmSha256 || saved.dspSourcesSha256 !== actual.dspSourcesSha256) {
-        io.error(`[wasm:stamp] STALE ${path.basename(repoRoot)}: C++ DSP o .wasm desincronizado respecto a wasm-build-meta.json`);
+      const ver = verifySynthWasmFreshness(repoRoot);
+      if (!ver.ok) {
+        io.error(`[wasm:stamp] ${ver.status === 'missing_meta' ? 'MISSING' : 'STALE'} ${path.basename(repoRoot)}: ${ver.reason}`);
         failures += 1;
       }
     }

@@ -1,6 +1,8 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifySynthWasmFreshness } from '../../Scripts/audit/wasm_freshness.mjs';
 import { describe, expect, it } from 'vitest';
 import { createCanonicalCompareController, createCanonicalPatchHistory, randomizeCanonicalPatch } from './standalonePatchHistory.js';
 import { runStandaloneUiCertification } from './runStandaloneUiCertification.js';
@@ -101,9 +103,19 @@ export function runStandaloneSynthCertification({
       for (const f of walkFiles(path.join(rootDir, 'WebUI', 'src'), ['.css'])) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
     });
     if (requireWasmBinary) {
-      it('has compiled .wasm binary staged in WebUI/src/wasm', () => {
+      it('has compiled .wasm binary and matching wasm-build-meta.json fingerprint', () => {
         const wasmDir = path.join(rootDir, 'WebUI', 'src', 'wasm');
-        expect(fs.existsSync(wasmDir) && fs.readdirSync(wasmDir).some((f) => f.endsWith('.wasm'))).toBe(true);
+        const wasmName = fs.existsSync(wasmDir) ? fs.readdirSync(wasmDir).find((f) => f.endsWith('.wasm')) : null;
+        expect(Boolean(wasmName)).toBe(true);
+        const metaPath = path.join(wasmDir, 'wasm-build-meta.json');
+        expect(fs.existsSync(metaPath)).toBe(true);
+        const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+        const actualSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(wasmDir, wasmName))).digest('hex');
+        expect(meta.wasmSha256).toBe(actualSha);
+        if (!allowEphemeral) {
+          const fresh = verifySynthWasmFreshness(rootDir);
+          expect(fresh.ok, fresh.reason).toBe(true);
+        }
       });
     }
 

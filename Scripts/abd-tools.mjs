@@ -42,6 +42,8 @@ export const TOOLS_CATALOG = Object.freeze([
   { id: 'suite:audit', category: 'audit', runtime: 'node', scriptRel: 'audit/suite_audit.mjs', defaultArgs: [], summary: 'Auditor determinista por reglas (danger..cosmetic) sobre git ls-files.' },
   { id: 'synth:doctor', category: 'audit', runtime: 'node', scriptRel: 'audit/synth_doctor.mjs', defaultArgs: [], summary: 'Evalúa madurez Synth Factory v3 y genera manifiestos con --fix.' },
   { id: 'synth:sync-version', category: 'audit', runtime: 'node', scriptRel: 'audit/sync_synth_version.mjs', defaultArgs: [], summary: 'Sincroniza o verifica version SSOT desde synth.manifest.json y Paso 0 en README.' },
+  { id: 'synth:status', category: 'audit', runtime: 'node', scriptRel: 'audit/generate_status_md.mjs', defaultArgs: [], summary: 'Genera STATUS.md desde synth.manifest.json, wasm:stamp y CTest.' },
+  { id: 'audit:orphans', category: 'audit', runtime: 'node', scriptRel: 'audit/audit_orphans_homonyms.mjs', defaultArgs: [], summary: 'Reporta archivos huerfanos y homonimias en ABDShared/Code/.' },
   { id: 'wasm:stamp', category: 'audit', runtime: 'node', scriptRel: 'audit/wasm_freshness.mjs', defaultArgs: [], summary: 'Sella y verifica frescura C++ <-> WASM + commit de ABDShared.' },
   { id: 'binary:deps', category: 'audit', runtime: 'node', scriptRel: 'audit/binary_deps_check.mjs', defaultArgs: [], summary: 'Puerta estática PE/DLL (dumpbin /DEPENDENTS): 0 JUCE y 0 CRT dinámico.' },
   { id: 'synth:certify', category: 'audit', runtime: 'node', scriptRel: 'audit/synth_certify.mjs', defaultArgs: [], summary: 'Gate integral: Zero-JUCE, seguridad WebUI, snapshot y C++20 CTest.' },

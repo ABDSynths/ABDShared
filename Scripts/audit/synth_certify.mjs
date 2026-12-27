@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { isCliMain } from '../lib/cliUtils.mjs';
 import { SEVERITY_RANK, evaluateRepoRules } from './audit_rules.mjs';
 import { listFilesFast, resolveAuditTargets } from './suite_audit.mjs';
+import { verifySynthWasmFreshness } from './wasm_freshness.mjs';
 import { runSynthSnapshot } from '../release/snapshot_synth.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -79,6 +80,12 @@ export function runSynthCertify(argv, io = { log: console.log, error: console.er
     if (!runCmd('Security scan WebUI', process.execPath, [
       path.join(SHARED_ROOT, 'Scripts', 'qa', 'security_scan.mjs'), '--root', 'WebUI',
     ], target.dir, io)) return 1;
+  }
+
+  const wasmCheck = verifySynthWasmFreshness(target.dir);
+  if (!wasmCheck.ok) {
+    io.error(`[synth:certify] FALLO WASM fingerprint (${target.repo}): ${wasmCheck.reason}`);
+    return 1;
   }
 
   if (opts.withCpp) {

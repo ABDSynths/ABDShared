@@ -12,6 +12,11 @@ project(ABDShared_Code VERSION 1.0.0 LANGUAGES C CXX)
 #   find_package(GTest) lo encuentra; sin GTest avisa y no registra ABDScopeUnitTests.
 include(CTest)
 
+set(_abd_default_unit_tests OFF)
+if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
+    set(_abd_default_unit_tests ON)
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -78,7 +83,7 @@ target_sources(ABDShared_DspCore INTERFACE
 )
 target_compile_features(ABDShared_DspCore INTERFACE cxx_std_17)
 
-option(ABDSHARED_BUILD_DSPCORE_TESTS "Build DspCore standalone tests" OFF)
+option(ABDSHARED_BUILD_DSPCORE_TESTS "Build DspCore standalone tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_DSPCORE_TESTS)
     add_executable(ABDShared_DspCore_Tests
         DspCore/DspCoreTests.cpp
@@ -179,7 +184,7 @@ target_sources(ABDShared_DiagnosticProbe INTERFACE
 )
 target_compile_features(ABDShared_DiagnosticProbe INTERFACE cxx_std_20)
 
-option(ABDSHARED_BUILD_SYNTHCORE_TESTS "Build SynthCore standalone tests" OFF)
+option(ABDSHARED_BUILD_SYNTHCORE_TESTS "Build SynthCore standalone tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_SYNTHCORE_TESTS)
     add_executable(ABDShared_SynthCore_Tests
         SynthCore/SynthCoreTests.cpp
@@ -269,7 +274,7 @@ target_include_directories(ABDShared_LutDSP INTERFACE
 )
 target_link_libraries(ABDShared_LutDSP INTERFACE ABDShared::DspCore)
 
-option(ABDSHARED_BUILD_LUTDSP_TESTS "Build LutDSP standalone tests" OFF)
+option(ABDSHARED_BUILD_LUTDSP_TESTS "Build LutDSP standalone tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_LUTDSP_TESTS)
     add_executable(ABDShared_LutDSP_Tests
         LutDSP/LutDSPTests.cpp
@@ -455,7 +460,7 @@ target_sources(ABDShared_Testing INTERFACE
 )
 target_compile_features(ABDShared_Testing INTERFACE cxx_std_20)
 
-option(ABDSHARED_BUILD_P4CORE_TESTS "Build Phase 4 core promotion unit tests" OFF)
+option(ABDSHARED_BUILD_P4CORE_TESTS "Build Phase 4 core promotion unit tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_P4CORE_TESTS)
     add_executable(ABDShared_P4Core_Tests
         tests/P4CoreTests.cpp
@@ -472,7 +477,7 @@ if(ABDSHARED_BUILD_P4CORE_TESTS)
     add_test(NAME ABDShared_P4Core_Tests COMMAND ABDShared_P4Core_Tests)
 endif()
 
-option(ABDSHARED_BUILD_BANKS_WORKSPACE_TESTS "Build BanksWorkspaceService unit tests" OFF)
+option(ABDSHARED_BUILD_BANKS_WORKSPACE_TESTS "Build BanksWorkspaceService unit tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_BANKS_WORKSPACE_TESTS OR ABDSHARED_BUILD_P4CORE_TESTS)
     add_executable(ABDShared_BanksWorkspace_Tests
         tests/BanksWorkspaceServiceTests.cpp
