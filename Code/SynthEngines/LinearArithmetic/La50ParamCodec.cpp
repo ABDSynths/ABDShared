@@ -194,14 +194,9 @@ std::string serializeLa50StateJson(const La50Patch& patch, const char* presetNam
         return hex;
     };
     std::array<std::uint8_t, 448> raw {}; encodeD50Patch448(patch, raw.data());
-    std::string out = "{\"typeId\":\"la50_synth\",\"presetName\":\""; appendJsonEscaped(out, presetName ? presetName : "Fantasia"); out += "\",";
-    char hdr[320]; std::snprintf(hdr, sizeof(hdr),
-        "\"modelProfile\":%d,\"keyMode\":%d,\"keyModeRaw\":%d,\"upperBalance\":%d,\"outputMode\":%d,"
-        "\"reverbType\":%d,\"reverbBalance\":%d,\"totalVolume\":%d,\"chaseSwitch\":%d,\"syxHex\":\"",
-        static_cast<int>(patch.profile), static_cast<int>(patch.keyMode), static_cast<int>(patch.keyModeRaw),
-        static_cast<int>(patch.upperBalance), static_cast<int>(patch.outputMode),
-        static_cast<int>(patch.reverbType), static_cast<int>(patch.reverbBalance),
-        static_cast<int>(patch.totalVolume), patch.chaseSwitch ? 1 : 0);
+    const char* tid = la50::isD110WaveProfile(patch.profile) ? "d110_synth" : (la50::isLa32Profile(patch.profile) ? "cm32_synth" : "la50_synth");
+    std::string out = std::string("{\"typeId\":\"") + tid + "\",\"presetName\":\""; appendJsonEscaped(out, presetName ? presetName : "Fantasia"); out += "\",";
+    char hdr[320]; std::snprintf(hdr, sizeof(hdr), "\"modelProfile\":%d,\"keyMode\":%d,\"keyModeRaw\":%d,\"upperBalance\":%d,\"outputMode\":%d,\"reverbType\":%d,\"reverbBalance\":%d,\"totalVolume\":%d,\"chaseSwitch\":%d,\"syxHex\":\"", static_cast<int>(patch.profile), static_cast<int>(patch.keyMode), static_cast<int>(patch.keyModeRaw), static_cast<int>(patch.upperBalance), static_cast<int>(patch.outputMode), static_cast<int>(patch.reverbType), static_cast<int>(patch.reverbBalance), static_cast<int>(patch.totalVolume), patch.chaseSwitch ? 1 : 0);
     out += hdr; out += toHex(raw.data(), 448); out += "\"";
     if (la50::isLa32Profile(patch.profile)) { std::array<std::uint8_t, 246> mt {}; encodeMt32Timbre246(patch, mt.data()); out += ",\"mt32Hex\":\"" + toHex(mt.data(), 246) + "\""; }
     return out + "}";

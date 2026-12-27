@@ -134,5 +134,8 @@ describe('ABDFactoryBanks & CLI de bancos (F1.3)', () => {
     const proSyx = JSON.parse(fs.readFileSync(path.resolve('..', 'ABDPro008', 'DOCS', 'sysex_manifest.json'), 'utf8'));
     expect(proSyx.files.length).toBe(6);
     for (const e of proSyx.files) expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const jvIdx = JSON.parse(fs.readFileSync(path.resolve('..', 'ABDRJV880', 'WebUI', 'public', 'banks', 'jv880', 'index.json'), 'utf8'));
+    expect(jvIdx.length).toBeGreaterThanOrEqual(36);
+    for (const e of jvIdx) expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 });
