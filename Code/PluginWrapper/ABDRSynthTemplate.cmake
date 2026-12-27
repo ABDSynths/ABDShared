@@ -136,6 +136,7 @@ function(abd_synth_template_wasm)
         set(WASM_INITIAL_MEMORY "33554432")
     endif()
     abd_resolve_shared_code_dir("${WASM_ROOT_DIR}/../ABDShared/Code")
+    # Emscripten no compila tests de host C++: se mantienen OFF en el build WASM.
     set(ABDSHARED_BUILD_SYNTHCORE_TESTS OFF CACHE BOOL "" FORCE)
     set(ABDSHARED_BUILD_SYNTHENGINES_TESTS OFF CACHE BOOL "" FORCE)
     set(ABDSHARED_BUILD_DSPCORE_TESTS OFF CACHE BOOL "" FORCE)

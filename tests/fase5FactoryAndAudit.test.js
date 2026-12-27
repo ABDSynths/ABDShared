@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -89,5 +90,16 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(ids).toEqual(expect.arrayContaining(['MAN-002', 'PATH-003']));
     const d70 = syncRepoVersion(path.resolve('..', 'ABDRD70'), { write: false });
     expect(d70.ok).toBe(true);
+  });
+
+  it('Contracts/mcx_engine_indices.json matches McxEngineRegistry.h and _Deprecados/Code_JUCE is removed', () => {
+    const idxDoc = JSON.parse(fs.readFileSync(path.join(SHARED_ROOT, 'Contracts', 'mcx_engine_indices.json'), 'utf8'));
+    const byType = new Map(idxDoc.engines.map((e) => [e.typeId, e.index]));
+    expect(byType.get('d110_synth')).toBe(21);
+    expect(byType.get('cm32_synth')).toBe(22);
+    expect(byType.get('d70_synth')).toBe(23);
+    expect(byType.get('u220_synth')).toBe(30);
+    expect(byType.get('mc303_synth')).toBe(53);
+    expect(fs.existsSync(path.join(SHARED_ROOT, '_Deprecados', 'Code_JUCE'))).toBe(false);
   });
 });
