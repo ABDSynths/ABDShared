@@ -123,7 +123,7 @@ jobs:
       - name: Compilar
         run: >-
           cmake --build build_ci --config Release
-          --target ABDShared_DspCore_Tests ABDShared_SynthCore_Tests ABDShared_DspEffects_Tests ABDShared_LutDSP_Tests ABDShared_P4Core_Tests ABDShared_BanksWorkspace_Tests
+          --target ABDShared_DspCore_Tests ABDShared_SynthCore_Tests ABDShared_LegoEmbedded_Tests ABDShared_DspEffects_Tests ABDShared_LutDSP_Tests ABDShared_P4Core_Tests ABDShared_BanksWorkspace_Tests
 
       - name: Ejecutar
         shell: pwsh

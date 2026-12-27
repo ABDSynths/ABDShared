@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: |
           if [ -f "${{ inputs.synth_repo }}/Tests/fixtures/audio_baseline.json" ] || [ -f "${{ inputs.synth_repo }}/tests/fixtures/audio_baseline.json" ]; then
-            node ABDShared/Scripts/abd-tools.mjs audio:baseline --repo ${{ inputs.synth_repo }} --check
+            node ABDShared/Scripts/abd-tools.mjs audio:baseline --repo ${{ inputs.synth_repo }} --check --build-if-missing
           fi
 
       - name: Verify zero legacy / dynamic CRT DLL dependencies (Windows)

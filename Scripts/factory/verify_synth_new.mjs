@@ -42,10 +42,13 @@ export function runVerifySynthNew(argv, io = { log: console.log, error: console.
     ], io);
     if (genCode !== 0) return genCode;
 
-    // Reutiliza node_modules del workspace hermano para que Vitest resuelva @abdsynths/midi-keyb offline.
-    const donorNm = path.join(SUITE_ROOT, 'ABDRJV880', 'node_modules');
+    // Reutiliza node_modules del workspace hermano o de ABDShared para que Vitest resuelva @abdsynths/midi-keyb offline.
+    const donorNm = [
+      path.join(SUITE_ROOT, 'ABDRJV880', 'node_modules'),
+      path.join(SHARED_ROOT, 'node_modules'),
+    ].find((p) => fs.existsSync(p));
     const localNm = path.join(tmpDir, 'node_modules');
-    if (fs.existsSync(donorNm) && !fs.existsSync(localNm)) {
+    if (donorNm && !fs.existsSync(localNm)) {
       fs.symlinkSync(donorNm, localNm, 'junction');
     }
 
@@ -72,7 +75,12 @@ export function runVerifySynthNew(argv, io = { log: console.log, error: console.
     }
     io.log('[synth:verify-new] >> Zero-JUCE & Factory Rule Audit (0 hallazgos)');
     if (!runStep('Security scan', process.execPath, [path.join(SHARED_ROOT, 'Scripts', 'qa', 'security_scan.mjs'), '--root', 'WebUI'], tmpDir, io)) return 1;
-    if (!runStep('Vitest certification', npx, ['vitest', 'run'], tmpDir, io)) return 1;
+    const localVitest = path.join(localNm, '.bin', process.platform === 'win32' ? 'vitest.cmd' : 'vitest');
+    if (fs.existsSync(localVitest)) {
+      if (!runStep('Vitest certification', localVitest, ['run'], tmpDir, io)) return 1;
+    } else {
+      if (!runStep('Vitest certification', npx, ['vitest', 'run'], tmpDir, io)) return 1;
+    }
 
     if (withCpp) {
       const bDir = path.join(tmpDir, 'build-headless');

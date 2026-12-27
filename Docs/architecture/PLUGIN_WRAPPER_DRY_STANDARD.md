@@ -19,7 +19,7 @@ Cada sintetizador contiene únicamente:
 
 ## 2. Stack Tecnológico Vendoreado (`ABDShared/SDKs/`)
 
-Todas las dependencias están vendoreadas en [`ABDShared/SDKs/`](../../SDKs/VERSIONS.json) para garantizar compilaciones **100 % offline y reproducibles**:
+Todas las dependencias están vendoreadas en [`ABDShared/SDKs/`](../../Scripts/ci/sdk-pins.json) para garantizar compilaciones **100 % offline y reproducibles**:
 
 | SDK | Versión | Licencia | Rol en `PluginWrapper` |
 |---|---|---|---|

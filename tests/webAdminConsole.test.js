@@ -69,8 +69,10 @@ describe('Web Admin Console (/admin/) & Suite TUI', () => {
       expect(r50.headers.get('content-type')).toContain('image/png');
     }
 
-    const rNeu = await fetch(`${baseUrl}/icon/ABDNeural`);
-    expect(rNeu.status).toBe(200);
+    if (fs.existsSync(path.resolve(import.meta.dirname, '../../ABDNeural'))) {
+      const rNeu = await fetch(`${baseUrl}/icon/ABDNeural`);
+      expect(rNeu.status).toBe(200);
+    }
 
     if (fs.existsSync(path.resolve(import.meta.dirname, '../../ABDAudioLab'))) {
       const rLab = await fetch(`${baseUrl}/icon/ABDAudioLab`);

@@ -48,7 +48,7 @@ function buildSyncPatch(state = {}, maxSteps = 32) {
   if (state.seqEnabled !== undefined) patch.enabled = Boolean(state.seqEnabled);
   if (state.seqLength !== undefined) patch.length = Number(state.seqLength) || 16;
   if (state.seqClockDiv !== undefined) patch.clock = Number(state.seqClockDiv) || 0;
-  if (state.seqSwing !== undefined) patch.swing = Number(state.seqSwing) ?? 50;
+  if (state.seqSwing !== undefined) { const sw = Number(state.seqSwing); patch.swing = Number.isFinite(sw) ? sw : 50; }
   if (state.seqSlew !== undefined) patch.slewRate = Number(state.seqSlew) || 0;
   if (state.seqKeySync !== undefined) patch.keyLoop = Number(state.seqKeySync) || 0;
   if (state.seqActiveTrack !== undefined) patch.activeTrack = Number(state.seqActiveTrack) || 0;

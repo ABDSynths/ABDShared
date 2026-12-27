@@ -43,6 +43,10 @@ jobs:
           if (-not (Test-Path $sharedLink)) {
             New-Item -ItemType Junction -Path $sharedLink -Target (Resolve-Path 'ABDShared').Path | Out-Null
           }
+          $midiKeybLink = 'ABDShared/node_modules/@abdsynths/midi-keyb'
+          if (-not (Test-Path $midiKeybLink)) {
+            New-Item -ItemType Junction -Path $midiKeybLink -Target (Resolve-Path 'ABDShared/Code/MidiKeyboard').Path | Out-Null
+          }
 
       - name: Run ABDShared Vitest & Obsidian Docs Check
         working-directory: ABDShared

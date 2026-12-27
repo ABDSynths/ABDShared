@@ -105,6 +105,7 @@ const browserGlobals = {
   WebAssembly: 'readonly',
   XMLHttpRequest: 'readonly',
   DOMRectReadOnly: 'readonly',
+  Option: 'readonly',
   btoa: 'readonly',
   atob: 'readonly',
   self: 'readonly',
@@ -183,7 +184,6 @@ export default [
       'no-loss-of-precision': 'error',
       'no-unexpected-multiline': 'error',
       'no-new-native-nonconstructor': 'error',
-
       // ── Sospechosos, pero con falsos positivos ──
       'no-empty': ['warn', { allowEmptyCatch: false }],
       'no-prototype-builtins': 'warn',

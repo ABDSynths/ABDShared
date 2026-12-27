@@ -39,7 +39,6 @@ export class AboutDialog {
       repo: '',
       manifestUrl: '',
       allowPrerelease: channel !== 'prod',
-      channel,
       manualUrl: '',
       mode: options.mode ?? options.colorMode ?? options.scheme,
       getJuceBackend: getDefaultJuceBackend,
