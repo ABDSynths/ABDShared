@@ -13,6 +13,7 @@ import { isCliMain } from '../lib/cliUtils.mjs';
 import { SEVERITY_RANK, evaluateRepoRules } from './audit_rules.mjs';
 import { listFilesFast, resolveAuditTargets } from './suite_audit.mjs';
 import { verifySynthWasmFreshness } from './wasm_freshness.mjs';
+import { findTier1GateBinary, resolveBaselineJsonPath, verifyRepoAudioBaseline } from './audio_baseline.mjs';
 import { runSynthSnapshot } from '../release/snapshot_synth.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -96,6 +97,15 @@ export function runSynthCertify(argv, io = { log: console.log, error: console.er
       if (!runCmd('CTest C++20', 'ctest', ['--test-dir', bDir, '-C', 'Release', '--output-on-failure'], target.dir, io)) return 1;
     } finally {
       if (!opts.keepBuild) fs.rmSync(bDir, { recursive: true, force: true });
+    }
+  }
+
+  const baselineJson = resolveBaselineJsonPath(target.dir);
+  if (fs.existsSync(baselineJson) && findTier1GateBinary(target.dir)) {
+    const ab = verifyRepoAudioBaseline(target.dir, {}, io);
+    if (!ab.ok) {
+      io.error(`[synth:certify] FALLO audio:baseline (${target.repo}): ${ab.reason}`);
+      return 1;
     }
   }
 
