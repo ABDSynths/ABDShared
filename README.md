@@ -105,3 +105,15 @@ cmake --build build_tests --config Release --target ABDShared_DspCore_Tests ABDS
 
 En Git Bash o Linux, cambia `^` por `\` y usa `-G "Visual Studio 17 2022"` solo
 en Windows (en el resto, el generador por defecto sirve).
+
+---
+
+## 📦 Bootstrap de SDKs (clon limpio)
+
+`SDKs/` no se versiona en Git. En un clon limpio, puebla los 7 SDKs fijados en [`Scripts/ci/sdk-pins.json`](Scripts/ci/sdk-pins.json) ejecutando:
+
+```bash
+node Scripts/ci/bootstrap_ci_workspace.mjs --skip-workspace
+```
+
+Para comprobar si están presentes y en el commit fijado, añade `--check`.

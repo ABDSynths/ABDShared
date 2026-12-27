@@ -5,7 +5,33 @@
 set(ABDSHARED_PLUGINWRAPPER_DIR "${CMAKE_CURRENT_LIST_DIR}" CACHE INTERNAL "PluginWrapper directory")
 get_filename_component(_abd_root_dir "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 set(ABDSHARED_ROOT_DIR "${_abd_root_dir}" CACHE INTERNAL "ABDShared root directory")
-set(ABDSHARED_SDKS_DIR "${_abd_root_dir}/SDKs" CACHE INTERNAL "ABDShared SDKs directory")
+if(NOT DEFINED ABDSHARED_SDKS_DIR OR "${ABDSHARED_SDKS_DIR}" STREQUAL "")
+    set(ABDSHARED_SDKS_DIR "${_abd_root_dir}/SDKs")
+endif()
+set(ABDSHARED_SDKS_DIR "${ABDSHARED_SDKS_DIR}" CACHE PATH "ABDShared SDKs directory")
+
+set(_abd_required_sdk_probes
+    "clap|CMakeLists.txt"
+    "clap-wrapper|CMakeLists.txt"
+    "vst3sdk|CMakeLists.txt"
+    "libremidi|CMakeLists.txt"
+    "choc|choc/gui/choc_WebView.h"
+    "miniaudio|miniaudio.h"
+    "vst2sdk|vstsdk2.4/pluginterfaces/vst2.x/aeffect.h"
+)
+set(_abd_missing_sdks "")
+foreach(_abd_sdk_entry IN LISTS _abd_required_sdk_probes)
+    string(REPLACE "|" ";" _abd_sdk_parts "${_abd_sdk_entry}")
+    list(GET _abd_sdk_parts 0 _abd_sdk_name)
+    list(GET _abd_sdk_parts 1 _abd_sdk_probe)
+    if(NOT EXISTS "${ABDSHARED_SDKS_DIR}/${_abd_sdk_name}/${_abd_sdk_probe}")
+        list(APPEND _abd_missing_sdks "${_abd_sdk_name}")
+    endif()
+endforeach()
+if(_abd_missing_sdks)
+    string(REPLACE ";" ", " _abd_missing_sdks_csv "${_abd_missing_sdks}")
+    message(FATAL_ERROR "Missing vendored SDK(s) in ${ABDSHARED_SDKS_DIR}: ${_abd_missing_sdks_csv} — run `node \"${ABDSHARED_ROOT_DIR}/Scripts/ci/bootstrap_ci_workspace.mjs\" --skip-workspace` (pins in Scripts/ci/sdk-pins.json).")
+endif()
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 option(ABDSHARED_ENABLE_SANITIZERS "Enable ASan/UBSan in C++ builds" OFF)
 if(APPLE)

@@ -732,7 +732,10 @@ target_link_libraries(ABDShared_Mc303Synth PUBLIC
 # Direct link to ABDPro008/Source/Dsp (Model A - 100% DRY)
 # ==============================================================================
 set(ABDPRO008_ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../ABDPro008" CACHE PATH "Root path to ABDPro008 repository")
-if(EXISTS "${ABDPRO008_ROOT_DIR}/Source/Dsp/Pro008Engine.cpp")
+if(EXISTS "${ABDPRO008_ROOT_DIR}/Source/Dsp/Pro008Voice.cpp"
+   AND EXISTS "${ABDPRO008_ROOT_DIR}/Source/Dsp/Pro008Engine.cpp"
+   AND EXISTS "${ABDPRO008_ROOT_DIR}/Source/Dsp/Pro008EngineMidi.cpp"
+   AND EXISTS "${ABDPRO008_ROOT_DIR}/Source/Dsp/Pro008SysExCodec.cpp")
     add_library(ABDShared_Pro008Synth STATIC
         Pro008/Pro008SoundEngine.cpp
         Pro008/Pro008SoundEngineParams.cpp
