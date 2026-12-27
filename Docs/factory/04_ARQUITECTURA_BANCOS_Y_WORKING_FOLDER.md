@@ -69,7 +69,14 @@ Convertir `<SuiteWorkspaceRoot>` (`WORKING FOLDER`) en un repositorio Git o Git-
 |---|---|---|---|
 | **Nivel 1 (Ligeros)** | `< 2 MB` (VA, FM, SysEx, LA-50) | Repositorio único **`ABDFactoryBanks`** | Embebido vía `FactoryBankSeed { filename, embeddedData, embeddedSize }` (`BanksWorkspaceSeeder.h`) o hidratado directo |
 | **Nivel 2 (Pesados)** | `>= 2 MB` hasta `100+ GB` (Romplers PCM, Samplers) | Almacén binario externo / Releases indexado por `factory_banks_catalog.json` (`SHA-256`, tamaño, URL) | Instalador en `FactoryBanks/<Modelo>/` o comando `abd-tools banks:hydrate` hacia `WORKING FOLDER` |
+| **Nivel 3 (`local_only`)** | Grabaciones HW / ROMs no redistribuibles | Solo en `WORKING FOLDER` local; entrada de solo-metadatos (`SHA-256`, tamaño, `origin`, `redistributable: false`) en `ABDFactoryBanks/factory_banks_catalog.json` | Verificado por hash con `banks:hydrate --check` y por `DrySmoke`; nunca se sube ni redistribuye el binario |
 | **Fixtures de CI** | `< 50 KB` | `<RepoSinte>/Tests/fixtures/` (sintéticos) | Generados *clean-room* (tonos de prueba mínimos) para ejecutar `DrySmoke` y `WasmParity` en segundos y 100 % offline |
+
+### 3.1 Política de Datos de la Suite (Vigente)
+
+- **`.syx` de presets/volcados en repos de sintes:** se pueden commitear dentro del repo del instrumento **siempre** acompañados de manifiesto con `sha256`, `sizeBytes` y `origin` (`Banks/index.json` o `DOCS/sysex_manifest.json`).
+- **PCM grabado del hardware o ROMs no redistribuibles (`.abdbank`):** viven exclusivamente en local (`WORKING FOLDER/ABDSynths/<Modelo>/Banks/Factory/`) y **nunca** en repositorios Git; `ABDFactoryBanks/factory_banks_catalog.json` registra su entrada de solo-metadatos (`tier: "local_only"`, `redistributable: false`, `sha256`, `sizeBytes`, `origin`).
+- **Factoría de bancos:** los scripts de generación, normalización y auditoría de `.abdbank` viven en **`ABDFactoryBanks/factory_tools/`**, usando `WORKING FOLDER/_pending/` para staging (prohibido `WebUI/dist/banks/PENDING/`).
 
 - **Regla anti-simulación para sintes VA sin muestras:** un sinte VA puro que no carga ondas PCM no debe fabricar archivos `.abdbank` con `formatId: "abd_structured_rompler"` y un WAV mudo falso ni dejar `mountBankFromFile()` como no-op (`bankMounted_ = true` sin leer el archivo). O bien declara `banks.mode: "presets"` (`supportsBankArchives = false`) para operar con presets internos + import/export de parches individuales, o bien implementa un parser real de bancos de parches tanto en `mountBankFromFile()` como en `IPluginEngine::mountBankMemory()` (WASM) y `UnifiedBankModal` (`getBankPresets(bank)`).
 

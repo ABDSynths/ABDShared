@@ -91,4 +91,48 @@ describe('ABDFactoryBanks & CLI de bancos (F1.3)', () => {
     expect(broken.ok).toBe(false);
     expect(broken.results[0].status).toBe('hash_mismatch');
   });
+
+  it('valida los 36 bancos del catalogo (incluidos local_only, SR-JV80 y S760), factory_tools sin PENDING bajo dist/ y hashes .syx', () => {
+    const fbDir = path.resolve('..', 'ABDFactoryBanks');
+    const catalog = JSON.parse(fs.readFileSync(path.join(fbDir, 'factory_banks_catalog.json'), 'utf8'));
+    expect(catalog.seeds.length).toBeGreaterThanOrEqual(35);
+    for (const s of catalog.seeds) {
+      expect(['light', 'heavy', 'local_only']).toContain(s.tier);
+      expect(['primary', 'drums', 'expansion', 'library']).toContain(s.role);
+      expect(typeof s.redistributable).toBe('boolean');
+      expect(s.origin.length).toBeGreaterThan(3);
+      expect(s.sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(s.sizeBytes).toBeGreaterThan(0);
+    }
+    const srCount = catalog.seeds.filter((s) => s.productId === 'abdrjv880' && s.fileName.startsWith('Roland_SR_JV80_')).length;
+    expect(srCount).toBe(19);
+    expect(catalog.seeds.some((s) => s.productId === 'abdrmc303' && s.tier === 'local_only')).toBe(true);
+    expect(catalog.seeds.some((s) => s.productId === 'abdrd70' && s.role === 'drums')).toBe(true);
+    expect(catalog.seeds.filter((s) => s.productId === 'abdru220').length).toBe(4);
+
+    const wsDir = makeTmpDir('abd-ws-local-');
+    const resSoft = hydrateFactoryBanks({ workspaceDir: wsDir, factoryRepoDir: fbDir, productId: 'abdrmc303', tier: 'local_only' });
+    expect(resSoft.ok).toBe(true);
+    expect(resSoft.results[0].status).toBe('local_only_not_present');
+    const resStrict = hydrateFactoryBanks({ workspaceDir: wsDir, factoryRepoDir: fbDir, productId: 'abdrmc303', tier: 'local_only', strictLocal: true });
+    expect(resStrict.ok).toBe(false);
+    expect(resStrict.results[0].status).toBe('missing_local_only');
+
+    const toolsDir = path.join(fbDir, 'factory_tools');
+    expect(fs.existsSync(path.join(toolsDir, 'rom_bank_common.py'))).toBe(true);
+    for (const f of fs.readdirSync(toolsDir)) {
+      if (!f.endsWith('.py')) continue;
+      expect(fs.readFileSync(path.join(toolsDir, f), 'utf8')).not.toMatch(/WebUI[/\\]+(dist|public)[/\\]+banks[/\\]+PENDING/i);
+    }
+
+    const d110Idx = JSON.parse(fs.readFileSync(path.resolve('..', 'ABDRD110', 'Banks', 'index.json'), 'utf8'));
+    expect(d110Idx.length).toBe(22);
+    for (const e of d110Idx) expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const mt32Idx = JSON.parse(fs.readFileSync(path.resolve('..', 'ABDRMT32', 'Banks', 'index.json'), 'utf8'));
+    expect(mt32Idx.length).toBe(5);
+    for (const e of mt32Idx) expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const proSyx = JSON.parse(fs.readFileSync(path.resolve('..', 'ABDPro008', 'DOCS', 'sysex_manifest.json'), 'utf8'));
+    expect(proSyx.files.length).toBe(6);
+    for (const e of proSyx.files) expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
 });

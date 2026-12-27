@@ -79,6 +79,7 @@ export function hydrateFactoryBanks(opts = {}) {
   const checkOnly = Boolean(opts.checkOnly);
   const dryRun = Boolean(opts.dryRun);
   const force = Boolean(opts.force);
+  const strictLocal = Boolean(opts.strictLocal);
   const allowMissingHeavy = Boolean(opts.allowMissingHeavy);
 
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
@@ -113,6 +114,13 @@ export function hydrateFactoryBanks(opts = {}) {
 
     const srcPath = findMatchingSource(seed, { factoryRepoDir, suiteRoot });
     if (!srcPath) {
+      const isLocalOnly = seed.tier === 'local_only' || seed.redistributable === false;
+      if (isLocalOnly) {
+        const st = strictLocal ? 'missing_local_only' : 'local_only_not_present';
+        if (strictLocal) hasError = true;
+        results.push({ productId: seed.productId, fileName: seed.fileName, tier: seed.tier, status: st, targetPath, origin: seed.origin || '' });
+        continue;
+      }
       const missingStatus = seed.tier === 'heavy' && allowMissingHeavy ? 'skipped_missing_heavy' : 'missing_source';
       if (missingStatus === 'missing_source') hasError = true;
       results.push({ productId: seed.productId, fileName: seed.fileName, tier: seed.tier, status: missingStatus, targetPath });
@@ -142,6 +150,7 @@ function parseArgs(argv) {
     else if (a === '--check') opts.checkOnly = true;
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--force') opts.force = true;
+    else if (a === '--strict-local') opts.strictLocal = true;
     else if (a === '--allow-missing-heavy') opts.allowMissingHeavy = true;
     else if (a === '--json') opts.json = true;
   }
