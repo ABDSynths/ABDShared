@@ -35,7 +35,7 @@ public:
         tiltLpL_ = tiltLpR_ = 0.0f;
         crushHoldL_ = crushHoldR_ = 0.0f;
         crushCounter_ = 0;
-        gainSmoother_.setCurrentAndTargetValue(0.86155f);
+        gainSmoother_.setCurrentAndTargetValue(1.661f);
         panSmoother_.setCurrentAndTargetValue(0.0f);
         delayReverb_.reset();
     }
@@ -48,14 +48,14 @@ public:
         delayType_ = std::clamp(p.delayType, 0, 2);
         delayLevel_ = std::clamp(p.delayLevelPct * 0.01f, 0.0f, 1.0f);
         delayTimeSec_ = p.tempoSync ? tempoSyncDelaySec(p.delayTimeMs, p.tempoBpm)
-                                    : std::clamp(p.delayTimeMs * 0.001f, 0.015f, 0.800f);
+                                    : std::clamp(hwDelayMs(p.delayTimeMs) * 0.001f, 0.015f, 0.800f);
         delayLpfHz_ = std::clamp(p.delayLpfHz, 400.0f, 3000.0f);
         reverbType_ = std::clamp(p.reverbType, 0, 4);
         reverbLevel_ = std::clamp(p.reverbLevelPct * 0.01f, 0.0f, 1.0f);
         preDelayMs_ = std::clamp(p.reverbPreDelayMs, 0.0f, 100.0f);
         const float masterVol01 = std::clamp(p.masterVolumePct * 0.01f, 0.0f, 1.0f);
         const float patchLin = abd::dsp::exp2(std::clamp(p.patchLevelDb, -19.8f, 4.8f) / 6.0205999f);
-        gainSmoother_.setTargetValue((0.35f + 0.65f * masterVol01) * std::clamp(p.expression, 0.0f, 1.0f) * patchLin);
+        gainSmoother_.setTargetValue(1.928f * (0.35f + 0.65f * masterVol01) * std::clamp(p.expression, 0.0f, 1.0f) * patchLin);
         panSmoother_.setTargetValue(std::clamp(p.panpotPct * 0.01f, -1.0f, 1.0f));
     }
 
@@ -66,8 +66,8 @@ public:
         const float tiltA = std::clamp(1.0f - std::exp(-kTwoPi * pivotHz / sr), 0.001f, 0.99f);
         const float lowGain = (tone_ == 0.0f) ? 1.0f : abd::dsp::exp2(-tone_ * 0.90f);
         const float highGain = (tone_ == 0.0f) ? 1.0f : abd::dsp::exp2(tone_ * 0.90f);
-        const int crushStep = (crusher_ <= 0.01f) ? 1 : (1 + static_cast<int>(crusher_ * crusher_ * 42.0f));
-        const float quantSteps = (crusher_ <= 0.01f) ? 0.0f : (256.0f * abd::dsp::exp2(-crusher_ * 6.0f));
+        const int crushStep = (crusher_ <= 0.01f) ? 1 : (1 + static_cast<int>(crusher_ * crusher_ * 40.0f));
+        const float quantSteps = (crusher_ <= 0.01f) ? 0.0f : std::max(3.0f, 16.0f - 11.0f * crusher_);
 
         for (int i = 0; i < numSamples; ++i)
         {
@@ -108,7 +108,7 @@ private:
     float tiltLpL_{0.0f}, tiltLpR_{0.0f};
     float crushHoldL_{0.0f}, crushHoldR_{0.0f};
     int crushCounter_{0};
-    abd::synth::LinearSmoother<float> gainSmoother_{0.86155f};
+    abd::synth::LinearSmoother<float> gainSmoother_{1.661f};
     abd::synth::LinearSmoother<float> panSmoother_{0.0f};
     Sys1mDelayReverb delayReverb_;
 };

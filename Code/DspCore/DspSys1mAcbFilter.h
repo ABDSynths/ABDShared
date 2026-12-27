@@ -1,5 +1,5 @@
 #pragma once
-// DspSys1mAcbFilter.h — Series 2-pole TPT SVF HPF + 2x-oversampled 4-pole ZDF/TPT OTA Ladder LPF (-24/-12 dB).
+// DspSys1mAcbFilter.h — Series 1-pole HPF (6 dB/oct) + 2x-oversampled 4-pole ZDF/TPT OTA Ladder LPF (-24/-12 dB).
 // Implements abd::dsp::SampleFilterNode (0% JUCE, 0 heap, WASM-safe).
 
 #include <DspCore/DspMath.h>
@@ -24,7 +24,7 @@ public:
 
     void reset() noexcept
     {
-        hpIc1_ = hpIc2_ = 0.0f;
+        hpLp_ = 0.0f;
         s1_ = s2_ = s3_ = s4_ = 0.0f;
     }
 
@@ -40,22 +40,14 @@ public:
         float x = input;
         if (hpfHz_ > 15.0f)
         {
-            const float wc = std::min(0.45f, static_cast<float>(hpfHz_ / sampleRate_));
-            const float g = std::tan(kPi * wc);
-            const float k = 1.41421356f;
-            const float a1 = 1.0f / (1.0f + g * (g + k));
-            const float a2 = g * a1;
-            const float a3 = g * a2;
-            const float v3 = x - hpIc2_;
-            const float v1 = a1 * hpIc1_ + a2 * v3;
-            const float v2 = hpIc2_ + a2 * hpIc1_ + a3 * v3;
-            hpIc1_ = flushDenorm(2.0f * v1 - hpIc1_);
-            hpIc2_ = flushDenorm(2.0f * v2 - hpIc2_);
-            x = x - k * v1 - v2;
+            const float k = 3.14159265358979323846f;
+            const float a = 1.0f - std::exp(-k * 2.0f * std::min(hpfHz_, 0.45f * static_cast<float>(sampleRate_)) / static_cast<float>(sampleRate_));
+            hpLp_ = flushDenorm(hpLp_ + a * (x - hpLp_));
+            x = x - hpLp_;
         }
 
         const float sr2x = static_cast<float>(sampleRate_ * 2.0);
-        const float fc = std::clamp(cutoffHz, 18.0f, 0.44f * sr2x);
+        const float fc = std::clamp(cutoffHz, 18.0f, 0.45f * static_cast<float>(sampleRate_));
         const float g = std::tan(kPi * fc / sr2x);
         const float G = g / (1.0f + g);
         const float G2 = G * G;
@@ -64,7 +56,8 @@ public:
 
         const float r = std::clamp(res01, 0.0f, 1.0f);
         const float k = (r < 0.85f) ? (r / 0.85f) * 3.75f : (3.75f + ((r - 0.85f) / 0.15f) * 0.60f);
-        const float seed = (r > 0.96f) ? 2.0e-6f : 0.0f;
+        // Excitation for self-oscillation: large enough to reach full level within ~0.2 s even at 20 Hz.
+        const float seed = (r > 0.96f) ? 0.60f : 0.0f;
 
         float out = 0.0f;
         for (int os = 0; os < 2; ++os)
@@ -72,7 +65,7 @@ public:
             const float xIn = x + seed;
             const float S = G3 * s1_ + G2 * s2_ + G * s3_ + s4_;
             const float u = (xIn - k * S) / (1.0f + k * G4);
-            const float uSat = 1.6f * abd::dsp::tanh(u * 0.625f);
+            const float uSat = 2.1f * abd::dsp::tanh(u * 0.47619048f);
 
             const float v1 = (uSat - s1_) * G;
             const float y1 = v1 + s1_;
@@ -99,8 +92,7 @@ private:
     PhaseReal sampleRate_{48000.0};
     float hpfHz_{10.0f};
     bool lpf12dB_{false};
-    float hpIc1_{0.0f};
-    float hpIc2_{0.0f};
+    float hpLp_{0.0f};
     float s1_{0.0f};
     float s2_{0.0f};
     float s3_{0.0f};

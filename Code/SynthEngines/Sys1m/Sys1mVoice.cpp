@@ -50,7 +50,7 @@ void Sys1mVoice::noteOn(int midiNote, float velocity01, bool legatoRetrigger,
     stamp_ = stamp;
     dispersionCents_ = dispersionCents;
     targetPitchNote_ = static_cast<float>(midiNote);
-    if (!hadPrevNote || !legatoRetrigger || patch.portamentoSec <= 0.002f)
+    if (!hadPrevNote || patch.portamentoSec <= 0.002f || (patch.legato && !legatoRetrigger))
         currentPitchNote_ = targetPitchNote_;
 
     if (!legatoRetrigger)
@@ -58,6 +58,7 @@ void Sys1mVoice::noteOn(int midiNote, float velocity01, bool legatoRetrigger,
         cutoffSmoother_.setCurrentAndTargetValue(std::clamp(patch.lpfCutoffHz, 21.0f, 21000.0f));
         osc1_.triggerNote();
         osc2_.triggerNote();
+        osc2_.forceSyncReset(0.25f);
         pitchEnv_.gateOn(true);
         filterEnv_.gateOn(true);
         ampEnv_.gateOn(true);
@@ -130,8 +131,9 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
                            : std::clamp(patch.portamentoSec, 0.0f, 1.15f);
     if (pSec > 0.002f)
     {
-        const float k = 1.0f - std::exp(-dt / (0.35f * pSec));
-        currentPitchNote_ += k * (targetPitchNote_ - currentPitchNote_);
+        const float u = std::sqrt(pSec / 1.15f);
+        const float tau = 0.17f * std::exp(4.24f * (u - 0.504f));
+        currentPitchNote_ += (1.0f - std::exp(-dt / tau)) * (targetPitchNote_ - currentPitchNote_);
     }
     else
     {
@@ -142,16 +144,16 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     const float lfo = useVoiceLfo
                           ? voiceLfo_.nextSample(patch.lfoWave, patch.lfoRateHz, patch.lfoFadeSec, patch.tempoSync, patch.tempoBpm)
                           : lfoShared;
-    const float pEnv = pitchEnv_.tick(dt, std::max(0.0005f, patch.pitchEnvAttackSec),
-                                      std::max(0.005f, patch.pitchEnvDecaySec), 0.0f, 0.01f, true, false);
-    float fEnv = filterEnv_.tick(dt, std::max(0.0005f, patch.filterAttackSec),
-                                 std::max(0.005f, patch.filterDecaySec),
+    const float pEnv = pitchEnv_.tick(dt, hwAmpAttackTa(patch.pitchEnvAttackSec),
+                                      hwPitchDecayTd(patch.pitchEnvDecaySec), 0.0f, 0.01f, true, false);
+    float fEnv = filterEnv_.tick(dt, hwFilterAttackTa(patch.filterAttackSec),
+                                 hwFilterDecayTd(patch.filterDecaySec),
                                  std::clamp(patch.filterSustainPct * 0.01f, 0.0f, 1.0f),
-                                 std::max(0.015f, patch.filterReleaseSec), true, false);
-    const float aEnv = ampEnv_.tick(dt, std::max(0.0005f, patch.ampAttackSec),
-                                    std::max(0.005f, patch.ampDecaySec),
+                                 hwFilterReleaseTr(patch.filterReleaseSec), true, false);
+    const float aEnv = ampEnv_.tick(dt, hwAmpAttackTa(patch.ampAttackSec),
+                                    hwAmpDecayTd(patch.ampDecaySec),
                                     std::clamp(patch.ampSustainPct * 0.01f, 0.0f, 1.0f),
-                                    std::max(0.015f, patch.ampReleaseSec), true, true);
+                                    hwAmpReleaseTr(patch.ampReleaseSec), true, true);
 
     const bool monoJacks = (patch.voiceMode == 1);
     auto pickJack = [&](Sys1mPatch::JackSource src, float fallback) noexcept -> float {
@@ -178,7 +180,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
 
     const float baseNote = currentPitchNote_ + static_cast<float>(patch.transposeSemitones)
                          + pitchBendSt + patch.pitchEnvDepthSt * pEnv
-                         + (patch.lfoPitchDepthPct * 0.01f) * 2.0f * lfo
+                         + hwLfoPitchSt(patch.lfoPitchDepthPct * 0.01f) * lfo
                          + (dispersionCents_ / 100.0f);
     const float baseHz = 440.0f * abd::dsp::exp2((baseNote - 69.0f) / 12.0f);
     const float f1 = baseHz * rangeOctaveMultiplier(patch.osc1Range);
@@ -209,7 +211,12 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     }
     const float rawXmod = std::clamp(patch.osc1CrossModPct * 0.01f, 0.0f, 1.0f);
     const float xmodAmt = (patch.modAssign == 6) ? std::clamp(rawXmod + patch.modWheel, 0.0f, 1.0f) : rawXmod;
-    const float o1 = osc1_.processSample(f1, patch.osc1Wave, patch.osc1Variant, color1, xmodAmt * 3.14159265f * o2, wrap1, frac1, sub1, sub2);
+    // Cross-Mod: smooth parabolic PM of OSC 1 (HW centroid ratios ~equal across 16'/8'/4'/fine).
+    xmodPhase_ += f2 / static_cast<float>(sampleRate_);
+    if (xmodPhase_ >= 1.0f) xmodPhase_ -= 1.0f;
+    const float xmodMod = 6.0f * (xmodPhase_ * xmodPhase_ - xmodPhase_ + 0.16666667f);
+    const float xmodCycles = std::clamp(xmodAmt * xmodAmt * 2.6f * (f1 / std::max(f2, 1.0f)), 0.0f, 64.0f) * xmodMod;
+    const float o1 = osc1_.processSample(f1, patch.osc1Wave, patch.osc1Variant, color1, xmodCycles * kTwoPi, wrap1, frac1, sub1, sub2);
     if (patch.osc2Sync && wrap1)
         osc2_.forceSyncReset(frac1 * (f2 / std::max(f1, 1.0f)));
 
@@ -220,8 +227,8 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     pinkB0_ = abd::dsp::flushDenorm(0.99765f * pinkB0_ + white * 0.0990460f);
     pinkB1_ = abd::dsp::flushDenorm(0.96300f * pinkB1_ + white * 0.2965164f);
     pinkB2_ = abd::dsp::flushDenorm(0.57000f * pinkB2_ + white * 1.0526913f);
-    const float pink = (pinkB0_ + pinkB1_ + pinkB2_ + white * 0.1848f) * 0.20f;
-    const float noise = patch.noiseWhite ? (white * 0.50f) : pink;
+    const float pink = (pinkB0_ + pinkB1_ + pinkB2_ + white * 0.1848f) * 0.264f;
+    const float noise = patch.noiseWhite ? (white * 2.82f) : pink;
 
     const float osc2Sig = (monoJacks && patch.ringIn != Sys1mPatch::JackSource::Normalled)
                               ? (o1 * pickLiveJack(patch.ringIn, o2) * 1.4f)
@@ -235,7 +242,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
                     + mixerLinearGain(patch.mixNoisePct * 0.01f) * noise;
     mixLast_ = abd::dsp::tanh(mix * 0.65f);
 
-    float fltLfoModOct = (patch.lfoFilterDepthPct * 0.01f) * 2.5f * lfo;
+    float fltLfoModOct = (patch.lfoFilterDepthPct * 0.01f) * 1.1f * lfo;
     if (monoJacks && patch.filterLfoIn != Sys1mPatch::JackSource::Normalled)
     {
         const float cvA = std::clamp(1.0f - std::exp(-kTwoPi * 12000.0f / static_cast<float>(sampleRate_)), 0.05f, 0.99f);
@@ -245,20 +252,21 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     if (monoJacks && patch.filterEnvIn != Sys1mPatch::JackSource::Normalled)
         fEnv = std::clamp(pickLiveJack(patch.filterEnvIn, fEnv), -1.0f, 1.0f);
 
-    const float keyFollowSt = (patch.filterKeyFollowPct * 0.01f) * (currentPitchNote_ - 60.0f);
-    const float modOct = ((patch.filterEnvDepthPct * 0.01f) * 4.5f * fEnv)
+    const float keyFollowSt = (patch.filterKeyFollowPct * 0.01f) * (currentPitchNote_ + static_cast<float>(patch.transposeSemitones) - 48.0f);
+    const float modOct = (hwFilterEnvOct(patch.filterEnvDepthPct * 0.01f) * fEnv)
                        + fltLfoModOct
                        + ((patch.modAssign == 0) ? (patch.modWheel * 3.0f) : 0.0f)
                        + (keyFollowSt / 12.0f);
     cutoffSmoother_.setTargetValue(std::clamp(patch.lpfCutoffHz, 21.0f, 21000.0f));
     const float cutoffHz = cutoffSmoother_.getNextValue() * abd::dsp::exp2(modOct);
-    const float hpfHz = (patch.modAssign == 1) ? std::clamp(patch.hpfCutoffHz * abd::dsp::exp2(patch.modWheel * 4.0f), 10.0f, 8600.0f) : patch.hpfCutoffHz;
+    const float hpfRaw = (patch.modAssign == 1) ? std::clamp(patch.hpfCutoffHz * abd::dsp::exp2(patch.modWheel * 4.0f), 10.0f, 8600.0f) : patch.hpfCutoffHz;
+    const float hpfHz = hwHpfHz(hpfRaw);
     const float resEff = std::clamp((patch.lpfResPct * 0.01f) + ((patch.modAssign == 2) ? patch.modWheel : 0.0f), 0.0f, 1.0f);
 
     filter_.setTopology(hpfHz, patch.lpf12dB);
     const float filtered = filter_.processSample(mix, cutoffHz, resEff);
 
-    const float tremolo = std::clamp(1.0f + (patch.lfoAmpDepthPct * 0.01f) * 0.5f * lfo, 0.0f, 1.5f);
+    const float tremolo = abd::dsp::exp2((patch.lfoAmpDepthPct * 0.01f) * 4.0f * lfo);
     const float effAmpEnv = (monoJacks && patch.ampEnvIn != Sys1mPatch::JackSource::Normalled)
                                 ? std::clamp(pickLiveJack(patch.ampEnvIn, aEnv), 0.0f, 1.0f)
                                 : aEnv;

@@ -27,6 +27,7 @@ public:
     void reset() noexcept
     {
         phase_ = 0.0f;
+        shPhase_ = chaosPhase_ = 0.0f;
         fadeElapsedSec_ = 0.0f;
         shVal_ = 0.0f;
         smoothTarget_ = 0.0f;
@@ -47,13 +48,12 @@ public:
         const float dt = 1.0f / static_cast<float>(sampleRate_);
         const float hz = tempoSync ? tempoSyncLfoHz(rateHz, tempoBpm) : std::clamp(rateHz, 0.045f, 200.0f);
         phase_ += hz * dt;
-        if (phase_ >= 1.0f)
-        {
-            phase_ -= 1.0f;
-            shVal_ = nextRandBipolar();
-            smoothCurrent_ = smoothTarget_;
-            smoothTarget_ = nextRandBipolar();
-        }
+        if (phase_ >= 1.0f) phase_ -= 1.0f;
+        // HW S&H updates ~1/3 of the LFO clock; Chaos glides between random targets at ~1/4 clock.
+        shPhase_ += hz * (1.0f / 3.0f) * dt;
+        if (shPhase_ >= 1.0f) { shPhase_ -= 1.0f; shVal_ = nextRandBipolar(); }
+        chaosPhase_ += hz * 0.25f * dt;
+        if (chaosPhase_ >= 1.0f) { chaosPhase_ -= 1.0f; smoothCurrent_ = smoothTarget_; smoothTarget_ = nextRandBipolar(); }
 
         float raw = 0.0f;
         switch (std::clamp(wave0_5, 0, 5))
@@ -64,7 +64,12 @@ public:
         case 3: raw = (phase_ < 0.5f) ? 1.0f : -1.0f; break;
         case 4: raw = shVal_; break;
         case 5:
-        default: raw = smoothCurrent_ + phase_ * (smoothTarget_ - smoothCurrent_); break;
+        default:
+        {
+            const float c = chaosPhase_ * chaosPhase_ * (3.0f - 2.0f * chaosPhase_);
+            raw = smoothCurrent_ + c * (smoothTarget_ - smoothCurrent_);
+            break;
+        }
         }
 
         float fadeGain = 1.0f;
@@ -87,6 +92,8 @@ private:
 
     abd::synth::PhaseReal sampleRate_{48000.0};
     float phase_{0.0f};
+    float shPhase_{0.0f};
+    float chaosPhase_{0.0f};
     float fadeElapsedSec_{0.0f};
     float shVal_{0.0f};
     float smoothTarget_{0.0f};

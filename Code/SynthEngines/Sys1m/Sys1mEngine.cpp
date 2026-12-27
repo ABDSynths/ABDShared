@@ -112,14 +112,36 @@ void Sys1mEngine::noteOn(int midiNote, float velocity01) noexcept
 
     // Poly (4 voices)
     static constexpr std::array<float, kMaxVoices> kPolyDisp{ -1.2f, 0.8f, -0.5f, 1.1f };
+    // HW portamento also glides in Poly mode (from the most recent sounding note).
+    float prevPitch = 0.0f;
+    bool havePrev = false;
+    if (patch_.portamentoSec > 0.002f)
+    {
+        uint32_t best = 0;
+        for (std::size_t i = 0; i < kMaxVoices; ++i)
+        {
+            if (voices_[i].isActive() && voices_[i].isGateOpen() && voices_[i].stamp() >= best)
+            {
+                best = voices_[i].stamp();
+                prevPitch = voices_[i].targetNote();
+                havePrev = true;
+            }
+        }
+    }
     const std::size_t slot = allocPolyVoice(midiNote);
     const bool retriggerSame = (voices_[slot].isActive() && voices_[slot].note() == midiNote);
     keyHeld_[slot] = true;
     sustained_[slot] = false;
     if (voices_[slot].isActive() && !retriggerSame)
+    {
         voices_[slot].scheduleSteal(midiNote, vel, kPolyDisp[slot]);
+    }
     else
+    {
         voices_[slot].noteOn(midiNote, vel, false, patch_, stampCounter_, kPolyDisp[slot]);
+        if (havePrev)
+            voices_[slot].glideFrom(prevPitch);
+    }
     sharedLfo_.trigger(patch_.lfoKeyTrig);
 }
 

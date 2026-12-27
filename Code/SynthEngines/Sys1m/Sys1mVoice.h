@@ -24,6 +24,8 @@ public:
                 const Sys1mPatch& patch, uint32_t stamp, float dispersionCents = 0.0f) noexcept;
     void noteOff() noexcept;
     void scheduleSteal(int midiNote, float velocity01, float dispersionCents) noexcept;
+    void glideFrom(float midiNote) noexcept { currentPitchNote_ = midiNote; }
+    [[nodiscard]] float targetNote() const noexcept { return targetPitchNote_; }
 
     void renderSample(const Sys1mPatch& patch, float pitchBendSt, float lfoShared,
                       float& outL, float& outR) noexcept;
@@ -77,6 +79,7 @@ private:
     float outLast_{0.0f};
     float prevOsc1SyncSig_{0.0f};
     float prevLfoSyncSig_{0.0f};
+    float xmodPhase_{0.27f};
 };
 
 } // namespace abd::sys1m::dsp

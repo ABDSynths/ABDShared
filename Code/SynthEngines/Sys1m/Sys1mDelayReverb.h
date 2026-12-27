@@ -45,7 +45,7 @@ public:
         dlyBufR_.fill(0.0f);
         preBuf_.fill(0.0f);
         dlyWrite_ = preWrite_ = 0;
-        dlyLpStateL_ = dlyLpStateR_ = 0.0f;
+        dlyLpStateL_ = 0.0f;
         for (auto& c : combBufL_) c.fill(0.0f);
         for (auto& c : combBufR_) c.fill(0.0f);
         combIdxL_.fill(0);
@@ -63,42 +63,27 @@ public:
         const float sr = static_cast<float>(sampleRate_);
         const std::size_t dlySamples = std::clamp<std::size_t>(
             static_cast<std::size_t>(std::clamp(delayTimeSec, 0.015f, 0.800f) * sr), 1, kMaxDelaySamples - 1);
+        const float typeScale = (delayType == 0) ? 0.82f : ((delayType == 1) ? 0.92f : 1.0f);
         const std::size_t rIdx = (dlyWrite_ + kMaxDelaySamples - dlySamples) % kMaxDelaySamples;
-        const std::size_t rIdxR = (delayType == 2)
-            ? ((dlyWrite_ + kMaxDelaySamples - std::min<std::size_t>(kMaxDelaySamples - 1, dlySamples + static_cast<std::size_t>(0.011f * sr))) % kMaxDelaySamples)
-            : rIdx;
         const float dL = dlyBufL_[rIdx];
-        const float dR = dlyBufR_[rIdxR];
         const float lpA = std::clamp(1.0f - std::exp(-kTwoPi * std::clamp(delayLpfHz, 400.0f, 3000.0f) / sr), 0.01f, 0.99f);
         dlyLpStateL_ = abd::dsp::flushDenorm(dlyLpStateL_ + lpA * (dL - dlyLpStateL_));
-        dlyLpStateR_ = abd::dsp::flushDenorm(dlyLpStateR_ + lpA * (dR - dlyLpStateR_));
 
-        const float fb = 0.36f * delayLevel01;
-        if (delayType == 0)
-        {
-            const float monoIn = 0.5f * (l + r);
-            dlyBufL_[dlyWrite_] = abd::dsp::flushDenorm(monoIn + fb * dlyLpStateL_);
-            dlyBufR_[dlyWrite_] = dlyBufL_[dlyWrite_];
-        }
-        else if (delayType == 1)
-        {
-            dlyBufL_[dlyWrite_] = abd::dsp::flushDenorm(l + fb * dlyLpStateR_);
-            dlyBufR_[dlyWrite_] = abd::dsp::flushDenorm(fb * dlyLpStateL_);
-        }
-        else
-        {
-            dlyBufL_[dlyWrite_] = abd::dsp::flushDenorm(l + fb * dlyLpStateL_);
-            dlyBufR_[dlyWrite_] = abd::dsp::flushDenorm(r + fb * dlyLpStateR_);
-        }
+        // HW delay is mono (L == R): mono input, identical feedback, no stereo offset.
+        const float dlyU = std::clamp(delayLevel01, 0.0f, 1.0f);
+        const float fb = 0.55f * std::pow(dlyU, 0.6f);
+        const float monoIn = 0.5f * (l + r);
+        dlyBufL_[dlyWrite_] = abd::dsp::flushDenorm(monoIn + fb * dlyLpStateL_);
+        dlyBufR_[dlyWrite_] = dlyBufL_[dlyWrite_];
         dlyWrite_ = (dlyWrite_ + 1) % kMaxDelaySamples;
-        const float wet = 0.50f * delayLevel01;
+        const float wet = typeScale * std::pow(dlyU, 0.8f);
         l += wet * dL;
-        r += wet * dR;
+        r += wet * dL;
 
-        static constexpr std::array<float, 5> kRevFb{ 0.64f, 0.74f, 0.80f, 0.86f, 0.83f };
-        static constexpr std::array<float, 5> kRevDamp{ 0.42f, 0.35f, 0.30f, 0.24f, 0.16f };
+        static constexpr std::array<float, 5> kRevDamp{ 0.07f, 0.06f, 0.05f, 0.04f, 0.06f };
         const std::size_t rt = static_cast<std::size_t>(std::clamp(reverbType, 0, 4));
-        const float revFb = kRevFb[rt];
+        const float revU = std::clamp(reverbLevel01, 0.0f, 1.0f);
+        const float revFb = 0.918f + 0.016f * revU;
         const float revDamp = kRevDamp[rt];
 
         float revIn = 0.5f * (l + r);
@@ -136,7 +121,7 @@ public:
             rvR = bR - 0.5f * rvR;
             apIdx_[a] = (idx + 1) % apLen_[a];
         }
-        const float revWet = 0.38f * reverbLevel01;
+        const float revWet = 0.40f * std::pow(revU, 2.6f);
         l += revWet * rvL;
         r += revWet * rvR;
     }
@@ -146,7 +131,7 @@ private:
     std::array<float, kMaxDelaySamples> dlyBufL_{}, dlyBufR_{};
     std::array<float, kMaxPreDelaySamples> preBuf_{};
     std::size_t dlyWrite_{0}, preWrite_{0};
-    float dlyLpStateL_{0.0f}, dlyLpStateR_{0.0f};
+    float dlyLpStateL_{0.0f};
     std::array<std::array<float, kCombMax>, 4> combBufL_{}, combBufR_{};
     std::array<std::size_t, 4> combIdxL_{}, combIdxR_{};
     std::array<std::size_t, 4> combLenL_{ 1116, 1188, 1277, 1356 };
