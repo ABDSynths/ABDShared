@@ -46,6 +46,7 @@ function findLineNumber(text, regex) {
 }
 
 function isExcludedPath(norm) {
+  if (/^build\.bat$/i.test(norm)) return false;
   return /(^|\/)(_Deprecados|node_modules|dist|build[^/]*|\.git|SDKs|Vendor|Docs|\.tools)(\/|$)/i.test(norm)
     || /(^|\/)httplib\.h$/i.test(norm)
     || /_wasm\.js$/i.test(norm)
@@ -84,6 +85,25 @@ export function evaluateRepoRules(repoInfo, files, { domain = 'all', minSeverity
   if (repoInfo.requiresManifest && !repoInfo.hasManifest) {
     push('MAN-001', 'synth.manifest.json', 'Falta manifiesto declarativo v1.0.0', 1);
   }
+  const manFile = files.find((x) => String(x.path).replace(/\\/g, '/') === 'synth.manifest.json');
+  const pkgFile = files.find((x) => String(x.path).replace(/\\/g, '/') === 'package.json');
+  if (manFile) {
+    try {
+      const man = JSON.parse(manFile.content || '{}');
+      const v = String(man.version || '');
+      if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(v)) {
+        push('MAN-002', 'synth.manifest.json', 'Falta campo version SemVer valido en synth.manifest.json', 1);
+      } else if (pkgFile) {
+        const pkg = JSON.parse(pkgFile.content || '{}');
+        if (pkg.version && pkg.version !== v) {
+          push('MAN-002', 'package.json', `version (${pkg.version}) != synth.manifest.json (${v})`, 1);
+        }
+      }
+    } catch { /* JSON error handled elsewhere */ }
+  }
+  const absMachinePathRe = /[A-Za-z]:[/\\]desarrollos[/\\]/i;
+  const isMachinePathTarget = (n) => /^(Source|dry|wasm|WebUI\/src)\//i.test(n)
+    || /^(CMakeLists\.txt|build\.bat|start\.bat)$/i.test(n);
 
   for (const f of files) {
     const norm = String(f.path).replace(/\\/g, '/');
@@ -96,6 +116,9 @@ export function evaluateRepoRules(repoInfo, files, { domain = 'all', minSeverity
     }
     if (/\.abdbank$/i.test(norm) && !/^Tests\/fixtures\//i.test(norm)) {
       push('PATH-001', norm, 'Los bancos .abdbank deben vivir en WORKING FOLDER o ABDFactoryBanks', 1);
+    }
+    if (isMachinePathTarget(norm) && absMachinePathRe.test(text)) {
+      push('PATH-003', norm, 'Ruta absoluta de maquina prohibida (usar rutas relativas o env vars)', findLineNumber(text, absMachinePathRe));
     }
     if (isArchTarget(norm)) {
       const stripped = stripCommentsForCode(norm, text);

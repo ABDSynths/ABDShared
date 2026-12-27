@@ -35,6 +35,7 @@ function buildManifestForProduct(p, catalogEntry) {
   return {
     $schema: '../ABDShared/Contracts/synth_manifest.schema.json',
     schemaVersion: '1.0.0',
+    version: '0.1.0',
     productId: p.productId,
     archetype: p.archetype,
     brand: { title: p.repo, subtitle },

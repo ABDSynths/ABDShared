@@ -9,35 +9,21 @@ project(${ctx.repoName}_WASM LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
-set(ABDSHARED_CODE_DIR "\${CMAKE_CURRENT_SOURCE_DIR}/../../ABDShared/Code")
-set(ABDSHARED_BUILD_SYNTHCORE_TESTS OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_SYNTHENGINES_TESTS OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_DSPCORE_TESTS OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_DSPEFFECTS_TESTS OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_HARDWAREDRIVERS OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_HARDWAREMIDIDETECT OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_BANKMANAGER OFF CACHE BOOL "" FORCE)
-set(ABDSHARED_BUILD_PLUGINWRAPPER OFF CACHE BOOL "" FORCE)
-
-add_subdirectory("\${ABDSHARED_CODE_DIR}" "\${CMAKE_BINARY_DIR}/ABDShared_build")
-include("\${ABDSHARED_CODE_DIR}/PluginWrapper/WasmWrapper.cmake")
-include("\${CMAKE_CURRENT_SOURCE_DIR}/../DspSources.cmake")
-
-add_library(${ctx.productId}_wasm_engine STATIC \${${ctx.upperId}_ADAPTER_SOURCES})
-target_include_directories(${ctx.productId}_wasm_engine PUBLIC
-    "\${CMAKE_CURRENT_SOURCE_DIR}/../Source"
-    "\${ABDSHARED_CODE_DIR}"
-    "\${ABDSHARED_CODE_DIR}/../SDKs/choc"
-)
-target_compile_definitions(${ctx.productId}_wasm_engine PUBLIC __EMSCRIPTEN__=1)
-target_compile_options(${ctx.productId}_wasm_engine PRIVATE -ffp-contract=off)
-target_link_libraries(${ctx.productId}_wasm_engine PUBLIC ABDShared::SynthCore ABDShared::DspCore ABDShared::DiagnosticProbe)
-
-abd_add_wasm_plugin(
+if(DEFINED ENV{ABDSHARED_CODE_DIR} AND NOT DEFINED ABDSHARED_CODE_DIR)
+    set(ABDSHARED_CODE_DIR "$ENV{ABDSHARED_CODE_DIR}")
+endif()
+if(NOT DEFINED ABDSHARED_CODE_DIR OR "\${ABDSHARED_CODE_DIR}" STREQUAL "")
+    set(ABDSHARED_CODE_DIR "\${CMAKE_CURRENT_SOURCE_DIR}/../../ABDShared/Code")
+endif()
+get_filename_component(_root "\${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+include("\${_root}/DspSources.cmake")
+include("\${ABDSHARED_CODE_DIR}/PluginWrapper/ABDRSynthTemplate.cmake")
+abd_synth_template_wasm(
     TARGET ${ctx.productId}_dsp
-    OUTPUT_NAME ${ctx.productId}_dsp
+    ROOT_DIR "\${_root}"
     ENGINE_LIB ${ctx.productId}_wasm_engine
+    SOURCES \${${ctx.upperId}_ADAPTER_SOURCES}
+    LINK_LIBS ABDShared::SynthCore ABDShared::DspCore ABDShared::DiagnosticProbe
     INITIAL_MEMORY 33554432
 )
 `;
@@ -92,7 +78,7 @@ jobs:
       version: \${{ github.event.inputs.version || github.ref_name }}
 `;
 
-  const readme = `# ${ctx.title}\n\n${ctx.subtitle} — C++20 Zero-JUCE (` + '`CLAP` / `VST3` / `AUv2` / `Standalone` / `WASM`' + `).\n\n## Build\n\n` + '```bat\nbuild.bat\n```\n';
+  const readme = `# ${ctx.title}\n\n${ctx.subtitle} — C++20 Zero-JUCE (` + '`CLAP` / `VST3` / `AUv2` / `Standalone` / `WASM`' + `).\n\n## Paso 0 — SDKs y Bancos (\`WORKING FOLDER\`)\n\n1. En un clon limpio de \`ABDShared\`, poblar los 7 SDKs fijados:\n   \`\`\`bash\n   node ../ABDShared/Scripts/ci/bootstrap_ci_workspace.mjs --skip-workspace\n   \`\`\`\n2. Hidratar bancos si aplica (o verificar con \`--check\`):\n   \`\`\`bash\n   node ../ABDShared/Scripts/abd-tools.mjs banks:hydrate --product ${ctx.productId}\n   \`\`\`\n\n## Build\n\n` + '```bat\nbuild.bat\n```\n';
   const changelog = `# Changelog\n\n## [0.1.0] - 2026-12-25\n- Initial Thin-Shell Gold Tier-1 release generated via \`abd-tools synth:new\`.\n`;
   const handoff = `# Handoff — ${ctx.title}\n\n- **Archetype:** \`dedicated_synth\` (\`SynthFactory.cmake\` + \`AudioPatchMailbox\` + \`Tier1Gate\`)\n- **Contract:** \`ABDShared/Contracts/${ctx.parameterSpecId}.json\`\n`;
   const roadmap = `# Roadmap — ${ctx.title}\n\n- [x] Thin-Shell C++20 + WebUI + WASM + CI scaffold\n- [ ] Tune Voice Blueprint & generate \`Tests/fixtures/golden_audio.json\`\n`;

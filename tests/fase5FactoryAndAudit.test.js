@@ -5,6 +5,7 @@ import { evaluateRepoRules, stripCommentsForCode } from '../Scripts/audit/audit_
 import { runSuiteAudit } from '../Scripts/audit/suite_audit.mjs';
 import { runSynthCertify } from '../Scripts/audit/synth_certify.mjs';
 import { runSynthDoctor } from '../Scripts/audit/synth_doctor.mjs';
+import { syncRepoVersion } from '../Scripts/audit/sync_synth_version.mjs';
 import { allocateProductIds, runSynthNew } from '../Scripts/factory/synth_new.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -76,5 +77,17 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     const logs = [];
     expect(runSynthNew(['--id', 'abdk1test', '--repo', 'ABDK1Test', '--dry-run'], { log: (m) => logs.push(m), error: (m) => logs.push(m) })).toBe(0);
     expect(logs[0]).toContain('DRY-RUN OK');
+  });
+
+  it('evaluateRepoRules detects PATH-003 and MAN-002 and syncRepoVersion checks ABDRD70', () => {
+    const repo = { repo: 'MockSynth', requiresManifest: true, hasManifest: true };
+    const files = [
+      { path: 'synth.manifest.json', content: JSON.stringify({ schemaVersion: '1.0.0', productId: 'mock' }) },
+      { path: 'build.bat', content: 'set ROOT=D:\\desarrollos\\ABDSynths\\Mock' },
+    ];
+    const ids = evaluateRepoRules(repo, files).map((f) => f.ruleId);
+    expect(ids).toEqual(expect.arrayContaining(['MAN-002', 'PATH-003']));
+    const d70 = syncRepoVersion(path.resolve('..', 'ABDRD70'), { write: false });
+    expect(d70.ok).toBe(true);
   });
 });

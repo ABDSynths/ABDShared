@@ -41,6 +41,7 @@ export function runStandaloneSynthCertification({
   describe(`Synth Factory Certification: ${manifest?.brand?.title || path.basename(rootDir)}`, () => {
     it('declares valid synth.manifest.json v1.0.0', () => {
       expect(manifest.schemaVersion).toBe('1.0.0');
+      if (manifest.version !== undefined) expect(manifest.version).toMatch(/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
       expect(manifest.productId).toMatch(/^[a-z0-9-]+$/);
       expect(['dedicated_synth', 'workstation_host', 'modular_lab']).toContain(manifest.archetype);
     });
@@ -81,9 +82,16 @@ export function runStandaloneSynthCertification({
       expect(fs.existsSync(path.join(rootDir, 'Source', 'Generated', 'ParameterRegistry.gen.h'))).toBe(true);
       expect(fs.existsSync(path.join(rootDir, 'build.bat'))).toBe(true);
     });
-    it('enforces 0% JUCE in Source/ and dry/CMakeLists.txt', () => {
-      const files = walkFiles(path.join(rootDir, 'Source'), ['.h', '.hpp', '.cpp']).concat([path.join(rootDir, 'dry', 'CMakeLists.txt')]);
-      for (const f of files) expect(fs.readFileSync(f, 'utf8')).not.toMatch(/juce::|JuceHeader|juce_add_plugin/i);
+    it('enforces 0% JUCE and 0 machine-absolute paths in Source/, CMake and launch scripts', () => {
+      const files = walkFiles(path.join(rootDir, 'Source'), ['.h', '.hpp', '.cpp'])
+        .concat(['CMakeLists.txt', 'dry/CMakeLists.txt', 'wasm/CMakeLists.txt', 'build.bat', 'start.bat']
+          .map((rel) => path.join(rootDir, rel))
+          .filter((p) => fs.existsSync(p)));
+      for (const f of files) {
+        const txt = fs.readFileSync(f, 'utf8');
+        if (!/(build\.bat|start\.bat)$/i.test(f)) expect(txt).not.toMatch(/juce::|JuceHeader|juce_add_plugin/i);
+        expect(txt, f).not.toMatch(/[A-Za-z]:[/\\]desarrollos[/\\]/i);
+      }
     });
     it('enforces C++ < 300 lines and WebUI < 200 lines (main.js < 150)', () => {
       for (const f of walkFiles(path.join(rootDir, 'Source'), ['.h', '.hpp', '.cpp'])) expect(fs.readFileSync(f, 'utf8').split(/\r?\n/).length, f).toBeLessThan(300);

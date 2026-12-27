@@ -13,7 +13,29 @@ import { isCliMain, spawnCrossPlatform } from '../lib/cliUtils.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SHARED_ROOT = path.resolve(HERE, '..', '..');
 const SUITE_ROOT = path.resolve(SHARED_ROOT, '..');
-const DEFAULT_EMSDK_BAT = 'D:\\desarrollos\\emsdk\\emsdk_env.bat';
+
+function findEmcmakeBat() {
+  if (process.env.EMSDK) {
+    const p = path.join(process.env.EMSDK, 'emsdk_env.bat');
+    if (fs.existsSync(p)) return p;
+  }
+  return '';
+}
+
+function checkFactoryBankPreflight(synthRoot, manifest, io) {
+  const bankFile = manifest?.banks?.factoryBankId;
+  if (!bankFile) return;
+  const folder = manifest?.banks?.abdModelFolder || path.basename(synthRoot);
+  const banksRoot = process.env.ABDSYNTHS_BANKS_DIR || path.join(SUITE_ROOT, 'WORKING FOLDER');
+  const candidates = [
+    path.join(synthRoot, bankFile),
+    manifest?.banks?.fixturePath ? path.join(synthRoot, manifest.banks.fixturePath) : '',
+    path.join(banksRoot, 'ABDSynths', folder, 'Banks', 'Factory', bankFile),
+  ].filter(Boolean);
+  if (!candidates.some((c) => fs.existsSync(c))) {
+    io.log(`[synth:build] AVISO: Banco '${bankFile}' no encontrado en WORKING FOLDER. Hidrata con: node "${path.join(SHARED_ROOT, 'Scripts', 'abd-tools.mjs')}" banks:hydrate --product ${manifest.productId}`);
+  }
+}
 
 const TARGET_PRESETS = Object.freeze({
   host: { cmakeArgs: [], buildSubdir: 'build-dry', canRunTests: true },
@@ -78,6 +100,7 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
     return 1;
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  checkFactoryBankPreflight(synthRoot, manifest, io);
   const dryMode = opts.dryRun || opts.check;
   const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
   const py = process.platform === 'win32' ? 'python' : 'python3';
@@ -111,7 +134,7 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
   }
 
   const wasmBat = path.join(synthRoot, 'wasm', 'build_wasm.bat');
-  if (!opts.skipWasm && process.platform === 'win32' && fs.existsSync(wasmBat) && (fs.existsSync(DEFAULT_EMSDK_BAT) || process.env.EMSDK)) {
+  if (!opts.skipWasm && process.platform === 'win32' && fs.existsSync(wasmBat) && (findEmcmakeBat() || process.env.EMSDK)) {
     if (!runStep('WASM build', wasmBat, [], path.join(synthRoot, 'wasm'), dryMode, io)) return 1;
   }
 

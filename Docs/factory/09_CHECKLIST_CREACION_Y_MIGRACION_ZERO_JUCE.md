@@ -24,7 +24,8 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
      - `ABDShared/Scripts/ci/ci_tools.test.mjs`, `tests/fase5FactoryAndAudit.test.js`, `tests/fase6WebAndInstaller.test.js`, `tests/webAdminConsole.test.js`.
      - Ejecutar `node Scripts/abd-tools.mjs web:sync` tras compilar para alinear `ABDSynthsWeb` y `ABDSynths-releases`.
 
-2. **Generación del Esqueleto *Thin-Shell* (`synth:new`):**
+2. **Generación del Esqueleto *Thin-Shell* (`synth:new` sobre `ABDRSynthTemplate.cmake`):**
+   - **Prohibido copiar `CMakeLists.txt` o `build.bat` de repos antiguos (`MC303`, `D50`).** Todo repo nuevo nace desde `ABDRSynthTemplate.cmake` (`abd_synth_template_headless`, `abd_synth_template_dry`, `abd_synth_template_wasm`) y `Contracts/workspace.manifest.json`, con `version` SSOT en `synth.manifest.json` (verificada con `abd-tools synth:sync-version --check`), sección **Paso 0** en `README.md` y cero rutas absolutas de máquina (`PATH-003`).
    - Desde `ABDShared/`: `node Scripts/abd-tools.mjs synth:new --id abd<modelo> --repo ABD<Modelo> --title "<Título>" --family <tema>`.
    - Para enlazar un motor ya promovido en `ABDShared`, añadir `--mode shared-engine --panel-export <FuncionPanel>`.
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "./workspace_manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "description": "Manifiesto canonico de workspace multi-repo para ABDSynths.",
+  "baseRepos": ["ABDShared", "ABDFactoryBanks"],
+  "portableEnvVars": {
+    "ABDSHARED_CODE_DIR": "Ruta a ABDShared/Code cuando no vive como hermano ../ABDShared/Code",
+    "ABDSYNTHS_BANKS_DIR": "Ruta a WORKING FOLDER (o banksRootDir en suite_config.json)",
+    "EMSDK": "Directorio raiz del Emscripten SDK para compilar WASM"
+  },
+  "workingFolderLayout": {
+    "factoryBankPattern": "ABDSynths/<ModelFolder>/Banks/Factory/<fileName>",
+    "hydrateCommand": "node ../ABDShared/Scripts/abd-tools.mjs banks:hydrate --product <productId>",
+    "sdkBootstrapCommand": "node ../ABDShared/Scripts/ci/bootstrap_ci_workspace.mjs --skip-workspace"
+  },
+  "forbidAbsoluteMachinePaths": true
+}

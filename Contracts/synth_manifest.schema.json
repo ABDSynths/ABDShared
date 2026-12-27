@@ -4,9 +4,10 @@
   "title": "ABDSynths Synth Manifest (v1.0.0)",
   "description": "Manifiesto declarativo único de un producto de la suite ABDSynths (Frontera de Oro Synth Factory v3).",
   "type": "object",
-  "required": ["schemaVersion", "productId", "archetype", "brand", "theme", "engine", "banks"],
+  "required": ["schemaVersion", "version", "productId", "archetype", "brand", "theme", "engine", "banks"],
   "properties": {
     "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
     "productId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "archetype": { "type": "string", "enum": ["dedicated_synth", "workstation_host", "modular_lab"] },
     "brand": {
@@ -89,6 +90,14 @@
       "properties": {
         "cppHooks": { "type": ["string", "null"] },
         "webEntry": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "workspace": {
+      "type": "object",
+      "properties": {
+        "requiredRepos": { "type": "array", "items": { "type": "string" } },
+        "requiredBanks": { "type": "array", "items": { "type": "string" } }
       },
       "additionalProperties": false
     }

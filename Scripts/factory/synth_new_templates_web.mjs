@@ -29,6 +29,7 @@ export function renderManifestJson(ctx) {
   return JSON.stringify({
     $schema: '../ABDShared/Contracts/synth_manifest.schema.json',
     schemaVersion: '1.0.0',
+    version: '0.1.0',
     productId: ctx.productId,
     archetype: 'dedicated_synth',
     brand: { title: ctx.title, subtitle: ctx.subtitle },
