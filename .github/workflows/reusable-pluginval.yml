@@ -161,6 +161,8 @@ jobs:
 
       - name: Verify zero WebView2Loader.dll dependency (dumpbin)
         working-directory: consumer
+        shell: pwsh
+        run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           if (-not (Test-Path $vswhere)) {
             Write-Warning "vswhere.exe not found; skipping dumpbin check"

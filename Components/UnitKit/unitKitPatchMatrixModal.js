@@ -4,7 +4,7 @@
  * Strictly < 185 lines. 0 #hex/rgb literals.
  */
 
-import { createModalDialog } from '../WebFrame/modalDialog.js';
+import { createModalDialog } from '../WebFrame/ModalDialog.js';
 
 const SIGNALS = ['all', 'audio', 'cv', 'gate'];
 

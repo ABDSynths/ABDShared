@@ -125,10 +125,14 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
   if (!runStep('Security scan', process.execPath, [path.join(SHARED_ROOT, 'Scripts', 'qa', 'security_scan.mjs'), '--root', 'WebUI'], synthRoot, dryMode, io)) return 1;
   if (!runStep('Line limits', py, [path.join(SHARED_ROOT, 'Scripts', 'hygiene', 'audit_line_limits.py'), '--root', '.'], synthRoot, dryMode, io)) return 1;
 
-  if (!opts.skipTests && preset.canRunTests && fs.existsSync(path.join(synthRoot, 'CMakeLists.txt'))) {
+  const rootCmakePath = path.join(synthRoot, 'CMakeLists.txt');
+  if (!opts.skipTests && preset.canRunTests && fs.existsSync(rootCmakePath)) {
+    const rootTxt = fs.readFileSync(rootCmakePath, 'utf8');
+    const testSrcDir = (!/^\s*project\s*\(/im.test(rootTxt) && fs.existsSync(path.join(synthRoot, 'dry', 'CMakeLists.txt')))
+      ? path.join(synthRoot, 'dry') : '.';
     const hDir = path.join(synthRoot, 'build-headless');
     const sharedCodeCmake = path.join(SHARED_ROOT, 'Code').replace(/\\/g, '/');
-    if (!runStep('Headless configure', 'cmake', ['-S', '.', '-B', hDir, `-DCMAKE_BUILD_TYPE=${opts.config}`, `-DABDSHARED_CODE_DIR=${sharedCodeCmake}`], synthRoot, dryMode, io)) return 1;
+    if (!runStep('Headless configure', 'cmake', ['-S', testSrcDir, '-B', hDir, `-DCMAKE_BUILD_TYPE=${opts.config}`, `-DABDSHARED_CODE_DIR=${sharedCodeCmake}`], synthRoot, dryMode, io)) return 1;
     if (!runStep('Headless build', 'cmake', ['--build', hDir, '--config', opts.config, '--parallel'], synthRoot, dryMode, io)) return 1;
     if (!runStep('Headless CTest', 'ctest', ['--test-dir', hDir, '-C', opts.config, '--output-on-failure'], synthRoot, dryMode, io)) return 1;
   }
