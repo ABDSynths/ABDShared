@@ -75,6 +75,7 @@ export {
   mountBlockPortsStrip,
   mountFaceplatePatchOverlay,
 } from './unitKitPatchOverlay.js';
+export { createSemiModularMatrixModal } from './unitKitPatchMatrixModal.js';
 export { createBlockDrawer } from './unitBlockDrawer.js';
 export {
   resolveBlocksForLayout,

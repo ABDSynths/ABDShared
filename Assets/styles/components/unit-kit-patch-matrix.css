@@ -1,0 +1,160 @@
+/* ABDShared — UnitKit Semi-Modular Patchbay + Normalled Matrix Modal (0 #hex/rgb) */
+.abd-patch-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.abd-patch-matrix-norm-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-sm, 4px);
+  background: color-mix(in srgb, var(--color-panel-bg) 82%, var(--color-bg-base));
+}
+
+.abd-patch-matrix-norm-cap {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.abd-patch-matrix-norm-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.abd-patch-matrix-norm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--color-panel-border-dim, var(--color-panel-border));
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-bg-base);
+  font-size: 11px;
+  color: var(--color-text-main);
+}
+
+.abd-patch-matrix-norm-pill.is-overridden .abd-patch-matrix-norm-route {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.abd-patch-matrix-norm-val {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.abd-patch-matrix-norm-pill.is-overridden .abd-patch-matrix-norm-val {
+  color: var(--sig-cv, var(--color-accent));
+}
+
+.abd-patch-matrix-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.abd-patch-matrix-filters,
+.abd-patch-matrix-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.abd-patch-matrix-count {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  padding: 0 4px;
+}
+
+.abd-patch-matrix-scroll {
+  overflow: auto;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-bg-base);
+}
+
+.abd-patch-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.abd-patch-matrix-table th,
+.abd-patch-matrix-table td {
+  border: 1px solid var(--color-panel-border-dim, var(--color-panel-border));
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.abd-patch-matrix-corner,
+.abd-patch-matrix-colhead,
+.abd-patch-matrix-rowhead {
+  background: var(--color-panel-bg);
+  color: var(--color-text-main);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.abd-patch-matrix-rowhead {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.abd-patch-matrix-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: var(--sig-audio, var(--color-accent));
+}
+
+[data-signal="cv"] .abd-patch-matrix-dot { background: var(--sig-cv, var(--color-accent)); }
+[data-signal="gate"] .abd-patch-matrix-dot { background: var(--sig-gate, var(--color-accent)); }
+
+.abd-patch-matrix-cell {
+  width: 100%;
+  min-width: 34px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 3px);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.abd-patch-matrix-cell:hover {
+  border-color: var(--color-panel-border);
+  background: color-mix(in srgb, var(--color-text-main) 8%, transparent);
+}
+
+.abd-patch-matrix-cell.is-active {
+  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-base));
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.abd-patch-matrix-cell.is-normalled {
+  color: var(--sig-cv, var(--color-accent));
+}
+
+.abd-patch-matrix-cell.is-broken-normal {
+  color: var(--color-text-muted);
+  opacity: 0.65;
+}

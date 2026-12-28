@@ -83,13 +83,24 @@ export const SYS1M_OUT_PORTS = [
 
 export const SYS1M_IN_PORTS = [
   { port: 'osc1_sync_in', paramKey: 'jack_osc1_sync_in', label: 'O1 SYNC IN', signal: 'cv', direction: 'in' },
-  { port: 'ring_in', paramKey: 'jack_ring_in', label: 'RING IN', signal: 'audio', direction: 'in' },
+  { port: 'ring_in', paramKey: 'jack_ring_in', label: 'RING IN', signal: 'audio', direction: 'in', normalledFrom: 'osc1_out' },
   { port: 'ext_in', paramKey: 'jack_ext_in', label: 'EXT IN', signal: 'audio', direction: 'in' },
-  { port: 'filter_lfo_in', paramKey: 'jack_filter_lfo_in', label: 'FLT LFO IN', signal: 'cv', direction: 'in' },
-  { port: 'filter_env_in', paramKey: 'jack_filter_env_in', label: 'FLT ENV IN', signal: 'cv', direction: 'in' },
-  { port: 'amp_env_in', paramKey: 'jack_amp_env_in', label: 'AMP ENV IN', signal: 'cv', direction: 'in' },
+  { port: 'filter_lfo_in', paramKey: 'jack_filter_lfo_in', label: 'FLT LFO IN', signal: 'cv', direction: 'in', normalledFrom: 'lfo_out' },
+  { port: 'filter_env_in', paramKey: 'jack_filter_env_in', label: 'FLT ENV IN', signal: 'cv', direction: 'in', normalledFrom: 'fenv_out' },
+  { port: 'amp_env_in', paramKey: 'jack_amp_env_in', label: 'AMP ENV IN', signal: 'cv', direction: 'in', normalledFrom: 'aenv_out' },
   { port: 'lfo_sync_in', paramKey: 'jack_lfo_sync_in', label: 'LFO SYNC IN', signal: 'cv', direction: 'in' },
 ];
+
+export const SYS1M_NORMALLED_ROUTES = Object.freeze([
+  { label: 'LFO → Pitch', paramKey: 'lfo_pitch_depth', unit: '%' },
+  { label: 'LFO → Filtro', labelEn: 'LFO → Filter', paramKey: 'lfo_filter_depth', overriddenByParamKey: 'jack_filter_lfo_in', unit: '%' },
+  { label: 'LFO → Amp', paramKey: 'lfo_amp_depth', unit: '%' },
+  { label: 'P.ENV → Pitch', paramKey: 'pitch_env_depth', unit: '%' },
+  { label: 'F.ENV → LPF', paramKey: 'filter_env_depth', overriddenByParamKey: 'jack_filter_env_in', unit: '%' },
+  { label: 'KEY → LPF', paramKey: 'filter_key_follow', unit: '%' },
+  { label: 'A.ENV → VCA', overriddenByParamKey: 'jack_amp_env_in' },
+  { label: 'OSC1 → Ring', overriddenByParamKey: 'jack_ring_in' },
+]);
 
 export const SYS1M_BLOCK_ROWS = [
   {

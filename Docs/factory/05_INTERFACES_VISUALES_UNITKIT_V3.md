@@ -64,7 +64,7 @@ Capa 1: Chasis y Materialidad (chassis, laterales, tornillería, serigrafía, lu
 - Separación declarativa de complejidad en **3 niveles** (100 % retrocompatible; los sintes no modulares omiten `ports`):
   - `tier: "basic"`: visible siempre en el frontal principal.
   - `tier: "expanded"`: alojado automáticamente en `createBlockDrawer` (Standalone) o en el `ToneDrawer` inline (`ABDMCX0X`).
-  - `ports` *(semi-modular opcional)*: franja inferior de jacks 3.5 mm (`mountBlockPortsStrip` en `unitKitPatchOverlay.js`) integrada en la propia tarjeta mediante `createPortSocket`, con su par `mountFaceplatePatchOverlay(faceplateEl, bridge, { instanceId, outPorts, inPorts })` sobre `PatchCableManager` para tender cables SVG **entre tarjetas** (repulsión en hover, tecla `H` ocultar/mostrar, sincronización con `ResizeObserver`/scroll y enlace directo a los parámetros `jack_*_in` de `CDD v2.0`).
+  - `ports` *(semi-modular opcional)*: franja inferior de jacks 3.5 mm (`mountBlockPortsStrip` en `unitKitPatchOverlay.js`) integrada en la propia tarjeta mediante `createPortSocket`, con su par `mountFaceplatePatchOverlay(faceplateEl, bridge, { instanceId, outPorts, inPorts })` sobre `PatchCableManager` para tender cables SVG **entre tarjetas** (repulsión en hover, tecla `H` ocultar/mostrar, sincronización con `ResizeObserver`/scroll y enlace directo a los parámetros `jack_*_in` de `CDD v2.0`), y su vista tabular aséptica `createSemiModularMatrixModal` (`unitKitPatchMatrixModal.js`) sincronizada bidireccionalmente con los cables y el estado de rutas *normalled*.
 
 ### Capa 3 — Catálogo Unificado de Elementos (`kind`)
 
