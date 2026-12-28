@@ -40,7 +40,8 @@
         "modulationMatrixId": { "type": ["string", "null"] },
         "panelExport": { "type": "string" },
         "surfaceMode": { "type": "string", "enum": ["unitkit_blocks", "console_multipage", "hardware_replica_1to1"] },
-        "drawerSkin": { "type": "string" }
+        "drawerSkin": { "type": "string" },
+        "options": { "type": "object" }
       },
       "additionalProperties": false
     },

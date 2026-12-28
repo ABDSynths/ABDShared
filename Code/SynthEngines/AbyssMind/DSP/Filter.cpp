@@ -1,0 +1,98 @@
+#include "Filter.h"
+#include <cmath>
+#include <algorithm>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+namespace ABD
+{
+    // ==========================================
+    // VCF — JunoVCF_ZDF backed (TPT ZDF OTA Ladder)
+    // ==========================================
+
+    VCF::VCF()
+        : mFilter(JunoVCF_ZDF::Mode::DeepMind)
+    {
+    }
+
+    void VCF::prepare(double newSampleRate)
+    {
+        sampleRate = std::max(1.0, newSampleRate);
+        mFilter.prepare(sampleRate);
+    }
+
+    void VCF::setCutoff(float cutoffHz)
+    {
+        cutoff = std::clamp(cutoffHz, 10.0f, static_cast<float>(sampleRate * 0.49));
+    }
+
+    void VCF::setResonance(float res)
+    {
+        resonance = std::clamp(res, 0.0f, 1.0f);
+    }
+
+    void VCF::setPoleMode(int mode)
+    {
+        int newMode = std::clamp(mode, 0, 1);
+        if (newMode != poleMode)
+        {
+            poleMode = newMode;
+            mFilter.setPoleMode(newMode == 0 ? JunoVCF_ZDF::PoleMode::FourPole
+                                              : JunoVCF_ZDF::PoleMode::TwoPole);
+        }
+    }
+
+    void VCF::setOversample(int factor)
+    {
+        mFilter.setOversample(factor);
+    }
+
+    void VCF::setMode(JunoVCF_ZDF::Mode mode)
+    {
+        mFilter.setMode(mode);
+    }
+
+    float VCF::process(float sample)
+    {
+        // frq = cutoffHz / Nyquist — the ZDF core clamps frq to its
+        // stability limit (0.85) unconditionally at process() entry.
+        float frq = cutoff / static_cast<float>(sampleRate * 0.5f);
+
+        return mFilter.process(sample, frq, resonance);
+    }
+
+    // ==========================================
+    // HPF — JunoHPF hybrid (J6 continuous + J106 bass boost)
+    // ==========================================
+
+    HPF::HPF()
+    {
+    }
+
+    void HPF::prepare(double newSampleRate)
+    {
+        mHPF.prepare(newSampleRate);
+    }
+
+    void HPF::setCutoff(float cutoffHz)
+    {
+        mHPF.setCutoff(cutoffHz);
+    }
+
+    void HPF::setBassBoostActive(bool active)
+    {
+        mHPF.setBassBoostActive(active);
+    }
+
+    void HPF::setBassBoostGain(float gain)
+    {
+        mHPF.setBassBoostGain(gain);
+    }
+
+    float HPF::process(float sample)
+    {
+        return mHPF.process(sample);
+    }
+}
