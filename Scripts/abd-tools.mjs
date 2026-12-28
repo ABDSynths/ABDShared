@@ -39,6 +39,7 @@ export const TOOLS_CATALOG = Object.freeze([
   { id: 'synth:snapshot', category: 'release', runtime: 'node', scriptRel: 'release/snapshot_synth.mjs', defaultArgs: [], summary: 'Genera un ZIP reproducible del sinte, ABDShared y semilla de banco.' },
   { id: 'synth:new', category: 'factory', runtime: 'node', scriptRel: 'factory/synth_new.mjs', defaultArgs: [], summary: 'Genera un repo Thin-Shell completo (shared-engine o incubate) con TUID/puerto únicos.' },
   { id: 'synth:verify-new', category: 'factory', runtime: 'node', scriptRel: 'factory/verify_synth_new.mjs', defaultArgs: [], summary: 'Gate CI efímero: crea un sinte temporal, corre Vitest/C++20 y lo borra.' },
+  { id: 'modular:from-blocks', category: 'factory', runtime: 'node', scriptRel: 'factory/modular_from_blocks.mjs', defaultArgs: [], summary: 'Deriva (--write) o verifica (--check) specs .module.json desde bloques UnitKit + CDD v2.0.' },
   { id: 'suite:audit', category: 'audit', runtime: 'node', scriptRel: 'audit/suite_audit.mjs', defaultArgs: [], summary: 'Auditor determinista por reglas (danger..cosmetic) sobre git ls-files.' },
   { id: 'synth:doctor', category: 'audit', runtime: 'node', scriptRel: 'audit/synth_doctor.mjs', defaultArgs: [], summary: 'Evalúa madurez Synth Factory v3 y genera manifiestos con --fix.' },
   { id: 'synth:sync-version', category: 'audit', runtime: 'node', scriptRel: 'audit/sync_synth_version.mjs', defaultArgs: [], summary: 'Sincroniza o verifica version SSOT desde synth.manifest.json y Paso 0 en README.' },

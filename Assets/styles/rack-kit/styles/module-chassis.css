@@ -168,6 +168,13 @@
     }
 
     /* Posicion de tornillos por esquina (detalle visual en preview.css). */
+    .mod-screw {
+        position: absolute;
+        width: var(--rack-screw-size);
+        height: var(--rack-screw-size);
+        pointer-events: none;
+    }
+
     .mod-screw--tl { inset-block-start: 5px; inset-inline-start: 5px; }
     .mod-screw--tr { inset-block-start: 5px; inset-inline-end: 5px; }
     .mod-screw--bl { inset-block-end: 5px; inset-inline-start: 5px; }

@@ -47,4 +47,14 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 1. **Fase 1 (UI SSOT — Completada):** promovidos `autoFaceplateControls.js`, `autoFaceplateDiscrete.js`, `uiWidgets.js`, `uiFaceplate.js`, `renderModularChassis.js` y `Assets/styles/components/modular-bay-controls.css` a `ABDShared/Components/ModularBay/` (`@abdsynths/shared/modular-bay`), con adaptadores finos en `ABDModular/WebUI/src/preview/`.
 2. **Fase 2 (Host C++ RT-safe — Completada):** creados `ModularBayBus.h` (`BoundaryIn`/`BoundaryOut`, `ModularBayHost` sin heap en audio thread), `AbdmModularBayBackend.h` (adaptador directo sobre `GraphEngine` de `ABDAXModular_Core`) y `ModularBay.cmake` (`ABDShared::ModularBay`) en `ABDShared/Code/ModularBay/`.
 3. **Fase 3 (Shell colapsable — Completada):** implementados `modularBayModel.js`, `modularBayBar.js` (`createModularBayBar` con barra colapsable de 8 slots, bus frontera fijo, cables SVG y matriz unificada) y `modular-bay-bar.css`, integrados encima de `fxHost` en `mountStandaloneSynthApp.js`.
-4. **Fase 4 (Piloto — Completada):** activado `modularBay` en `ABDRSYS1M` (`synth.manifest.json` + `sys1mModularBay.js` con 10 módulos curados de `ABDModular` sin duplicación).
+4. **Fase 4 (Piloto — Completada):** activado `modularBay` en `ABDRSYS1M` (`synth.manifest.json` + `sys1mModularBay.js` con paleta curada complementaria y bloques derivados sin duplicación).
+
+---
+
+## 5. Derivación SSOT `BlockCatalog + CDD v2.0 → .module.json` (`modular:from-blocks`)
+
+Para evitar mantener dos definiciones paralelas de un mismo módulo (una en `*Blocks.js` del sinte y otra en `ABDModular/specs/modules/*.module.json`):
+
+- Los catálogos de bloques (`Components/SynthEngines/<modelo>/*BlockCatalog.js`, JS puro compatible con Vite y Node CLI) marcan con `scope: "synth_normalled"` los parámetros exclusivos del precableado interno del sinte completo (como envíos `lfo_*_depth` o selectores `jack_*_in`).
+- **`node Scripts/abd-tools.mjs modular:from-blocks --write | --check`** (`Scripts/factory/modular_from_blocks.mjs`) proyecta automáticamente esos bloques + `Contracts/*_parameter_spec.json` hacia `ABDModular/specs/modules/*.module.json`, heredando etiquetas, rangos, unidades, `choices` y `tier` (`basic`/`expanded`), y aislando únicamente la adaptación de puertos `PortBus` Eurorack.
+- **Regla de paleta en `ModularBay`:** la lista curada y los slots iniciales de un sintetizador priorizan módulos **complementarios** que el instrumento no tiene de fábrica (p. ej. `turing_seq`, `wavefolder`, `sample_and_hold`, `bbd_delay_mn3207`, `phaser4`), dejando los bloques propios derivados del sinte como opción secundaria para expansiones de voz.

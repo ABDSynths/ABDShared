@@ -1,3 +1,6 @@
+@import '../rack-kit/styles/rack-tokens.css';
+@import '../rack-kit/styles/module-chassis.css';
+
 /* ABDShared — Collapsible 8-Slot Modular Expansion Bay Bar (0 #hex/rgb) */
 .abd-modbay {
   position: relative;
@@ -114,6 +117,10 @@
 
 .abd-modbay-tray .mod-header {
   margin-top: 0;
+}
+
+.abd-modbay-tray .mod-screw {
+  display: none;
 }
 
 .abd-mod-drawer-btn {

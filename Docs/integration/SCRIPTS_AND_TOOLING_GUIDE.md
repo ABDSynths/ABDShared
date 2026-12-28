@@ -20,7 +20,7 @@ ABDShared/Scripts/
 ├── contracts/                    # Validadores de contratos CDD y catálogo
 ├── docs/                         # sync_obsidian_docs.py + test_sync_obsidian_docs.py
 ├── dsp/                          # Herramientas auxiliares DSP
-├── factory/                      # synth_new.mjs, verify_synth_new.mjs
+├── factory/                      # synth_new.mjs, verify_synth_new.mjs, modular_from_blocks.mjs (`modular:from-blocks`)
 ├── hygiene/                      # audit_line_limits.py, prune_baselines.sh
 ├── i18n/ & icons/ & styles/      # Validación i18n, generación de SVGs/iconos y tokens CSS
 ├── installer/                    # synth_packager.mjs (`synth:package`), suite_installer.mjs (`suite:installer`), installer_paths.mjs
@@ -45,7 +45,7 @@ node Scripts/abd-tools.mjs suite:audit --scope suite --min-severity medium
 
 | Grupo | Comandos principales | Propósito |
 |---|---|---|
-| **Fábrica y Certificación** | `synth:new`, `synth:verify-new`, `synth:certify`, `synth:doctor`, `suite:audit` | Crear *Thin-Shells*, gate efímero CI, semáforo `20/20` y auditor determinista |
+| **Fábrica y Certificación** | `synth:new`, `synth:verify-new`, `modular:from-blocks`, `synth:certify`, `synth:doctor`, `suite:audit` | Crear *Thin-Shells*, derivar `.module.json` desde bloques, gate CI, semáforo `20/20` y auditor |
 | **Build, WASM y Binarios** | `synth:build`, `wasm:stamp`, `binary:deps`, `release:verify` | Compilación multiplataforma, frescura WASM (`18/18`) y chequeo CRT `/MT` |
 | **Assets e Iconos** | `assets:app-icons`, `assets:model-webp`, `assets:vumeter-webp` | Iconos `.ico`/`.icns`/`.png` (`512x512`) y WebP en `ABDShared/Assets/` |
 | **Empaquetado y Backups** | `synth:package`, `suite:installer`, `synth:snapshot` | Paquetes release `SHA-256` y snapshots ZIP reproducibles en `_backups/` |
