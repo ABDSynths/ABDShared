@@ -161,6 +161,12 @@ void PolymorphicFxChassis::applySlotDspParams(int slotIdx) noexcept
         d.akaiS2000Delay.setParameters(0.01f + st.p1 * 0.89f, 0.50f + st.p2 * 1.50f,
                                        st.p3, st.p4, 0.02f + st.p5 * 7.98f, st.p6 * 24.0f,
                                        std::clamp(st.mode, 0, 2), 1.0f);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mToneCrusher) {
+        d.sys1mToneCrusher.setParameters(st.p1, st.p2);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mDelay) {
+        d.sys1mDelay.setParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 2.0f)), 0, 2), st.p4, st.p2, st.p3);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mReverb) {
+        d.sys1mReverb.setParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 4.0f)), 0, 4), st.p3, st.p2);
     }
 }
 
@@ -253,6 +259,15 @@ void PolymorphicFxChassis::applyPresetToSlot(int slotIdx, int presetIdx) noexcep
     } else if (st.engineType == PolymorphicFxEngine::RolandDac32k) {
         static constexpr float kR[4] { 0.60f, 0.40f, 0.20f, 0.90f }, kC[4] { 0.64f, 0.38f, 0.20f, 0.88f };
         st.p1 = kR[i]; st.p2 = kC[i];
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mToneCrusher) {
+        static constexpr float kT[4] { 0.50f, 0.65f, 0.35f, 0.55f }, kCr[4] { 0.0f, 0.28f, 0.55f, 0.85f };
+        st.p1 = kT[i]; st.p2 = kCr[i];
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mDelay) {
+        static constexpr float kTp[4] { 0.0f, 0.5f, 1.0f, 1.0f }, kTm[4] { 0.25f, 0.45f, 0.60f, 0.35f };
+        st.p1 = kTp[i]; st.p2 = kTm[i]; st.p3 = 0.70f; st.p4 = 0.40f;
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys1mReverb) {
+        static constexpr float kRv[4] { 0.0f, 0.25f, 0.50f, 1.0f }, kPd[4] { 0.05f, 0.12f, 0.25f, 0.18f };
+        st.p1 = kRv[i]; st.p2 = kPd[i]; st.p3 = 0.45f;
     } else if (presetIdx == 0) { st.p1 = 0.35f; st.p2 = 0.45f; }
     else if (presetIdx == 1) { st.p1 = 0.65f; st.p2 = 0.30f; }
     else if (presetIdx == 2) { st.p1 = 0.80f; st.p2 = 0.70f; }

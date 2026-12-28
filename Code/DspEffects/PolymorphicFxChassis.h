@@ -34,6 +34,7 @@
 #include "DspEffects/DspAkaiS2000DelayEngine.h"
 #include "DspEffects/DspVirusSaturation.h"
 #include "DspCore/Dac32kStage.h"
+#include "DspEffects/DspRolandSys1mFx.h"
 #include "DspEffects/MasterSafetyLimiter.h"
 
 #include <algorithm>
@@ -162,6 +163,9 @@ private:
         abd::dsp::DspAkaiS2000DelayEngine akaiS2000Delay {};
         abd::dsp::DspVirusSaturation::State virusSat {};
         abd::dsp::Dac32kStage dac32k {};
+        abd::dsp::DspRolandSys1mToneCrusher sys1mToneCrusher {};
+        abd::dsp::DspRolandSys1mDelay sys1mDelay {};
+        abd::dsp::DspRolandSys1mReverb sys1mReverb {};
         int tailSamplesRemaining { 0 };
         float smoothBypassGain { 1.0f };
         float smoothDuckGain { 1.0f };

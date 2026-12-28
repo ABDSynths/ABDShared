@@ -49,7 +49,10 @@ enum class PolymorphicFxEngine : int
     // Dominio L7A1045 de la S2000: quinto motor derivado, sin medicion propia.
     AkaiS2000Delay = 93,
     VirusSaturation = 94,
-    RolandDac32k = 95
+    RolandDac32k = 95,
+    RolandSys1mToneCrusher = 96,
+    RolandSys1mDelay = 97,
+    RolandSys1mReverb = 98
 };
 
 struct PolymorphicFxSlotTelemetry
@@ -132,11 +135,13 @@ struct PolymorphicFxSlotState
         case PolymorphicFxEngine::AkaiS2000Delay:      return "Akai S2000 L7A1045 Delay";
         case PolymorphicFxEngine::VirusSaturation:     return "Access Virus 12-Mode Saturation";
         case PolymorphicFxEngine::RolandDac32k:        return "Roland DAC 32kHz (PCM54HP)";
+        case PolymorphicFxEngine::RolandSys1mToneCrusher: return "Roland SYSTEM-1m Tone / Crusher";
+        case PolymorphicFxEngine::RolandSys1mDelay:    return "Roland SYSTEM-1m Delay";
+        case PolymorphicFxEngine::RolandSys1mReverb:   return "Roland SYSTEM-1m Reverb";
         case PolymorphicFxEngine::Bypass:
         default:                                   return "Bypass / Empty";
     }
 }
-
 [[nodiscard]] constexpr const char* getPolymorphicEngineDefaultAlgoId(PolymorphicFxEngine type) noexcept
 {
     switch (type)
@@ -177,11 +182,13 @@ struct PolymorphicFxSlotState
         case PolymorphicFxEngine::AkaiS2000Delay:      return "akai_s2000_delay";
         case PolymorphicFxEngine::VirusSaturation:     return "virus_saturation";
         case PolymorphicFxEngine::RolandDac32k:        return "roland_dac_32k";
+        case PolymorphicFxEngine::RolandSys1mToneCrusher: return "roland_sys1m_tone_crusher";
+        case PolymorphicFxEngine::RolandSys1mDelay:    return "roland_sys1m_delay";
+        case PolymorphicFxEngine::RolandSys1mReverb:   return "roland_sys1m_reverb";
         case PolymorphicFxEngine::Bypass:
         default:                                   return "";
     }
 }
-
 [[nodiscard]] constexpr PolymorphicFxEngine normalizePolymorphicEngineType(int rawId) noexcept
 {
     if (rawId >= 0 && rawId < static_cast<int>(PolymorphicFxEngine::Count))
@@ -216,10 +223,7 @@ struct PolymorphicFxSlotState
         case 87: return PolymorphicFxEngine::FairComp;
         case 88: return PolymorphicFxEngine::MidasEq;
         case 89: return PolymorphicFxEngine::RolandGsDelay;
-        // EB16: los tres efectos derivados propios, no una copia del DSP.
-        // 82/83 son ids de matriz; 90/91/92 son los ids reservados del rack.
-        // El id de matriz 90 (delay S3K) se resuelve a rack 92 en el picker,
-        // aqui 90 significa el motor de rack AkaiDerivedReverb.
+        // EB16: 82/83 matriz, 90/91/92 rack; 96..98 Roland SYSTEM-1m.
         case 82: return PolymorphicFxEngine::AkaiDerivedReverb;
         case 83: return PolymorphicFxEngine::AkaiDerivedChorus;
         case 90: return PolymorphicFxEngine::AkaiDerivedReverb;
@@ -228,6 +232,9 @@ struct PolymorphicFxSlotState
         case 93: return PolymorphicFxEngine::AkaiS2000Delay;
         case 94: return PolymorphicFxEngine::VirusSaturation;
         case 95: return PolymorphicFxEngine::RolandDac32k;
+        case 96: return PolymorphicFxEngine::RolandSys1mToneCrusher;
+        case 97: return PolymorphicFxEngine::RolandSys1mDelay;
+        case 98: return PolymorphicFxEngine::RolandSys1mReverb;
         case 53: return PolymorphicFxEngine::ZitaReverb;
         case 39: return PolymorphicFxEngine::SpaceEcho;
         case 36: return PolymorphicFxEngine::BbdChorus;
@@ -273,6 +280,9 @@ struct PolymorphicFxSlotState
     if (has("akai_s2000_delay")) return PolymorphicFxEngine::AkaiS2000Delay;
     if (has("virus_saturation")) return PolymorphicFxEngine::VirusSaturation;
     if (has("roland_dac_32k") || has("dac_32k")) return PolymorphicFxEngine::RolandDac32k;
+    if (has("roland_sys1m_tone_crusher")) return PolymorphicFxEngine::RolandSys1mToneCrusher;
+    if (has("roland_sys1m_delay")) return PolymorphicFxEngine::RolandSys1mDelay;
+    if (has("roland_sys1m_reverb")) return PolymorphicFxEngine::RolandSys1mReverb;
     if (has("stereo_delay") || has("tc_2290_3tap") || has("tc_2290_4tap") || has("mod_delay_verb") || has("telray_delay")
         || has("decim_delay") || has("analog_tape") || has("shimmer_delay") || has("granular_delay") || has("ducking_delay")
         || has("spectral_delay") || has("akai_s56_delay") || has("akai_z48_delay")) return PolymorphicFxEngine::StereoDelay;
@@ -285,5 +295,4 @@ struct PolymorphicFxSlotState
     if (has("tape_sat") || has("rack_amp") || has("multiband_dist") || has("oversampled_dist") || has("wave_shaper")) return PolymorphicFxEngine::Saturation;
     return normalizePolymorphicEngineType(fxId);
 }
-
 } // namespace abd::dsp

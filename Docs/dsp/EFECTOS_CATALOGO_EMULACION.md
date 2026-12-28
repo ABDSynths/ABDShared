@@ -134,6 +134,9 @@ Además de los 56 tipos históricos de `ABDEep`, `ABDShared/Code/DspEffects/` al
 | **82..91** | **Akai S56 / EB16 / Z4-Z8 / S2000** | `DspAkaiDerivedReverb.h`, `DspAkaiDerivedChorus.h`, `DspAkaiDerivedDelay.h`, `DspAkaiS2000DelayEngine.h` | Motores derivados EB16 (`82..83`, `90..92`), mapeos matriz Z4/Z8 (`84..89`) y dominio L7A1045 S2000 (`93`). |
 | **94** | `VirusSaturation` | `DspVirusSaturation.h` | Saturación digital/analógica estilo Access Virus. |
 | **95** | `RolandDac32k` | `DspCore/Dac32kStage.h` (vía `PolymorphicFxChassis`) | Emulación de etapa DAC de 32 kHz estilo Roland clásico. |
+| **96** | `RolandSys1mToneCrusher` | `DspRolandSys1mFx.h` (`Sys1mAmpFx.h`) | Tone dual-pivot 700/800 Hz + Crusher del Roland SYSTEM-1m. |
+| **97** | `RolandSys1mDelay` | `DspRolandSys1mFx.h` (`Sys1mDelayReverb.h`) | Delay estéreo de 3 modos con LPF 400–3000 Hz del Roland SYSTEM-1m. |
+| **98** | `RolandSys1mReverb` | `DspRolandSys1mFx.h` (`Sys1mDelayReverb.h`) | Reverb de 5 modos con Pre-Delay (0–100 ms) del Roland SYSTEM-1m. |
 
 ---
 
@@ -164,4 +167,4 @@ Medición en solo lectura sobre el árbol actual:
 
 ## 4. Catálogo Polimórfico y Adaptadores (`FxDefaultCatalogue` / `PolymorphicFxChassis`)
 
-Para productos basados en `PluginWrapper` o WASM sin dependencias JUCE, `FxDefaultCatalogue.h` (`fxDefaultCatalogue()`) expone un catálogo base de 12 filas (`chorus`, `delay`, `reverb`, `saturation`, `schroeder`, `bbd`, `shelf`, `phaser` y los 4 motores Akai derivados), mientras que `PolymorphicFxChassis` / `PolymorphicFxSlot` unifica el despacho de los motores `1..56` y los extendidos `58..95` mediante `normalizePolymorphicEngineType(int)` y `polymorphicEngineFromAlgoId(std::string_view)`.
+Para productos basados en `PluginWrapper` o WASM sin dependencias JUCE, `FxDefaultCatalogue.h` (`fxDefaultCatalogue()`) expone un catálogo base de 12 filas (`chorus`, `delay`, `reverb`, `saturation`, `schroeder`, `bbd`, `shelf`, `phaser` y los 4 motores Akai derivados), mientras que `PolymorphicFxChassis` / `PolymorphicFxSlot` unifica el despacho de los motores `1..56` y los extendidos `58..98` mediante `normalizePolymorphicEngineType(int)` y `polymorphicEngineFromAlgoId(std::string_view)`.

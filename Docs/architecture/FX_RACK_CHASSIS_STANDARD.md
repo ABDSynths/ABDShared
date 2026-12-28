@@ -6,7 +6,7 @@
 El Armario Rack 19" polimórfico vive en `ABDShared` y es el estándar aséptico de toda la suite.
 
 ## Motor C++ (`ABDShared/Code/DspEffects/`)
-- `PolymorphicFxSlot.h`: catálogo de motores `PolymorphicFxEngine` (0..30, 90..94) y mapeo `algoId` -> motor.
+- `PolymorphicFxSlot.h`: catálogo de motores `PolymorphicFxEngine` (0..30, 90..98) y mapeo `algoId` -> motor.
 - `PolymorphicFxChassis.{h,cpp}`, `PolymorphicFxChassisParams.cpp`, `PolymorphicFxChassisProcess.cpp`, `PolymorphicFxChassisJson.cpp`.
 - Constructor `PolymorphicFxChassis(int slotCount = 8)` con `slotCount` de 1 a 8.
 - Topologías `Parallel`, `Cascade`, `Hybrid`, `Serial`, `ParallelPairs`, más `MasterSafetyLimiter`.
@@ -24,7 +24,7 @@ Opciones principales:
 - Callbacks: `onOpenTopology`, `onOpenFaceplate(bayIdx)`, `onPickEffect(bayIdx, chosen)`, `onRemoveEffect(bayIdx)`, `onToggleBypass(bayIdx, bypass)`, `onChangeSendTarget(bayIdx, target)`.
 
 Comportamiento:
-- `+ BAHÍA N: AÑADIR EFECTO` abre `FxPickerModal` compartido con el catálogo universal de 95 algoritmos en `multiBusFxRegistry.js` (56 algoritmos base heredados de `ABDEep` + extensiones Roland, Korg, Akai, Virus, Neuron y WDF).
+- `+ BAHÍA N: AÑADIR EFECTO` abre `FxPickerModal` compartido con el catálogo universal de 98 algoritmos en `multiBusFxRegistry.js` (56 algoritmos base heredados de `ABDEep` + extensiones Roland, Korg, Akai, Virus, Neuron y WDF).
 - `► FACEPLATE` (o la miniatura) abre el faceplate 19" flotante del efecto.
 - `TOPOLOGÍA` abre `MultiBusFxRackModal` conectado a `getRackSlots`, `getSendTargets` y `onOpenFaceplate` (`enableSidechainConfig: false` en sintes monotímbricos).
 - CSS tokenizado en `fxRackChassisPanel.css`, sin colores literales.
@@ -66,7 +66,7 @@ En la tabla, `→` es serie (la salida alimenta la siguiente bahía) y `||` es c
 | `4` | `ParallelPairs` | `(B1 → B2) || (B3 → B4) || (B5 → B6) || (B7 → B8)` | Cuatro ramas independientes sobre la entrada original. Cada rama recorre su pareja en serie (B1→B2, B3→B4, B5→B6, B7→B8) y se combina en paralelo con las demás. Una pareja cuenta en `N` si al menos una de sus dos bahías está viva; si ambas están vacías o en bypass, la pareja no cuenta. |
 
 ## Dos Modelos de Integración FX (Canónicos Internos vs. Rack Añadido / Multi-Bus)
-1. **Efectos Canónicos Internos (`ABDRMC303`, `ABDRD50`):**
+1. **Efectos Canónicos Internos (`ABDRMC303`, `ABDRD50`, `ABDRSYS1M`):**
    - `orientation: 'horizontal'`, `slotCount: 3`, `lockedSlots: true`, `showTopology: false`.
    - Los efectos son parte fija del motor DSP interno del hardware original: no se añaden ni quitan algoritmos y su enrutamiento propio (p. ej. `Output Mode` 0..3 del D-50) vive en el faceplate del efecto y en el bloque maestro del synth, no en `MultiBusFxRackModal`.
    - **Sin pestaña FX redundante:** los controles rápidos van en los bloques de la pestaña principal (`Síntesis LA` / `Tone`) y los controles completos en los faceplates del Rack FX (usando `skin: 'pg1000'` con faders verticales cuando corresponda a la estética hardware, como en las 4 faceplates Roland LA-50).
@@ -80,6 +80,7 @@ En la tabla, `→` es serie (la salida alimenta la siguiente bahía) y `||` es c
   2. `Topología y Enrutado FX...` / `FX Topology & Routing...` (acción `openFxTopology`).
 - **ABDRMC303**: `orientation: 'horizontal'`, `slotCount: 3`, `collapsible: true`, `initialCollapsed: true`, `lockedSlots: true`, `showTopology: false` (`roland_jv_reverb`, `roland_jv_chorus`, `roland_gs_delay`), sin pestaña FX aparte.
 - **ABDRD50**: `orientation: 'horizontal'`, `slotCount: 3`, `collapsible: true`, `initialCollapsed: true`, `lockedSlots: true`, `showTopology: true` con `onOpenTopology` -> `MultiBusFxRackModal` (`inputMode: 'single'`, `enableSidechainConfig: false`) sincronizado con `outputMode`, faceplates con `skin: 'pg1000'` (`roland_tone_eq`, `roland_multi_chorus`, `roland_boss_reverb` / `roland_mt32_reverb`), botón LCD `FX` alterna el rack y sin pestaña FX redundante.
+- **ABDRSYS1M**: `orientation: 'horizontal'`, `slotCount: 3`, `collapsible: true`, `initialCollapsed: true`, `lockedSlots: true`, `showTopology: false` (`roland_sys1m_tone_crusher`, `roland_sys1m_delay`, `roland_sys1m_reverb`), montado encima del teclado desde `createFxRack` en `mountStandaloneSynthApp` (alternado con el botón LCD `FX`). Sus 3 motores también quedan registrados en `PolymorphicFxChassis` (`96..98`) para uso libre en el Rack 19" global de `ABDMCX0X` y otros sintes.
 - **ABDMCX0X**: el chasis C++ `McxRackChassis` es un alias de `PolymorphicFxChassis` (8 bahías). Su WebUI conserva `McxRackColumn` como adaptador limpio (vertical, 8 bahías, mismos motores y faceplates compartidos) y ofrece `McxRackChassisPanelAdapter.ts` para montar el panel compartido vertical.
 - **ABDModular**: módulo `fx_rack_io` con el rack externo de 8 bahías en horizontal, colapsado encima del teclado (`EFFECTS RACK`). Es la excepción a la regla de 8 bahías en vertical; ver "Excepción ABDModular".
 - Cuando un sinte corre embebido en `ABDMCX0X`, no monta ni activa su propio rack: los envíos pertenecen a `ABDMCX0X` y los FX internos del sinte (si los tiene) se editan en sus bloques/drawer.
