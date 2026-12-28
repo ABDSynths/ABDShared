@@ -139,9 +139,15 @@ export const SYS1M_BLOCK_ROWS = [
     sections: [
       {
         id: 'pitchVoice', title: 'PITCH & VOICE', titleEs: 'PITCH Y VOZ',
-        basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay'), sp('portamento'), sp('scatter_type'), sp('scatter_depth'), sp('voice_mode'), sp('legato')],
+        basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay'), sp('portamento'), sp('voice_mode'), sp('legato')],
         expanded: [sp('bend_range'), sp('transpose_st'), sp('master_pan'), sp('master_volume'), sp('tempo_sync'), sp('mod_assign')],
         ports: [SYS1M_OUT_PORTS[4]],
+      },
+      {
+        id: 'scatter', title: 'SCATTER', titleEs: 'SCATTER',
+        basic: [sp('scatter_type'), sp('scatter_depth')],
+        expanded: [],
+        ports: [],
       },
       {
         id: 'filter', title: 'VCF & FILTER ENV', titleEs: 'FILTRO Y ENV',
