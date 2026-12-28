@@ -213,6 +213,8 @@ target_sources(ABDShared_DiagnosticProbe INTERFACE
 )
 target_compile_features(ABDShared_DiagnosticProbe INTERFACE cxx_std_20)
 
+include("${CMAKE_CURRENT_LIST_DIR}/ModularBay/ModularBay.cmake")
+
 option(ABDSHARED_BUILD_SYNTHCORE_TESTS "Build SynthCore standalone tests" ${_abd_default_unit_tests})
 if(ABDSHARED_BUILD_SYNTHCORE_TESTS)
     add_executable(ABDShared_SynthCore_Tests
