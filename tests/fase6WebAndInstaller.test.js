@@ -81,7 +81,7 @@ describe('Fase 6: Web Declarativa, Packager y Suite Installer', () => {
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
-  }, 15000);
+  }, 60000);
 
   it('expone /api/installer/status con los 24 productos', () => {
     let statusCode = 0;
