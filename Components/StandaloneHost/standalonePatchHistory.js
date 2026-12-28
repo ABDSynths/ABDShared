@@ -46,15 +46,19 @@ export function createCanonicalPatchHistory(bridge, { onRestored, onStatus, maxD
 
 export function createCanonicalCompareController(bridge, displayBus) {
   let savedA = null;
+  let savedB = null;
   let activeB = false;
   return {
     isCompareActive: () => activeB,
     toggle: (btn) => {
+      const cur = bridge.getStateJson?.() || '';
       if (!activeB) {
-        savedA = bridge.getStateJson?.() || '';
+        savedA = cur;
+        if (savedB) void bridge.setStateJson?.(savedB);
         activeB = true;
-      } else if (savedA) {
-        void bridge.setStateJson?.(savedA);
+      } else {
+        savedB = cur;
+        if (savedA) void bridge.setStateJson?.(savedA);
         activeB = false;
       }
       if (btn) btn.setAttribute('aria-pressed', String(activeB));

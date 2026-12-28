@@ -18,7 +18,7 @@ Targets paraguas O4 en `Code/CMakeLists.txt`: **`abd-dsp-core`** (`DspCore` + `L
 | `Code/DspCore/` | `ABDShared::DspCore` (en `abd-dsp-core`) | `INTERFACE` | Primitivas matemáticas (`DspMath.h` sin `libm`), filtros (`DspJunoVCF.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspCem3320Vcf.h`, `DspRolandTc6116.h`, `DspRolandTvf.h`), `MinimalWavCodec.h`, `LatencyCompensator.h` |
 | `Code/DspPrimitives/` | Headers C++20 (en `abd-dsp-core`) | Header-only | Bloques modulares (`abd_morph_osc_3340.hpp`, `abd_bob_filter.hpp`, `abd_svf_moffatt_12db.hpp`, `abd_bbd_delay_mn3207.hpp`, `abd_low_pass_gate.hpp`, `abd_wavefolder.hpp`, `abd_analog_overdrive.hpp`, `abd_slew.hpp`, `abd_sample_and_hold.hpp`) |
 | `Code/SynthCore/` | `ABDShared::SynthCore` (en `abd-synth-core`) | `STATIC` | `PolyBLEP`, `OscVcoMinMg`, `ADSREnvelope`, `Envelope5Stage`, `LFO`, `LfoAnalog`, `PortamentoGlide`, `GrooveArpeggiator`, `ChordEngine`, `ControlSequencer`, `ModSequencer`, `DriftEngine`, `FlatParamStore.h`, `CddParamTranslator.h`, `MidiMonitorRingBuffer.h`, `PolyVoiceAssembler.h`, `ModCurveShaper.h`, `LinearSmoother.h`, `NrpnCodec.h`, `TuningManager.h`, `HardwareProfileHydrator` y subcarpeta `MidiEffects/` (`MidiFxChain.h`, `MidiHumanizer.h`, `MidiNoteRepeat.h`, `MidiScaleHarmonizer.h`, `MidiStrummer.h`, `MidiVelocityShaper.h`, `MidiChaseDelay.h`) |
-| `Code/DspEffects/` | `ABDShared::DspEffects` / `abd-effects` | `INTERFACE` | `FxEngine.h`, `FxSlot.h`, `FxRegistry.h`, `DspMultiBusFxRack.h`, `PolymorphicFxChassis` (chasis FX polimórfico), BBD choruses, delays (`DspAkaiS2000DelayEngine.h`, `DspAnalogTapeDelay.h`, `DspGranularDelay.h`), reverbs (`DspZitaReverb.h`, `DspFdnReverb.h`, `DspRolandJvReverb.h`), `MasterSafetyLimiter.h` |
+| `Code/DspEffects/` | `ABDShared::DspEffects` / `abd-effects` | `INTERFACE` | `FxEngine.h`, `FxSlot.h`, `FxRegistry.h`, `DspMultiBusFxRack.h`, `PolymorphicFxChassis` (chasis FX polimórfico), BBD choruses, delays (`DspAkaiS2000DelayEngine.h`, `DspAnalogTapeDelay.h`, `DspGranularDelay.h`), reverbs (`DspZitaReverb.h`, `DspFdnReverb.h`, `DspRolandJvReverb.h`), `DspRolandSys1mFx.h`, `MasterSafetyLimiter.h` |
 | `Code/LutDSP/` | `ABDShared::LutDSP` (en `abd-dsp-core`) | `INTERFACE` | Evaluador SIMD de curvas medidas y filtros analógicos basados en LUT (JSON fuente en `Contracts/lut_models/`) |
 
 ### 1.2 Motores de Sintetizador (`Code/SynthEngines/`)
@@ -37,6 +37,7 @@ Target base `ABDShared::SynthEngines` (`ISoundEngine.h`, `TrackModRouter.h`), m�
 | `MinMg/` | `ABDShared::MinMgSynth` | Monofónico analógico estilo Model D |
 | `MikroVius/` | `ABDShared::MikroViusSynth` | Motor VA polifónico y wavetable (`ABDMikroVius`) |
 | `Pro008/` | `ABDShared::Pro008Synth` | Polifónico analógico 8 voces (`ABDPro008` puro C++20) |
+| `Sys1m/` | `ABDShared::Sys1mSynth` | Semi-modular Roland `SYSTEM-1m` ACB (4 voces, Scatter y patchbay) |
 | `Emax/` | `ABDShared::EmaxSynth` | Reproductor E-mu `Emax II` (resampling G-Chip + filtro H-Chip) |
 | `Eos/` | `ABDShared::EosSynth` | Reproductor E-mu `EOS / E5B0` |
 | `Emulator1/` | `ABDShared::Emulator1Synth` | Reproductor E-mu `Emulator I` (DAC-76 + LPF 4 polos) |
@@ -88,7 +89,7 @@ Extraídos de `Code/` en O4 para mantener `Code/` 100 % C++20 nativo (reexportad
 
 Exportados vía `@abdsynths/shared` (workspace pnpm):
 
-- **Carcasas y Kit Declarativo (`UnitKit v2/v3`):** `UnitKit/`, `StandaloneHost/`, `SynthEngines/` (paneles canónicos por motor), `SynthNavBar/`, `Theme/`, `Icons/`, `NoticeService/`, `WebFrame/`, `OverlayFocus/`, `Drawer/`, `AboutDialog/`, `CoverPopup/`.
+- **Carcasas y Kit Declarativo (`UnitKit v2/v3`):** `UnitKit/` (incluyendo `unitKitPatchOverlay` y `createSemiModularMatrixModal` para frontales semi-modulares), `StandaloneHost/`, `SynthEngines/` (paneles canónicos por motor), `SynthNavBar/`, `Theme/`, `Icons/`, `NoticeService/`, `WebFrame/`, `OverlayFocus/`, `Drawer/`, `AboutDialog/`, `CoverPopup/`.
 - **Controles e Instrumentos:** `Controls/` (`Knob`, `Toggle`, `Select`, `Segmented`, `Slider`, `XYPad`), `Envelopes/`, `GlobalLfo/`, `ModMatrix/`, `PatchCables/`, `Pads/` (`MpcPadModal`/`MpcPadMatrix`), `PianoRoll/`, `Arpeggiator/`, `GrooveShuffle/`, `ControlSequencer/`, `ChordMemory/`, `PerformanceDeck/`, `WavetableBrowser/`, `LcdDisplay/`.
 - **FX, MIDI, Diagnóstico y Bancos:** `MultiBusFxRack/`, `FxFaceplates/`, `MidiFaceplates/`, `MidiLearn/`, `MidiMonitor/`, `LiveSysExInspector/`, `MicroTuning/`, `CalibrationLab/`, `Scope/`, `CopilotShell/`, `AudioMidiSettings/` (`GlobalSettingsModal.js`), `BankManager/` (`UnifiedBankModal`, `ensureWorkspaceGate`) y `bank/`, `FitStage/`.
 

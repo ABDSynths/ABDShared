@@ -7,6 +7,7 @@ import { createStandaloneMidiLearn } from '../midiLearn.js';
 import { createStandaloneArpRunner } from '../Arpeggiator/StandaloneArpRunner.js';
 import { createStandaloneMidiFxChain } from '../MidiFaceplates/StandaloneMidiFxChain.js';
 import { UnitBindingScope, mountKeyboardMasterStrip } from '../UnitKit/index.js';
+import { createCanonicalProbeController } from './standaloneProbeDriver.js';
 
 const DEFAULT_ARP_RATES = ['1/2', '1/4', '1/8 D', '1/8', '1/8 S', '1/8 T', '1/16', '1/16 S', '1/16 T', '1/32']
   .map((id) => ({ id, label: id, stepsPerBeat: id.startsWith('1/32') ? 8 : id.startsWith('1/16') ? 4 : id.startsWith('1/8') ? 2 : 1 }));
@@ -75,7 +76,8 @@ export function createCanonicalToolsController(bridge, {
 } = {}) {
   const synthTitle = manifest?.brand?.title || 'ABDSynth';
   const productId = manifest?.productId || 'abdsynth';
-  let arpModal = null; let pr = null; let padModal = null; let midiModal = null; let midiMon = null; let probeDlg = null; let settingsModal = null;
+  let arpModal = null; let pr = null; let padModal = null; let midiModal = null; let midiMon = null; let settingsModal = null;
+  const probeCtrl = createCanonicalProbeController(bridge, { getLocale });
   let timer = null; let destroyed = false;
   const bpm = 120;
   const midiFx = createStandaloneMidiFxChain({ partCount: 1, bpm, emitNoteOn: (_p, n, v) => bridge.noteOn?.(n, v), emitNoteOff: (_p, n) => bridge.noteOff?.(n), isNativeChasePart: () => false });
@@ -140,16 +142,7 @@ export function createCanonicalToolsController(bridge, {
         midiMon.toggle();
       });
     },
-    openDiagnosticProbe: () => {
-      probeDlg?.remove();
-      probeDlg = document.createElement('dialog');
-      probeDlg.className = 'abd-modal abd-kit-surface--framed';
-      probeDlg.innerHTML = `<div class="abd-modal__head"><strong>${t('modals.probeTitle')}</strong><button type="button" class="abd-engine-btn" data-close>${t('modals.close')}</button></div><div class="abd-modal__body"><label><input type="checkbox" data-probe /> ${t('modals.probeEnable')}</label></div>`;
-      probeDlg.querySelector('[data-close]')?.addEventListener('click', () => probeDlg?.close());
-      probeDlg.querySelector('[data-probe]')?.addEventListener('change', (e) => { void bridge.rpc?.('setDiagnosticProbe', { enabled: e.target.checked ? 1 : 0, freqHz: 440, level: 0.25 }); });
-      document.body.appendChild(probeDlg);
-      probeDlg.showModal?.();
-    },
+    openDiagnosticProbe: () => probeCtrl.open(),
     openSettings: async () => {
       if (!settingsModal) {
         const [{ createGlobalSettingsModal }, { createWorkspaceStorageDriver }] = await Promise.all([
@@ -175,7 +168,7 @@ export function createCanonicalToolsController(bridge, {
       return settingsModal.open?.();
     },
     handleKeyboardNote: (n, down, v = 0.85) => { if (arpEngine.handleNote(n, down)) return true; if (down) midiFx.noteOn(0, n, v); else midiFx.noteOff(0, n); return true; },
-    setLocale: (loc) => { arpModal?.setLocale?.(loc); pr?.setLocale?.(loc); padModal?.setLocale?.(loc); midiModal?.setLocale?.(loc); midiMon?.setLocale?.(loc); },
-    destroy: () => { destroyed = true; stopPlayback(); arpEngine.destroy?.(); midiFx.destroy?.(); arpModal?.destroy?.(); pr?.destroy?.(); padModal?.destroy?.(); midiModal?.destroy?.(); midiMon?.destroy?.(); midiLearn.destroy(); settingsModal?.destroy?.(); probeDlg?.remove(); },
+    setLocale: (loc) => { arpModal?.setLocale?.(loc); pr?.setLocale?.(loc); padModal?.setLocale?.(loc); midiModal?.setLocale?.(loc); midiMon?.setLocale?.(loc); probeCtrl.setLocale(loc); },
+    destroy: () => { destroyed = true; stopPlayback(); arpEngine.destroy?.(); midiFx.destroy?.(); arpModal?.destroy?.(); pr?.destroy?.(); padModal?.destroy?.(); midiModal?.destroy?.(); midiMon?.destroy?.(); midiLearn.destroy(); settingsModal?.destroy?.(); probeCtrl.destroy(); },
   };
 }

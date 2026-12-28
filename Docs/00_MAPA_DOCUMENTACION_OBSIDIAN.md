@@ -94,7 +94,7 @@ flowchart LR
 - [[00_LLM_ROUTER]]
 - [[README|README]]
 
-### `architecture/` — 16 documentos
+### `architecture/` — 17 documentos
 - [[CALIDAD_Y_ESTANDARES_VST3]]
 - [[COMPATIBILIDAD_LEGACY_VST2_VMACHINE]]
 - [[DEPRECATION_POLICY]]
@@ -102,6 +102,7 @@ flowchart LR
 - [[FX_RACK_CHASSIS_STANDARD]]
 - [[GUIA_CREACION_SINTETIZADORES]]
 - [[I18N_MULTI_LANGUAGE_STANDARD]]
+- [[MODULAR_EXPANSION_BAY_STANDARD]]
 - [[MODULAR_PACKAGES_STANDARD]]
 - [[MODULE_CATALOG]]
 - [[PATRON_DUAL_ENGINE_SANCTUARY]]
@@ -242,7 +243,7 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 | Carpeta | Documentos | Enlaces entrantes |
 |---|---:|---:|
 | `Docs/` | 2 | 4 |
-| `architecture/` | 16 | 122 |
+| `architecture/` | 17 | 122 |
 | `decisions/` | 13 | 42 |
 | `dsp/` | 10 | 31 |
 | `factory/` | 13 | 84 |

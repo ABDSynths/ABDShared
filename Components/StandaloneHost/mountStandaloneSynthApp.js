@@ -24,6 +24,7 @@ export async function mountStandaloneSynthApp(rootEl, {
   aboutVersion = '0.1.0',
   aboutImageSrc = '',
   extraActions,
+  customToolsItems = [],
   options = {},
 } = {}) {
   const bridge = options.bridge || createBridge();
@@ -66,7 +67,14 @@ export async function mountStandaloneSynthApp(rootEl, {
     onThemeFamilyChange: (fam) => applyTheme(fam, polarity),
   });
 
-  const buildMenus = () => buildCanonicalSynthMenus({ locale, t, manifest, hardwareConnected: hardwareReady });
+  const buildMenus = () => buildCanonicalSynthMenus({
+    productName: synthName,
+    deviceLabel: synthName,
+    bulkEnabled: hardwareReady,
+    tools: manifest?.tools || {},
+    locale,
+    customToolsItems,
+  });
   const setNavMenus = () => shell?.navBar?.setMenus?.(buildMenus());
   const hud = createCanonicalSynthHud({
     polarity, locale, t, maxVoices,
@@ -128,7 +136,7 @@ export async function mountStandaloneSynthApp(rootEl, {
     else if (action === 'openPianoRoll') toolsModals.openPianoRoll();
     else if (action === 'openMpcPads') toolsModals.openMpcPads();
     else if (action === 'openMidiEffects') toolsModals.openMidiEffects();
-    else if (action === 'openMidiLearn') toolsModals.openMidiLearn();
+    else if (action === 'openMidiLearn' || action === 'midiLearn') toolsModals.openMidiLearn();
     else if (action === 'openMidiMonitor') toolsModals.openMidiMonitor();
     else if (action === 'diagnosticProbe') toolsModals.openDiagnosticProbe();
     else if (action === 'audioMidiSettings') void toolsModals.openSettings();
