@@ -32,6 +32,8 @@ function buildManifestForProduct(p, catalogEntry) {
       if (c.displayName) subtitle = String(c.displayName).slice(0, 80);
     }
   }
+  const versionsPath = path.join(SHARED_ROOT, 'Contracts', 'abdshared_versions.json');
+  const coreVer = fs.existsSync(versionsPath) ? (JSON.parse(fs.readFileSync(versionsPath, 'utf8')).coreVersion || '1.0.0') : '1.0.0';
   return {
     $schema: '../ABDShared/Contracts/synth_manifest.schema.json',
     schemaVersion: '1.0.0',
@@ -51,6 +53,7 @@ function buildManifestForProduct(p, catalogEntry) {
     fxRack: [],
     tools: { arpeggiator: true, chordModal: false, mpcPads: true, pianoRoll: true, controlSequencer: false, midiLearn: true, performanceDeck: false, liveSysExInspector: false },
     custom: { cppHooks: null, webEntry: null },
+    workspace: { abdSharedVersion: coreVer, requiredRepos: ['ABDShared'] },
   };
 }
 

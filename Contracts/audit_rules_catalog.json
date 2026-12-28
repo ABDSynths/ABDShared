@@ -11,6 +11,7 @@
     { "id": "PATH-003", "severity": "high", "domain": "contracts", "enabled": true, "title": "Ruta absoluta de maquina (D:/desarrollos) en archivo activo" },
     { "id": "MAN-001", "severity": "medium", "domain": "contracts", "enabled": true, "title": "Falta synth.manifest.json v1.0.0 en producto" },
     { "id": "MAN-002", "severity": "medium", "domain": "contracts", "enabled": true, "title": "synth.manifest.json sin version SemVer valida o desalineada con package.json" },
+    { "id": "MAN-003", "severity": "high", "domain": "contracts", "enabled": true, "title": "synth.manifest.json sin workspace.abdSharedVersion o distinto de ABDShared coreVersion" },
     { "id": "UI-001", "severity": "medium", "domain": "webui", "enabled": true, "title": "Color literal (#hex / rgb / rgba) en CSS standalone" },
     { "id": "HYG-001", "severity": "medium", "domain": "webui", "enabled": true, "title": "Archivo excede limite de lineas (<300 C++, <200 Web, <150 main.js)" },
     { "id": "PATH-002", "severity": "low", "domain": "webui", "enabled": true, "title": "Archivo .css fuera de styles/ o components/" },

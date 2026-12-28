@@ -15,7 +15,7 @@ const SHARED_ROOT = path.resolve(HERE, '..', '..');
 const SUITE_ROOT = path.resolve(SHARED_ROOT, '..');
 
 function parseArgs(argv) {
-  const out = { repo: '.', all: false, write: false, check: false, withReadme: false };
+  const out = { repo: '.', all: false, write: false, check: false, withReadme: false, sharedVersion: '', setSharedVersion: false };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--repo' && argv[i + 1]) out.repo = argv[++i];
@@ -23,9 +23,16 @@ function parseArgs(argv) {
     else if (a === '--write') out.write = true;
     else if (a === '--check') out.check = true;
     else if (a === '--with-readme') out.withReadme = true;
+    else if (a === '--shared-version' && argv[i + 1]) out.sharedVersion = argv[++i];
+    else if (a === '--set-shared-version') out.setSharedVersion = true;
   }
   if (!out.write && !out.check) out.check = true;
   return out;
+}
+
+function readSharedCoreVersion() {
+  const vp = path.join(SHARED_ROOT, 'Contracts', 'abdshared_versions.json');
+  return fs.existsSync(vp) ? (JSON.parse(fs.readFileSync(vp, 'utf8')).coreVersion || '1.0.0') : '1.0.0';
 }
 
 function buildPaso0Section(manifest) {
@@ -56,7 +63,7 @@ function syncTextFile(filePath, updater, write, drifts, label) {
   }
 }
 
-export function syncRepoVersion(repoDir, { write = false, withReadme = false } = {}) {
+export function syncRepoVersion(repoDir, { write = false, withReadme = false, expectedSharedVersion = readSharedCoreVersion(), setSharedVersion = false } = {}) {
   const manPath = path.join(repoDir, 'synth.manifest.json');
   if (!fs.existsSync(manPath)) return { ok: false, drifts: ['Falta synth.manifest.json'] };
   const manifest = JSON.parse(fs.readFileSync(manPath, 'utf8'));
@@ -67,12 +74,23 @@ export function syncRepoVersion(repoDir, { write = false, withReadme = false } =
   const cmakeVer = ver.match(/^(\d+\.\d+\.\d+)/)[1];
   const drifts = [];
 
-  syncTextFile(path.join(repoDir, 'package.json'), (txt) => {
+  const declShared = String(manifest.workspace?.abdSharedVersion || '');
+  if (!/^\d+\.\d+\.\d+$/.test(declShared) || (expectedSharedVersion && declShared !== expectedSharedVersion)) {
+    if (write && setSharedVersion && expectedSharedVersion) {
+      manifest.workspace = { abdSharedVersion: expectedSharedVersion, ...(manifest.workspace || {}) };
+      fs.writeFileSync(manPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    } else {
+      drifts.push(`workspace.abdSharedVersion (${declShared || 'missing'}) != ABDShared (${expectedSharedVersion})`);
+    }
+  }
+
+  const pkgRel = fs.existsSync(path.join(repoDir, 'package.json')) ? 'package.json' : 'WebUI/package.json';
+  syncTextFile(path.join(repoDir, pkgRel), (txt) => {
     const obj = JSON.parse(txt);
     if (obj.version === ver) return txt;
     obj.version = ver;
     return JSON.stringify(obj, null, 2) + '\n';
-  }, write, drifts, `package.json != ${ver}`);
+  }, write, drifts, `${pkgRel} != ${ver}`);
 
   for (const rel of ['CMakeLists.txt', 'dry/CMakeLists.txt']) {
     syncTextFile(path.join(repoDir, rel), (txt) => txt
@@ -107,14 +125,15 @@ export function syncRepoVersion(repoDir, { write = false, withReadme = false } =
 
 export function runSyncSynthVersion(argv, io = { log: console.log, error: console.error }) {
   const opts = parseArgs(argv);
+  const expectedSharedVersion = opts.sharedVersion || readSharedCoreVersion();
   const catalog = JSON.parse(fs.readFileSync(path.join(SHARED_ROOT, 'Contracts', 'suite_products.json'), 'utf8'));
   const targets = opts.all
-    ? (catalog.products || []).map((p) => path.join(SUITE_ROOT, p.repo)).filter((d) => fs.existsSync(d))
+    ? (catalog.products || []).filter((p) => p.archetype !== 'suite_tool').map((p) => path.join(SUITE_ROOT, p.repo)).filter((d) => fs.existsSync(d))
     : [path.resolve(process.cwd(), opts.repo)];
 
   let failures = 0;
   for (const dir of targets) {
-    const res = syncRepoVersion(dir, { write: opts.write, withReadme: opts.withReadme });
+    const res = syncRepoVersion(dir, { write: opts.write, withReadme: opts.withReadme, expectedSharedVersion, setSharedVersion: opts.setSharedVersion });
     const name = path.basename(dir);
     if (res.ok) {
       io.log(`[synth:sync-version] ${name.padEnd(14)} OK (${res.version})`);

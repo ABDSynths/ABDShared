@@ -1,6 +1,23 @@
 cmake_minimum_required(VERSION 3.22)
 project(ABDShared_Code VERSION 1.0.0 LANGUAGES C CXX)
 
+option(ABDSHARED_SKIP_VERSION_CHECK "Skip synth.manifest.json abdSharedVersion gate" OFF)
+if(NOT PROJECT_IS_TOP_LEVEL AND NOT ABDSHARED_SKIP_VERSION_CHECK)
+    set(_abd_consumer_manifest "")
+    if(EXISTS "${CMAKE_SOURCE_DIR}/synth.manifest.json")
+        set(_abd_consumer_manifest "${CMAKE_SOURCE_DIR}/synth.manifest.json")
+    elseif(EXISTS "${CMAKE_SOURCE_DIR}/../synth.manifest.json")
+        get_filename_component(_abd_consumer_manifest "${CMAKE_SOURCE_DIR}/../synth.manifest.json" ABSOLUTE)
+    endif()
+    if(_abd_consumer_manifest)
+        file(READ "${_abd_consumer_manifest}" _abd_consumer_json)
+        string(JSON _abd_decl_shared_ver ERROR_VARIABLE _abd_decl_err GET "${_abd_consumer_json}" "workspace" "abdSharedVersion")
+        if(_abd_decl_err OR NOT "${_abd_decl_shared_ver}" STREQUAL "${PROJECT_VERSION}")
+            message(FATAL_ERROR "[ABDShared Version Gate] ${_abd_consumer_manifest} declara workspace.abdSharedVersion='${_abd_decl_shared_ver}', pero ABDShared_Code es '${PROJECT_VERSION}'.")
+        endif()
+    endif()
+endif()
+
 # CTest: include(CTest) define la opcion BUILD_TESTING (ON por defecto) y llama a
 # enable_testing(); sin ella los add_test() de los subdirectorios se ignoran y
 # `ctest` no ve ningun test, aunque los ejecutables se construyan.

@@ -9,6 +9,15 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(HERE, '..', '..', 'Contracts', 'audit_rules_catalog.json');
+const VERSIONS_PATH = path.resolve(HERE, '..', '..', 'Contracts', 'abdshared_versions.json');
+
+function loadSharedCoreVersion() {
+  try {
+    return JSON.parse(fs.readFileSync(VERSIONS_PATH, 'utf8')).coreVersion || '1.0.0';
+  } catch {
+    return '1.0.0';
+  }
+}
 
 export const SEVERITY_RANK = Object.freeze({
   cosmetic: 0, low: 1, medium: 2, high: 3, danger: 4,
@@ -98,6 +107,13 @@ export function evaluateRepoRules(repoInfo, files, { domain = 'all', minSeverity
         if (pkg.version && pkg.version !== v) {
           push('MAN-002', 'package.json', `version (${pkg.version}) != synth.manifest.json (${v})`, 1);
         }
+      }
+      const coreVer = loadSharedCoreVersion();
+      const declShared = String(man.workspace?.abdSharedVersion || '');
+      if (!/^\d+\.\d+\.\d+$/.test(declShared)) {
+        push('MAN-003', 'synth.manifest.json', 'Falta workspace.abdSharedVersion SemVer en synth.manifest.json', 1);
+      } else if (declShared !== coreVer) {
+        push('MAN-003', 'synth.manifest.json', `workspace.abdSharedVersion (${declShared}) != ABDShared (${coreVer})`, 1);
       }
     } catch { /* JSON error handled elsewhere */ }
   }

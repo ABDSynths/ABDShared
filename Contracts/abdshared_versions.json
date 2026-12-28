@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "coreVersion": "1.0.0",
+  "umbrellaTargets": {
+    "abd-dsp-core": "1.0.0",
+    "abd-synth-core": "1.0.0",
+    "abd-effects": "1.0.0",
+    "abd-plugin-wrapper": "1.0.0",
+    "abd-banks": "1.0.0"
+  },
+  "modules": {
+    "Code/AudioAnalytics": "1.0.0",
+    "Code/AutoUpdater": "1.0.0",
+    "Code/BankManager": "1.0.0",
+    "Code/DiagnosticProbe": "1.0.0",
+    "Code/DspCore": "1.0.0",
+    "Code/DspEffects": "1.0.0",
+    "Code/DspPrimitives": "1.0.0",
+    "Code/HardwareDrivers": "1.0.0",
+    "Code/HardwareMidiDetect": "1.0.0",
+    "Code/LutDSP": "1.0.0",
+    "Code/PluginWrapper": "1.0.0",
+    "Code/Scope": "0.4.0",
+    "Code/SynthCore": "1.0.0",
+    "Code/SynthEngines": "1.0.0",
+    "Code/TapeTools": "1.0.0",
+    "Code/Testing": "1.0.0",
+    "Code/WebView2Bridge": "1.0.0",
+    "Code/visualizers": "1.0.0",
+    "Packages/AiCore": "1.0.0",
+    "Packages/BankManager": "1.0.0",
+    "Packages/Certification": "1.0.0",
+    "Packages/DiagnosticProbe": "1.0.0",
+    "Packages/DspCore": "1.0.0",
+    "Packages/HardwareMidiDetect": "1.0.0",
+    "Packages/MidiKeyboard": "0.2.2",
+    "Packages/NeuronFormats": "1.0.0",
+    "Packages/SamplerFormats": "1.0.0",
+    "Packages/Scope": "0.4.0",
+    "Packages/WebView2Bridge": "1.0.0",
+    "Packages/visualizers": "1.0.0"
+  }
+}

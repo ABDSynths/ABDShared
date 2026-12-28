@@ -1,5 +1,7 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { evaluateRepoRules, stripCommentsForCode } from '../Scripts/audit/audit_rules.mjs';
@@ -86,17 +88,37 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(logs[0]).toContain('DRY-RUN OK');
   });
 
-  it.skipIf(!hasSiblingSynths)('evaluateRepoRules detects PATH-003 and MAN-002 and syncRepoVersion checks ABDRD70', () => {
+  it.skipIf(!hasSiblingSynths)('evaluateRepoRules detects PATH-003, MAN-002, MAN-003 and syncRepoVersion checks ABDRD70', () => {
     const repo = { repo: 'MockSynth', requiresManifest: true, hasManifest: true };
     const files = [
-      { path: 'synth.manifest.json', content: JSON.stringify({ schemaVersion: '1.0.0', productId: 'mock' }) },
+      { path: 'synth.manifest.json', content: JSON.stringify({ schemaVersion: '1.0.0', productId: 'mock', workspace: { abdSharedVersion: '2.0.0' } }) },
       { path: 'build.bat', content: 'set ROOT=D:\\desarrollos\\ABDSynths\\Mock' },
     ];
     const ids = evaluateRepoRules(repo, files).map((f) => f.ruleId);
-    expect(ids).toEqual(expect.arrayContaining(['MAN-002', 'PATH-003']));
+    expect(ids).toEqual(expect.arrayContaining(['MAN-002', 'MAN-003', 'PATH-003']));
     const d70 = syncRepoVersion(path.resolve('..', 'ABDRD70'), { write: false });
     expect(d70.ok).toBe(true);
+    const mismatch = syncRepoVersion(path.resolve('..', 'ABDRD70'), { write: false, expectedSharedVersion: '2.0.0' });
+    expect(mismatch.ok).toBe(false);
+    expect(mismatch.drifts[0]).toContain('workspace.abdSharedVersion');
   });
+
+  it('CMake [ABDShared Version Gate] fails configure when consumer abdSharedVersion mismatches coreVersion', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'abd-ver-gate-'));
+    try {
+      const sharedCode = path.join(SHARED_ROOT, 'Code').replace(/\\/g, '/');
+      fs.writeFileSync(path.join(tmp, 'synth.manifest.json'), JSON.stringify({
+        schemaVersion: '1.0.0', version: '0.1.0', productId: 'tmpgate',
+        workspace: { abdSharedVersion: '2.0.0' },
+      }), 'utf8');
+      fs.writeFileSync(path.join(tmp, 'CMakeLists.txt'), `cmake_minimum_required(VERSION 3.22)\nproject(TmpGate LANGUAGES CXX)\nadd_subdirectory("${sharedCode}" abd_build)\n`, 'utf8');
+      const res = spawnSync('cmake', ['-S', tmp, '-B', path.join(tmp, 'b')], { encoding: 'utf8' });
+      expect(res.status).not.toBe(0);
+      expect(res.stderr + res.stdout).toContain('[ABDShared Version Gate]');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  }, 20000);
 
   it('Contracts/mcx_engine_indices.json matches McxEngineRegistry.h and _Deprecados/Code_JUCE is removed', () => {
     const idxDoc = JSON.parse(fs.readFileSync(path.join(SHARED_ROOT, 'Contracts', 'mcx_engine_indices.json'), 'utf8'));

@@ -92,6 +92,9 @@ jobs:
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo ${{ inputs.synth_repo }}
           pnpm install --no-frozen-lockfile
 
+      - name: Verify synth version and ABDShared core version compatibility
+        run: node ABDShared/Scripts/abd-tools.mjs synth:sync-version --repo ${{ inputs.synth_repo }} --check
+
       - name: Audit suite hygiene on target repo
         run: node ABDShared/Scripts/abd-tools.mjs suite:audit --scope repo:${{ inputs.synth_repo }} --min-severity medium --fail-on medium
 

@@ -42,8 +42,11 @@ export function runStandaloneSynthCertification({
 
   describe(`Synth Factory Certification: ${manifest?.brand?.title || path.basename(rootDir)}`, () => {
     it('declares valid synth.manifest.json v1.0.0', () => {
+      const versionsPath = path.join(SHARED_ROOT, 'Contracts', 'abdshared_versions.json');
+      const expectedSharedVer = fs.existsSync(versionsPath) ? JSON.parse(fs.readFileSync(versionsPath, 'utf8')).coreVersion : null;
       expect(manifest.schemaVersion).toBe('1.0.0');
       if (manifest.version !== undefined) expect(manifest.version).toMatch(/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
+      if (expectedSharedVer) expect(manifest.workspace?.abdSharedVersion).toBe(expectedSharedVer);
       expect(manifest.productId).toMatch(/^[a-z0-9-]+$/);
       expect(['dedicated_synth', 'workstation_host', 'modular_lab']).toContain(manifest.archetype);
     });

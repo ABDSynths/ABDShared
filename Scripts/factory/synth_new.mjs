@@ -77,6 +77,10 @@ export function runSynthNew(argv, io = { log: console.log, error: console.error 
   }
   const catalogPath = path.join(SHARED_ROOT, 'Contracts', 'suite_products.json');
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const versionsPath = path.join(SHARED_ROOT, 'Contracts', 'abdshared_versions.json');
+  const abdSharedVersion = fs.existsSync(versionsPath)
+    ? (JSON.parse(fs.readFileSync(versionsPath, 'utf8')).coreVersion || '1.0.0')
+    : '1.0.0';
   if (!opts.ephemeral && (catalog.products || []).some((p) => p.productId === opts.id)) {
     io.error(`[synth:new] El productId "${opts.id}" ya existe en suite_products.json.`);
     return 1;
@@ -96,7 +100,7 @@ export function runSynthNew(argv, io = { log: console.log, error: console.error 
     contractId: opts.id, parameterSpecId: `${opts.id}_parameter_spec`,
     bundleId: `com.abdsynths.${opts.id}`, themeFamily: opts.family,
     panelExport: opts.panelExport || 'createSynthPanel',
-    devPort: alloc.devPort, ephemeral: opts.ephemeral,
+    devPort: alloc.devPort, ephemeral: opts.ephemeral, abdSharedVersion,
   };
   const targetDir = opts.outDir ? path.resolve(process.cwd(), opts.outDir) : path.join(SUITE_ROOT, repoName);
 

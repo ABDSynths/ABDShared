@@ -46,6 +46,7 @@ export function renderManifestJson(ctx) {
     fxRack: [],
     tools: { arpeggiator: true, chordModal: false, mpcPads: true, pianoRoll: true, controlSequencer: false, midiLearn: true, performanceDeck: false, liveSysExInspector: false },
     custom: { cppHooks: null, webEntry: null },
+    workspace: { abdSharedVersion: ctx.abdSharedVersion || '1.0.0', requiredRepos: ['ABDShared'] },
   }, null, 2);
 }
 
