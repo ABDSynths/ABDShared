@@ -31,6 +31,7 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 - **Barra colapsada:** muestra únicamente la tira compacta del **Bus Frontera** y los cables entre el sintetizador y la bahía modular (sin cables rotos ni saltos de altura).
 - **Barra descolapsada:** despliega los **8 slots** con sus carátulas completas (`autoFaceplate`), el cableado interno entre slots y sus conexiones hacia el Bus Frontera.
 - **Matriz unificada:** `createSemiModularMatrixModal` (`unitKitPatchMatrixModal.js`, compartida por `ABDRSYS1M` y `ABDModular`) permite inspeccionar y conmutar en una sola vista tabular tanto los jacks propios del sinte como el Bus Frontera y los puertos activos de los 8 slots.
+- **Paraguas de 3 niveles (`basic` · `expanded` · `ports`):** los parámetros de `.module.json` admiten `"tier": "basic" | "expanded"`; `renderModularChassis` pinta `basic` y `ports` en la carátula y abre automáticamente el cajón `⚙` (*Ajuste fino*) para los parámetros `expanded`, igual que en `UnitKit v3` y `ABDMCX0X`.
 
 ---
 

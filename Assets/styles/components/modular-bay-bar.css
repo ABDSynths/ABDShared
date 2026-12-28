@@ -105,3 +105,43 @@
   pointer-events: none;
   z-index: 20;
 }
+
+.abd-modbay-tray .module-chassis {
+  height: auto;
+  min-height: 220px;
+  justify-content: flex-start;
+}
+
+.abd-modbay-tray .mod-header {
+  margin-top: 0;
+}
+
+.abd-mod-drawer-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--cab-cheek-border, var(--color-panel-border));
+  background: color-mix(in srgb, var(--cab-bg, var(--color-bg-base)) 72%, transparent);
+  color: var(--mod-ink-muted, var(--color-text-muted));
+  border-radius: 3px;
+  width: 16px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1;
+  padding: 0;
+}
+
+.abd-mod-drawer-btn:hover {
+  color: var(--mod-ink, var(--color-text-main));
+  border-color: var(--sig-audio, var(--color-accent));
+}
+
+.abd-mod-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 6px;
+  align-items: start;
+}

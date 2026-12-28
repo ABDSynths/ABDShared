@@ -1,10 +1,26 @@
 import { createUnitRackShell, createPortSocket } from '../PatchCables/index.js';
+import { createModalDialog } from '../WebFrame/modalDialog.js';
 import { toNorm, clampVal, fromNorm, formatParamValue, buildTextControl, buildKnobControl } from './autoFaceplateControls.js';
 import { buildSegmentedControl, buildToggleControl } from './autoFaceplateDiscrete.js';
 import { renderUiControls, buildPlateVars } from './uiFaceplate.js';
 import { appendTelemetryWidget } from './uiWidgets.js';
 
 const identity = (s) => String(s ?? '');
+
+function buildParamControl(instance, paramId, def, macroByParam, handlers, labels) {
+    const { onParamChange, onParamContextMenu, onTextParamChange } = handlers;
+    const { paramLabel, choiceLabel } = labels;
+    if (def.type === 'text') {
+        return buildTextControl(instance.instanceId, paramId, def, instance.textParams?.[paramId], onTextParamChange, { paramLabel });
+    }
+    if (def.widget === 'segmented' && def.choices?.length >= 2) {
+        return buildSegmentedControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel, choiceLabel });
+    }
+    if (def.widget === 'toggle') {
+        return buildToggleControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel });
+    }
+    return buildKnobControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel });
+}
 
 export function renderModularChassis({
     spec,
@@ -27,6 +43,38 @@ export function renderModularChassis({
     const skin = instance.skin ?? spec.ui?.skin ?? spec.metadata.defaultSkin ?? 'inherit';
     const plateVars = buildPlateVars(spec.ui?.plate);
     const hasUi = Boolean(spec.ui?.controls?.length || spec.ui?.layout?.containers?.length);
+    const entries = Object.entries(spec.params || {});
+    const basicEntries = entries.filter(([, d]) => d?.tier !== 'expanded');
+    const expandedEntries = entries.filter(([, d]) => d?.tier === 'expanded');
+    const handlers = { onParamChange, onParamContextMenu, onTextParamChange };
+
+    const extras = [...headerExtras];
+    if (!hasUi && expandedEntries.length > 0) {
+        const gearBtn = document.createElement('button');
+        gearBtn.type = 'button';
+        gearBtn.className = 'abd-mod-drawer-btn';
+        gearBtn.textContent = '⚙';
+        gearBtn.title = 'Ajuste fino / Advanced';
+        gearBtn.setAttribute('aria-label', 'Ajuste fino / Advanced');
+        gearBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+        gearBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const grid = document.createElement('div');
+            grid.className = 'abd-mod-drawer-grid';
+            for (const [pid, def] of expandedEntries) {
+                grid.append(buildParamControl(instance, pid, def, macroByParam, handlers, { paramLabel, choiceLabel }));
+            }
+            const dlg = createModalDialog({
+                title: `${moduleName(spec)} — Ajuste fino`,
+                size: 'sm',
+                content: grid,
+                onClose: () => dlg.destroy(),
+            });
+            dlg.open();
+        });
+        extras.unshift(gearBtn);
+    }
 
     const { el: chassis, controls, jacks: jacksBay } = createUnitRackShell({
         instanceId: instance.instanceId,
@@ -41,7 +89,7 @@ export function renderModularChassis({
         plateVars,
         screws: spec.ui?.plate?.screws ?? 4,
         screwStyle: spec.ui?.plate?.screwStyle || 'phillips',
-        headerExtras,
+        headerExtras: extras,
         onRemove: typeof onRemove === 'function' ? () => onRemove(instance) : null,
         customFaceplate: hasUi,
         mountJacks: false,
@@ -49,16 +97,8 @@ export function renderModularChassis({
 
     if (!hasUi) {
         appendTelemetryWidget(spec.id, controls);
-        for (const [paramId, def] of Object.entries(spec.params)) {
-            if (def.type === 'text') {
-                controls.append(buildTextControl(instance.instanceId, paramId, def, instance.textParams?.[paramId], onTextParamChange, { paramLabel }));
-            } else if (def.widget === 'segmented' && def.choices?.length >= 2) {
-                controls.append(buildSegmentedControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel, choiceLabel }));
-            } else if (def.widget === 'toggle') {
-                controls.append(buildToggleControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel }));
-            } else {
-                controls.append(buildKnobControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel }));
-            }
+        for (const [paramId, def] of basicEntries) {
+            controls.append(buildParamControl(instance, paramId, def, macroByParam, handlers, { paramLabel, choiceLabel }));
         }
     }
 
