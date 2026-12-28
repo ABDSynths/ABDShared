@@ -16,7 +16,7 @@ export const ROLAND_SYS1M_FX_SPECS = {
     cls: 'abd-roland-sys1m-tone-faceplate',
     banner: 'ROLAND SYSTEM-1m AMP TONE & CRUSHER',
     sub: '700/800 HZ DUAL-PIVOT TILT · ACB CRUSHER',
-    image: 'assets/fx/models/roland_tone_eq.webp',
+    image: 'assets/fx/models/roland_sys1m_tone_crusher.webp',
     knobs: [
       ['tone', 'AMP TONE', 0.5, (v) => `${v >= 0.5 ? '+' : ''}${Math.round((v - 0.5) * 200)}%`],
       ['crusher', 'CRUSHER', 0.0, fmtPct],
@@ -26,7 +26,7 @@ export const ROLAND_SYS1M_FX_SPECS = {
     cls: 'abd-roland-sys1m-delay-faceplate',
     banner: 'ROLAND SYSTEM-1m ACB DELAY',
     sub: '3-MODE STEREO DELAY · 400-3000 HZ LPF',
-    image: 'assets/fx/models/roland_gs_delay.webp',
+    image: 'assets/fx/models/roland_sys1m_delay.webp',
     modeKey: 'delayType',
     modes: SYS1M_DLY_MODES.map((lbl, i) => [lbl, i / 2]),
     knobs: [
@@ -40,7 +40,7 @@ export const ROLAND_SYS1M_FX_SPECS = {
     cls: 'abd-roland-sys1m-reverb-faceplate',
     banner: 'ROLAND SYSTEM-1m ACB REVERB',
     sub: '5-ALGO SCHROEDER TANK · PRE-DELAY',
-    image: 'assets/fx/models/roland_jv_reverb.webp',
+    image: 'assets/fx/models/roland_sys1m_reverb.webp',
     modeKey: 'reverbType',
     modes: SYS1M_REV_MODES.map((lbl, i) => [lbl, i / 4]),
     knobs: [
