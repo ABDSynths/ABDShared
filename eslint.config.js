@@ -134,7 +134,7 @@ const browserGlobals = {
 
 export default [
   {
-    ignores: ['node_modules/**', 'build*/**', 'dist/**', 'Assets/**', '**/*.min.js', 'Code/SamplerFormats/sfark/sfarkEngine.js'],
+    ignores: ['node_modules/**', 'build*/**', 'dist/**', 'Assets/**', '**/*.min.js', 'Packages/SamplerFormats/sfark/sfarkEngine.js'],
   },
   {
     files: ['**/*.js'],

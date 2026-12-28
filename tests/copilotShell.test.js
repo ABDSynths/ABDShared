@@ -4,7 +4,7 @@ import { highlightUiTarget, clearUiHighlight } from '../Components/CopilotShell/
 import { CopilotShell } from '../Components/CopilotShell/CopilotShell.js';
 import { AiProviderSettingsPanel } from '../Components/CopilotShell/AiProviderSettingsPanel.js';
 import { UnifiedAiSettingsPanel } from '../Components/CopilotShell/UnifiedAiSettingsPanel.js';
-import { CloudByokClient } from '../Code/AiCore/CloudByokClient.js';
+import { CloudByokClient } from '../Packages/AiCore/CloudByokClient.js';
 
 describe('CopilotShell UI Components', () => {
   it('renderSafeCopilotMarkdown sanitizes raw HTML and renders markdown links/code safely', () => {

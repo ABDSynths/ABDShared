@@ -8,7 +8,7 @@ Este documento fija el formato canónico de intercambio para evitar que el mapeo
 
 ## 1. Principio de verdad
 
-La representación canónica del sintetizador en tiempo de ejecución es `SynthParams`, y la representación canónica persistente es el estado JSON de `PluginWrapper` junto al contrato TypeScript [`Code/BankManager/Contracts/Models/roland-juno.ts`](../../../Code/BankManager/Contracts/Models/roland-juno.ts) con propiedades nominales (`dcoRange`, `pulseOn`, `sawOn`, `chorus1`, `chorus2`, `pwmMode`, `vcaMode`, `vcfPolarity`, `hpfFreq`).
+La representación canónica del sintetizador en tiempo de ejecución es `SynthParams`, y la representación canónica persistente es el estado JSON de `PluginWrapper` junto al contrato TypeScript [`Packages/BankManager/Contracts/Models/roland-juno.ts`](../../../Packages/BankManager/Contracts/Models/roland-juno.ts) con propiedades nominales (`dcoRange`, `pulseOn`, `sawOn`, `chorus1`, `chorus2`, `pwmMode`, `vcaMode`, `vcfPolarity`, `hpfFreq`).
 Toda conversión binaria debe pasar por ese modelo semántico, no por reinterpretaciones parciales de bytes empaquetados.
 
 **Pacing de transmisión (TX):** la política de envío MIDI/SysEx hacia hardware real (cola, coalescer y techo por bloque) se rige normativamente por `Code/HardwareDrivers/HardwareMidiTransport.h` y `HardwareQueueConfigs.ts`.

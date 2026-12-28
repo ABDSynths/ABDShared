@@ -1,4 +1,4 @@
-import { crc16Ibm } from '../../Code/SamplerFormats/EmuEmulator1Hfe.ts';
+import { crc16Ibm } from '../../Packages/SamplerFormats/EmuEmulator1Hfe.ts';
 
 export const TRACK_BYTES = 3584;
 export const BANK_BYTES = 16 * TRACK_BYTES;

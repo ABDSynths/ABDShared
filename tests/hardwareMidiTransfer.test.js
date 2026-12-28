@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { splitSysexFrames, planBankFetch, summarizeBankFetch, executeHardwareBankSend, executeHardwareBankFetch } from '../Code/BankManager/Core/hardwareMidiTransfer.js';
+import { splitSysexFrames, planBankFetch, summarizeBankFetch, executeHardwareBankSend, executeHardwareBankFetch } from '../Packages/BankManager/Core/hardwareMidiTransfer.js';
 
 function makeSysEx(...bytes) { return new Uint8Array([0xf0, ...bytes, 0xf7]); }
 

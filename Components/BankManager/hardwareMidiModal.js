@@ -7,8 +7,8 @@ import { escAttr, escHtml } from '../../Utils/escape.js';
 import { createModalDialog } from '../WebFrame/ModalDialog.js';
 import { createWebMidiService } from '../../Utils/Midi/webMidiService.js';
 import { WebMidiDiscovery } from '../../Utils/Midi/webMidiDiscovery.js';
-import { analyzeSysexHeader } from '../../Code/BankManager/Core/sysexAnalyzer.js';
-import { spacedHex } from '../../Code/BankManager/Core/hexDump.js';
+import { analyzeSysexHeader } from '../../Packages/BankManager/Core/sysexAnalyzer.js';
+import { spacedHex } from '../../Packages/BankManager/Core/hexDump.js';
 import { detectHardwareStatus } from './contractBankHelper.js';
 import { getUnifiedBankLabels } from './unifiedBankI18n.js';
 

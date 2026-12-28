@@ -1,5 +1,7 @@
 # HardwareMidiDetect — Guía de Uso v2
 
+> **Tipo:** Especificación · **Alcance:** Uso de `ABDShared::HardwareMidiDetect` con contratos MIDI · **Estado:** ✅ Vigente (`2026-09-04`)
+
 Detección automática de hardware MIDI sintetizador, **100% contract-driven**.
 
 - **Ningún SysEx** Query está hardcodeado: se construyen desde los contratos.

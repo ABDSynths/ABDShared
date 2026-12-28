@@ -7,7 +7,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { extractUnpackedPayload, decodeBankSlotParameters, hasContractParameterSchema } from '../Code/BankManager/Core/contractParameterCodec.js';
+import { extractUnpackedPayload, decodeBankSlotParameters, hasContractParameterSchema } from '../Packages/BankManager/Core/contractParameterCodec.js';
 
 function toU8(arr) { return new Uint8Array(arr); }
 

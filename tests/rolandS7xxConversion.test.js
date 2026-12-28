@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRolandDiskImage, listRolandDiskPrograms, parseRolandDiskProgram } from '../Code/SamplerFormats/RolandDiskFormat.ts';
+import { isRolandDiskImage, listRolandDiskPrograms, parseRolandDiskProgram } from '../Packages/SamplerFormats/RolandDiskFormat.ts';
 
 function buildSyntheticRolandS7xxDisk() {
   const totalSize = 0x2b5800 + 0x2400 * 2;

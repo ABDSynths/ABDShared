@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { createModalDialog, MODAL_ICON_CLOSE } from './ModalDialog.js';
 import { attachDialogDrag, bringToFront } from './dialogDragCore.js';
 import { attachDialogResize } from './dialogResizeCore.js';
-import { bringToFront as bringProbeDialogToFront } from '../../Code/DiagnosticProbe/WebUI/DiagnosticProbeI18n.js';
+import { bringToFront as bringProbeDialogToFront } from '../../Packages/DiagnosticProbe/WebUI/DiagnosticProbeI18n.js';
 
 describe('WebFrame Framework — ModalDialog & DragCore', () => {
   let container;

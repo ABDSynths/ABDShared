@@ -5,9 +5,9 @@
 
 import { escHtml } from '../../Utils/escape.js';
 import { createModalDialog } from '../WebFrame/ModalDialog.js';
-import { byteCount, spacedHex } from '../../Code/BankManager/Core/hexDump.js';
-import { analyzeSysexHeader } from '../../Code/BankManager/Core/sysexAnalyzer.js';
-import { encodeSysexToSmf } from '../../Code/BankManager/Core/midiSmfExport.js';
+import { byteCount, spacedHex } from '../../Packages/BankManager/Core/hexDump.js';
+import { analyzeSysexHeader } from '../../Packages/BankManager/Core/sysexAnalyzer.js';
+import { encodeSysexToSmf } from '../../Packages/BankManager/Core/midiSmfExport.js';
 
 const toHex = (b) => b.toString(16).padStart(2, '0').toUpperCase();
 

@@ -5,8 +5,8 @@ import {
   listE3Presets,
   parseE3Bank,
   parseE3PresetChain,
-} from '../Code/SamplerFormats/E3BankParser.ts';
-import { listEmuDiskPrograms, parseEmuDiskProgram } from '../Code/SamplerFormats/EmuDiskFormat.ts';
+} from '../Packages/SamplerFormats/E3BankParser.ts';
+import { listEmuDiskPrograms, parseEmuDiskProgram } from '../Packages/SamplerFormats/EmuDiskFormat.ts';
 
 const setU8 = (b: Uint8Array, o: number, v: number): void => {
   b[o] = v & 0xff;

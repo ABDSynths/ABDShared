@@ -13,7 +13,7 @@ import {
 import { MidiTranslationEngine } from './MidiTranslationEngine.ts';
 import { getContract, listContracts } from './index.js';
 import { extractAllLutIncrements, romCandidates } from './generators/ms2000_lfo_luts.mjs';
-import { domainToRawValue, init as initLookup, lookupRawValue } from '../Code/MidiKeyboard/src/parameterLookup.js';
+import { domainToRawValue, init as initLookup, lookupRawValue } from '../Packages/MidiKeyboard/src/parameterLookup.js';
 
 const LFO1 = 'ms2000_lfo1_hz';
 const LFO2 = 'ms2000_lfo2_hz';

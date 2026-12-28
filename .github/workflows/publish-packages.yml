@@ -6,9 +6,9 @@ on:
       - main
     paths:
       - 'Components/I18n/**'
-      - 'Code/MidiKeyboard/**'
+      - 'Packages/MidiKeyboard/**'
       - 'Contracts/**'
-      - 'Code/Scope/WebUI/**'
+      - 'Packages/Scope/WebUI/**'
   release:
     types: [published]
   workflow_dispatch:
@@ -44,7 +44,7 @@ jobs:
           npm test
 
       - name: Run Scope WebUI tests
-        working-directory: Code/Scope/WebUI
+        working-directory: Packages/Scope/WebUI
         run: |
           npm install --no-audit --no-fund --legacy-peer-deps
           npm test
@@ -94,7 +94,7 @@ jobs:
 
       - name: Publish @abdsynths/midi-keyb
         if: steps.scope.outputs.enabled == 'true'
-        working-directory: Code/MidiKeyboard
+        working-directory: Packages/MidiKeyboard
         run: |
           PACKAGE_NAME=$(node -p "require('./package.json').name")
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
@@ -108,7 +108,7 @@ jobs:
 
       - name: Publish @abdsynths/scope
         if: steps.scope.outputs.enabled == 'true'
-        working-directory: Code/Scope/WebUI
+        working-directory: Packages/Scope/WebUI
         run: |
           PACKAGE_NAME=$(node -p "require('./package.json').name")
           PACKAGE_VERSION=$(node -p "require('./package.json').version")

@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 import {
   bankEndExclusive,
   decodeEmulator1Hfe,
-} from '../Code/SamplerFormats/EmuEmulator1Hfe.ts';
-import { parseEmulator1Bank } from '../Code/SamplerFormats/EmuEmulator1BankParse.ts';
+} from '../Packages/SamplerFormats/EmuEmulator1Hfe.ts';
+import { parseEmulator1Bank } from '../Packages/SamplerFormats/EmuEmulator1BankParse.ts';
 import {
   listEmulator1DiskPrograms,
   parseEmulator1DiskProgram,
-} from '../Code/SamplerFormats/EmuEmulator1Format.ts';
+} from '../Packages/SamplerFormats/EmuEmulator1Format.ts';
 import {
   BANK_BYTES,
   TRACK_BYTES,

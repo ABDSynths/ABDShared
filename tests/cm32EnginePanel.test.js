@@ -14,8 +14,8 @@ import {
 import {
   encodeCm32TimbreToDt1Syx, parseCm32SyxBuffer,
 } from '../Components/SynthEngines/LinearArithmetic/cm32SysexCodec.js';
-import { getModelContract } from '../Code/BankManager/Contracts/Models/index.ts';
-import { RolandCm32ImportAdapter } from '../Code/BankManager/Contracts/Adapters/rolandCm32Adapter.ts';
+import { getModelContract } from '../Packages/BankManager/Contracts/Models/index.ts';
+import { RolandCm32ImportAdapter } from '../Packages/BankManager/Contracts/Adapters/rolandCm32Adapter.ts';
 
 function createMockCm32Bridge() {
   const state = { modelProfile: 1, keyMode: 1, 'u.structure': 3, 'l.structure': 0, 'u.p1.tvfCutoff': 76 };

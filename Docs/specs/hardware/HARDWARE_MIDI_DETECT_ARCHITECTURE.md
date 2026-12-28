@@ -1,5 +1,7 @@
 ﻿# HardwareMidiDetect — Especificación Técnica y Arquitectura de Módulo Reutilizable
 
+> **Tipo:** Especificación · **Alcance:** Módulo `Code/HardwareMidiDetect` (`ABDShared::HardwareMidiDetect`) · **Estado:** ✅ Vigente (`2026-09-04`)
+
 **Versión:** 2.0.0  
 **Fecha:** 4 de Septiembre de 2026  
 **Autor:** Antigravity / ABDSynths Engineering Team  

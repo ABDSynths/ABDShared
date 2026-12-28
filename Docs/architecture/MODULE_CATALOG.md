@@ -6,18 +6,20 @@ Inventario activo de `ABDShared` (100 % libre de `_Deprecados/Code_JUCE/`). Para
 
 ---
 
-## 1. Módulos C++20 y Librerías (`Code/`)
+## 1. Módulos C++20 y Librerías (`Code/` — 100 % nativo)
+
+Targets paraguas O4 en `Code/CMakeLists.txt`: **`abd-dsp-core`** (`DspCore` + `LutDSP` + `DspPrimitives`), **`abd-synth-core`** (`SynthCore` + `SynthEngines`), **`abd-effects`** (`DspEffects`), **`abd-plugin-wrapper`** (`PluginWrapper`) y **`abd-banks`** (`BanksWorkspace` + `BankManagerCore`).
 
 ### 1.1 Wrapper, DSP Base, Síntesis y Efectos
 
 | Directorio | Target CMake (`ABDShared::*`) | Tipo | Rol principal |
 |---|---|---|---|
-| `Code/PluginWrapper/` | `ABDShared_PluginWrapper` | `OBJECT` | Host unificado `CLAP` -> `VST3`/`AUv2`/`VST2`/`Standalone` (`CHOC`, `miniaudio`, `libremidi`), `SynthFactory.cmake`, `PluginEngineBase`, `AudioPatchMailbox`, `StandaloneSynthRpc`, `StandaloneSynthTelemetry`, `ParamTextCodec`, `BanksWorkspaceService`, `WasmPluginBridge.cpp` |
-| `Code/DspCore/` | `ABDShared::DspCore` | `INTERFACE` | Primitivas matemáticas (`DspMath.h` sin `libm`), filtros (`DspJunoVCF.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspCem3320Vcf.h`, `DspRolandTc6116.h`, `DspRolandTvf.h`), `MinimalWavCodec.h`, `LatencyCompensator.h` |
-| `Code/DspPrimitives/` | Headers C++20 | Header-only | Bloques modulares (`abd_morph_osc_3340.hpp`, `abd_bob_filter.hpp`, `abd_svf_moffatt_12db.hpp`, `abd_bbd_delay_mn3207.hpp`, `abd_low_pass_gate.hpp`, `abd_wavefolder.hpp`, `abd_analog_overdrive.hpp`, `abd_slew.hpp`, `abd_sample_and_hold.hpp`) |
-| `Code/SynthCore/` | `ABDShared::SynthCore` | `STATIC` | `PolyBLEP`, `OscVcoMinMg`, `ADSREnvelope`, `Envelope5Stage`, `LFO`, `LfoAnalog`, `PortamentoGlide`, `GrooveArpeggiator`, `ChordEngine`, `ControlSequencer`, `ModSequencer`, `DriftEngine`, `FlatParamStore.h`, `CddParamTranslator.h`, `MidiMonitorRingBuffer.h`, `PolyVoiceAssembler.h`, `ModCurveShaper.h`, `LinearSmoother.h`, `NrpnCodec.h`, `TuningManager.h`, `HardwareProfileHydrator` y subcarpeta `MidiEffects/` (`MidiFxChain.h`, `MidiHumanizer.h`, `MidiNoteRepeat.h`, `MidiScaleHarmonizer.h`, `MidiStrummer.h`, `MidiVelocityShaper.h`, `MidiChaseDelay.h`) |
-| `Code/DspEffects/` | `ABDShared::DspEffects` | `INTERFACE` | `FxEngine.h`, `FxSlot.h`, `FxRegistry.h`, `DspMultiBusFxRack.h`, `PolymorphicFxChassis` (chasis FX polimórfico), BBD choruses, delays (`DspAkaiS2000DelayEngine.h`, `DspAnalogTapeDelay.h`, `DspGranularDelay.h`), reverbs (`DspZitaReverb.h`, `DspFdnReverb.h`, `DspRolandJvReverb.h`), `MasterSafetyLimiter.h` |
-| `Code/LutDSP/` | `ABDShared::LutDSP` | `INTERFACE` | Evaluador SIMD de curvas medidas y filtros analógicos basados en LUT |
+| `Code/PluginWrapper/` | `ABDShared::PluginWrapper` / `abd-plugin-wrapper` | `OBJECT` | Host unificado `CLAP` -> `VST3`/`AUv2`/`VST2`/`Standalone` (`CHOC`, `miniaudio`, `libremidi`), `SynthFactory.cmake`, `PluginEngineBase`, `AudioPatchMailbox`, `StandaloneSynthRpc`, `StandaloneSynthTelemetry`, `ParamTextCodec`, `BanksWorkspaceService`, `WasmPluginBridge.cpp` (embebido con `Scripts/webui/embed_resources.py`) |
+| `Code/DspCore/` | `ABDShared::DspCore` (en `abd-dsp-core`) | `INTERFACE` | Primitivas matemáticas (`DspMath.h` sin `libm`), filtros (`DspJunoVCF.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspCem3320Vcf.h`, `DspRolandTc6116.h`, `DspRolandTvf.h`), `MinimalWavCodec.h`, `LatencyCompensator.h` |
+| `Code/DspPrimitives/` | Headers C++20 (en `abd-dsp-core`) | Header-only | Bloques modulares (`abd_morph_osc_3340.hpp`, `abd_bob_filter.hpp`, `abd_svf_moffatt_12db.hpp`, `abd_bbd_delay_mn3207.hpp`, `abd_low_pass_gate.hpp`, `abd_wavefolder.hpp`, `abd_analog_overdrive.hpp`, `abd_slew.hpp`, `abd_sample_and_hold.hpp`) |
+| `Code/SynthCore/` | `ABDShared::SynthCore` (en `abd-synth-core`) | `STATIC` | `PolyBLEP`, `OscVcoMinMg`, `ADSREnvelope`, `Envelope5Stage`, `LFO`, `LfoAnalog`, `PortamentoGlide`, `GrooveArpeggiator`, `ChordEngine`, `ControlSequencer`, `ModSequencer`, `DriftEngine`, `FlatParamStore.h`, `CddParamTranslator.h`, `MidiMonitorRingBuffer.h`, `PolyVoiceAssembler.h`, `ModCurveShaper.h`, `LinearSmoother.h`, `NrpnCodec.h`, `TuningManager.h`, `HardwareProfileHydrator` y subcarpeta `MidiEffects/` (`MidiFxChain.h`, `MidiHumanizer.h`, `MidiNoteRepeat.h`, `MidiScaleHarmonizer.h`, `MidiStrummer.h`, `MidiVelocityShaper.h`, `MidiChaseDelay.h`) |
+| `Code/DspEffects/` | `ABDShared::DspEffects` / `abd-effects` | `INTERFACE` | `FxEngine.h`, `FxSlot.h`, `FxRegistry.h`, `DspMultiBusFxRack.h`, `PolymorphicFxChassis` (chasis FX polimórfico), BBD choruses, delays (`DspAkaiS2000DelayEngine.h`, `DspAnalogTapeDelay.h`, `DspGranularDelay.h`), reverbs (`DspZitaReverb.h`, `DspFdnReverb.h`, `DspRolandJvReverb.h`), `MasterSafetyLimiter.h` |
+| `Code/LutDSP/` | `ABDShared::LutDSP` (en `abd-dsp-core`) | `INTERFACE` | Evaluador SIMD de curvas medidas y filtros analógicos basados en LUT (JSON fuente en `Contracts/lut_models/`) |
 
 ### 1.2 Motores de Sintetizador (`Code/SynthEngines/`)
 
@@ -44,23 +46,41 @@ Target base `ABDShared::SynthEngines` (`ISoundEngine.h`, `TrackModRouter.h`), m�
 | `AkaiZ48/` | `ABDShared::AkaiZ48Synth` (+ `AkaiZ48Curves`) | Sampler Akai `Z4 / Z8 / MPC4000` (time-stretch) |
 | `RolandS7xx/` | `ABDShared::RolandS7xxSynth` | Sampler Roland `S-7xx / S-5xx` |
 
-### 1.3 Hardware, Formatos, Diagnóstico, IA y QA
+### 1.3 Hardware, Diagnóstico y QA en `Code/` (C++20 nativo)
 
 | Directorio | Target / Stack | Rol principal |
 |---|---|---|
 | `Code/HardwareDrivers/` | `ABDShared::HardwareDrivers` (`STATIC`) | `SysExCodec`, `CasioNibbleCodec`, `HardwareMidiTransport.h`, `MidiLearnCore.h`, `RoutingValidator.h` |
 | `Code/HardwareMidiDetect/` | `ABDShared::HardwareMidiDetect` (`INTERFACE`) | `LibreMidiHardwareBackend.h`, `HardwareContract.h`, `MidiHardwareBackend.h` (detección MIDI sin JUCE) |
-| `Code/BankManager/` | `ABDShared::BankManagerCore` (`INTERFACE`) + TS | `PresetMigration.h`, `PresetRandomizer.h` y contratos `ModelContract` (`Contracts/Models/`) |
-| `Code/SamplerFormats/` | TypeScript + `SafeSampleLoader.h` | Parsers/writers de formatos sampler (Akai, E-mu, Roland, Kurzweil, SF2, SFZ, Kontakt, EXS24, etc.) y cargador WAV/AIFF seguro C++ |
-| `Code/NeuronFormats/` | TypeScript | Decodificadores de modelos, bancos y audio para síntesis neuronal (`NeuronTypes.ts`, `ZipArchive.ts`) |
+| `Code/BankManager/` | `ABDShared::BankManagerCore` / `abd-banks` | `PresetMigration.h`, `PresetRandomizer.h` (+ `BanksWorkspaceService*` vía `abd-banks`) |
 | `Code/AudioAnalytics/` | C++20 header-only | `DspMetrologicalProbes.h` (sondas metrológicas THD/alias/ruido) |
-| `Code/AiCore/` | TypeScript + Python | `CopilotOrchestrator.ts`, `CloudByokClient.ts`, `LocalLlmClient.ts`, `ModelRegistry.ts`, `ssrf.ts`, `abd_model_store.py` |
 | `Code/TapeTools/` | C++20 header-only | `TapeSignalRestorer.h`, `JunoTapeDecoder.h`, `JunoTapeWavReader.h` (restauración y decodificación FSK cassette) |
 | `Code/DiagnosticProbe/` | `ABDShared::DiagnosticProbe` (`INTERFACE`) | `DiagnosticSignalProbe.h` (sonda diagnóstica 440 Hz de 5 puntos) |
 | `Code/AutoUpdater/` | `ABDShared::AutoUpdater` (`STATIC`) | Comprobación de versiones (`WinHTTP` / POSIX + `CHOC JSON`) |
 | `Code/Scope/` | `ABDShared::ScopeCore` | `ScopeTap` lock-free SPSC y telemetría de osciloscopio/espectro |
-| `Code/Certification/` | Python + JSON Schema | `CertificationAuditor.py` y `certification_manifest.schema.json` |
+| `Code/visualizers/` | C++20 header-only | `PreScanPoint.h` (puntos de pre-escaneo metrológico) |
 | `Code/Testing/` | `ABDShared::Testing` (`INTERFACE`) | `RtAllocationGuard.h`, `ClapComplianceValidator.h`, `GoldenAudioRegression.h`, `SynthTier1GateMain.cpp`, `ProcessBlockBenchmarkRunner.h`, `Vst3DiskContractTest.h` |
+
+### 1.4 Paquetes y Herramientas No-C++ (`Packages/`)
+
+Extraídos de `Code/` en O4 para mantener `Code/` 100 % C++20 nativo (reexportados desde `@abdsynths/shared` y workspace `pnpm`):
+
+| Directorio | Subpath / Paquete | Rol principal |
+|---|---|---|
+| `Packages/AiCore/` | `@abdsynths/shared/ai` | `CopilotOrchestrator.ts`, `CloudByokClient.ts`, `LocalLlmClient.ts`, `ModelRegistry.ts`, `ssrf.ts`, `abd_model_store.py` |
+| `Packages/BankManager/` | `@abdsynths/shared/bank-manager-{contracts,core}` | Contratos TypeScript `ModelContract` (`Contracts/`) y utilidades puras JS (`Core/`) |
+| `Packages/Certification/` | Python + JSON Schema | `CertificationAuditor.py` y `certification_manifest.schema.json` |
+| `Packages/DiagnosticProbe/WebUI/` | `@abdsynths/shared/diagnostic-probe` | Modal WebUI e i18n de la sonda diagnóstica 440 Hz |
+| `Packages/DspCore/` | `@abdsynths/shared/dsp/*` | `AcousticIntelligence/`, `NeuronAnalysis/`, `SlicerLoops/`, `TakeDsp/` en TypeScript |
+| `Packages/HardwareMidiDetect/WebUI/` | HTML | Página de diagnóstico MIDI hardware |
+| `Packages/MidiKeyboard/` | `@abdsynths/midi-keyb` | Teclado virtual interactivo multi-plataforma |
+| `Packages/NeuronFormats/` | `@abdsynths/shared/formats/neuron` | Decodificadores TypeScript de modelos, bancos y audio para síntesis neuronal |
+| `Packages/SamplerFormats/` | `@abdsynths/shared/formats/sampler` | Parsers/writers TypeScript para más de 35 formatos de sampler |
+| `Packages/Scope/` | `@abdsynths/scope` / `@abdsynths/shared/scope` | Frontend WebUI de Scope, generador de temas y documentación |
+| `Packages/visualizers/` | `@abdsynths/shared/visualizers/*` | `SpectralCanvasVisualizer.js` + tipos `.d.ts` |
+| `Packages/WebView2Bridge/testing/` | Node `.mjs`/`.js` | Guards y autotests de dirección del puente y `webView2UserDataFolder` |
+
+> **Decisión `ABDAXModular` (Fase 5 / D15):** El conversor de `ABDAXModular` mantiene los formatos modulares (`.axp`, `.pch`, `.pd` vía `WebUI/src/io/{axpImporter,pchImporter,pdImporter}.mjs` sobre el grafo C++ `Source/DSP/Core/Routing.h` + `CompiledGraph`; sin clase C++ `PatchbayMatrix`) y además explorará convertir sintetizadores monolíticos de la suite en racks de módulos `.abdmod`.
 
 ---
 

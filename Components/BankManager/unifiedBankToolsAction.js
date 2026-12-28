@@ -4,13 +4,13 @@
  */
 
 import { openBankToolsModal } from './bankToolsModal.js';
-import { getContractParameterSchema, hasContractParameterSchema } from '../../Code/BankManager/Core/contractParameterCodec.js';
+import { getContractParameterSchema, hasContractParameterSchema } from '../../Packages/BankManager/Core/contractParameterCodec.js';
 import { openPresetHexModal } from './presetHexModal.js';
 import { openPresetParamsModal } from './presetParamsModal.js';
 import { openHardwareMidiModal } from './hardwareMidiModal.js';
-import { findCrossBankDuplicates } from '../../Code/BankManager/Core/deduplication.js';
-import { planBankTransfer } from '../../Code/BankManager/Core/patchBulk.js';
-import { encodeSysexToSmf } from '../../Code/BankManager/Core/midiSmfExport.js';
+import { findCrossBankDuplicates } from '../../Packages/BankManager/Core/deduplication.js';
+import { planBankTransfer } from '../../Packages/BankManager/Core/patchBulk.js';
+import { encodeSysexToSmf } from '../../Packages/BankManager/Core/midiSmfExport.js';
 
 export function resolveBankSlotLimit(view, bank, contract = null) {
   return Number(bank?.slotLimit) || Number(view.options.bankSlotLimit) || Number(contract?.programsPerBank) || Number(view.options.slotCapacity) || 128;

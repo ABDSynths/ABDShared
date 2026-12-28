@@ -44,6 +44,7 @@ export const TOOLS_CATALOG = Object.freeze([
   { id: 'synth:sync-version', category: 'audit', runtime: 'node', scriptRel: 'audit/sync_synth_version.mjs', defaultArgs: [], summary: 'Sincroniza o verifica version SSOT desde synth.manifest.json y Paso 0 en README.' },
   { id: 'synth:status', category: 'audit', runtime: 'node', scriptRel: 'audit/generate_status_md.mjs', defaultArgs: [], summary: 'Genera STATUS.md desde synth.manifest.json, wasm:stamp y CTest.' },
   { id: 'audit:orphans', category: 'audit', runtime: 'node', scriptRel: 'audit/audit_orphans_homonyms.mjs', defaultArgs: [], summary: 'Reporta archivos huerfanos y homonimias en ABDShared/Code/.' },
+  { id: 'audit:partition', category: 'audit', runtime: 'node', scriptRel: 'audit/audit_code_partition.mjs', defaultArgs: [], summary: 'Verifica Code/ 100 % C++ nativo, README.md por modulo y targets O4.' },
   { id: 'wasm:stamp', category: 'audit', runtime: 'node', scriptRel: 'audit/wasm_freshness.mjs', defaultArgs: [], summary: 'Sella y verifica frescura C++ <-> WASM + commit de ABDShared.' },
   { id: 'audio:baseline', category: 'audit', runtime: 'node', scriptRel: 'audit/audio_baseline.mjs', defaultArgs: [], summary: 'Captura (--capture) y verifica (--check) baselines de audio dorado por sinte.' },
   { id: 'binary:deps', category: 'audit', runtime: 'node', scriptRel: 'audit/binary_deps_check.mjs', defaultArgs: [], summary: 'Puerta estática PE/DLL (dumpbin /DEPENDENTS): 0 JUCE y 0 CRT dinámico.' },

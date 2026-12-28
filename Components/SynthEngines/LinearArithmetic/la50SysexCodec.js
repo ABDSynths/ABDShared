@@ -4,8 +4,8 @@
  * Strict line limit: < 200 lines.
  */
 
-import { D50_CHARSET } from '../../../Code/BankManager/Contracts/Models/roland-d50.ts';
-import { yamahaChecksum } from '../../../Code/BankManager/Contracts/SysEx/codec.ts';
+import { D50_CHARSET } from '../../../Packages/BankManager/Contracts/Models/roland-d50.ts';
+import { yamahaChecksum } from '../../../Packages/BankManager/Contracts/SysEx/codec.ts';
 
 export const D50_NAME_CHARS = D50_CHARSET;
 

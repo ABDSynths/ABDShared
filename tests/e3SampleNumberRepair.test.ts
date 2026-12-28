@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parseE3Bank } from '../Code/SamplerFormats/E3BankParser.ts';
-import { createE3SampleNumberRepair } from '../Code/SamplerFormats/E3SampleNumberRepair.ts';
+import { parseE3Bank } from '../Packages/SamplerFormats/E3BankParser.ts';
+import { createE3SampleNumberRepair } from '../Packages/SamplerFormats/E3SampleNumberRepair.ts';
 
 const setU8 = (b: Uint8Array, o: number, v: number): void => { b[o] = v & 0xff; };
 const setU16 = (b: Uint8Array, o: number, v: number): void => {

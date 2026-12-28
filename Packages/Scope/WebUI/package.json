@@ -59,7 +59,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ajabadia/ABDShared.git",
-    "directory": "Code/Scope/WebUI"
+    "directory": "Packages/Scope/WebUI"
   },
   "engines": {
     "node": ">=20.0.0"

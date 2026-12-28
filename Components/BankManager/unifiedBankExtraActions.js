@@ -10,7 +10,7 @@ import { openPresetDetailModal } from './presetDetailModal.js';
 import { bindSidebarSplitter } from './sidebarSplitter.js';
 import { bindBankShortcuts, openBankShortcutsModal } from './bankShortcuts.js';
 import { openPresetCompareModal } from './presetCompareModal.js';
-import { getContractParameterSchema } from '../../Code/BankManager/Core/contractParameterCodec.js';
+import { getContractParameterSchema } from '../../Packages/BankManager/Core/contractParameterCodec.js';
 import { hasPresetParams, openHexForPreset, openParamsForPreset, resolvePresetBytes, runRecordedEdit } from './unifiedBankToolsAction.js';
 
 export { bindSidebarSplitter, bindBankShortcuts, openBankShortcutsModal };

@@ -45,7 +45,7 @@ jobs:
           }
           $midiKeybLink = 'ABDShared/node_modules/@abdsynths/midi-keyb'
           if (-not (Test-Path $midiKeybLink)) {
-            New-Item -ItemType Junction -Path $midiKeybLink -Target (Resolve-Path 'ABDShared/Code/MidiKeyboard').Path | Out-Null
+            New-Item -ItemType Junction -Path $midiKeybLink -Target (Resolve-Path 'ABDShared/Packages/MidiKeyboard').Path | Out-Null
           }
 
       - name: Run ABDShared Vitest & Obsidian Docs Check

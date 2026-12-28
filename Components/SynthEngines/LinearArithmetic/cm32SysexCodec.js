@@ -5,7 +5,7 @@
  */
 
 import { bytesToHex, dt1Checksum } from './la50SysexCodec.js';
-import { decodeCm32Name as decodeCm32NameCanon } from '../../../Code/BankManager/Contracts/Models/roland-cm32.ts';
+import { decodeCm32Name as decodeCm32NameCanon } from '../../../Packages/BankManager/Contracts/Models/roland-cm32.ts';
 
 export const CM32_TONES = [
   { label: 'Partials 1-2', value: 'u' },

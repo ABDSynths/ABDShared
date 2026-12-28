@@ -10,8 +10,8 @@ import {
   migrateIndexedDbBanksToWorkspace,
 } from '../Utils/BanksStorage/index.js';
 import { clearPersistedDirHandleCache } from '../Utils/BanksStorage/webFsHandleStore.js';
-import { encodeSysexToSmf } from '../Code/BankManager/Core/index.js';
-import { allModelContracts } from '../Code/BankManager/Contracts/Models/index.ts';
+import { encodeSysexToSmf } from '../Packages/BankManager/Core/index.js';
+import { allModelContracts } from '../Packages/BankManager/Contracts/Models/index.ts';
 import { createContractSysexDetector } from '../Components/BankManager/contractBankHelper.js';
 
 const bmEntry = path.resolve(import.meta.dirname, '../../ABDBankManager/packages/workspace/src/index.js');

@@ -228,6 +228,8 @@ endif()
 add_library(ABDShared_DspEffects INTERFACE)
 add_library(ABDShared::DspEffects ALIAS ABDShared_DspEffects)
 add_library(abd_dsp_effects ALIAS ABDShared_DspEffects)
+add_library(ABDShared::abd-effects ALIAS ABDShared_DspEffects)
+add_library(abd-effects ALIAS ABDShared_DspEffects)
 
 target_include_directories(ABDShared_DspEffects INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}
@@ -294,6 +296,23 @@ if(ABDSHARED_BUILD_LUTDSP_TESTS)
     target_link_libraries(ABDShared_LutDSP_Tests PRIVATE ABDShared_LutDSP)
     target_compile_features(ABDShared_LutDSP_Tests PRIVATE cxx_std_17)
 endif()
+
+# Target paraguas O4: abd-dsp-core (DspCore + LutDSP + DspPrimitives)
+add_library(ABDShared_AbdDspCore INTERFACE)
+target_link_libraries(ABDShared_AbdDspCore INTERFACE ABDShared::DspCore ABDShared::LutDSP)
+target_sources(ABDShared_AbdDspCore INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_analog_overdrive.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_bbd_delay_mn3207.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_bob_filter.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_low_pass_gate.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_morph_osc_3340.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_sample_and_hold.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_slew.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_svf_moffatt_12db.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspPrimitives/abd_wavefolder.hpp
+)
+add_library(ABDShared::abd-dsp-core ALIAS ABDShared_AbdDspCore)
+add_library(abd-dsp-core ALIAS ABDShared_AbdDspCore)
 
 # ==============================================================================
 # 5. AutoUpdater Module (Pure C++20, JUCE-free, WinHTTP/POSIX + CHOC JSON)
@@ -445,13 +464,58 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/SynthEngines/CMakeLists.txt")
     add_subdirectory(SynthEngines)
 endif()
 
+# Target paraguas O4: abd-synth-core (SynthCore + SynthEngines)
+add_library(ABDShared_AbdSynthCore INTERFACE)
+target_link_libraries(ABDShared_AbdSynthCore INTERFACE ABDShared::SynthCore)
+if(TARGET ABDShared::SynthEngines)
+    target_link_libraries(ABDShared_AbdSynthCore INTERFACE ABDShared::SynthEngines)
+endif()
+add_library(ABDShared::abd-synth-core ALIAS ABDShared_AbdSynthCore)
+add_library(abd-synth-core ALIAS ABDShared_AbdSynthCore)
+
 # ==============================================================================
 # 15. PluginWrapper Module (CLAP + clap-wrapper + CHOC + miniaudio)
 # ==============================================================================
+add_library(ABDShared_WasmPluginBridgeHeaders INTERFACE)
+target_include_directories(ABDShared_WasmPluginBridgeHeaders INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_sources(ABDShared_WasmPluginBridgeHeaders INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/PluginWrapper/IPluginEngine.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/PluginWrapper/PluginEngineBase.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/PluginWrapper/BankCheckHelper.h
+)
+target_compile_features(ABDShared_WasmPluginBridgeHeaders INTERFACE cxx_std_20)
+add_library(ABDShared::WasmPluginBridgeHeaders ALIAS ABDShared_WasmPluginBridgeHeaders)
+
 option(ABDSHARED_BUILD_PLUGINWRAPPER "Build PluginWrapper (CLAP + clap-wrapper + CHOC + miniaudio)" OFF)
 if(ABDSHARED_BUILD_PLUGINWRAPPER AND NOT EMSCRIPTEN)
     include("${CMAKE_CURRENT_LIST_DIR}/PluginWrapper/PluginWrapper.cmake")
 endif()
+
+# Target paraguas O4: abd-banks (BanksWorkspace + BankManagerCore)
+if(NOT EMSCRIPTEN)
+    add_library(ABDShared_BanksWorkspace STATIC
+        PluginWrapper/BanksWorkspaceService.cpp
+        PluginWrapper/BanksWorkspaceServiceFs.cpp
+        PluginWrapper/BanksWorkspaceSeeder.cpp
+    )
+    target_include_directories(ABDShared_BanksWorkspace PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_features(ABDShared_BanksWorkspace PUBLIC cxx_std_20)
+    if(WIN32)
+        target_link_libraries(ABDShared_BanksWorkspace PUBLIC ole32 shell32)
+    endif()
+else()
+    add_library(ABDShared_BanksWorkspace INTERFACE)
+    target_include_directories(ABDShared_BanksWorkspace INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_features(ABDShared_BanksWorkspace INTERFACE cxx_std_20)
+endif()
+add_library(ABDShared_AbdBanks INTERFACE)
+target_link_libraries(ABDShared_AbdBanks INTERFACE ABDShared_BanksWorkspace)
+if(TARGET ABDShared_BankManagerCore)
+    target_link_libraries(ABDShared_AbdBanks INTERFACE ABDShared::BankManagerCore)
+endif()
+add_library(ABDShared::Banks ALIAS ABDShared_AbdBanks)
+add_library(ABDShared::abd-banks ALIAS ABDShared_AbdBanks)
+add_library(abd-banks ALIAS ABDShared_AbdBanks)
 
 # ==============================================================================
 # 16. Testing Module (RT Allocation Guard, Benchmark & VST3 Contract)
@@ -493,17 +557,9 @@ option(ABDSHARED_BUILD_BANKS_WORKSPACE_TESTS "Build BanksWorkspaceService unit t
 if(ABDSHARED_BUILD_BANKS_WORKSPACE_TESTS OR ABDSHARED_BUILD_P4CORE_TESTS)
     add_executable(ABDShared_BanksWorkspace_Tests
         tests/BanksWorkspaceServiceTests.cpp
-        PluginWrapper/BanksWorkspaceService.cpp
-        PluginWrapper/BanksWorkspaceServiceFs.cpp
-        PluginWrapper/BanksWorkspaceSeeder.cpp
     )
-    target_include_directories(ABDShared_BanksWorkspace_Tests PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}
-    )
+    target_link_libraries(ABDShared_BanksWorkspace_Tests PRIVATE ABDShared::abd-banks)
     target_compile_features(ABDShared_BanksWorkspace_Tests PRIVATE cxx_std_20)
-    if(WIN32)
-        target_link_libraries(ABDShared_BanksWorkspace_Tests PRIVATE ole32 shell32)
-    endif()
     add_test(NAME ABDShared_BanksWorkspace_Tests COMMAND ABDShared_BanksWorkspace_Tests)
 endif()
 

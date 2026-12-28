@@ -3,7 +3,7 @@
  * @brief Utilidades genéricas basadas en ModelContract para cualquier sintetizador de la suite.
  */
 
-import { extractSysexFromSmf } from '../../Code/BankManager/Core/midiSmfExport.js';
+import { extractSysexFromSmf } from '../../Packages/BankManager/Core/midiSmfExport.js';
 import { WebMidiDiscovery } from '../../Utils/Midi/webMidiDiscovery.js';
 
 function deriveBankLabels(contract, banksCount, programsPerBank) {

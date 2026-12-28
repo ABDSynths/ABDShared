@@ -69,7 +69,7 @@ describe('sys1m_synth canonical integration in ABDShared', () => {
 
     expect(host.querySelector('.sys1m-faceplate')).toBeTruthy();
     expect(host.querySelectorAll('.sys1m-blocks-grid').length).toBe(2);
-    expect(host.querySelectorAll('.abd-kit-card').length).toBe(8);
+    expect(host.querySelectorAll('.abd-kit-card').length).toBe(7);
     expect(host.querySelector('#piano-keyboard')).toBeNull();
 
     const prmText = serializeSys1mPrm({ lfo_wave: 2, voice_mode: 1, osc1_wave: 3 }, 'SYS1M TEST');

@@ -98,8 +98,10 @@ jobs:
           python3 Scripts/docs/test_sync_obsidian_docs.py
           python3 Scripts/docs/sync_obsidian_docs.py --check
 
-      - name: Auditar huerfanos y homonimias en Code/
-        run: node Scripts/abd-tools.mjs audit:orphans --check
+      - name: Auditar huerfanos, homonimias y particion O4 en Code/
+        run: |
+          node Scripts/abd-tools.mjs audit:orphans --check
+          node Scripts/abd-tools.mjs audit:partition --check
 
   dsp:
     name: Tests C++ (MSVC)

@@ -14,7 +14,7 @@ import {
   CloudByokClient,
   MODEL_CATALOG,
   listCatalogModelsForApp,
-} from '../Code/AiCore/index.ts';
+} from '../Packages/AiCore/index.ts';
 
 describe('ABDShared AiCore Suite', () => {
   describe('SSRF & URL validation', () => {
@@ -203,9 +203,9 @@ describe('ABDShared AiCore Suite', () => {
   });
 
   describe('Shared ModelRegistry & CloudByokClient unification', () => {
-    it('MODEL_CATALOG matches Code/AiCore/modelCatalog.json ids, filenames and used_by flags', () => {
+    it('MODEL_CATALOG matches Packages/AiCore/modelCatalog.json ids, filenames and used_by flags', () => {
       const here = dirname(fileURLToPath(import.meta.url));
-      const catalogPath = resolve(here, '../Code/AiCore/modelCatalog.json');
+      const catalogPath = resolve(here, '../Packages/AiCore/modelCatalog.json');
       const raw = JSON.parse(readFileSync(catalogPath, 'utf8'));
       const jsonIds = Object.keys(raw.models || {}).sort();
       const tsIds = Object.keys(MODEL_CATALOG).sort();

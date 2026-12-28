@@ -5,7 +5,7 @@ import {
   extractAudioHeaderInstrumentInfo,
   createZipArchive,
   parseZipArchive,
-} from '../Code/NeuronFormats/index.ts';
+} from '../Packages/NeuronFormats/index.ts';
 import {
   importSfzToNative,
   importSf2PresetToNative,
@@ -18,7 +18,7 @@ import {
   inspectSamplerNoteMapping,
   formatSamplerMidiNoteName,
   createDefaultArticulation,
-} from '../Code/SamplerFormats/index.ts';
+} from '../Packages/SamplerFormats/index.ts';
 
 function makeSineWav(freqHz, sampleRate = 48000, frames = 4800, inst = undefined) {
   const ch = new Float32Array(frames);

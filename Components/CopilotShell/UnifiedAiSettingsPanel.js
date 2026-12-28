@@ -5,13 +5,13 @@
 // task descriptors, and their platform bridge for shared local model weights.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { LocalLlmClient } from '../../Code/AiCore/LocalLlmClient.js';
+import { LocalLlmClient } from '../../Packages/AiCore/LocalLlmClient.js';
 import {
   CloudByokClient,
   CLOUD_PROVIDER_METADATA,
   ALL_CLOUD_PROVIDERS,
-} from '../../Code/AiCore/CloudByokClient.js';
-import { listCatalogModelsForApp } from '../../Code/AiCore/ModelRegistry.js';
+} from '../../Packages/AiCore/CloudByokClient.js';
+import { listCatalogModelsForApp } from '../../Packages/AiCore/ModelRegistry.js';
 
 const TAB_IDS = ['tasks', 'local-llm', 'cloud-byok', 'local-models'];
 

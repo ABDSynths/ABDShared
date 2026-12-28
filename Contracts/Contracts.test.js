@@ -4,10 +4,10 @@ import { getHardwareIdentity, hardwareAliasesFor } from './hardwareIdentityCatal
 import hardwareProfileSchema from './hardware_profile.schema.json' with { type: 'json' };
 import { DRUM_MAP_MODES, getDrumMapProfile, getDrumSlotName, resolveRemappedDrumNote } from './abdDrumMapProfiles.ts';
 import { SEMANTIC_ROLE_CATEGORIES, getSemanticRoleCategory, getDefaultMidiCC, isPerVoiceSemanticRole, isBipolarSemanticRole, normalizeSemanticRole } from './semanticRoles.ts';
-import { validateModelContract } from '../Code/BankManager/Contracts/ModelContract.ts';
-import { allHandcraftedModelContracts, allJsonHydratedContracts, buildParameterMidiStreamFromContract, getMidiConfig, getModelContract, jsonProfileByModelId } from '../Code/BankManager/Contracts/Models/index.ts';
-import { allJsonHardwareLinks, getExportAdapter, getImportAdapter } from '../Code/BankManager/Contracts/Adapters/index.ts';
-import { createStandaloneRegistry, createUniversalContractRegistry } from '../Code/BankManager/Contracts/ContractRegistry.ts';
+import { validateModelContract } from '../Packages/BankManager/Contracts/ModelContract.ts';
+import { allHandcraftedModelContracts, allJsonHydratedContracts, buildParameterMidiStreamFromContract, getMidiConfig, getModelContract, jsonProfileByModelId } from '../Packages/BankManager/Contracts/Models/index.ts';
+import { allJsonHardwareLinks, getExportAdapter, getImportAdapter } from '../Packages/BankManager/Contracts/Adapters/index.ts';
+import { createStandaloneRegistry, createUniversalContractRegistry } from '../Packages/BankManager/Contracts/ContractRegistry.ts';
 
 describe('@abdsynths/contracts', () => {
   it('listContracts returns canonical synth contracts', () => {

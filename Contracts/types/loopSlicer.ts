@@ -6,7 +6,7 @@
  *
  * Fase 2 — DSP contract extraction:
  *   - `LoopMode` / `CrossfadeCurve` remain canonically defined in
- *     `Code/SamplerFormats/SamplerTypes.ts` (multi-format SSOT) and are
+ *     `Packages/SamplerFormats/SamplerTypes.ts` (multi-format SSOT) and are
  *     re-exported here type-only for DSP consumers.
  *   - Everything else in this file is the canonical shape copied verbatim
  *     from `ABDNeuModMakr/src/core/dsp/*` so local modules can delegate
@@ -16,7 +16,7 @@
 import type {
   LoopMode,
   CrossfadeCurve,
-} from '../../Code/SamplerFormats/SamplerTypes.ts';
+} from '../../Packages/SamplerFormats/SamplerTypes.ts';
 
 export type { LoopMode, CrossfadeCurve };
 

@@ -4,7 +4,7 @@
  */
 
 import { createModalDialog } from '../WebFrame/ModalDialog.js';
-import { createUndoHistory } from '../../Code/BankManager/Core/undoHistory.js';
+import { createUndoHistory } from '../../Packages/BankManager/Core/undoHistory.js';
 import { BANK_ICONS } from '../bank/bankIcons.js';
 import { detectHardwareStatus } from './contractBankHelper.js';
 import { getUnifiedBankLabels } from './unifiedBankI18n.js';

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   RecordingEngine,
   encodeWav16,
-} from '../Code/DspCore/TakeDsp/recordingEngine.ts';
+} from '../Packages/DspCore/TakeDsp/recordingEngine.ts';
 
 function fakeSource(sampleRate = 48000, channels = 2) {
   const source = {

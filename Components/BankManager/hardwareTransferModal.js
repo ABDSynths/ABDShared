@@ -10,7 +10,7 @@ import {
   executeHardwareBankFetch,
   executeHardwareBankSend,
   extractHardwareTargetsForModel,
-} from '../../Code/BankManager/Core/hardwareMidiTransfer.js';
+} from '../../Packages/BankManager/Core/hardwareMidiTransfer.js';
 import { resolveContractMeta } from './contractBankHelper.js';
 import { getUnifiedBankLabels } from './unifiedBankI18n.js';
 

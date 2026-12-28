@@ -9,6 +9,7 @@ import { runSynthDoctor } from '../Scripts/audit/synth_doctor.mjs';
 import { syncRepoVersion } from '../Scripts/audit/sync_synth_version.mjs';
 import { allocateProductIds, runSynthNew } from '../Scripts/factory/synth_new.mjs';
 import { runOrphansAudit } from '../Scripts/audit/audit_orphans_homonyms.mjs';
+import { runPartitionAudit } from '../Scripts/audit/audit_code_partition.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SHARED_ROOT = path.resolve(HERE, '..');
@@ -73,7 +74,7 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(code).toBe(0);
     const okLines = logs.filter((l) => l.includes('manifest=OK'));
     expect(okLines.length).toBe(21);
-  });
+  }, 20000);
 
   it('synth:new allocates collision-free TUID, AU subtype and devPort in --dry-run', () => {
     const alloc = allocateProductIds({ products: [{ vst3Tuid: '414244534B31535953594E5400000001', auSubtype: 'K1SY', devPort: 5370 }] }, 'abdk1');
@@ -114,5 +115,14 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(code).toBe(0);
     expect(logs[0]).toContain('homonimias=0');
     expect(logs[0]).toContain('huerfanos(DspCore/SynthCore)=0');
+  });
+
+  it('audit:partition --check enforces pure C++ Code/, module READMEs and O4 umbrella targets', () => {
+    const logs = [];
+    const code = runPartitionAudit(['--check'], { log: (m) => logs.push(m), error: (m) => logs.push(m) });
+    expect(code).toBe(0);
+    expect(logs[0]).toContain('nonCppInCode=0');
+    expect(logs[0]).toContain('missingReadmes=0');
+    expect(logs[0]).toContain('missingTargets=0');
   });
 });

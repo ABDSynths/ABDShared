@@ -24,7 +24,7 @@ import {
   DIAGNOSTICS_PROTOCOL_VERSION,
   analyzeAudioBufferMetrics,
   formatDiagnosticReport,
-} from '../Code/DiagnosticProbe/WebUI/index.js';
+} from '../Packages/DiagnosticProbe/WebUI/index.js';
 
 describe('P4 Block P1-A Promotions (P4-13 .. P4-16)', () => {
   it('P4-13: WebMidiService y WebMidiDiscovery (SysEx Identity Inquiry + fallback por puerto)', async () => {

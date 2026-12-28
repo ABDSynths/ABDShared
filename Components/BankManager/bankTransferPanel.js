@@ -4,7 +4,7 @@
  */
 
 import { escAttr, escHtml } from '../../Utils/escape.js';
-import { computeBankStats } from '../../Code/BankManager/Core/bankStats.js';
+import { computeBankStats } from '../../Packages/BankManager/Core/bankStats.js';
 
 export function renderStatsTab(presets, contract, L) {
   const s = computeBankStats(presets, contract);

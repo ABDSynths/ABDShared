@@ -7,7 +7,7 @@ const repoRoot = path.dirname(contractsDir);
 
 export default defineConfig({
   resolve: {
-    // `Code/MidiKeyboard/src/parameterLookup.js` importa `@abdsynths/shared/contracts/...`.
+    // `Packages/MidiKeyboard/src/parameterLookup.js` importa `@abdsynths/shared/contracts/...`.
     // En local eso resuelve por un symlink manual en node_modules/@abdsynths/shared y
     // por el filesystem insensible a mayusculas (la carpeta real es `Contracts`); en
     // CI no existe ni el symlink ni esa indulgencia. Se resuelve aqui, de forma

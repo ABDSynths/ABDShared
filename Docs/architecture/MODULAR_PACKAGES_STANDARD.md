@@ -8,7 +8,7 @@
 
 Históricamente, `ABDShared` integraba en un único paquete npm (`@abdsynths/shared`):
 - Motores DSP en C++20 sin JUCE (`Code/`)
-- Teclado virtual interactivo (`Code/MidiKeyboard`)
+- Teclado virtual interactivo (`Packages/MidiKeyboard`)
 - Esquemas de contratos JSON y hardware profiles (`Contracts/`)
 - Componentes WebUI ESM (`Components/`)
 - Motor universal de internacionalización (`Components/I18n/`)
@@ -27,8 +27,8 @@ flowchart TD
         
         subgraph Subpackages["Subpaquetes Autónomos (@abdsynths/*)"]
             I18N["@abdsynths/i18n (~25 KB)<br/>Components/I18n"]
-            KEYB["@abdsynths/midi-keyb (~100 KB)<br/>Code/MidiKeyboard"]
-            SCOPE["@abdsynths/scope (~45 KB)<br/>Code/Scope/WebUI"]
+            KEYB["@abdsynths/midi-keyb (~100 KB)<br/>Packages/MidiKeyboard"]
+            SCOPE["@abdsynths/scope (~45 KB)<br/>Packages/Scope/WebUI"]
             CONTRACTS["@abdsynths/contracts (~60 KB)<br/>Contracts/"]
             UI["@abdsynths/ui (Próximo)<br/>Components/"]
         end
@@ -72,7 +72,7 @@ Para atomizar un nuevo módulo (ejemplo: `@abdsynths/<nombre>`):
    ```yaml
    packages:
      - ABDShared
-     - ABDShared/Code/MidiKeyboard
+     - ABDShared/Packages/MidiKeyboard
      - ABDShared/Components/I18n
      # - ABDShared/NuevoSubpaquete
    ```
@@ -102,17 +102,17 @@ Para atomizar un nuevo módulo (ejemplo: `@abdsynths/<nombre>`):
 | Paquete | Directorio | Estado | Peso | Propósito |
 |---|---|---|---|---|
 | **`@abdsynths/i18n`** | `Components/I18n/` | **Activo** | **29 KB** | Motor reactivo en 2 capas, cero dependencias. |
-| **`@abdsynths/midi-keyb`** | `Code/MidiKeyboard/` | **Activo** | **~100 KB** | Teclado virtual interactivo multi-plataforma. |
+| **`@abdsynths/midi-keyb`** | `Packages/MidiKeyboard/` | **Activo** | **~100 KB** | Teclado virtual interactivo multi-plataforma. |
 | **`@abdsynths/contracts`** | `Contracts/` | **Activo** | **61 KB** | Schemas JSON, perfiles SysEx y specs de modelos (SSOT). |
-| **`@abdsynths/scope`** | `Code/Scope/WebUI/` | **Activo** | **~45 KB** | Visualizador universal lock-free (Oscilloscope, FFT, Lissajous, PhaseMeter, VuMeter, Spectrogram). |
-| **`@abdsynths/bank-manager-workspace`** | `Code/BankManager/` + `Components/BankManager/` | **Activo** | **~85 KB** | Workspace Disk-First (`BanksWorkspaceService`), `UnifiedBankModal` y contratos `ModelContract`. |
+| **`@abdsynths/scope`** | `Packages/Scope/WebUI/` | **Activo** | **~45 KB** | Visualizador universal lock-free (Oscilloscope, FFT, Lissajous, PhaseMeter, VuMeter, Spectrogram). |
+| **`@abdsynths/bank-manager-workspace`** | `Packages/BankManager/` + `Components/BankManager/` | **Activo** | **~85 KB** | Workspace Disk-First (`BanksWorkspaceService`), `UnifiedBankModal` y contratos `ModelContract`. |
 | **`@abdsynths/ui`** | `Components/` | *Candidato Fase 2* | ~400 KB | Componentes UI Web (Knobs, Sliders, FitStage, etc.). |
 | **`@abdsynths/assets`** | `Assets/` | *Candidato Fase 3* | ~65 MB | Fondos, skins completas y fuentes tipográficas. |
 
 ### Nota sobre la Arquitectura Dual de Scope
 Scope posee una estructura desacoplada en dos capas:
 1. **C++ Real-Time Core (`ABDShared::ScopeCore` / `ScopeCoreHeaders`):** Motor lock-free en C++20 que reside en `Code/Scope/` y se enlaza mediante CMake a `PluginWrapper` y motores `ISoundEngine` para capturar el buffer de audio en el audio thread sin bloqueos ni asignaciones dinámicas.
-2. **Frontend WebUI (`@abdsynths/scope`):** Paquete ESM autónomo publicado desde `Code/Scope/WebUI/` que renderiza las señales en Canvas 2D/WebGL en el browser o en la WebView de `CHOC` (`ChocWebViewHost`). Puede consumirse directamente en cualquier aplicación web o herramienta de análisis sin necesidad del backend C++.
+2. **Frontend WebUI (`@abdsynths/scope`):** Paquete ESM autónomo publicado desde `Packages/Scope/WebUI/` que renderiza las señales en Canvas 2D/WebGL en el browser o en la WebView de `CHOC` (`ChocWebViewHost`). Puede consumirse directamente en cualquier aplicación web o herramienta de análisis sin necesidad del backend C++.
 
 ---
 

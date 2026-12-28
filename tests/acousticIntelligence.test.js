@@ -5,7 +5,7 @@ import {
   extractAcousticDescriptors,
   classifyAcousticInstrument,
   classifyAcousticTakeForLab,
-} from '../Code/DspCore/AcousticIntelligence/index.ts';
+} from '../Packages/DspCore/AcousticIntelligence/index.ts';
 
 describe('ABDShared AcousticIntelligence Suite', () => {
   const sr = 44100;

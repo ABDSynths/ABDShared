@@ -23,19 +23,21 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
 
 ### 1. ⚙️ `Code/` — Motores Nativos C++20 / CMake (JUCE-free)
 * **Tecnología:** C++20 puro, CMake, bibliotecas de inclusión directa y wrapper unificado (`IPluginEngine` + `PluginWrapper`, ver [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md) y [`ADR-011`](Docs/decisions/ADR-011-2026-deprecacion-definitiva-juce-y-arquitectura-dry-unified.md)).
-* **Regla de oro:** **Exclusivamente código C++ nativo y su CMakeLists.txt.** Cero archivos HTML, CSS o scripts JS sueltos.
-* **Módulos:**
-  * `PluginWrapper/`: Wrapper unificado JUCE-free (`ClapPluginInstance`, `ChocWebViewHost`, `StandaloneHost`, `Vst2Wrapper`, `embed_resources.py`) que compila CLAP, VST3 (`clap-wrapper`), AUv2 (`clap-wrapper`), VST2 y Standalone (`miniaudio` + `libremidi` + `CHOC`).
+* **Regla de oro:** **Exclusivamente código C++ nativo, CMakeLists.txt y `README.md` por módulo.** Cero archivos `.ts`, `.js`, `.py`, `.html` o `.css` (verificado por `audit:partition --check`).
+* **Targets paraguas O4:** `abd-dsp-core` (`DspCore` + `LutDSP` + `DspPrimitives`), `abd-synth-core` (`SynthCore` + `SynthEngines`), `abd-effects` (`DspEffects`), `abd-plugin-wrapper` (`PluginWrapper`, usando `Scripts/webui/embed_resources.py`) y `abd-banks` (`BanksWorkspace` + `BankManagerCore`).
+* **Módulos C++:**
+  * `PluginWrapper/`: Wrapper unificado JUCE-free (`ClapPluginInstance`, `ChocWebViewHost`, `StandaloneHost`, `Vst2Wrapper`) que compila CLAP, VST3 (`clap-wrapper`), AUv2 (`clap-wrapper`), VST2 y Standalone (`miniaudio` + `libremidi` + `CHOC`).
   * `DspCore/`: Matemáticas deterministas, buffers portables, interpoladores y filtros resonantes TPT.
   * `SynthCore/`: Bloques de síntesis universales (ADSR, LFO con sync, osciladores PolyBLEP, matrices de modulación y VoiceAllocator).
   * `SynthEngines/`: Interfaz polimórfica JUCE-free `ISoundEngine`, enrutador de modulación RT-safe por pista `TrackModRouter` y motores completos reutilizables de la suite (`StructuredRompler` con `RomplerVoicePool` compartido).
   * `DspEffects/`: Motor FX modular de 4 ranuras (chorus BBD analógico, modelado tape, delays, diode bridges).
-  * `LutDSP/`: Evaluador SIMD de respuesta de filtros medidos por tablas.
+  * `LutDSP/`: Evaluador SIMD de respuesta de filtros medidos por tablas (sus JSON de origen viven en `Contracts/lut_models/`).
   * `HardwareDrivers/`: Protocolos y codecs MIDI/SysEx de hardware de bajo nivel.
   * `AutoUpdater/`: Hilo en segundo plano de verificación de versiones en GitHub Releases.
   * `Scope/`: Backend C++ de telemetría de audio lock-free en tiempo real (`SpscRingBuffer`).
-  * `BankManager/`: Motor C++ de gestión de bancos, volcados y persistencia.
+  * `BankManager/`: Utilidades C++ de migración y aleatorización determinista de presets.
   * `WebView2Bridge/`: *(⚠️ Deprecado desde `2026-12-08`, ver [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md))* Adaptador legacy entre JUCE y WebView2; sustituido por `PluginWrapper/ChocWebViewHost.cpp`.
+* **Módulos No-C++ (`Packages/`):** `AiCore`, `BankManager` (`Contracts/` + `Core/`), `Certification`, `DiagnosticProbe/WebUI`, `DspCore` (`AcousticIntelligence/`, `NeuronAnalysis/`, `SlicerLoops/`, `TakeDsp/`), `HardwareMidiDetect/WebUI`, `MidiKeyboard`, `NeuronFormats`, `SamplerFormats`, `Scope/WebUI`, `visualizers` y `WebView2Bridge/testing` — todos reexportados desde `@abdsynths/shared` (`package.json`).
 
 ---
 
@@ -100,7 +102,7 @@ Cada proyecto consumidor (`ABDCZ101`, `ABDMS2000`, `ABDEep`, etc.) referencia **
 ### En CMake (C++):
 ```cmake
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../ABDShared/Code" "${CMAKE_CURRENT_BINARY_DIR}/ABDShared_build")
-target_link_libraries(${PROJECT_NAME} PRIVATE abd_dsp_core abd_synth_core abd_autoupdater)
+target_link_libraries(${PROJECT_NAME} PRIVATE abd-dsp-core abd-synth-core abd-effects abd-banks)
 ```
 
 ### En WebUI (`package.json`):

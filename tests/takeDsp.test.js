@@ -10,7 +10,7 @@ import {
   computeNoiseProfile,
   classifyTake,
   extractTakeFeatures,
-} from '../Code/DspCore/TakeDsp/takeDsp.ts';
+} from '../Packages/DspCore/TakeDsp/takeDsp.ts';
 
 function sineBuffer(frames, freqHz, sampleRate, amp = 0.5) {
   const out = new Float32Array(frames);

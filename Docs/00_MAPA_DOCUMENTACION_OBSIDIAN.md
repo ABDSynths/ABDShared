@@ -189,10 +189,12 @@ flowchart LR
 - [[MZ950_REAPROVECHAMIENTO]]
 - [[projects/README|projects/README]]
 
-### `specs/` — 6 documentos
+### `specs/` — 8 documentos
 - [[ABD_STRUCTURED_ROMPLER_AND_ABDBANK_SPEC]]
 - [[ABDSYNTHS_SYSEX_SPEC]]
 - [[COMMON_DATA_DICTIONARY_AND_INTEGRATION]]
+- [[HARDWARE_MIDI_DETECT_ARCHITECTURE]]
+- [[HARDWARE_MIDI_DETECT_USAGE]]
 - [[JUNO-106_SYSEX_SPEC]]
 - [[PRO-800_SYSEX_SPEC]]
 - [[ROLAND_AIRA_MODULAR_SYSEX_SPEC]]
@@ -246,7 +248,7 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 | `factory/` | 13 | 84 |
 | `integration/` | 23 | 135 |
 | `projects/` | 8 | 17 |
-| `specs/` | 6 | 27 |
+| `specs/` | 8 | 27 |
 | `status/` | 3 | 13 |
 | `ui-ux/` | 19 | 111 |
 

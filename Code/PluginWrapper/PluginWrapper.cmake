@@ -123,6 +123,8 @@ if(NOT TARGET ABDShared_PluginWrapper)
         "${ABDSHARED_PLUGINWRAPPER_DIR}/ClapPluginGui.cpp"
     )
     add_library(ABDShared::PluginWrapper ALIAS ABDShared_PluginWrapper)
+    add_library(ABDShared::abd-plugin-wrapper ALIAS ABDShared_PluginWrapper)
+    add_library(abd-plugin-wrapper ALIAS ABDShared_PluginWrapper)
     target_sources(ABDShared_PluginWrapper PUBLIC
         "${ABDSHARED_PLUGINWRAPPER_DIR}/BanksWorkspaceSeeder.h"
         "${ABDSHARED_PLUGINWRAPPER_DIR}/BanksWorkspaceService.h"
@@ -217,9 +219,9 @@ function(abd_add_synth_plugin)
     file(GLOB_RECURSE _webui_deps CONFIGURE_DEPENDS "${ABD_WEBUI_DIST_DIR}/*")
     add_custom_command(
         OUTPUT "${_res_cpp}"
-        COMMAND "${Python3_EXECUTABLE}" "${ABDSHARED_PLUGINWRAPPER_DIR}/embed_resources.py"
+        COMMAND "${Python3_EXECUTABLE}" "${ABDSHARED_ROOT_DIR}/Scripts/webui/embed_resources.py"
                 "${ABD_WEBUI_DIST_DIR}" "${_res_cpp}" ${_embed_extra_args}
-        DEPENDS "${ABDSHARED_PLUGINWRAPPER_DIR}/embed_resources.py" ${_webui_deps} ${_webui_build_dep}
+        DEPENDS "${ABDSHARED_ROOT_DIR}/Scripts/webui/embed_resources.py" ${_webui_deps} ${_webui_build_dep}
         COMMENT "Embedding WebUI resources for ${ABD_OUTPUT_NAME}"
         VERBATIM
     )

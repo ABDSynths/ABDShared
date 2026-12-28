@@ -38,6 +38,11 @@
   ],
   "author": "ajabadia",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajabadia/ABDShared.git",
+    "directory": "Packages/MidiKeyboard"
+  },
   "devDependencies": {
     "jsdom": "^24.0.0",
     "puppeteer": "^25.9.0",

@@ -103,7 +103,7 @@ Sanitizar solo en el frontend no protege nada: con las DevTools de WebView2 abie
 
 ### 11.5 Patrón C++20 Canónico: Blindaje contra Bombas DoS (`SafeSampleLoader.h` / `MinimalWavCodec.h`)
 
-En `ABDShared`, usar [`Code/SamplerFormats/SafeSampleLoader.h`](../../Code/SamplerFormats/SafeSampleLoader.h) y [`Code/DspCore/MinimalWavCodec.h`](../../Code/DspCore/MinimalWavCodec.h) siguiendo este patrón sin dependencias externas:
+En `ABDShared`, usar [`Code/DspCore/MinimalWavCodec.h`](../../Code/DspCore/MinimalWavCodec.h) siguiendo este patrón sin dependencias externas:
 
 ```cpp
 // C++20 - Carga segura de WAV contra bombas DoS y path traversal

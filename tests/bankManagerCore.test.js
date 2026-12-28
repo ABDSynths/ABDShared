@@ -22,10 +22,10 @@ import {
   planBankTransfer,
   spacedHex,
   summarizeBankFetch,
-} from '../Code/BankManager/Core/index.js';
-import behringerDm12Contract from '../Code/BankManager/Contracts/Models/behringer-dm12.ts';
-import korgMs2000Contract from '../Code/BankManager/Contracts/Models/korg-ms2000.ts';
-import { allModelContracts } from '../Code/BankManager/Contracts/Models/index.ts';
+} from '../Packages/BankManager/Core/index.js';
+import behringerDm12Contract from '../Packages/BankManager/Contracts/Models/behringer-dm12.ts';
+import korgMs2000Contract from '../Packages/BankManager/Contracts/Models/korg-ms2000.ts';
+import { allModelContracts } from '../Packages/BankManager/Contracts/Models/index.ts';
 import { createContractSysexDetector } from '../Components/BankManager/contractBankHelper.js';
 
 describe('@abdsynths/shared/bank-manager-core', () => {

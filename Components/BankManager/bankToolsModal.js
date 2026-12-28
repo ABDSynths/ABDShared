@@ -5,15 +5,15 @@
 
 import { escAttr, escHtml } from '../../Utils/escape.js';
 import { createModalDialog } from '../WebFrame/ModalDialog.js';
-import { findBankDuplicates } from '../../Code/BankManager/Core/deduplication.js';
-import { encodeSysexToSmf } from '../../Code/BankManager/Core/midiSmfExport.js';
+import { findBankDuplicates } from '../../Packages/BankManager/Core/deduplication.js';
+import { encodeSysexToSmf } from '../../Packages/BankManager/Core/midiSmfExport.js';
 import { buildStatsJsonPayload, executeTransferFromDom, renderDuplicatesTab, renderStatsTab, renderTransferTab } from './bankTransferPanel.js';
 import {
   applyRenameTemplate,
   parseNamesCsv,
   patchesToCsv,
   validateRenameTemplate,
-} from '../../Code/BankManager/Core/patchBulk.js';
+} from '../../Packages/BankManager/Core/patchBulk.js';
 
 function triggerBlobDownload(filename, blob) {
   const url = URL.createObjectURL(blob);

@@ -3,8 +3,8 @@
 // Configuration panel for Local LLM (Ollama, LM Studio) & Cloud BYOK
 // ─────────────────────────────────────────────────────────
 
-import { LocalLlmClient } from '../../Code/AiCore/LocalLlmClient.js';
-import { CloudByokClient, CLOUD_PROVIDER_METADATA } from '../../Code/AiCore/CloudByokClient.js';
+import { LocalLlmClient } from '../../Packages/AiCore/LocalLlmClient.js';
+import { CloudByokClient, CLOUD_PROVIDER_METADATA } from '../../Packages/AiCore/CloudByokClient.js';
 import { SHARED_LOCALES } from '../I18n/index.js';
 
 function normalizeByokProvider(provider) {

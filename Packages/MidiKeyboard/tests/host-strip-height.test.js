@@ -183,7 +183,8 @@ function findWorkspaceRoot() {
   let dir = process.cwd();
   for (let i = 0; i < 6; i++) {
     if (existsSync(join(dir, 'pnpm-workspace.yaml'))
-      && (existsSync(join(dir, 'ABDShared', 'Code', 'MidiKeyboard'))
+      && (existsSync(join(dir, 'ABDShared', 'Packages', 'MidiKeyboard'))
+        || existsSync(join(dir, 'ABDShared', 'Code', 'MidiKeyboard'))
         || existsSync(join(dir, 'ABDSharedCode', 'MidiKeyboard')))) {
       return dir;
     }

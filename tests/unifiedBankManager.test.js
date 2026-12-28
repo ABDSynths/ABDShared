@@ -18,7 +18,7 @@ import { parseClipboardHexBytes } from '../Components/BankManager/bankShortcuts.
 import { buildPresetComparison, comparisonToCsv } from '../Components/BankManager/presetCompareModal.js';
 import { openHardwareTransferModal } from '../Components/BankManager/hardwareTransferModal.js';
 import { openWorkspaceBackupModal } from '../Components/BankManager/workspaceBackupModal.js';
-import { getContractParameterSchema } from '../Code/BankManager/Core/contractParameterCodec.js';
+import { getContractParameterSchema } from '../Packages/BankManager/Core/contractParameterCodec.js';
 import { openHardwareSpecsModal } from '../Components/BankManager/hardwareSpecsModal.js';
 import { openPresetDetailModal } from '../Components/BankManager/presetDetailModal.js';
 import { openWorkspaceMigrationModal } from '../Components/BankManager/workspaceMigrationModal.js';
@@ -27,8 +27,8 @@ import { openBrandModelModal } from '../Components/BankManager/brandModelModal.j
 import { openSpecsForView } from '../Components/BankManager/unifiedBankExtraActions.js';
 import { collectExistingCovers } from '../Components/BankManager/existingCoversGallery.js';
 import { getUnifiedBankLabels } from '../Components/BankManager/unifiedBankI18n.js';
-import behringerDm12Contract from '../Code/BankManager/Contracts/Models/behringer-dm12.ts';
-import korgMs2000Contract from '../Code/BankManager/Contracts/Models/korg-ms2000.ts';
+import behringerDm12Contract from '../Packages/BankManager/Contracts/Models/behringer-dm12.ts';
+import korgMs2000Contract from '../Packages/BankManager/Contracts/Models/korg-ms2000.ts';
 import { createWebMidiDiscovery } from '../Utils/Midi/webMidiDiscovery.js';
 
 describe('UnifiedBankManager Zero-Iframe UI (Phase B3)', () => {

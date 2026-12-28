@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'Code/WebView2Bridge/**'
+      - 'Packages/WebView2Bridge/**'
       - '.github/workflows/bridge-guard.yml'
   pull_request:
     paths:
       - 'Code/WebView2Bridge/**'
+      - 'Packages/WebView2Bridge/**'
       - '.github/workflows/bridge-guard.yml'
   workflow_dispatch:
 
@@ -31,7 +33,7 @@ jobs:
 
       # Sin dependencias: el módulo solo usa node:fs y node:path.
       - name: Autotest (node --test)
-        run: node --test Code/WebView2Bridge/testing/webviewBridgeDirection.selftest.mjs
+        run: node --test Packages/WebView2Bridge/testing/webviewBridgeDirection.selftest.mjs
 
       # S11.3: la carpeta por PID vive solo en abd::webview2; si vuelve a
       # aparecer un helper local, este paso falla. --shared-only porque el
@@ -39,6 +41,6 @@ jobs:
       # escaneo completo se lanza desde el workspace).
       - name: Gate de carpeta WebView2
         run: |
-          node Code/WebView2Bridge/testing/webView2UserDataFolderGate.mjs \
+          node Packages/WebView2Bridge/testing/webView2UserDataFolderGate.mjs \
             --root . --shared . --shared-only
-          node --test Code/WebView2Bridge/testing/webView2UserDataFolderGate.selftest.mjs
+          node --test Packages/WebView2Bridge/testing/webView2UserDataFolderGate.selftest.mjs

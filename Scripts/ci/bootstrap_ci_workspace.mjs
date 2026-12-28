@@ -100,7 +100,7 @@ export function ensurePnpmWorkspace({ suiteRoot, synthRepo = '', dryRun = false,
     actions.push('pnpm-workspace.yaml');
     if (!check && !dryRun) {
       const pkgs = [
-        'ABDShared', 'ABDShared/Code/MidiKeyboard', 'ABDShared/Code/Scope/WebUI',
+        'ABDShared', 'ABDShared/Packages/MidiKeyboard', 'ABDShared/Packages/Scope/WebUI',
         'ABDShared/Components/I18n', 'ABDShared/Contracts', 'ABDBankManager/packages/*',
       ];
       if (synthRepo) {
