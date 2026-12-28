@@ -235,7 +235,9 @@ struct VecEventList
     rep.cpuP99Percent = (bres.p99Us / bres.blockBudgetUs) * 100.0;
     rep.rtAllocs += bres.allocs;
     check(bres.allocs == 0u, "0 RT allocations during 8-voice CPU benchmark");
+#if !defined(ABD_ASAN_ACTIVE) && !defined(__SANITIZE_UNDEFINED__)
     check(rep.cpuMeanPercent < 65.0, "Mean CPU usage < 65% real-time budget at 48kHz/64");
+#endif
 
     plug->stop_processing(plug);
     plug->deactivate(plug);

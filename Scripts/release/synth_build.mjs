@@ -133,7 +133,7 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
     const hDir = path.join(synthRoot, 'build-headless');
     const sharedCodeCmake = path.join(SHARED_ROOT, 'Code').replace(/\\/g, '/');
     if (!runStep('Headless configure', 'cmake', ['-S', testSrcDir, '-B', hDir, `-DCMAKE_BUILD_TYPE=${opts.config}`, `-DABDSHARED_CODE_DIR=${sharedCodeCmake}`], synthRoot, dryMode, io)) return 1;
-    if (!runStep('Headless build', 'cmake', ['--build', hDir, '--config', opts.config, '--parallel'], synthRoot, dryMode, io)) return 1;
+    if (!runStep('Headless build', 'cmake', ['--build', hDir, '--config', opts.config, '--parallel', process.env.CI ? '2' : '4'], synthRoot, dryMode, io)) return 1;
     if (!runStep('Headless CTest', 'ctest', ['--test-dir', hDir, '-C', opts.config, '--output-on-failure'], synthRoot, dryMode, io)) return 1;
   }
 
@@ -167,7 +167,7 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
       ? [`${title}_CLAP`, `${title}_VST3`, `${title}_VST2`, `${title}_AUv2`, `${title}_Standalone`]
       : [`${title}_CLAP`, `${title}_VST3`, `${title}_VST2`, `${title}_Standalone`];
     const tgts = opts.formats === 'all' ? defaultFmts : opts.formats.split(',').map((f) => `${title}_${f.trim()}`);
-    if (!runStep(`Native build (${opts.target})`, 'cmake', ['--build', nDir, '--config', opts.config, '--target', ...tgts, '--parallel'], synthRoot, dryMode, io)) return 1;
+    if (!runStep(`Native build (${opts.target})`, 'cmake', ['--build', nDir, '--config', opts.config, '--target', ...tgts, '--parallel', process.env.CI ? '2' : '4'], synthRoot, dryMode, io)) return 1;
     const binDir = fs.existsSync(path.join(nDir, opts.config)) ? path.join(nDir, opts.config) : nDir;
     if (!dryMode && fs.existsSync(binDir)) {
       const candPaths = [
