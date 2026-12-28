@@ -4,37 +4,25 @@
  * Strictly < 185 lines. 0 #hex/rgb literals.
  */
 
-import { createModalDialog } from '../WebFrame/ModalDialog.js';
+import { createModalDialog } from '../WebFrame/modalDialog.js';
+import { matrixEl as el, renderCablePrefsBar, renderNormalledStrip } from './unitKitPatchMatrixViews.js';
 
 const SIGNALS = ['all', 'audio', 'cv', 'gate'];
 
 const LABELS = {
   es: {
-    normRow: 'NORM (Precableado)',
-    normShort: 'NORM',
-    normSection: 'Rutas precableadas internas',
-    overridden: 'CABLE',
-    clear: 'Limpiar cables',
-    cables: (n) => `${n} ${n === 1 ? 'cable' : 'cables'}`,
-    corner: 'SALIDA \\ ENTRADA',
+    normRow: 'NORM (Precableado)', normShort: 'NORM', normSection: 'Rutas precableadas internas',
+    overridden: 'CABLE', clear: 'Limpiar cables', cables: (n) => `${n} ${n === 1 ? 'cable' : 'cables'}`,
+    corner: 'SALIDA \\ ENTRADA', tension: 'Tensión', tLow: 'Baja', tMed: 'Media', tHigh: 'Alta',
+    pulse: 'Flujo señal', showNorm: 'Precableados',
   },
   en: {
-    normRow: 'NORM (Normalled)',
-    normShort: 'NORM',
-    normSection: 'Internal normalled routes',
-    overridden: 'PATCHED',
-    clear: 'Clear cables',
-    cables: (n) => `${n} ${n === 1 ? 'cable' : 'cables'}`,
-    corner: 'OUT \\ IN',
+    normRow: 'NORM (Normalled)', normShort: 'NORM', normSection: 'Internal normalled routes',
+    overridden: 'PATCHED', clear: 'Clear cables', cables: (n) => `${n} ${n === 1 ? 'cable' : 'cables'}`,
+    corner: 'OUT \\ IN', tension: 'Tension', tLow: 'Low', tMed: 'Balanced', tHigh: 'High',
+    pulse: 'Signal pulse', showNorm: 'Normalled',
   },
 };
-
-function el(tag, cls, text) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 export function createSemiModularMatrixModal({
   title = 'Matriz Semi-Modular',
@@ -46,6 +34,7 @@ export function createSemiModularMatrixModal({
   readParam = () => 0,
   writeParam = () => {},
   onClearAll = null,
+  cablePrefs = null,
 } = {}) {
   let loc = locale === 'en' ? 'en' : 'es';
   let filterSig = 'all';
@@ -54,7 +43,8 @@ export function createSemiModularMatrixModal({
   const normWrap = el('div', 'abd-patch-matrix-norm-strip');
   const toolbar = el('div', 'abd-patch-matrix-toolbar');
   const scroller = el('div', 'abd-patch-matrix-scroll');
-  root.append(normWrap, toolbar, scroller);
+  const prefsBar = el('div', 'abd-patch-matrix-prefs');
+  root.append(normWrap, toolbar, scroller, prefsBar);
 
   const dlg = createModalDialog({
     title: loc === 'en' ? titleEn : title,
@@ -66,23 +56,7 @@ export function createSemiModularMatrixModal({
   const render = () => {
     const txt = LABELS[loc];
     dlg.setTitle(loc === 'en' ? titleEn : title);
-
-    normWrap.hidden = normalledRoutes.length === 0;
-    normWrap.innerHTML = '';
-    if (normalledRoutes.length > 0) {
-      const cap = el('span', 'abd-patch-matrix-norm-cap', txt.normSection);
-      const list = el('div', 'abd-patch-matrix-norm-list');
-      for (const r of normalledRoutes) {
-        const overridden = Boolean(r.overriddenByParamKey && Math.round(Number(readParam(r.overriddenByParamKey))) !== 0);
-        const pill = el('div', `abd-patch-matrix-norm-pill${overridden ? ' is-overridden' : ''}`);
-        const routeLbl = el('span', 'abd-patch-matrix-norm-route', loc === 'en' ? (r.labelEn || r.label) : r.label);
-        const valText = r.paramKey ? `${Math.round(Number(readParam(r.paramKey)))}${r.unit || ''}` : txt.normShort;
-        const badge = el('span', 'abd-patch-matrix-norm-val', overridden ? txt.overridden : valText);
-        pill.append(routeLbl, badge);
-        list.appendChild(pill);
-      }
-      normWrap.append(cap, list);
-    }
+    renderNormalledStrip(normWrap, normalledRoutes, readParam, loc, txt);
 
     const activeCount = inPorts.reduce((acc, ip) => acc + (Math.round(Number(readParam(ip.paramKey))) > 0 ? 1 : 0), 0);
     toolbar.innerHTML = '';
@@ -163,10 +137,7 @@ export function createSemiModularMatrixModal({
         btn.dataset.signal = op.signal || 'audio';
         btn.setAttribute('aria-pressed', String(active));
         btn.title = `${op.label || op.port} -> ${ip.label || ip.port}`;
-        btn.addEventListener('click', () => {
-          writeParam(ip.paramKey, active ? 0 : op.idx);
-          render();
-        });
+        btn.addEventListener('click', () => { writeParam(ip.paramKey, active ? 0 : op.idx); render(); });
         td.appendChild(btn);
         tr.appendChild(td);
       }
@@ -174,6 +145,7 @@ export function createSemiModularMatrixModal({
     }
     table.appendChild(tbody);
     scroller.appendChild(table);
+    renderCablePrefsBar(prefsBar, cablePrefs, txt, render);
   };
 
   return {
