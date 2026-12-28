@@ -1,5 +1,5 @@
 #pragma once
-// Sys1mPatch.h — Pure physical-domain 71-parameter patch state for ABDRSYS1M.
+// Sys1mPatch.h — Pure physical-domain 73-parameter patch state for ABDRSYS1M.
 // Pure C++20 header-only (0% JUCE, 0 heap, RT-safe).
 
 #include <cstdint>
@@ -90,6 +90,8 @@ struct Sys1mPatch
     float delayLpfHz{2200.0f};      // 400..3000 Hz
     int reverbType{2};              // 0..4
     float reverbPreDelayMs{12.0f};  // 0..100 ms
+    int scatterType{0};             // 0..10
+    int scatterDepth{0};            // 0..10
 
     // Performance & Live Expression
     float masterVolumePct{78.7f};   // 0..100 %

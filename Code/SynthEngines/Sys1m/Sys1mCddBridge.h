@@ -78,6 +78,8 @@ inline constexpr std::array<PatchFieldBinding, ABDRSYS1M::Registry::kParameterCo
     bindJ("jack_ext_in", &Sys1mPatch::extIn), bindJ("jack_filter_lfo_in", &Sys1mPatch::filterLfoIn),
     bindJ("jack_filter_env_in", &Sys1mPatch::filterEnvIn), bindJ("jack_amp_env_in", &Sys1mPatch::ampEnvIn),
     bindJ("jack_lfo_sync_in", &Sys1mPatch::lfoSyncIn),
+    bindI("scatter_type", &Sys1mPatch::scatterType, 0, 10),
+    bindI("scatter_depth", &Sys1mPatch::scatterDepth, 0, 10),
 }};
 
 [[nodiscard]] inline abd::synth::CddParamLaw toCddLaw(const ABDRSYS1M::Registry::ParamLawEntry& e) noexcept

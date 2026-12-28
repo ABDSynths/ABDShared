@@ -6,6 +6,7 @@
 #include "Sys1mCddBridge.h"
 #include "Sys1mModulators.h"
 #include "Sys1mPatch.h"
+#include "Sys1mScatter.h"
 #include "Sys1mVoice.h"
 
 #include <SynthCore/EngineTypes.h>
@@ -53,6 +54,7 @@ private:
     abd::synth::PhaseReal sampleRate_{48000.0};
     Sys1mPatch patch_{};
     Sys1mLfo sharedLfo_;
+    Sys1mScatter scatter_;
     Sys1mAmpFx ampFx_;
     std::array<Sys1mVoice, kMaxVoices> voices_;
     std::array<bool, kMaxVoices> keyHeld_{};

@@ -41,7 +41,7 @@ struct ParamLawEntry {
     bool hasWireZeroCenter;
 };
 
-inline constexpr std::size_t kParameterCount = 71;
+inline constexpr std::size_t kParameterCount = 73;
 
 inline constexpr std::array<ParamSpec, kParameterCount> kParameters {{
     { 0u, "osc1_wave", "OSC 1 Wave", "Oscillator 1", 0.0f, 5.0f, 0.0f, 46, 0, 2u, true },
@@ -114,7 +114,9 @@ inline constexpr std::array<ParamSpec, kParameterCount> kParameters {{
     { 67u, "jack_filter_lfo_in", "Jack: Filter LFO In", "Patchbay", 0.0f, 8.0f, 0.0f, -1, -1, 2u, true },
     { 68u, "jack_filter_env_in", "Jack: Filter Env In", "Patchbay", 0.0f, 8.0f, 0.0f, -1, -1, 2u, true },
     { 69u, "jack_amp_env_in", "Jack: Amp Env In", "Patchbay", 0.0f, 8.0f, 0.0f, -1, -1, 2u, true },
-    { 70u, "jack_lfo_sync_in", "Jack: LFO Sync In", "Patchbay", 0.0f, 8.0f, 0.0f, -1, -1, 2u, true }
+    { 70u, "jack_lfo_sync_in", "Jack: LFO Sync In", "Patchbay", 0.0f, 8.0f, 0.0f, -1, -1, 2u, true },
+    { 71u, "scatter_type", "Scatter Type", "Performance", 0.0f, 10.0f, 0.0f, -1, 55, 1u, true },
+    { 72u, "scatter_depth", "Scatter Depth", "Performance", 0.0f, 10.0f, 0.0f, -1, 56, 1u, true }
 }};
 
 inline constexpr std::array<ParamLawEntry, kParameterCount> kParamLaws {{
@@ -139,7 +141,7 @@ inline constexpr std::array<ParamLawEntry, kParameterCount> kParamLaws {{
     { 0.0f, 127.0f, 0.0f, 0.0f, 100.0f, 0.0f, 0.0f, 100.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
-    { 21.4375f, 21000.0f, 0.0f, 21.45f, 21000.0f, 21000.0f, 21.4375f, 21000.0f, 1.0f, 1.0f, -1, 0u, 0u, 5u, false },
+    { 20.59375f, 21000.0f, 0.0f, 21.45f, 21000.0f, 21000.0f, 20.59375f, 21000.0f, 1.0f, 1.0f, -1, 0u, 0u, 5u, false },
     { 0.0f, 127.0f, 0.0f, 0.0f, 100.0f, 0.0f, 0.0f, 100.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 10.0f, 8600.0f, 0.0f, 10.0f, 8600.0f, 10.0f, 10.0f, 8600.0f, 10.0f, 6.756932f, -1, 0u, 0u, 1u, false },
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
@@ -157,7 +159,7 @@ inline constexpr std::array<ParamLawEntry, kParameterCount> kParamLaws {{
     { 0.0f, 127.0f, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 100.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 0.015f, 2.265f, 0.0f, 0.015f, 5.0f, 0.19f, 0.015f, 2.265f, 1.0f, 1.35f, -1, 0u, 0u, 2u, false },
     { 0.0f, 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 0.0f, 5.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
-    { 0.0498046875f, 195.9970703125f, 0.0f, 0.05f, 196.0f, 2.0f, 0.0498046875f, 195.9970703125f, 1.0f, 1.0f, -1, 0u, 0u, 5u, false },
+    { 0.0498046875f, 196.0f, 0.0f, 0.05f, 196.0f, 2.0f, 0.0498046875f, 196.0f, 1.0f, 1.0f, -1, 0u, 0u, 5u, false },
     { 0.0f, 3.52f, 0.0f, 0.0f, 5.0f, 0.0f, 0.0f, 3.52f, 1.0f, 2.0f, -1, 0u, 0u, 2u, false },
     { 0.0f, 127.0f, 64.0f, -100.0f, 100.0f, 0.0f, -100.0f, 100.0f, 1.0f, 1.0f, -1, 0u, 0u, 3u, true },
     { 0.0f, 127.0f, 64.0f, -100.0f, 100.0f, 0.0f, -100.0f, 100.0f, 1.0f, 1.0f, -1, 0u, 0u, 3u, true },
@@ -188,11 +190,13 @@ inline constexpr std::array<ParamLawEntry, kParameterCount> kParamLaws {{
     { 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
     { 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
-    { 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false }
+    { 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 0.0f, 0.0f, 8.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
+    { 0.0f, 10.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 10.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false },
+    { 0.0f, 10.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 10.0f, 1.0f, 1.0f, -1, 0u, 0u, 0u, false }
 }};
 
 inline constexpr std::array<std::uint32_t, kParameterCount> kStableClapIds {{
-    1541172185u, 1408564665u, 756860301u, 415534895u, 1695856347u, 191586900u, 584254086u, 1108673504u, 1850733764u, 1759094782u, 1558349383u, 571074865u, 424476945u, 1098908104u, 864576574u, 1022548780u, 1072881637u, 2142437864u, 2060239652u, 967220670u, 1694675434u, 206002771u, 1305961520u, 816138687u, 1836715662u, 163202221u, 1159970725u, 1879252772u, 1102263806u, 1895657329u, 740239797u, 785034863u, 893937314u, 1023717756u, 1536813950u, 1170421712u, 313680291u, 2031453875u, 2047497444u, 2124274039u, 371032149u, 1059290067u, 906948877u, 567387899u, 875651423u, 2062171338u, 1657297930u, 620782493u, 1923281572u, 476331596u, 1031627643u, 1679023885u, 1904941061u, 609806862u, 35325174u, 999969174u, 1240722827u, 356576646u, 788622007u, 21762618u, 1368262393u, 1461921124u, 1506958773u, 1245648042u, 712727713u, 1523740965u, 784376812u, 1166720197u, 553124961u, 1694701871u, 632176858u
+    1541172185u, 1408564665u, 756860301u, 415534895u, 1695856347u, 191586900u, 584254086u, 1108673504u, 1850733764u, 1759094782u, 1558349383u, 571074865u, 424476945u, 1098908104u, 864576574u, 1022548780u, 1072881637u, 2142437864u, 2060239652u, 967220670u, 1694675434u, 206002771u, 1305961520u, 816138687u, 1836715662u, 163202221u, 1159970725u, 1879252772u, 1102263806u, 1895657329u, 740239797u, 785034863u, 893937314u, 1023717756u, 1536813950u, 1170421712u, 313680291u, 2031453875u, 2047497444u, 2124274039u, 371032149u, 1059290067u, 906948877u, 567387899u, 875651423u, 2062171338u, 1657297930u, 620782493u, 1923281572u, 476331596u, 1031627643u, 1679023885u, 1904941061u, 609806862u, 35325174u, 999969174u, 1240722827u, 356576646u, 788622007u, 21762618u, 1368262393u, 1461921124u, 1506958773u, 1245648042u, 712727713u, 1523740965u, 784376812u, 1166720197u, 553124961u, 1694701871u, 632176858u, 1413739514u, 1851932851u
 }};
 
 struct ParamAliasEntry { const char* alias; std::uint32_t targetIndex; };

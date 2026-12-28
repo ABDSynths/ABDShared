@@ -10,6 +10,7 @@ void Sys1mEngine::prepare(abd::synth::PhaseReal sampleRate, int maxBlockSize) no
     sampleRate_ = (sampleRate > static_cast<abd::synth::PhaseReal>(1000.0))
                       ? sampleRate : static_cast<abd::synth::PhaseReal>(48000.0);
     sharedLfo_.prepare(sampleRate_);
+    scatter_.prepare(sampleRate_);
     ampFx_.prepare(sampleRate_, maxBlockSize);
     for (std::size_t i = 0; i < kMaxVoices; ++i)
         voices_[i].prepare(sampleRate_, static_cast<int>(i));
@@ -19,6 +20,7 @@ void Sys1mEngine::prepare(abd::synth::PhaseReal sampleRate, int maxBlockSize) no
 void Sys1mEngine::reset() noexcept
 {
     sharedLfo_.reset();
+    scatter_.reset();
     ampFx_.reset();
     for (auto& v : voices_) v.reset();
     keyHeld_.fill(false);
@@ -260,6 +262,7 @@ void Sys1mEngine::renderBlock(float* outL, float* outR, int numSamples) noexcept
         outL[i] = sumL;
         outR[i] = sumR;
     }
+    scatter_.processBlock(outL, outR, numSamples, patch_.scatterType, patch_.scatterDepth, patch_.tempoBpm);
     ampFx_.setParams(patch_);
     ampFx_.processBlock(outL, outR, numSamples);
 }
@@ -270,6 +273,7 @@ void Sys1mEngine::renderBypassedBlock(float* outL, float* outR, int numSamples) 
     allNotesOff();
     std::fill_n(outL, numSamples, 0.0f);
     std::fill_n(outR, numSamples, 0.0f);
+    scatter_.processBlock(outL, outR, numSamples, patch_.scatterType, patch_.scatterDepth, patch_.tempoBpm);
     ampFx_.setParams(patch_);
     ampFx_.processBlock(outL, outR, numSamples);
 }
