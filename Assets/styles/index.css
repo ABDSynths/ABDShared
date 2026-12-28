@@ -104,6 +104,7 @@
 @import './components/unit-kit-v3.css';          /* UnitKit v3: Chassis, Subgroups & Variants */
 @import './components/unit-kit-patch-matrix.css'; /* UnitKit: Semi-Modular Patchbay Matrix Modal */
 @import './components/modular-bay-controls.css';   /* ModularBay: Discrete autoFaceplate controls */
+@import './components/modular-bay-bar.css';        /* ModularBay: Collapsible 8-slot bar */
 @import './components/abyssmind-panel.css';      /* AbyssMind unified responsive 2-row panel */
 @import './components/pro008-panel.css';         /* Pro-800 2x4 hardware faceplate */
 @import './components/mod-matrix.css';           /* ModMatrix v2: 8/32 slots, List + Bezier Graph */

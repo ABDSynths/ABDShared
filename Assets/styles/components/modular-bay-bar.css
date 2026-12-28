@@ -1,0 +1,107 @@
+/* ABDShared — Collapsible 8-Slot Modular Expansion Bay Bar (0 #hex/rgb) */
+.abd-modbay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--color-panel-border);
+  border-bottom: 1px solid var(--color-panel-border);
+  background: color-mix(in srgb, var(--color-panel-bg) 90%, var(--color-bg-base));
+}
+
+.abd-modbay.is-bypassed {
+  opacity: 0.72;
+}
+
+.abd-modbay-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.abd-modbay-toggle {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.abd-modbay-boundary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.abd-modbay-boundary .preview-port {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.abd-modbay-boundary .mod-jack {
+  width: 18px;
+  height: 18px;
+}
+
+.abd-modbay-boundary .mod-port-label {
+  font-size: 7px;
+  line-height: 1;
+}
+
+.abd-modbay-tray {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 4px;
+  border: 1px solid var(--color-panel-border-dim, var(--color-panel-border));
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-bg-base);
+}
+
+.abd-modbay-tray[hidden] {
+  display: none;
+}
+
+.abd-modbay-slot-empty {
+  flex: 0 0 112px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed var(--color-panel-border);
+  border-radius: var(--radius-sm, 4px);
+  background: color-mix(in srgb, var(--color-panel-bg) 50%, transparent);
+}
+
+.abd-modbay-slot-cap {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.abd-modbay-slot-select {
+  width: 100%;
+  padding: 3px 4px;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-sm, 3px);
+  background: var(--color-panel-bg);
+  color: var(--color-text-main);
+  font-size: 10px;
+}
+
+.abd-modbay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}

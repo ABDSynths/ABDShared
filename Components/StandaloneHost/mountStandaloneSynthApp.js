@@ -12,6 +12,7 @@ export async function mountStandaloneSynthApp(rootEl, {
   manifest,
   createBridge,
   createPanel,
+  createModularBay = null,
   createFxRack,
   openBankModal,
   hardwareContract = null,
@@ -58,6 +59,7 @@ export async function mountStandaloneSynthApp(rootEl, {
 
   let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null;
   let patchHistory = null; let rafId = 0; let pendingPeaks = null; let hardwareReady = false;
+  const modularBay = createModularBay ? createModularBay(bridge, () => locale) : null;
   const fxRack = createFxRack ? createFxRack(bridge, () => locale) : null;
   const toolsModals = createCanonicalToolsController(bridge, {
     manifest, parameters, t,
@@ -112,7 +114,7 @@ export async function mountStandaloneSynthApp(rootEl, {
   function setLocaleAll(nextLoc) {
     locale = i18n?.initI18n ? i18n.initI18n(nextLoc) : nextLoc;
     hud.setLocale(locale); panel?.setLocale?.(locale); topLcd?.setLocale?.(locale);
-    kbd?.setLocale?.(locale); toolsModals.setLocale(locale); fxRack?.setLocale?.(locale);
+    kbd?.setLocale?.(locale); toolsModals.setLocale(locale); modularBay?.setLocale?.(locale); fxRack?.setLocale?.(locale);
     if (compareBtn) compareBtn.textContent = t('navbar.compare');
     if (shell?.navBar) {
       shell.navBar.setLocale(locale);
@@ -130,6 +132,7 @@ export async function mountStandaloneSynthApp(rootEl, {
     else if (action === 'compare') compareCtrl.toggle(compareBtn);
     else if (action === 'randomize') randomizeCanonicalPatch(bridge, displayBus, randomizeParams);
     else if (action === 'tabFx') fxRack?.toggle?.();
+    else if (action === 'toggleModularBay') modularBay?.toggle?.();
     else if (action === 'openFxTopology') fxRack?.openTopology?.();
     else if (action === 'openUnifiedBankManager') openBankModal?.({ bridge, locale });
     else if (action === 'openArpeggiator') toolsModals.openArpeggiator();
@@ -176,6 +179,12 @@ export async function mountStandaloneSynthApp(rootEl, {
   compareBtn.addEventListener('click', () => compareCtrl.toggle(compareBtn));
   topLcd?.mountTelemetry({ compareBtn });
 
+  if (modularBay) {
+    const bayHost = document.createElement('div');
+    bayHost.id = `${unitId}-modular-bay-host`;
+    shell.keyboardEl?.parentElement?.insertBefore(bayHost, shell.keyboardEl);
+    modularBay.mount(bayHost);
+  }
   if (fxRack) {
     const fxHost = document.createElement('div');
     fxHost.id = `${unitId}-fx-rack-host`;
@@ -185,7 +194,7 @@ export async function mountStandaloneSynthApp(rootEl, {
   kbd = mountCanonicalKeyboard(shell.keyboardEl, bridge, { unitId, locale, ...keyboardSpecs, onNoteInput: (n, down, v) => toolsModals.handleKeyboardNote(n, down, v) });
 
   const unsubs = [
-    bridge.onStateChange?.(() => { topLcd?.sync(); fxRack?.sync?.(); }),
+    bridge.onStateChange?.(() => { topLcd?.sync(); modularBay?.sync?.(); fxRack?.sync?.(); }),
     bridge.onAudioStatus?.((st, d) => hud.setAudioStatus(st, d)),
     bridge.onMidiActivity?.((m) => hud.midiLed?.pulse(m)),
     bridge.onTelemetry?.((tel) => {
@@ -196,11 +205,11 @@ export async function mountStandaloneSynthApp(rootEl, {
   ];
   shell.registerCleanup(() => {
     if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
-    unsubs.forEach((u) => u?.()); fxRack?.destroy?.(); toolsModals.destroy(); patchHistory.destroy();
+    unsubs.forEach((u) => u?.()); modularBay?.destroy?.(); fxRack?.destroy?.(); toolsModals.destroy(); patchHistory.destroy();
     notices?.destroy?.(); topLcd?.destroy?.(); panel?.destroy?.(); kbd?.destroy?.(); hud.destroy(); themeMgr.destroy(); displayBus.destroy();
     if (!options.bridge) bridge.destroy?.();
   });
   toolsModals.startMidiLearn?.();
   document.body?.classList.add('is-ready');
-  return { shell, panel, bridge, kbd, topLcd, toolsModals, destroy: () => shell.destroy() };
+  return { shell, panel, bridge, kbd, topLcd, modularBay, toolsModals, destroy: () => shell.destroy() };
 }

@@ -45,5 +45,5 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 
 1. **Fase 1 (UI SSOT — Completada):** promovidos `autoFaceplateControls.js`, `autoFaceplateDiscrete.js`, `uiWidgets.js`, `uiFaceplate.js`, `renderModularChassis.js` y `Assets/styles/components/modular-bay-controls.css` a `ABDShared/Components/ModularBay/` (`@abdsynths/shared/modular-bay`), con adaptadores finos en `ABDModular/WebUI/src/preview/`.
 2. **Fase 2 (Host C++ RT-safe — Completada):** creados `ModularBayBus.h` (`BoundaryIn`/`BoundaryOut`, `ModularBayHost` sin heap en audio thread), `AbdmModularBayBackend.h` (adaptador directo sobre `GraphEngine` de `ABDAXModular_Core`) y `ModularBay.cmake` (`ABDShared::ModularBay`) en `ABDShared/Code/ModularBay/`.
-3. **Fase 3 (Shell colapsable):** montar `ModularBayBar` encima de `fxHost` en `mountStandaloneSynthApp.js` (y su equivalente en `ABDMCX0X`).
+3. **Fase 3 (Shell colapsable — Completada):** implementados `modularBayModel.js`, `modularBayBar.js` (`createModularBayBar` con barra colapsable de 8 slots, bus frontera fijo, cables SVG y matriz unificada) y `modular-bay-bar.css`, integrados encima de `fxHost` en `mountStandaloneSynthApp.js`.
 4. **Fase 4 (Piloto):** activar `modularBay` en `ABDRSYS1M` como primer sinte piloto de la suite.
