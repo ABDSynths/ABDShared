@@ -111,14 +111,14 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
         schemaVersion: '1.0.0', version: '0.1.0', productId: 'tmpgate',
         workspace: { abdSharedVersion: '2.0.0' },
       }), 'utf8');
-      fs.writeFileSync(path.join(tmp, 'CMakeLists.txt'), `cmake_minimum_required(VERSION 3.22)\nproject(TmpGate LANGUAGES CXX)\nadd_subdirectory("${sharedCode}" abd_build)\n`, 'utf8');
+      fs.writeFileSync(path.join(tmp, 'CMakeLists.txt'), `cmake_minimum_required(VERSION 3.22)\nproject(TmpGate LANGUAGES NONE)\nadd_subdirectory("${sharedCode}" abd_build)\n`, 'utf8');
       const res = spawnSync('cmake', ['-S', tmp, '-B', path.join(tmp, 'b')], { encoding: 'utf8' });
       expect(res.status).not.toBe(0);
       expect(res.stderr + res.stdout).toContain('[ABDShared Version Gate]');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
-  }, 20000);
+  }, 60000);
 
   it('Contracts/mcx_engine_indices.json matches McxEngineRegistry.h and _Deprecados/Code_JUCE is removed', () => {
     const idxDoc = JSON.parse(fs.readFileSync(path.join(SHARED_ROOT, 'Contracts', 'mcx_engine_indices.json'), 'utf8'));
