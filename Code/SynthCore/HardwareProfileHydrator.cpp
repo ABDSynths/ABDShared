@@ -279,6 +279,14 @@ std::size_t HardwareProfileHydrator::loadDirectory(const std::string& directoryP
             ++loaded;
         }
     }
+    // Orden determinista: la resolucion por identidad devuelve el primer
+    // perfil que casa, y el orden de directory_iterator no esta especificado
+    // (en Windows favorecia a deepmind12; en Linux, a deepmind6, cuya
+    // identidad es identica). Con el registro ordenado por id, deepmind12
+    // ('1' < '6') gana siempre. TODO: distinguir modelIdHex de DM6/DM12
+    // con los bytes reales del Identity Reply de cada aparato.
+    std::sort(outProfiles.begin(), outProfiles.end(),
+              [](const UniversalHardwareProfile& a, const UniversalHardwareProfile& b) { return a.id < b.id; });
     return loaded;
 }
 

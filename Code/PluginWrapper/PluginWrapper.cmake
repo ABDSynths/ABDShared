@@ -145,6 +145,7 @@ if(NOT TARGET ABDShared_PluginWrapper)
     set_target_properties(ABDShared_PluginWrapper PROPERTIES POSITION_INDEPENDENT_CODE ON)
     if(ABDSHARED_ENABLE_SANITIZERS AND NOT MSVC)
         target_compile_options(ABDShared_PluginWrapper PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(ABDShared_PluginWrapper INTERFACE -fsanitize=address,undefined)
     endif()
 
     # Win32 (VST2 32 bits / V-Machine): choc_DynamicLibrary.h usa
