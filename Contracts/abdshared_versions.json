@@ -19,6 +19,7 @@
     "Code/HardwareDrivers": "1.0.0",
     "Code/HardwareMidiDetect": "1.0.0",
     "Code/LutDSP": "1.0.0",
+    "Code/ModularBay": "1.0.0",
     "Code/PluginWrapper": "1.0.0",
     "Code/Scope": "0.4.0",
     "Code/SynthCore": "1.0.0",

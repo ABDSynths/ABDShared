@@ -6,6 +6,13 @@
 namespace abd::sys1m::dsp
 {
 
+namespace
+{
+// Suelo minimo de ganancia de LFO -> Amp (~-64 dB): el HW no corta a cero (fuga del VCA);
+// en la onda cuadrada CC35=76 el semiciclo negativo queda en ~-87 dBFS (suelo HW -87.1 dBFS).
+constexpr float kLfoAmpMinGain = 6.4e-4f;
+} // namespace
+
 void Sys1mVoice::prepare(abd::synth::PhaseReal sampleRate, int voiceIndex) noexcept
 {
     sampleRate_ = (sampleRate > static_cast<abd::synth::PhaseReal>(1000.0))
@@ -267,7 +274,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     const float filtered = filter_.processSample(mix, cutoffHz, resEff);
 
     const float d = std::clamp(patch.lfoAmpDepthPct * 0.01f, -1.0f, 1.0f);
-    const float tremolo = std::max(0.0f, 1.0f + d * lfo);
+    const float tremolo = std::max(kLfoAmpMinGain, 1.0f + d * lfo);
     const float effAmpEnv = (monoJacks && patch.ampEnvIn != Sys1mPatch::JackSource::Normalled)
                                 ? std::clamp(pickLiveJack(patch.ampEnvIn, aEnv), 0.0f, 1.0f)
                                 : aEnv;

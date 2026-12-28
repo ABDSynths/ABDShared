@@ -1,10 +1,8 @@
 /**
  * ABDShared — Components/UnitKit/unitKitPatchMatrixModal.js
- * Aseptic Semi-Modular & N:M Rack Patchbay + Normalled Routes Matrix modal.
- * Strictly < 195 lines. 0 #hex/rgb literals.
+ * Aseptic Semi-Modular & N:M Rack Patchbay + Normalled Routes Matrix modal (< 200 lines, 0 #hex/rgb).
  */
-
-import { createModalDialog } from '../WebFrame/modalDialog.js';
+import { createModalDialog } from '../WebFrame/ModalDialog.js';
 import { matrixEl as el, renderCablePrefsBar, renderNormalledStrip } from './unitKitPatchMatrixViews.js';
 
 const SIGNALS = ['all', 'audio', 'cv', 'gate'];
@@ -25,47 +23,23 @@ const LABELS = {
 };
 
 export function createSemiModularMatrixModal({
-  title = 'Matriz Semi-Modular',
-  titleEn = 'Semi-Modular Matrix',
-  badge = '',
-  size = 'lg',
-  mode = 'modal',
-  locale = 'es',
-  outPorts = [],
-  inPorts = [],
-  getPorts = null,
-  normalledRoutes = [],
-  readParam = () => 0,
-  writeParam = () => {},
-  getConnection = null,
-  toggleConnection = null,
-  getActiveCount = null,
-  showNormRow = !getConnection,
-  searchable = false,
-  verticalHeaders = false,
-  onClearAll = null,
-  cablePrefs = null,
-  onClose = null,
+  title = 'Matriz Semi-Modular', titleEn = 'Semi-Modular Matrix', badge = '', size = 'lg', mode = 'modal',
+  locale = 'es', outPorts = [], inPorts = [], getPorts = null, normalledRoutes = [],
+  readParam = () => 0, writeParam = () => {}, getConnection = null, toggleConnection = null,
+  getActiveCount = null, showNormRow = !getConnection, searchable = false, verticalHeaders = false,
+  onClearAll = null, cablePrefs = null, onClose = null,
 } = {}) {
   let loc = locale === 'en' ? 'en' : 'es';
   let filterSig = 'all';
   let query = '';
-
   const root = el('div', 'abd-patch-matrix');
   const normWrap = el('div', 'abd-patch-matrix-norm-strip');
   const toolbar = el('div', 'abd-patch-matrix-toolbar');
   const scroller = el('div', 'abd-patch-matrix-scroll');
   const prefsBar = el('div', 'abd-patch-matrix-prefs');
   root.append(normWrap, toolbar, scroller, prefsBar);
-
   const dlg = createModalDialog({
-    title: loc === 'en' ? titleEn : title,
-    badge,
-    size,
-    mode,
-    resizable: true,
-    content: root,
-    onClose,
+    title: loc === 'en' ? titleEn : title, badge, size, mode, resizable: true, content: root, onClose,
   });
 
   const render = () => {

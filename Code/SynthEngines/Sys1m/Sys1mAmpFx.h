@@ -28,13 +28,14 @@ public:
         const float sr = static_cast<float>(sampleRate_);
         const float w0 = kTwoPi * 8000.0f / sr;
         const float cosW = std::cos(w0);
-        const float alpha = std::sin(w0) / (2.0f * 1.5f);
+        const float alpha = std::sin(w0) / (2.0f * 3.5f);
         const float a0 = 1.0f + alpha;
         crushLpB0_ = ((1.0f - cosW) * 0.5f) / a0;
         crushLpB1_ = (1.0f - cosW) / a0;
         crushLpB2_ = crushLpB0_;
         crushLpA1_ = (-2.0f * cosW) / a0;
         crushLpA2_ = (1.0f - alpha) / a0;
+        crushEnvA_ = std::exp(-1.0f / (sr * 0.020f));
         gainSmoother_.reset(static_cast<double>(sampleRate_), 0.005);
         panSmoother_.reset(static_cast<double>(sampleRate_), 0.005);
         reset();
@@ -44,6 +45,7 @@ public:
     {
         tiltLpL_ = tiltLpR_ = 0.0f;
         crushHoldL_ = crushHoldR_ = 0.0f;
+        crushEnvL_ = crushEnvR_ = 0.0f;
         crushCounter_ = 0;
         crushLpZL1_ = crushLpZL2_ = crushLpZR1_ = crushLpZR2_ = 0.0f;
         gainSmoother_.setCurrentAndTargetValue(1.661f);
@@ -82,8 +84,15 @@ public:
                                   ? (1 + static_cast<int>(std::lround(100.0f * std::pow(crusher_, 2.6f) * (sr / 96000.0f))))
                                   : 1;
         const float quantSteps = crushActive ? std::max(64.0f, 256.0f - 192.0f * crusher_) : 0.0f;
-        const float crushGain = crushActive ? 1.9f : 1.0f;
-        if (!crushActive) crushCounter_ = 0;
+        const float cNorm = crushActive ? std::clamp(crusher_, 0.0f, 1.0f) : 0.0f;
+        const float crushGain = crushActive
+            ? 1.738f * abd::dsp::exp2(crushCurve(cNorm, kCrushGainDb) * 0.1660964f) : 1.0f;
+        const float crushPeakK = crushActive ? crushCurve(cNorm, kCrushPeakK) : 0.0f;
+        if (!crushActive)
+        {
+            crushCounter_ = 0;
+            crushEnvL_ = crushEnvR_ = 0.0f;
+        }
 
         for (int i = 0; i < numSamples; ++i)
         {
@@ -98,6 +107,8 @@ public:
             }
             if (crushActive)
             {
+                crushEnvL_ = crushEnvA_ * crushEnvL_ + (1.0f - crushEnvA_) * l * l;
+                crushEnvR_ = crushEnvA_ * crushEnvR_ + (1.0f - crushEnvA_) * r * r;
                 l *= crushGain;
                 r *= crushGain;
                 if (crushStep > 1)
@@ -117,8 +128,16 @@ public:
                 const float lpR = crushLpB0_ * r + crushLpZR1_;
                 crushLpZR1_ = abd::dsp::flushDenorm(crushLpB1_ * r - crushLpA1_ * lpR + crushLpZR2_);
                 crushLpZR2_ = abd::dsp::flushDenorm(crushLpB2_ * r - crushLpA2_ * lpR);
-                l = lpL;
-                r = lpR;
+                const float trimL = std::min(1.0f, std::pow(std::max(crushEnvL_ * kCrushEnvInvRef2, 1e-12f), 0.85f));
+                const float trimR = std::min(1.0f, std::pow(std::max(crushEnvR_ * kCrushEnvInvRef2, 1e-12f), 0.85f));
+                l = lpL * trimL;
+                r = lpR * trimR;
+                const float magL = std::fabs(l);
+                if (magL > kCrushPeakThresh) l += crushPeakK * l * (magL - kCrushPeakThresh);
+                const float magR = std::fabs(r);
+                if (magR > kCrushPeakThresh) r += crushPeakK * r * (magR - kCrushPeakThresh);
+                l = std::clamp(l, -kCrushCeil, kCrushCeil);
+                r = std::clamp(r, -kCrushCeil, kCrushCeil);
             }
             delayReverb_.processSample(l, r, delayType_, delayLevel_, delayTimeSec_, delayLpfHz_,
                                        reverbType_, reverbLevel_, preDelayMs_);
@@ -130,12 +149,30 @@ public:
     }
 
 private:
+    // Curvas de calibracion del crusher (medidas con capturas HW; nodos CC12 = 16..127).
+    // Ganancia extra del crusher (dB) y ganancia del realce de picos (senal interna) segun crusher_ [0..1].
+    static float crushCurve(float c, const float* ys) noexcept
+    {
+        static constexpr float xs[8] = {0.1259842f, 0.2519685f, 0.3779528f, 0.5039370f,
+                                        0.6299213f, 0.7559055f, 0.8818898f, 1.0f};
+        if (c <= xs[0]) return ys[0];
+        if (c >= xs[7]) return ys[7];
+        int i = 0;
+        while (i < 6 && c >= xs[i + 1]) ++i;
+        return ys[i] + (c - xs[i]) / (xs[i + 1] - xs[i]) * (ys[i + 1] - ys[i]);
+    }
+    static constexpr float kCrushGainDb[8] = {-0.10f, 0.38f, -0.20f, 0.94f, -0.06f, 0.22f, -0.27f, 1.55f};
+    static constexpr float kCrushPeakK[8] = {7.4435f, 5.9814f, 3.6719f, 2.6086f, 3.5556f, 3.8381f, 6.3303f, 3.7550f};
     abd::synth::PhaseReal sampleRate_{48000.0};
     float tone_{0.0f}, crusher_{0.0f}, delayLevel_{0.0f}, delayTimeSec_{0.214f}, delayLpfHz_{2200.0f};
     float reverbLevel_{0.0f}, preDelayMs_{12.0f};
     int delayType_{2}, reverbType_{2};
+    static constexpr float kCrushEnvInvRef2 = 197.8f; // 1 / (0.0711)^2: ref de envolvente (nivel medio)
+    static constexpr float kCrushPeakThresh = 0.301f; // umbral de expansion de picos (senal interna)
+    static constexpr float kCrushCeil = 0.584f;        // techo interno (~0.97 en salida con ganancia nominal)
     float tiltLpL_{0.0f}, tiltLpR_{0.0f};
     float crushHoldL_{0.0f}, crushHoldR_{0.0f};
+    float crushEnvL_{0.0f}, crushEnvR_{0.0f}, crushEnvA_{0.99f};
     int crushCounter_{0};
     float crushLpB0_{0.0f}, crushLpB1_{0.0f}, crushLpB2_{0.0f}, crushLpA1_{0.0f}, crushLpA2_{0.0f};
     float crushLpZL1_{0.0f}, crushLpZL2_{0.0f}, crushLpZR1_{0.0f}, crushLpZR2_{0.0f};

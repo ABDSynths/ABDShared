@@ -1,5 +1,5 @@
 import { createUnitRackShell, createPortSocket } from '../PatchCables/index.js';
-import { createModalDialog } from '../WebFrame/modalDialog.js';
+import { createModalDialog } from '../WebFrame/ModalDialog.js';
 import { toNorm, clampVal, fromNorm, formatParamValue, buildTextControl, buildKnobControl } from './autoFaceplateControls.js';
 import { buildSegmentedControl, buildToggleControl } from './autoFaceplateDiscrete.js';
 import { renderUiControls, buildPlateVars } from './uiFaceplate.js';
