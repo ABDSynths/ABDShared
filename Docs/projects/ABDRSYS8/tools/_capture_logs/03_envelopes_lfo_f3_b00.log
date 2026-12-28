@@ -1,0 +1,42 @@
+LOGBEGIN
+START n=36 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/36 f3_amp_a_0 ok=true size=2688692
+TAKE 2/36 f3_amp_a_16 ok=true size=2688692
+TAKE 3/36 f3_amp_a_32 ok=true size=2688692
+TAKE 4/36 f3_amp_a_48 ok=true size=2688692
+TAKE 5/36 f3_amp_a_64 ok=true size=2688692
+TAKE 6/36 f3_amp_a_80 ok=true size=2688692
+TAKE 7/36 f3_amp_a_96 ok=true size=2688692
+TAKE 8/36 f3_amp_a_112 ok=true size=2688692
+TAKE 9/36 f3_amp_a_127 ok=true size=2688692
+TAKE 10/36 f3_amp_d_0 ok=true size=3456692
+TAKE 11/36 f3_amp_d_16 ok=true size=3456692
+TAKE 12/36 f3_amp_d_32 ok=true size=3456692
+TAKE 13/36 f3_amp_d_48 ok=true size=3456692
+TAKE 14/36 f3_amp_d_64 ok=true size=3456692
+TAKE 15/36 f3_amp_d_80 ok=true size=3456692
+TAKE 16/36 f3_amp_d_96 ok=true size=3456692
+TAKE 17/36 f3_amp_d_112 ok=true size=3456692
+TAKE 18/36 f3_amp_d_127 ok=true size=3456692
+TAKE 19/36 f3_fenv_r_0 ok=true size=2995892
+TAKE 20/36 f3_fenv_r_16 ok=true size=2995892
+TAKE 21/36 f3_fenv_r_32 ok=true size=2995892
+TAKE 22/36 f3_fenv_r_48 ok=true size=2995892
+TAKE 23/36 f3_fenv_r_64 ok=true size=2995892
+TAKE 24/36 f3_fenv_r_80 ok=true size=2995892
+TAKE 25/36 f3_fenv_r_96 ok=true size=2995892
+TAKE 26/36 f3_fenv_r_112 ok=true size=2995892
+TAKE 27/36 f3_fenv_r_127 ok=true size=2995892
+TAKE 28/36 f3_ldep_filter_0 ok=true size=1613492
+TAKE 29/36 f3_ldep_filter_32 ok=true size=1613492
+TAKE 30/36 f3_ldep_filter_64 ok=true size=1613492
+TAKE 31/36 f3_ldep_filter_96 ok=true size=1613492
+TAKE 32/36 f3_ldep_filter_127 ok=true size=1613492
+TAKE 33/36 f3_lfo_rate_v1_0 ok=true size=10983092
+TAKE 34/36 f3_lfo_rate_v1_16 ok=true size=10983092
+TAKE 35/36 f3_lfo_rate_v1_32 ok=true size=10983092
+TAKE 36/36 f3_lfo_rate_v1_40 ok=true size=10983092
+FAILS 0
+ALLDONE
+LOGEND

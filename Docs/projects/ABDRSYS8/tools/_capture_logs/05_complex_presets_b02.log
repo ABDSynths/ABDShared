@@ -1,0 +1,46 @@
+LOGBEGIN
+START n=40 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/40 P05_N1_Low_V0_Base ok=true size=2304692
+TAKE 2/40 P05_N1_Low_V1_Dry ok=true size=1287092
+TAKE 3/40 P05_N1_Low_V2_FilterSweep ok=true size=2304692
+TAKE 4/40 P05_N1_Low_V3_AltVar ok=true size=2304692
+TAKE 5/40 P05_N2_Mid_V0_Base ok=true size=2304692
+TAKE 6/40 P05_N2_Mid_V1_Dry ok=true size=1287092
+TAKE 7/40 P05_N2_Mid_V2_FilterSweep ok=true size=2304692
+TAKE 8/40 P05_N2_Mid_V3_AltVar ok=true size=2304692
+TAKE 9/40 P05_N3_High_V0_Base ok=true size=2304692
+TAKE 10/40 P05_N3_High_V1_Dry ok=true size=1287092
+TAKE 11/40 P05_N3_High_V2_FilterSweep ok=true size=2304692
+TAKE 12/40 P05_N3_High_V3_AltVar ok=true size=2304692
+TAKE 13/40 P05_N4_Chord_Dyn_V0_Base ok=true size=2496692
+TAKE 14/40 P05_N4_Chord_Dyn_V1_Dry ok=true size=1479092
+TAKE 15/40 P05_N4_Chord_Dyn_V2_FilterSweep ok=true size=2496692
+TAKE 16/40 P05_N4_Chord_Dyn_V3_AltVar ok=true size=2496692
+TAKE 17/40 P05_N5_Phrase_Expr_V0_Base ok=true size=2688692
+TAKE 18/40 P05_N5_Phrase_Expr_V1_Dry ok=true size=1671092
+TAKE 19/40 P05_N5_Phrase_Expr_V2_FilterSweep ok=true size=2688692
+TAKE 20/40 P05_N5_Phrase_Expr_V3_AltVar ok=true size=2688692
+TAKE 21/40 P06_N1_Low_V0_Base ok=true size=2304692
+TAKE 22/40 P06_N1_Low_V1_Dry ok=true size=1287092
+TAKE 23/40 P06_N1_Low_V2_FilterSweep ok=true size=2304692
+TAKE 24/40 P06_N1_Low_V3_AltVar ok=true size=2304692
+TAKE 25/40 P06_N2_Mid_V0_Base ok=true size=2304692
+TAKE 26/40 P06_N2_Mid_V1_Dry ok=true size=1287092
+TAKE 27/40 P06_N2_Mid_V2_FilterSweep ok=true size=2304692
+TAKE 28/40 P06_N2_Mid_V3_AltVar ok=true size=2304692
+TAKE 29/40 P06_N3_High_V0_Base ok=true size=2304692
+TAKE 30/40 P06_N3_High_V1_Dry ok=true size=1287092
+TAKE 31/40 P06_N3_High_V2_FilterSweep ok=true size=2304692
+TAKE 32/40 P06_N3_High_V3_AltVar ok=true size=2304692
+TAKE 33/40 P06_N4_Chord_Dyn_V0_Base ok=true size=2496692
+TAKE 34/40 P06_N4_Chord_Dyn_V1_Dry ok=true size=1479092
+TAKE 35/40 P06_N4_Chord_Dyn_V2_FilterSweep ok=true size=2496692
+TAKE 36/40 P06_N4_Chord_Dyn_V3_AltVar ok=true size=2496692
+TAKE 37/40 P06_N5_Phrase_Expr_V0_Base ok=true size=2688692
+TAKE 38/40 P06_N5_Phrase_Expr_V1_Dry ok=true size=1671092
+TAKE 39/40 P06_N5_Phrase_Expr_V2_FilterSweep ok=true size=2688692
+TAKE 40/40 P06_N5_Phrase_Expr_V3_AltVar ok=true size=2688692
+FAILS 0
+ALLDONE
+LOGEND

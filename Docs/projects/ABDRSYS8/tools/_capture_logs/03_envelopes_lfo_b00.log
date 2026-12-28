@@ -1,0 +1,66 @@
+LOGBEGIN
+START n=60 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/60 amp_a_0 ok=true size=1459892
+TAKE 2/60 amp_a_16 ok=true size=1459892
+TAKE 3/60 amp_a_32 ok=true size=1459892
+TAKE 4/60 amp_a_48 ok=true size=1459892
+TAKE 5/60 amp_a_64 ok=true size=1459892
+TAKE 6/60 amp_a_80 ok=true size=1459892
+TAKE 7/60 amp_a_96 ok=true size=1459892
+TAKE 8/60 amp_a_112 ok=true size=1459892
+TAKE 9/60 amp_a_127 ok=true size=1459892
+TAKE 10/60 amp_d_0 ok=true size=2535092
+TAKE 11/60 amp_d_16 ok=true size=2535092
+TAKE 12/60 amp_d_32 ok=true size=2535092
+TAKE 13/60 amp_d_48 ok=true size=2535092
+TAKE 14/60 amp_d_64 ok=true size=2535092
+TAKE 15/60 amp_d_80 ok=true size=2535092
+TAKE 16/60 amp_d_96 ok=true size=2535092
+TAKE 17/60 amp_d_112 ok=true size=2535092
+TAKE 18/60 amp_d_127 ok=true size=2535092
+TAKE 19/60 amp_s_0 ok=true size=922292
+TAKE 20/60 amp_s_16 ok=true size=922292
+TAKE 21/60 amp_s_32 ok=true size=922292
+TAKE 22/60 amp_s_48 ok=true size=922292
+TAKE 23/60 amp_s_64 ok=true size=922292
+TAKE 24/60 amp_s_80 ok=true size=922292
+TAKE 25/60 amp_s_96 ok=true size=922292
+TAKE 26/60 amp_s_112 ok=true size=922292
+TAKE 27/60 amp_s_127 ok=true size=922292
+TAKE 28/60 amp_r_0 ok=true size=2535092
+TAKE 29/60 amp_r_16 ok=true size=2535092
+TAKE 30/60 amp_r_32 ok=true size=2535092
+TAKE 31/60 amp_r_48 ok=true size=2535092
+TAKE 32/60 amp_r_64 ok=true size=2535092
+TAKE 33/60 amp_r_80 ok=true size=2535092
+TAKE 34/60 amp_r_96 ok=true size=2535092
+TAKE 35/60 amp_r_112 ok=true size=2535092
+TAKE 36/60 amp_r_127 ok=true size=2535092
+TAKE 37/60 fenv_a_0 ok=true size=1459892
+TAKE 38/60 fenv_a_16 ok=true size=1459892
+TAKE 39/60 fenv_a_32 ok=true size=1459892
+TAKE 40/60 fenv_a_48 ok=true size=1459892
+TAKE 41/60 fenv_a_64 ok=true size=1459892
+TAKE 42/60 fenv_a_80 ok=true size=1459892
+TAKE 43/60 fenv_a_96 ok=true size=1459892
+TAKE 44/60 fenv_a_112 ok=true size=1459892
+TAKE 45/60 fenv_a_127 ok=true size=1459892
+TAKE 46/60 fenv_d_0 ok=true size=2535092
+TAKE 47/60 fenv_d_16 ok=true size=2535092
+TAKE 48/60 fenv_d_32 ok=true size=2535092
+TAKE 49/60 fenv_d_48 ok=true size=2535092
+TAKE 50/60 fenv_d_64 ok=true size=2535092
+TAKE 51/60 fenv_d_80 ok=true size=2535092
+TAKE 52/60 fenv_d_96 ok=true size=2535092
+TAKE 53/60 fenv_d_112 ok=true size=2535092
+TAKE 54/60 fenv_d_127 ok=true size=2535092
+TAKE 55/60 fenv_s_0 ok=true size=922292
+TAKE 56/60 fenv_s_16 ok=true size=922292
+TAKE 57/60 fenv_s_32 ok=true size=922292
+TAKE 58/60 fenv_s_48 ok=true size=922292
+TAKE 59/60 fenv_s_64 ok=true size=922292
+TAKE 60/60 fenv_s_80 ok=true size=922292
+FAILS 0
+ALLDONE
+LOGEND

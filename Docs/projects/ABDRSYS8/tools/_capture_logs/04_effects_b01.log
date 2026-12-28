@@ -1,0 +1,41 @@
+LOGBEGIN
+START n=35 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/35 fx_4_t96_d127 ok=true size=2842292
+TAKE 2/35 fx_5_t32_d64 ok=true size=2842292
+TAKE 3/35 fx_5_t32_d127 ok=true size=2842292
+TAKE 4/35 fx_5_t64_d64 ok=true size=2842292
+TAKE 5/35 fx_5_t64_d127 ok=true size=2842292
+TAKE 6/35 fx_5_t96_d64 ok=true size=2842292
+TAKE 7/35 fx_5_t96_d127 ok=true size=2842292
+TAKE 8/35 dch_0_t0 ok=true size=2304692
+TAKE 9/35 dch_0_t32 ok=true size=2304692
+TAKE 10/35 dch_0_t64 ok=true size=2304692
+TAKE 11/35 dch_0_t96 ok=true size=2304692
+TAKE 12/35 dch_0_t127 ok=true size=2304692
+TAKE 13/35 dch_1_t0 ok=true size=2304692
+TAKE 14/35 dch_1_t32 ok=true size=2304692
+TAKE 15/35 dch_1_t64 ok=true size=2304692
+TAKE 16/35 dch_1_t96 ok=true size=2304692
+TAKE 17/35 dch_1_t127 ok=true size=2304692
+TAKE 18/35 dch_2_t0 ok=true size=2304692
+TAKE 19/35 dch_2_t32 ok=true size=2304692
+TAKE 20/35 dch_2_t64 ok=true size=2304692
+TAKE 21/35 dch_2_t96 ok=true size=2304692
+TAKE 22/35 dch_2_t127 ok=true size=2304692
+TAKE 23/35 dch_3_t0 ok=true size=2304692
+TAKE 24/35 dch_3_t32 ok=true size=2304692
+TAKE 25/35 dch_3_t64 ok=true size=2304692
+TAKE 26/35 dch_3_t96 ok=true size=2304692
+TAKE 27/35 dch_3_t127 ok=true size=2304692
+TAKE 28/35 dch_4_t0 ok=true size=2304692
+TAKE 29/35 dch_4_t32 ok=true size=2304692
+TAKE 30/35 dch_4_t64 ok=true size=2304692
+TAKE 31/35 dch_4_t96 ok=true size=2304692
+TAKE 32/35 dch_4_t127 ok=true size=2304692
+TAKE 33/35 dch_5_t0 ok=true size=2304692
+TAKE 34/35 dch_5_t32 ok=true size=2304692
+TAKE 35/35 dch_5_t64 ok=true size=2304692
+FAILS 0
+ALLDONE
+LOGEND

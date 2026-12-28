@@ -1,0 +1,11 @@
+LOGBEGIN
+START n=6 plugin=SYSTEM-8 (Roland Cloud)
+TAKE 1/6 t_base ok=true size=960692
+TAKE 2/6 t_cc3_0 ok=true size=960692
+TAKE 3/6 t_cc3_127 ok=true size=960692
+TAKE 4/6 t_cc46_1 ok=true size=960692
+TAKE 5/6 t_cc51_1 ok=true size=960692
+TAKE 6/6 t_cc91_127 ok=true size=960692
+FAILS 0
+ALLDONE
+LOGEND

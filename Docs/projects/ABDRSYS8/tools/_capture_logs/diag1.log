@@ -1,0 +1,20 @@
+LOGBEGIN
+START n=14 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/14 d_init ok=true size=576692
+TAKE 2/14 d_cc46_25 ok=true size=576692
+TAKE 3/14 d_cc46_51 ok=true size=576692
+TAKE 4/14 d_cc46_76 ok=true size=576692
+TAKE 5/14 d_cc46_102 ok=true size=576692
+TAKE 6/14 d_cc46_127 ok=true size=576692
+TAKE 7/14 d_cc51_18 ok=true size=576692
+TAKE 8/14 d_cc51_36 ok=true size=576692
+TAKE 9/14 d_cc51_54 ok=true size=576692
+TAKE 10/14 d_cc51_127 ok=true size=576692
+TAKE 11/14 d_cc91_127 ok=true size=576692
+TAKE 12/14 d_cc91_127_long ok=true size=1536692
+TAKE 13/14 d_cc94_100 ok=true size=960692
+TAKE 14/14 d_cc9_64 ok=true size=576692
+FAILS 0
+ALLDONE
+LOGEND

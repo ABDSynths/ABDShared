@@ -1,0 +1,30 @@
+LOGBEGIN
+START n=24 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/24 v2_cc3_0 ok=true size=1920692
+TAKE 2/24 v2_cc3_64 ok=true size=1920692
+TAKE 3/24 v2_cc3_127 ok=true size=1920692
+TAKE 4/24 v2_cc46_1 ok=true size=1920692
+TAKE 5/24 v2_cc46_2 ok=true size=1920692
+TAKE 6/24 v2_cc46_3 ok=true size=1920692
+TAKE 7/24 v2_cc46_4 ok=true size=1920692
+TAKE 8/24 v2_cc46_5 ok=true size=1920692
+TAKE 9/24 v2_cc51_1 ok=true size=1920692
+TAKE 10/24 v2_cc51_2 ok=true size=1920692
+TAKE 11/24 v2_cc51_3 ok=true size=1920692
+TAKE 12/24 v2_cc51_4 ok=true size=1920692
+TAKE 13/24 v2_cc51_5 ok=true size=1920692
+TAKE 14/24 v2_cc51_6 ok=true size=1920692
+TAKE 15/24 v2_cc51_7 ok=true size=1920692
+TAKE 16/24 v2_cc91_127 ok=true size=3840692
+TAKE 17/24 v2_cc9_127 ok=true size=1920692
+TAKE 18/24 v2_cc1_127 ok=true size=1920692
+TAKE 19/24 v2_bend_up ok=true size=1920692
+TAKE 20/24 v2_pc0 ok=true size=1920692
+TAKE 21/24 v2_pc1 ok=true size=1920692
+TAKE 22/24 v2_bank0_pc0 ok=true size=1920692
+TAKE 23/24 v2_bank0_pc1 ok=true size=1920692
+TAKE 24/24 v2_base ok=true size=1920692
+FAILS 0
+ALLDONE
+LOGEND

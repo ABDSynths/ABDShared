@@ -1,0 +1,10 @@
+LOGBEGIN
+START n=4 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/4 B_base1 ok=true size=615092
+TAKE 2/4 B_base2 ok=true size=615092
+TAKE 3/4 B_cc3_0 ok=true size=615092
+TAKE 4/4 B_base3 ok=true size=615092
+FAILS 0
+ALLDONE
+LOGEND

@@ -1,0 +1,11 @@
+LOGBEGIN
+START n=5 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/5 p_noise_0 ok=true size=538292
+TAKE 2/5 p_noise_1 ok=true size=538292
+TAKE 3/5 p_c25_0 ok=true size=538292
+TAKE 4/5 p_c25_128 ok=true size=538292
+TAKE 5/5 p_c25_255 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

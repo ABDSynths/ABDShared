@@ -1,0 +1,26 @@
+LOGBEGIN
+START n=20 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/20 v_osc2var_7 ok=true size=538292
+TAKE 2/20 v_osc2var_8 ok=true size=538292
+TAKE 3/20 v_osc2var_16 ok=true size=538292
+TAKE 4/20 v_osc2var_32 ok=true size=538292
+TAKE 5/20 v_osc2var_48 ok=true size=538292
+TAKE 6/20 v_osc2var_64 ok=true size=538292
+TAKE 7/20 v_osc2var_80 ok=true size=538292
+TAKE 8/20 v_osc2var_96 ok=true size=538292
+TAKE 9/20 v_osc2var_112 ok=true size=538292
+TAKE 10/20 v_osc2var_127 ok=true size=538292
+TAKE 11/20 v_osc1v42_w0 ok=true size=538292
+TAKE 12/20 v_osc1v42_w1 ok=true size=538292
+TAKE 13/20 v_osc1v42_w2 ok=true size=538292
+TAKE 14/20 v_osc1v42_w3 ok=true size=538292
+TAKE 15/20 v_osc1v42_w4 ok=true size=538292
+TAKE 16/20 v_osc1v42_w5 ok=true size=538292
+TAKE 17/20 v_osc1v85_w0 ok=true size=538292
+TAKE 18/20 v_osc1v85_w1 ok=true size=538292
+TAKE 19/20 v_osc1v85_w2 ok=true size=538292
+TAKE 20/20 v_osc1v85_w3 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

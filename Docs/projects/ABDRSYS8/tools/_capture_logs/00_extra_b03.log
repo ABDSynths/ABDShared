@@ -1,0 +1,8 @@
+LOGBEGIN
+START n=2 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/2 v_osc1v85_w4 ok=true size=538292
+TAKE 2/2 v_osc1v85_w5 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

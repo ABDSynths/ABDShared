@@ -1,0 +1,56 @@
+LOGBEGIN
+START n=50 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/50 p_filttype_4 ok=true size=538292
+TAKE 2/50 p_filttype_5 ok=true size=538292
+TAKE 3/50 p_fxtype_0 ok=true size=1536692
+TAKE 4/50 p_fxtype_1 ok=true size=1536692
+TAKE 5/50 p_fxtype_2 ok=true size=1536692
+TAKE 6/50 p_fxtype_3 ok=true size=1536692
+TAKE 7/50 p_fxtype_4 ok=true size=1536692
+TAKE 8/50 p_fxtype_5 ok=true size=1536692
+TAKE 9/50 p_dchtype_0 ok=true size=1536692
+TAKE 10/50 p_dchtype_1 ok=true size=1536692
+TAKE 11/50 p_dchtype_2 ok=true size=1536692
+TAKE 12/50 p_dchtype_3 ok=true size=1536692
+TAKE 13/50 p_dchtype_4 ok=true size=1536692
+TAKE 14/50 p_dchtype_5 ok=true size=1536692
+TAKE 15/50 p_revtype_0 ok=true size=1536692
+TAKE 16/50 p_revtype_1 ok=true size=1536692
+TAKE 17/50 p_revtype_2 ok=true size=1536692
+TAKE 18/50 p_revtype_3 ok=true size=1536692
+TAKE 19/50 p_revtype_4 ok=true size=1536692
+TAKE 20/50 p_revtype_5 ok=true size=1536692
+TAKE 21/50 p_lfovar_0 ok=true size=538292
+TAKE 22/50 p_lfovar_1 ok=true size=538292
+TAKE 23/50 p_lfovar_2 ok=true size=538292
+TAKE 24/50 p_lfowave_0 ok=true size=538292
+TAKE 25/50 p_lfowave_1 ok=true size=538292
+TAKE 26/50 p_lfowave_2 ok=true size=538292
+TAKE 27/50 p_lfowave_3 ok=true size=538292
+TAKE 28/50 p_lfowave_4 ok=true size=538292
+TAKE 29/50 p_lfowave_5 ok=true size=538292
+TAKE 30/50 p_mono_0 ok=true size=538292
+TAKE 31/50 p_mono_1 ok=true size=538292
+TAKE 32/50 p_mono_2 ok=true size=538292
+TAKE 33/50 p_bendrange_0 ok=true size=538292
+TAKE 34/50 p_bendrange_11 ok=true size=538292
+TAKE 35/50 p_bendrange_23 ok=true size=538292
+TAKE 36/50 p_fine1_0 ok=true size=538292
+TAKE 37/50 p_fine2_0 ok=true size=538292
+TAKE 38/50 p_osc3tune_0 ok=true size=538292
+TAKE 39/50 p_fine1_128 ok=true size=538292
+TAKE 40/50 p_fine2_128 ok=true size=538292
+TAKE 41/50 p_osc3tune_128 ok=true size=538292
+TAKE 42/50 p_fine1_255 ok=true size=538292
+TAKE 43/50 p_fine2_255 ok=true size=538292
+TAKE 44/50 p_osc3tune_255 ok=true size=538292
+TAKE 45/50 p_coarse1_0 ok=true size=538292
+TAKE 46/50 p_coarse2_0 ok=true size=538292
+TAKE 47/50 p_coarse1_11 ok=true size=538292
+TAKE 48/50 p_coarse2_11 ok=true size=538292
+TAKE 49/50 p_coarse1_22 ok=true size=538292
+TAKE 50/50 p_coarse2_22 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

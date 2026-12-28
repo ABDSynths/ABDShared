@@ -1,0 +1,36 @@
+LOGBEGIN
+START n=30 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/30 dch_5_t96 ok=true size=2304692
+TAKE 2/30 dch_5_t127 ok=true size=2304692
+TAKE 3/30 dch_lvl_0 ok=true size=1383092
+TAKE 4/30 dch_lvl_32 ok=true size=2304692
+TAKE 5/30 dch_lvl_64 ok=true size=2304692
+TAKE 6/30 dch_lvl_96 ok=true size=2304692
+TAKE 7/30 dch_lvl_127 ok=true size=2304692
+TAKE 8/30 rev_0_t0 ok=true size=4608692
+TAKE 9/30 rev_0_t64 ok=true size=4608692
+TAKE 10/30 rev_0_t127 ok=true size=4608692
+TAKE 11/30 rev_1_t0 ok=true size=4608692
+TAKE 12/30 rev_1_t64 ok=true size=4608692
+TAKE 13/30 rev_1_t127 ok=true size=4608692
+TAKE 14/30 rev_2_t0 ok=true size=4608692
+TAKE 15/30 rev_2_t64 ok=true size=4608692
+TAKE 16/30 rev_2_t127 ok=true size=4608692
+TAKE 17/30 rev_3_t0 ok=true size=4608692
+TAKE 18/30 rev_3_t64 ok=true size=4608692
+TAKE 19/30 rev_3_t127 ok=true size=4608692
+TAKE 20/30 rev_4_t0 ok=true size=4608692
+TAKE 21/30 rev_4_t64 ok=true size=4608692
+TAKE 22/30 rev_4_t127 ok=true size=4608692
+TAKE 23/30 rev_5_t0 ok=true size=4608692
+TAKE 24/30 rev_5_t64 ok=true size=4608692
+TAKE 25/30 rev_5_t127 ok=true size=4608692
+TAKE 26/30 rev_lvl_0 ok=true size=2151092
+TAKE 27/30 rev_lvl_32 ok=true size=4224692
+TAKE 28/30 rev_lvl_64 ok=true size=4224692
+TAKE 29/30 rev_lvl_96 ok=true size=4224692
+TAKE 30/30 rev_lvl_127 ok=true size=4224692
+FAILS 0
+ALLDONE
+LOGEND

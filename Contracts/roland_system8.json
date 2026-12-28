@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "2.0",
+  "id": "roland_system8",
+  "displayName": "Roland SYSTEM-8",
+  "description": "Roland SYSTEM-8 virtual analog synthesizer (ACB) with plug-out host (SYSTEM-8 + PLG1-3). DRAFT 2026-12-28 (mapa aplicado, v0.2.0): parameter map from the official manuals; SysEx map from the installed VSTs' Script.xml (SYSEX_MAP.md, 114/189 addresses), UNVERIFIED against hardware. See DRAFT_NOTES.md.",
+  "status": "quarantined",
+  "statusReason": "DRAFT 2026-12-28 (mapa aplicado, v0.2.0): parameter map derived from the official Owner's Manual and Reference Manual v1.30 plus the MIDI Implementation Chart 1.02, with the SysEx map from the installed VSTs' Script.xml (SYSEX_MAP.md: 114/189 addresses, VST2 v1.3.3 + VST3 v1.4.1; Resonance corrected 03 00 00 3B -> 03 00 00 3E). Addresses NOT verified against hardware. Firmware 1.32 confirmed to exist (SYSTEM8_UP.BIN). See DRAFT_NOTES.md.",
+  "deviceType": "AUTOMATED_SYSEX",
+  "category": "Virtual Analog Synthesizer",
+  "brand": "Roland",
+  "modelImage": "models/roland-system8.webp",
+  "aliases": [
+    "system8",
+    "system-8",
+    "sys8_synth",
+    "abdrsys8",
+    "roland_system8"
+  ],
+  "realtimeSync": {
+    "txProtocol": "CC",
+    "rxEnabled": true,
+    "addressEncoding": "ROLAND_4BYTE_7BIT",
+    "paramThrottleMs": 8,
+    "echoSuppressionWindowMs": 80
+  },
+  "hardwareSpecs": {
+    "manufacturer": "Roland",
+    "model": "SYSTEM-8",
+    "year": 2016,
+    "type": "Synthesizer",
+    "synthesis": "Virtual Analog (ACB)",
+    "polyphony": 8,
+    "voices": 8,
+    "oscillators": "3 OSC + SUB OSC + Noise",
+    "effects": "Distortion, Delay/Chorus, Reverb",
+    "arpeggiator": "Built-in (Arp On/Off, Type, Step, Key Hold; saved in patch)",
+    "sequencer": "64-step, 1 track per patch (2 in performance)",
+    "firmware": "1.32",
+    "notes": "DRAFT: year is the public launch year (Roland). Firmware 1.32 confirmed to exist (SYSTEM8_UP.BIN, F12; the Reference Manual is v1.30). Plug-outs JUPITER-8, JUNO-106 and JX-3P are not inventoried yet."
+  },
+  "bankManagement": {
+    "bankCapacity": 64,
+    "banksCount": 8,
+    "programsPerBank": 8,
+    "addressingFormat": "LETTER_NUMBER",
+    "sysexProtocol": {
+      "manufacturerIdHex": "41",
+      "dumpCommandHex": "12",
+      "requestCommandHex": "11",
+      "checksumAlgorithm": "ROLAND_7BIT",
+      "encoding": "NIBBLE_HIGH_FIRST",
+      "modelIdByteHex": "00 00 7E",
+      "modelIdByteMultiHex": "00 00 7E",
+      "supportsEditBuffer": true,
+      "addressBytes": 4,
+      "editBufferAddressHex": "03 00 00 00"
+    }
+  },
+  "midiIdentification": {
+    "manufacturer": "Roland",
+    "manufacturerIdHex": "41",
+    "model": "SYSTEM-8",
+    "modelIdHex": "00 00 7E",
+    "familyIdHex": "00 00 7E",
+    "sysexHeaderHex": "41 00 00 7E",
+    "autoDetectSysEx": "F0 7E 7F 06 01 F7",
+    "portNameMatches": [
+      "SYSTEM-8",
+      "SYSTEM-8 CTRL"
+    ]
+  },
+  "functions": [
+    {
+      "id": "system8_engine",
+      "name": "SYSTEM-8 Engine",
+      "blockType": "SpectrumFilter",
+      "controls": [
+        {
+          "name": "Filter Cutoff",
+          "cc": 3,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterCutoff",
+          "sysexAddress": "03 00 00 3A"
+        },
+        {
+          "name": "Filter Resonance",
+          "cc": 9,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterResonance",
+          "sysexAddress": "03 00 00 3E"
+        },
+        {
+          "name": "OSC1 Wave",
+          "cc": 46,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "SAW",
+            "SQR",
+            "TRI",
+            "SAW2",
+            "SQR2",
+            "TRI2"
+          ],
+          "semanticRole": "Osc1Waveform",
+          "sysexAddress": "03 00 00 0E"
+        },
+        {
+          "name": "OSC2 Wave",
+          "cc": 61,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "SAW",
+            "SQR",
+            "TRI",
+            "SAW2",
+            "SQR2",
+            "TRI2"
+          ],
+          "semanticRole": "Osc2Waveform",
+          "sysexAddress": "03 00 00 18"
+        },
+        {
+          "name": "OSC1 Color",
+          "cc": 50,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "Osc1PulseWidth",
+          "sysexAddress": "03 00 00 10"
+        },
+        {
+          "name": "OSC2 Color",
+          "cc": 55,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "Osc2PulseWidth",
+          "sysexAddress": "03 00 00 1A"
+        }
+      ]
+    },
+    {
+      "id": "oscillator_1",
+      "name": "Oscillator 1",
+      "blockType": "WaveShaper",
+      "controls": [
+        {
+          "name": "OSC1 Wave",
+          "cc": 46,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "SAW",
+            "SQR",
+            "TRI",
+            "SAW2",
+            "SQR2",
+            "TRI2"
+          ],
+          "semanticRole": "Osc1Waveform",
+          "sysexAddress": "03 00 00 0E"
+        },
+        {
+          "name": "OSC1 Variation",
+          "cc": 103,
+          "controlMethod": "MIDI_CC",
+          "minVal": 1,
+          "maxVal": 4,
+          "defaultVal": 1,
+          "unit": "normalized",
+          "sysexAddress": "03 00 04 10"
+        },
+        {
+          "name": "OSC1 Octave",
+          "cc": 47,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "64'",
+            "32'",
+            "16'",
+            "8'",
+            "4'",
+            "2'"
+          ],
+          "semanticRole": "Osc1Octave",
+          "sysexAddress": "03 00 00 14"
+        },
+        {
+          "name": "OSC1 Coarse Tune",
+          "cc": 20,
+          "controlMethod": "MIDI_CC",
+          "minVal": -11,
+          "maxVal": 11,
+          "defaultVal": 0,
+          "unit": "st",
+          "semanticRole": "Osc1CoarseTune",
+          "sysexAddress": "03 00 04 18"
+        },
+        {
+          "name": "OSC1 Fine Tune",
+          "cc": 21,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "cents",
+          "semanticRole": "Osc1FineTune",
+          "sysexAddress": "03 00 04 20"
+        },
+        {
+          "name": "OSC1 Color",
+          "cc": 50,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "Osc1PulseWidth",
+          "sysexAddress": "03 00 00 10"
+        }
+      ]
+    },
+    {
+      "id": "oscillator_2",
+      "name": "Oscillator 2",
+      "blockType": "WaveShaper",
+      "controls": [
+        {
+          "name": "OSC2 Wave",
+          "cc": 61,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "SAW",
+            "SQR",
+            "TRI",
+            "SAW2",
+            "SQR2",
+            "TRI2"
+          ],
+          "semanticRole": "Osc2Waveform",
+          "sysexAddress": "03 00 00 18"
+        },
+        {
+          "name": "OSC2 Variation",
+          "cc": 104,
+          "controlMethod": "MIDI_CC",
+          "minVal": 1,
+          "maxVal": 4,
+          "defaultVal": 1,
+          "unit": "normalized",
+          "sysexAddress": "03 00 04 28"
+        },
+        {
+          "name": "OSC2 Octave",
+          "cc": 62,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "64'",
+            "32'",
+            "16'",
+            "8'",
+            "4'",
+            "2'"
+          ],
+          "semanticRole": "Osc2Octave",
+          "sysexAddress": "03 00 00 1E"
+        },
+        {
+          "name": "OSC2 Coarse Tune",
+          "cc": 87,
+          "controlMethod": "MIDI_CC",
+          "minVal": -11,
+          "maxVal": 11,
+          "defaultVal": 0,
+          "unit": "st",
+          "semanticRole": "Osc2CoarseTune",
+          "sysexAddress": "03 00 00 26"
+        },
+        {
+          "name": "OSC2 Fine Tune",
+          "cc": 56,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "cents",
+          "semanticRole": "Osc2FineTune",
+          "sysexAddress": "03 00 00 20"
+        },
+        {
+          "name": "OSC2 Color",
+          "cc": 55,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "Osc2PulseWidth",
+          "sysexAddress": "03 00 00 1A"
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "name": "Filter",
+      "blockType": "SpectrumFilter",
+      "controls": [
+        {
+          "name": "Filter Variation",
+          "cc": 51,
+          "controlMethod": "MIDI_CC",
+          "minVal": 1,
+          "maxVal": 8,
+          "defaultVal": 1,
+          "unit": "normalized",
+          "sysexAddress": "03 00 04 48"
+        },
+        {
+          "name": "Filter Type",
+          "cc": 108,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "LPF -24 dB",
+            "LPF -18 dB",
+            "LPF -12 dB",
+            "HPF -12 dB",
+            "HPF -18 dB",
+            "HPF -24 dB"
+          ],
+          "semanticRole": "FilterType",
+          "sysexAddress": "03 00 04 50"
+        },
+        {
+          "name": "Filter Cutoff",
+          "cc": 3,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterCutoff",
+          "sysexAddress": "03 00 00 3A"
+        },
+        {
+          "name": "Filter Resonance",
+          "cc": 9,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterResonance",
+          "sysexAddress": "03 00 00 3E"
+        },
+        {
+          "name": "Filter Env",
+          "cc": 81,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterEnvDepth",
+          "sysexAddress": "03 00 00 42"
+        },
+        {
+          "name": "Filter Key",
+          "cc": 82,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "FilterKeyTrack",
+          "sysexAddress": "03 00 00 4C"
+        }
+      ]
+    },
+    {
+      "id": "lfo",
+      "name": "LFO",
+      "blockType": "CyclicModulator",
+      "controls": [
+        {
+          "name": "LFO Wave",
+          "cc": 35,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "SIN",
+            "TRI",
+            "SAW",
+            "SQR",
+            "S&H",
+            "RND"
+          ],
+          "semanticRole": "Lfo1Waveform",
+          "sysexAddress": "03 00 00 00"
+        },
+        {
+          "name": "LFO Variation",
+          "cc": 14,
+          "controlMethod": "MIDI_CC",
+          "minVal": 1,
+          "maxVal": 3,
+          "defaultVal": 1,
+          "unit": "normalized",
+          "sysexAddress": "03 00 04 00"
+        },
+        {
+          "name": "LFO Rate",
+          "cc": 29,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "Lfo1Rate",
+          "sysexAddress": "03 00 00 04"
+        },
+        {
+          "name": "LFO Pitch",
+          "cc": 26,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 06"
+        },
+        {
+          "name": "LFO Filter",
+          "cc": 28,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 08"
+        },
+        {
+          "name": "LFO Amp",
+          "cc": 30,
+          "controlMethod": "MIDI_CC",
+          "minVal": -128,
+          "maxVal": 127,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 0A"
+        }
+      ]
+    },
+    {
+      "id": "amplifier",
+      "name": "Amplifier",
+      "blockType": "AmplitudeGain",
+      "controls": [
+        {
+          "name": "Amp Attack",
+          "cc": 89,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "AmpEnvAttack",
+          "sysexAddress": "03 00 00 4E"
+        },
+        {
+          "name": "Amp Decay",
+          "cc": 90,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "AmpEnvDecay",
+          "sysexAddress": "03 00 00 50"
+        },
+        {
+          "name": "Amp Sustain",
+          "cc": 96,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "AmpEnvSustain",
+          "sysexAddress": "03 00 00 52"
+        },
+        {
+          "name": "Amp Release",
+          "cc": 97,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "semanticRole": "AmpEnvRelease",
+          "sysexAddress": "03 00 00 54"
+        },
+        {
+          "name": "Amp Level",
+          "cc": 110,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 78"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "Effects",
+      "blockType": "TimeDynamic",
+      "controls": [
+        {
+          "name": "Effects Type",
+          "cc": 70,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "OD",
+            "DS",
+            "MT",
+            "FZ",
+            "CR",
+            "PH"
+          ],
+          "sysexAddress": "03 00 04 58"
+        },
+        {
+          "name": "Effects Depth",
+          "cc": 12,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 58"
+        },
+        {
+          "name": "Delay/Chorus Type",
+          "cc": 72,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "DLY",
+            "PAN",
+            "CH1",
+            "CH2",
+            "FL",
+            "DLY+CH"
+          ],
+          "semanticRole": "DelayType",
+          "sysexAddress": "03 00 04 68"
+        },
+        {
+          "name": "Delay/Chorus Level",
+          "cc": 94,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 5C"
+        },
+        {
+          "name": "Reverb Type",
+          "cc": 73,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 5,
+          "defaultVal": 0,
+          "unit": "enum",
+          "options": [
+            "AMBI",
+            "ROOM",
+            "HALL1",
+            "HALL2",
+            "PLATE",
+            "MOD"
+          ],
+          "semanticRole": "ReverbType",
+          "sysexAddress": "03 00 04 70"
+        },
+        {
+          "name": "Reverb Level",
+          "cc": 91,
+          "controlMethod": "MIDI_CC",
+          "minVal": 0,
+          "maxVal": 255,
+          "defaultVal": 0,
+          "unit": "normalized",
+          "sysexAddress": "03 00 00 5A"
+        }
+      ]
+    }
+  ],
+  "isSoftsynth": false
+}

@@ -1,0 +1,56 @@
+LOGBEGIN
+START n=50 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/50 p_oct1_0 ok=true size=538292
+TAKE 2/50 p_oct1_1 ok=true size=538292
+TAKE 3/50 p_oct1_2 ok=true size=538292
+TAKE 4/50 p_oct1_3 ok=true size=538292
+TAKE 5/50 p_oct1_4 ok=true size=538292
+TAKE 6/50 p_oct1_5 ok=true size=538292
+TAKE 7/50 p_oct2_0 ok=true size=538292
+TAKE 8/50 p_oct2_1 ok=true size=538292
+TAKE 9/50 p_oct2_2 ok=true size=538292
+TAKE 10/50 p_oct2_3 ok=true size=538292
+TAKE 11/50 p_oct2_4 ok=true size=538292
+TAKE 12/50 p_oct2_5 ok=true size=538292
+TAKE 13/50 p_osc1wave_0 ok=true size=538292
+TAKE 14/50 p_osc1wave_1 ok=true size=538292
+TAKE 15/50 p_osc1wave_2 ok=true size=538292
+TAKE 16/50 p_osc1wave_3 ok=true size=538292
+TAKE 17/50 p_osc1wave_4 ok=true size=538292
+TAKE 18/50 p_osc1wave_5 ok=true size=538292
+TAKE 19/50 p_osc2wave_0 ok=true size=538292
+TAKE 20/50 p_osc2wave_1 ok=true size=538292
+TAKE 21/50 p_osc2wave_2 ok=true size=538292
+TAKE 22/50 p_osc2wave_3 ok=true size=538292
+TAKE 23/50 p_osc2wave_4 ok=true size=538292
+TAKE 24/50 p_osc2wave_5 ok=true size=538292
+TAKE 25/50 p_osc2var_0 ok=true size=538292
+TAKE 26/50 p_osc2var_1 ok=true size=538292
+TAKE 27/50 p_osc2var_2 ok=true size=538292
+TAKE 28/50 p_osc2var_3 ok=true size=538292
+TAKE 29/50 p_osc1var_0 ok=true size=538292
+TAKE 30/50 p_osc1var_1 ok=true size=538292
+TAKE 31/50 p_osc1var_2 ok=true size=538292
+TAKE 32/50 p_osc1var_3 ok=true size=538292
+TAKE 33/50 p_osc3wave_0 ok=true size=538292
+TAKE 34/50 p_osc3wave_1 ok=true size=538292
+TAKE 35/50 p_osc3wave_2 ok=true size=538292
+TAKE 36/50 p_osc3wave_3 ok=true size=538292
+TAKE 37/50 p_osc3wave_4 ok=true size=538292
+TAKE 38/50 p_osc3wave_5 ok=true size=538292
+TAKE 39/50 p_filtvar_0 ok=true size=538292
+TAKE 40/50 p_filtvar_1 ok=true size=538292
+TAKE 41/50 p_filtvar_2 ok=true size=538292
+TAKE 42/50 p_filtvar_3 ok=true size=538292
+TAKE 43/50 p_filtvar_4 ok=true size=538292
+TAKE 44/50 p_filtvar_5 ok=true size=538292
+TAKE 45/50 p_filtvar_6 ok=true size=538292
+TAKE 46/50 p_filtvar_7 ok=true size=538292
+TAKE 47/50 p_filttype_0 ok=true size=538292
+TAKE 48/50 p_filttype_1 ok=true size=538292
+TAKE 49/50 p_filttype_2 ok=true size=538292
+TAKE 50/50 p_filttype_3 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

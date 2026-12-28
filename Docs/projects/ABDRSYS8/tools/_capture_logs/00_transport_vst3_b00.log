@@ -1,0 +1,14 @@
+LOGBEGIN
+START n=8 plugin=SYSTEM-8 (Roland)
+SHARED_FX 0
+TAKE 1/8 v3_base ok=true size=1920692
+TAKE 2/8 v3_cc3_0 ok=true size=1920692
+TAKE 3/8 v3_cc3_127 ok=true size=1920692
+TAKE 4/8 v3_cc46_1 ok=true size=1920692
+TAKE 5/8 v3_cc51_1 ok=true size=1920692
+TAKE 6/8 v3_cc91_127 ok=true size=3840692
+TAKE 7/8 v3_pc0 ok=true size=1920692
+TAKE 8/8 v3_pc1 ok=true size=1920692
+FAILS 0
+ALLDONE
+LOGEND

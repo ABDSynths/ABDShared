@@ -1,0 +1,8 @@
+LOGBEGIN
+START n=3 plugin=SYSTEM-8 (Roland Cloud)
+TAKE 1/3 A_fresh1 ok=true size=615092
+TAKE 2/3 A_fresh2 ok=true size=615092
+TAKE 3/3 A_cc3_0 ok=true size=615092
+FAILS 0
+ALLDONE
+LOGEND

@@ -1,0 +1,66 @@
+LOGBEGIN
+START n=60 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/60 fenv_s_96 ok=true size=922292
+TAKE 2/60 fenv_s_112 ok=true size=922292
+TAKE 3/60 fenv_s_127 ok=true size=922292
+TAKE 4/60 fenv_r_0 ok=true size=2535092
+TAKE 5/60 fenv_r_16 ok=true size=2535092
+TAKE 6/60 fenv_r_32 ok=true size=2535092
+TAKE 7/60 fenv_r_48 ok=true size=2535092
+TAKE 8/60 fenv_r_64 ok=true size=2535092
+TAKE 9/60 fenv_r_80 ok=true size=2535092
+TAKE 10/60 fenv_r_96 ok=true size=2535092
+TAKE 11/60 fenv_r_112 ok=true size=2535092
+TAKE 12/60 fenv_r_127 ok=true size=2535092
+TAKE 13/60 fenv_depth_0 ok=true size=1152692
+TAKE 14/60 fenv_depth_32 ok=true size=1152692
+TAKE 15/60 fenv_depth_64 ok=true size=1152692
+TAKE 16/60 fenv_depth_96 ok=true size=1152692
+TAKE 17/60 fenv_depth_127 ok=true size=1152692
+TAKE 18/60 penv_amt_0 ok=true size=1152692
+TAKE 19/60 penv_amt_32 ok=true size=1152692
+TAKE 20/60 penv_amt_64 ok=true size=1152692
+TAKE 21/60 penv_amt_96 ok=true size=1152692
+TAKE 22/60 penv_amt_127 ok=true size=1152692
+TAKE 23/60 penv_a_0 ok=true size=1767092
+TAKE 24/60 penv_a_32 ok=true size=1767092
+TAKE 25/60 penv_a_64 ok=true size=1767092
+TAKE 26/60 penv_a_96 ok=true size=1767092
+TAKE 27/60 penv_a_127 ok=true size=1767092
+TAKE 28/60 penv_d_0 ok=true size=1767092
+TAKE 29/60 penv_d_32 ok=true size=1767092
+TAKE 30/60 penv_d_64 ok=true size=1767092
+TAKE 31/60 penv_d_96 ok=true size=1767092
+TAKE 32/60 penv_d_127 ok=true size=1767092
+TAKE 33/60 lfo_rate_v1_0 ok=true size=1767092
+TAKE 34/60 lfo_rate_v1_16 ok=true size=1767092
+TAKE 35/60 lfo_rate_v1_32 ok=true size=1767092
+TAKE 36/60 lfo_rate_v1_48 ok=true size=1767092
+TAKE 37/60 lfo_rate_v1_64 ok=true size=1767092
+TAKE 38/60 lfo_rate_v1_80 ok=true size=1767092
+TAKE 39/60 lfo_rate_v1_96 ok=true size=1767092
+TAKE 40/60 lfo_rate_v1_112 ok=true size=1767092
+TAKE 41/60 lfo_rate_v1_127 ok=true size=1767092
+TAKE 42/60 lfo_rate_v2_0 ok=true size=1767092
+TAKE 43/60 lfo_rate_v2_16 ok=true size=1767092
+TAKE 44/60 lfo_rate_v2_32 ok=true size=1767092
+TAKE 45/60 lfo_rate_v2_48 ok=true size=1767092
+TAKE 46/60 lfo_rate_v2_64 ok=true size=1767092
+TAKE 47/60 lfo_rate_v2_80 ok=true size=1767092
+TAKE 48/60 lfo_rate_v2_96 ok=true size=1767092
+TAKE 49/60 lfo_rate_v2_112 ok=true size=1767092
+TAKE 50/60 lfo_rate_v2_127 ok=true size=1767092
+TAKE 51/60 lfo_rate_v3_0 ok=true size=1767092
+TAKE 52/60 lfo_rate_v3_16 ok=true size=1767092
+TAKE 53/60 lfo_rate_v3_32 ok=true size=1767092
+TAKE 54/60 lfo_rate_v3_48 ok=true size=1767092
+TAKE 55/60 lfo_rate_v3_64 ok=true size=1767092
+TAKE 56/60 lfo_rate_v3_80 ok=true size=1767092
+TAKE 57/60 lfo_rate_v3_96 ok=true size=1767092
+TAKE 58/60 lfo_rate_v3_112 ok=true size=1767092
+TAKE 59/60 lfo_rate_v3_127 ok=true size=1767092
+TAKE 60/60 lfo_fade_0 ok=true size=2535092
+FAILS 0
+ALLDONE
+LOGEND

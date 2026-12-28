@@ -1,0 +1,26 @@
+LOGBEGIN
+START n=20 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/20 x_det_base1 ok=true size=538292
+TAKE 2/20 x_det_base2 ok=true size=538292
+TAKE 3/20 x_det_base3 ok=true size=538292
+TAKE 4/20 x_bend_center ok=true size=538292
+TAKE 5/20 x_bend_up ok=true size=538292
+TAKE 6/20 x_bend_down ok=true size=538292
+TAKE 7/20 x_bend_up_r0 ok=true size=538292
+TAKE 8/20 x_bend_up_r6 ok=true size=538292
+TAKE 9/20 x_bend_up_r11 ok=true size=538292
+TAKE 10/20 x_bend_up_r17 ok=true size=538292
+TAKE 11/20 x_bend_up_r23 ok=true size=538292
+TAKE 12/20 x_mod_sens0 ok=true size=538292
+TAKE 13/20 x_mod_pitch127 ok=true size=538292
+TAKE 14/20 x_mod_filter127 ok=true size=538292
+TAKE 15/20 x_rev_default_init ok=true size=1536692
+TAKE 16/20 x_chorus_init ok=true size=1536692
+TAKE 17/20 v_osc1var_0 ok=true size=538292
+TAKE 18/20 v_osc1var_1 ok=true size=538292
+TAKE 19/20 v_osc1var_2 ok=true size=538292
+TAKE 20/20 v_osc1var_3 ok=true size=538292
+FAILS 0
+ALLDONE
+LOGEND

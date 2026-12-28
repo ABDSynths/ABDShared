@@ -67,6 +67,7 @@ flowchart TD
 | [10_CONSOLA_WEB_ADMINISTRATIVA_SUITE.md](10_CONSOLA_WEB_ADMINISTRATIVA_SUITE.md) | Arquitectura implementada de la Consola Web Administrativa (`web:hub /admin/`) para docs, auditor y backups |
 | [11_PORTAL_WEB_RELEASES_E_INSTALADOR_SUITE.md](11_PORTAL_WEB_RELEASES_E_INSTALADOR_SUITE.md) | Portal `ABDSynthsWeb` (`web:sync`), `ABDSynths-releases` e instalador desktop `ABDPluginManager` |
 | [12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md](12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA.md) | Roadmap de excelencia Tier-1 (`T1–T6`: tree-shaking, `State Envelope v2`, `Tier1Gate`, CI `0 €`) |
+| [13_NEW_MODEL_RESEARCH_PROTOCOL.md](13_NEW_MODEL_RESEARCH_PROTOCOL.md) | Protocolo de investigación hardware -> spec de modelo (paso previo al checklist 09): manual, SysEx, capturas ABDAudioLab, curvas y contrato |
 | [00_SYNTH_FACTORY.canvas](00_SYNTH_FACTORY.canvas) | Grafo visual Obsidian de dependencias entre ADR-012 y las piezas de la fábrica |
 
 ---

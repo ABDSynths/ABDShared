@@ -1,0 +1,62 @@
+LOGBEGIN
+START n=56 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/56 lfo_fade_16 ok=true size=2535092
+TAKE 2/56 lfo_fade_32 ok=true size=2535092
+TAKE 3/56 lfo_fade_48 ok=true size=2535092
+TAKE 4/56 lfo_fade_64 ok=true size=2535092
+TAKE 5/56 lfo_fade_80 ok=true size=2535092
+TAKE 6/56 lfo_fade_96 ok=true size=2535092
+TAKE 7/56 lfo_fade_112 ok=true size=2535092
+TAKE 8/56 lfo_fade_127 ok=true size=2535092
+TAKE 9/56 lfo_dep_pitch_0 ok=true size=1613492
+TAKE 10/56 lfo_dep_pitch_32 ok=true size=1613492
+TAKE 11/56 lfo_dep_pitch_64 ok=true size=1613492
+TAKE 12/56 lfo_dep_pitch_96 ok=true size=1613492
+TAKE 13/56 lfo_dep_pitch_127 ok=true size=1613492
+TAKE 14/56 lfo_dep_filter_0 ok=true size=1613492
+TAKE 15/56 lfo_dep_filter_32 ok=true size=1613492
+TAKE 16/56 lfo_dep_filter_64 ok=true size=1613492
+TAKE 17/56 lfo_dep_filter_96 ok=true size=1613492
+TAKE 18/56 lfo_dep_filter_127 ok=true size=1613492
+TAKE 19/56 lfo_dep_amp_0 ok=true size=1613492
+TAKE 20/56 lfo_dep_amp_32 ok=true size=1613492
+TAKE 21/56 lfo_dep_amp_64 ok=true size=1613492
+TAKE 22/56 lfo_dep_amp_96 ok=true size=1613492
+TAKE 23/56 lfo_dep_amp_127 ok=true size=1613492
+TAKE 24/56 porta_0 ok=true size=1613492
+TAKE 25/56 porta_16 ok=true size=1613492
+TAKE 26/56 porta_32 ok=true size=1613492
+TAKE 27/56 porta_48 ok=true size=1613492
+TAKE 28/56 porta_64 ok=true size=1613492
+TAKE 29/56 porta_80 ok=true size=1613492
+TAKE 30/56 porta_96 ok=true size=1613492
+TAKE 31/56 porta_112 ok=true size=1613492
+TAKE 32/56 porta_127 ok=true size=1613492
+TAKE 33/56 vel_flt_s0_v32 ok=true size=768692
+TAKE 34/56 vel_amp_s0_v32 ok=true size=768692
+TAKE 35/56 vel_flt_s0_v64 ok=true size=768692
+TAKE 36/56 vel_amp_s0_v64 ok=true size=768692
+TAKE 37/56 vel_flt_s0_v96 ok=true size=768692
+TAKE 38/56 vel_amp_s0_v96 ok=true size=768692
+TAKE 39/56 vel_flt_s0_v127 ok=true size=768692
+TAKE 40/56 vel_amp_s0_v127 ok=true size=768692
+TAKE 41/56 vel_flt_s64_v32 ok=true size=768692
+TAKE 42/56 vel_amp_s64_v32 ok=true size=768692
+TAKE 43/56 vel_flt_s64_v64 ok=true size=768692
+TAKE 44/56 vel_amp_s64_v64 ok=true size=768692
+TAKE 45/56 vel_flt_s64_v96 ok=true size=768692
+TAKE 46/56 vel_amp_s64_v96 ok=true size=768692
+TAKE 47/56 vel_flt_s64_v127 ok=true size=768692
+TAKE 48/56 vel_amp_s64_v127 ok=true size=768692
+TAKE 49/56 vel_flt_s127_v32 ok=true size=768692
+TAKE 50/56 vel_amp_s127_v32 ok=true size=768692
+TAKE 51/56 vel_flt_s127_v64 ok=true size=768692
+TAKE 52/56 vel_amp_s127_v64 ok=true size=768692
+TAKE 53/56 vel_flt_s127_v96 ok=true size=768692
+TAKE 54/56 vel_amp_s127_v96 ok=true size=768692
+TAKE 55/56 vel_flt_s127_v127 ok=true size=768692
+TAKE 56/56 vel_amp_s127_v127 ok=true size=768692
+FAILS 0
+ALLDONE
+LOGEND

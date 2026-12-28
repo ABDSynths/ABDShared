@@ -6,6 +6,24 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 
 ---
 
+## 0. Visión DRY: definir una vez, reutilizar en tres sistemas
+
+Cada concepto (bloque, parámetro, puerto, carátula, módulo) se define **una sola vez** en `ABDShared` y se reutiliza en los tres sistemas:
+
+- **El sinte:** su carátula (`UnitKit`, bloques) y su motor.
+- **`ABDMCX0X`:** las partes (`parts`) del groovebox.
+- **`ABDModular`:** los módulos (`.module.json`).
+
+**Objetivo:** cuando todo esté adaptado, cualquier sintetizador de la suite debe poder montarse en `ABDModular` a partir de sus partes individuales (bloques + rutas *normalled* + bus frontera), sin reescribir nada.
+
+**Piloto:** `ABDRSYS1M` (`BlockCatalog` SSOT + `modular:from-blocks` + `ModularBay`).
+
+**Estado (2026-12-28):** el bucle aún no está cerrado. El generador existe y los 5 módulos `sys1m_*` existen en `ABDModular/specs/modules/`, pero no llevan marca de generados; el re-export desde `@abdsynths/shared/modular-bay` aún no está cableado en `ABDModular`; y las partes de `ABDMCX0X` aún no proceden de los `BlockCatalog`. Próximos pasos, en ese orden: cerrar el generador contra `ABDModular`, cablear el re-export, adoptar los catálogos en las partes de `ABDMCX0X`.
+
+**Módulos `sys1m_*` previos (2026-12-28):** los 5 módulos `sys1m_*` de `ABDModular/specs/modules/` son anteriores a esta visión y se eliminarán, sustituyéndolos por los bloques individuales del catálogo: 7 u 8 módulos (las 7 secciones — LFO, OSC1, OSC2, MIXER, PITCH & VOICE, FILTER, AMP — más el scatter separado como módulo propio). El `sys1m_osc` actual fusiona OSC1 + OSC2 + sub + ring en un solo módulo; no hay módulo de mixer, ni de pitch/voz, ni envolventes sueltas. La paleta curada del manifiesto de `ABDRSYS1M` lista los 5 IDs antiguos y deberá actualizarse al hacer el cambio; el reemplazo debe salir del generador (`modular:from-blocks`), no escribirse a mano.
+
+---
+
 ## 1. Principio SSOT (Cero Duplicación)
 
 1. **DSP C++20 (mismo motor que `ABDModular`):**
