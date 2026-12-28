@@ -13,6 +13,11 @@ export { safeCssVal, safeFontVal, renderWidgetBody, appendTelemetryWidget } from
 export { applyModuleTitles, applySpecLabels, buildPlateVars, renderUiControls } from './uiFaceplate.js';
 export { renderModularChassis } from './renderModularChassis.js';
 export {
+    moduleParamToKitSpec,
+    mountModularFaceplateControls,
+    createModularExpandButton,
+} from './modularKitAdapter.js';
+export {
     MODULAR_BAY_MAX_SLOTS,
     MODULAR_BAY_BOUNDARY_PORTS,
     normalizeModularBayState,

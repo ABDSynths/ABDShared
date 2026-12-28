@@ -11,9 +11,9 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 1. **DSP C++20 (mismo motor que `ABDModular`):**
    - Los sintetizadores que habiliten `modularBay` enlazan directamente `ABDAXModular_Core` (desde `ABDModular/DspSources.cmake`) mediante un adaptador ligero `ModularBayHost` en `ABDShared/Code/`.
    - **Prohibido** copiar ficheros `.h`/`.cpp` de módulos en repos individuales de sintetizadores.
-2. **Interfaz WebUI (mismas carátulas y widgets):**
-   - Promover el renderizador de carátulas (`autoFaceplate.mjs`, `autoFaceplateControls.{mjs,css}`, `autoFaceplateDiscrete.mjs`, `uiFaceplate.mjs`, `uiWidgets.mjs`) desde `ABDModular/WebUI/src/preview/` a `ABDShared/Components/ModularBay/`.
-   - `ABDModular` reexportará esos ficheros desde `@abdsynths/shared`, de modo que una mejora en `UnitKit` / `Segmented` / `Toggle` o en una carátula se refleje a la vez en `ABDModular` y en todos los sintes con bahía modular.
+2. **Interfaz WebUI (mismas carátulas y widgets `UnitKit`):**
+   - `ABDShared/Components/ModularBay/` (`renderModularChassis.js`, `modularKitAdapter.js`, `uiFaceplate.js`, `uiWidgets.js`, `Assets/styles/components/modular-bay-controls.css`) unifica los 231 módulos declarativos (`!hasUi`) sobre **`mountKitSpecCell`** (`UnitKit` `Knob`, `Segmented` con `WAVEFORM_GLYPHS` y `Toggle`) y **`createBlockDrawer`** (botón SVG tune-sliders de 2 estados abriendo *Principales* con valor numérico + *Ajuste fino* sincronizados en vivo), puenteando tokens `--mod-*` ↔ `--color-*` para respetar todas las skins Eurorack.
+   - `ABDModular` reexporta esos ficheros desde `@abdsynths/shared/modular-bay`, de modo que una mejora en `UnitKit` / `Segmented` / `Toggle` o en una carátula se refleje a la vez en `ABDModular` y en todos los sintes con bahía modular.
 3. **Cables y Matriz unificados:**
    - Se reutilizan `PatchCableManager` (`Components/PatchCables/`) y `createSemiModularMatrixModal` (`unitKitPatchMatrixModal.js`).
 
@@ -31,7 +31,7 @@ Arquitectura para dotar a cualquier sintetizador de la suite de una **barra cola
 - **Barra colapsada:** muestra únicamente la tira compacta del **Bus Frontera** y los cables entre el sintetizador y la bahía modular (sin cables rotos ni saltos de altura).
 - **Barra descolapsada:** despliega los **8 slots** con sus carátulas completas (`autoFaceplate`), el cableado interno entre slots y sus conexiones hacia el Bus Frontera.
 - **Matriz unificada:** `createSemiModularMatrixModal` (`unitKitPatchMatrixModal.js`, compartida por `ABDRSYS1M` y `ABDModular`) permite inspeccionar y conmutar en una sola vista tabular tanto los jacks propios del sinte como el Bus Frontera y los puertos activos de los 8 slots.
-- **Paraguas de 3 niveles (`basic` · `expanded` · `ports`):** los parámetros de `.module.json` admiten `"tier": "basic" | "expanded"`; `renderModularChassis` pinta `basic` y `ports` en la carátula y abre automáticamente el cajón `[Ajuste fino]` para los parámetros `expanded`, igual que en `UnitKit v3` y `ABDMCX0X`.
+- **Paraguas de 3 niveles (`basic` · `expanded` · `ports`):** los parámetros de `.module.json` admiten `"tier": "basic" | "expanded"` y `"widget": "knob" | "segmented" | "toggle"`; `renderModularChassis` + `modularKitAdapter` pintan `basic` y `ports` en la carátula con `UnitKit` (`mountKitSpecCell`) y abren el cajón canónico `createBlockDrawer` (*Principales* + *Ajuste fino*) mediante el icono SVG de sliders de 2 estados, idéntico a `UnitKit v3` y `ABDMCX0X`.
 
 ---
 

@@ -1,3 +1,71 @@
+@import './widgets.css';
+@import './unit-kit.css';
+@import './unit-kit-controls.css';
+
+/* Puentes UnitKit <-> Eurorack (--mod-*) y controles compactos en carátula */
+.module-chassis .mod-controls-grid {
+  --color-accent: var(--mod-accent, var(--sig-audio));
+  --color-knob-cap-top: color-mix(in srgb, var(--mod-knob-body) 85%, var(--mod-ink));
+  --color-knob-cap-bottom: var(--mod-knob-body);
+  --color-knob-rim: var(--mod-knob-skirt);
+  --color-knob-rim-stroke: var(--mod-knob-skirt);
+  --color-knob-tick: var(--mod-knob-indicator);
+  --color-text-main: var(--mod-ink);
+  --color-text-muted: var(--mod-ink-muted);
+  --color-panel-border: var(--mod-section-border);
+  --color-bg-base: var(--mod-jack-well);
+}
+
+.module-chassis .mod-controls-grid .abd-kit-cell.preview-ctrl {
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: 2px;
+}
+
+.module-chassis .mod-controls-grid .abd-kit-ctrl-slot {
+  min-block-size: 32px;
+}
+
+.module-chassis .mod-controls-grid .abd-kit-val-spacer,
+.module-chassis .mod-controls-grid .abd-kit-label--blank {
+  display: none;
+}
+
+.module-chassis .mod-controls-grid .abd-kit-label.preview-ctrl__label {
+  font-family: var(--mod-font-label);
+  font-size: var(--text-xs, 8px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--mod-ink-muted);
+}
+
+.abd-mod-drawer-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--mod-section-border);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--mod-jack-well) 72%, transparent);
+  color: var(--mod-ink-muted);
+  cursor: pointer;
+}
+
+.abd-mod-drawer-btn:hover {
+  color: var(--mod-ink);
+  border-color: var(--mod-accent, var(--sig-audio));
+}
+
+.abd-mod-drawer-btn.is-active {
+  color: var(--mod-jack-well);
+  border-color: var(--mod-accent, var(--sig-audio));
+  background: var(--mod-accent, var(--sig-audio));
+}
+
 /* Controles discretos compartidos (UnitKit Segmented + Toggle) en auto-faceplate */
 .preview-ctrl--segmented,
 .preview-ctrl--toggle {
@@ -11,6 +79,7 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 2px;
+  width: 100%;
   padding: 2px;
   border: 1px solid var(--mod-section-border);
   border-radius: 3px;

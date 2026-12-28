@@ -138,6 +138,7 @@ export function createModularBayBar({
                 const chassis = renderModularChassis({
                     spec,
                     instance: { instanceId: `slot_${slot.slot}`, moduleId: spec.id, locked: slot.locked, params: slot.params },
+                    labels: { getLocale: () => loc },
                     onParamChange: (paramId, val, meta) => { slot.params[paramId] = val; onSlotParamChange?.(slot.slot, paramId, val, meta); onStateChange?.(getState()); },
                     onRemove: !slot.locked && slotPolicy !== 'fixed' ? () => setSlotModule(slot.slot, null) : null,
                 });

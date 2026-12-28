@@ -1,26 +1,10 @@
 import { createUnitRackShell, createPortSocket } from '../PatchCables/index.js';
-import { createModalDialog } from '../WebFrame/ModalDialog.js';
-import { toNorm, clampVal, fromNorm, formatParamValue, buildTextControl, buildKnobControl } from './autoFaceplateControls.js';
-import { buildSegmentedControl, buildToggleControl } from './autoFaceplateDiscrete.js';
+import { toNorm, fromNorm, clampVal, formatParamValue } from './autoFaceplateControls.js';
+import { mountModularFaceplateControls, createModularExpandButton } from './modularKitAdapter.js';
 import { renderUiControls, buildPlateVars } from './uiFaceplate.js';
 import { appendTelemetryWidget } from './uiWidgets.js';
 
 const identity = (s) => String(s ?? '');
-
-function buildParamControl(instance, paramId, def, macroByParam, handlers, labels) {
-    const { onParamChange, onParamContextMenu, onTextParamChange } = handlers;
-    const { paramLabel, choiceLabel } = labels;
-    if (def.type === 'text') {
-        return buildTextControl(instance.instanceId, paramId, def, instance.textParams?.[paramId], onTextParamChange, { paramLabel });
-    }
-    if (def.widget === 'segmented' && def.choices?.length >= 2) {
-        return buildSegmentedControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel, choiceLabel });
-    }
-    if (def.widget === 'toggle') {
-        return buildToggleControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel });
-    }
-    return buildKnobControl(instance.instanceId, paramId, def, instance.params?.[paramId], macroByParam?.[paramId] || 0, onParamChange, onParamContextMenu, { paramLabel });
-}
 
 export function renderModularChassis({
     spec,
@@ -50,30 +34,13 @@ export function renderModularChassis({
 
     const extras = [...headerExtras];
     if (!hasUi && expandedEntries.length > 0) {
-        const gearBtn = document.createElement('button');
-        gearBtn.type = 'button';
-        gearBtn.className = 'abd-mod-drawer-btn';
-        gearBtn.textContent = '⚙';
-        gearBtn.title = 'Ajuste fino / Advanced';
-        gearBtn.setAttribute('aria-label', 'Ajuste fino / Advanced');
-        gearBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-        gearBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const grid = document.createElement('div');
-            grid.className = 'abd-mod-drawer-grid';
-            for (const [pid, def] of expandedEntries) {
-                grid.append(buildParamControl(instance, pid, def, macroByParam, handlers, { paramLabel, choiceLabel }));
-            }
-            const dlg = createModalDialog({
-                title: `${moduleName(spec)} — Ajuste fino`,
-                size: 'sm',
-                content: grid,
-                onClose: () => dlg.destroy(),
-            });
-            dlg.open();
-        });
-        extras.unshift(gearBtn);
+        extras.unshift(createModularExpandButton({
+            spec,
+            instance,
+            basicEntries,
+            expandedEntries,
+            labels: { ...labels, moduleName, paramLabel, choiceLabel },
+        }));
     }
 
     const { el: chassis, controls, jacks: jacksBay } = createUnitRackShell({
@@ -97,9 +64,15 @@ export function renderModularChassis({
 
     if (!hasUi) {
         appendTelemetryWidget(spec.id, controls);
-        for (const [paramId, def] of basicEntries) {
-            controls.append(buildParamControl(instance, paramId, def, macroByParam, handlers, { paramLabel, choiceLabel }));
-        }
+        mountModularFaceplateControls({
+            controlsEl: controls,
+            spec,
+            instance,
+            basicEntries,
+            macroByParam,
+            handlers,
+            labels: { ...labels, paramLabel, choiceLabel },
+        });
     }
 
     const customPorts = new Set((spec.ui?.controls || []).filter((c) => c.presentation?.component === 'port' && c.bindPort).map((c) => c.bindPort));
