@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import * as catalog from '../Components/SynthEngines/sys1m/sys1mBlockCatalog.js';
+import * as catalog from '../Components/SynthEngines/Sys1m/sys1mBlockCatalog.js';
 import {
   compileModulesFromBlockCatalog,
   runModularFromBlocksCli,

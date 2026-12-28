@@ -1,0 +1,136 @@
+/**
+ * ABDShared — Components/SynthEngines/Sys1m/sys1mModularExport.js
+ * Declarative projection from SYS1M_BLOCK_ROWS + CDD v2.0 -> ABDModular .module.json specs.
+ * Strictly < 130 lines.
+ */
+
+export const SYS1M_MODULAR_EXPORT = [
+  {
+    id: 'sys1m_lfo',
+    blockId: 'lfo',
+    metadata: {
+      name: 'SYS-1m LFO', family: 'lfo', version: '1.0.0',
+      description: 'LFO de 6 ondas (incluyendo S&H y CHAOS), Fade Time, Key Trig y rango hasta 196 Hz con Sync del Roland SYSTEM-1m.',
+      tags: ['lfo', 'mod', 'roland', 'system-1m', 'aira', 'chaos', 'acb'],
+      defaultSkin: 'industrial', rack: { hp: 10 },
+    },
+    params: [
+      { id: 'rate', source: 'lfo_rate', label: 'Rate', min: 0, max: 1, default: 0.35, step: 0.01, units: '' },
+      { id: 'fade', source: 'lfo_fade_time', label: 'Fade', min: 0, max: 1, default: 0, step: 0.01, units: '' },
+      { id: 'wave', source: 'lfo_wave', label: 'Wave', widget: 'segmented' },
+      { id: 'key_trig', source: 'lfo_key_trig', label: 'Key Trig', widget: 'toggle', tier: 'expanded' },
+      { id: 'bipolar', label: 'Bipolar', min: 0, max: 1, default: 1, step: 1, widget: 'toggle', tier: 'expanded' },
+    ],
+    ports: [
+      { id: 'rate_cv', label: 'RATE CV', direction: 'in', type: 'cv' },
+      { id: 'sync_in', label: 'SYNC IN', direction: 'in', type: 'gate' },
+      { id: 'out', label: 'OUT', direction: 'out', type: 'cv' },
+    ],
+  },
+  {
+    id: 'sys1m_osc',
+    blockId: 'osc2',
+    metadata: {
+      name: 'SYS-1m OSC', family: 'osc', version: '1.0.0',
+      description: 'Oscilador ACB de 12 formas de onda (6 Standard + 6 Extended), Color, Sub -1/-2 Oct, Cross Mod y Hard Sync del Roland SYSTEM-1m.',
+      tags: ['osc', 'roland', 'system-1m', 'aira', 'acb', 'supersaw', 'sync', 'sub'],
+      defaultSkin: 'industrial', rack: { hp: 12 },
+    },
+    params: [
+      { id: 'color', source: 'osc2_color', label: 'Color', min: 0, max: 1, default: 0, step: 0.01, units: '' },
+      { id: 'color_mod', source: 'osc2_color_mod', label: 'Color CV', min: -1, max: 1, default: 0.5, step: 0.01, units: '', tier: 'expanded' },
+      { id: 'coarse', source: 'osc2_coarse', label: 'Coarse', min: -11, max: 11, default: 0, step: 1, units: 'st' },
+      { id: 'fine', source: 'osc2_fine', label: 'Fine', min: -100, max: 100, default: 0, step: 1, units: 'ct' },
+      { id: 'xmod', source: 'osc1_cross_mod', label: 'Cross Mod', min: 0, max: 1, default: 0, step: 0.01, units: '' },
+      { id: 'wave', source: 'osc2_wave', label: 'Wave', widget: 'segmented' },
+      { id: 'range', source: 'osc2_range', label: 'Range', widget: 'segmented' },
+      { id: 'variant', source: 'osc2_variant', label: 'Bank', widget: 'segmented' },
+      { id: 'ring', source: 'osc2_ring', label: 'Ring Mod', widget: 'toggle', tier: 'expanded' },
+    ],
+    ports: [
+      { id: 'v_oct', label: 'V/OCT', direction: 'in', type: 'cv' },
+      { id: 'color_cv', label: 'COLOR CV', direction: 'in', type: 'cv' },
+      { id: 'xmod_in', label: 'XMOD IN', direction: 'in', type: 'audio' },
+      { id: 'sync_in', label: 'SYNC IN', direction: 'in', type: 'audio' },
+      { id: 'ring_in', label: 'RING IN', direction: 'in', type: 'audio' },
+      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
+      { id: 'sub_1', label: 'SUB -1', direction: 'out', type: 'audio' },
+      { id: 'sub_2', label: 'SUB -2', direction: 'out', type: 'audio' },
+    ],
+  },
+  {
+    id: 'sys1m_vcf',
+    blockId: 'filter',
+    metadata: {
+      name: 'SYS-1m VCF', family: 'filter', version: '1.0.0',
+      description: 'Filtro ZDF/TPT Ladder 24/12 dB con HPF en serie, entrada EXT IN y modulación CV/LFO del Roland SYSTEM-1m.',
+      tags: ['filter', 'vcf', 'roland', 'system-1m', 'aira', 'acb', 'zdf', 'hpf'],
+      defaultSkin: 'industrial', rack: { hp: 10 },
+    },
+    params: [
+      { id: 'cutoff', source: 'lpf_cutoff', label: 'Cutoff', min: 0, max: 1, default: 0.75, step: 0.01, units: '' },
+      { id: 'resonance', source: 'lpf_res', label: 'Resonance', min: 0, max: 1, default: 0.15, step: 0.01, units: '' },
+      { id: 'hpf', source: 'hpf_cutoff', label: 'HPF', min: 0, max: 1, default: 0, step: 0.01, units: '' },
+      { id: 'cv_amt', source: 'filter_env_depth', label: 'CV Amt', min: -1, max: 1, default: 0.5, step: 0.01, units: '' },
+      { id: 'lfo_amt', label: 'LFO Amt', min: -1, max: 1, default: 0.25, step: 0.01, units: '', tier: 'expanded' },
+      { id: 'key_track', source: 'filter_key_follow', label: 'Key', min: -1, max: 1, default: 0, step: 0.01, units: '', tier: 'expanded' },
+      { id: 'slope', source: 'lpf_type', label: 'Slope', widget: 'segmented', choiceLabels: ['-24 dB', '-12 dB'] },
+    ],
+    ports: [
+      { id: 'in', label: 'IN', direction: 'in', type: 'audio' },
+      { id: 'ext_in', label: 'EXT IN', direction: 'in', type: 'audio' },
+      { id: 'cutoff_cv', label: 'CUTOFF CV', direction: 'in', type: 'cv' },
+      { id: 'lfo_in', label: 'LFO IN', direction: 'in', type: 'cv' },
+      { id: 'v_oct', label: 'V/OCT', direction: 'in', type: 'cv' },
+      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
+    ],
+  },
+  {
+    id: 'sys1m_amp',
+    blockId: 'amp',
+    metadata: {
+      name: 'SYS-1m AMP', family: 'vca', version: '1.0.0',
+      description: 'Etapa VCA con Tone Tilt EQ y AIRA Bit/Rate Crusher del Roland SYSTEM-1m.',
+      tags: ['vca', 'amp', 'tone', 'crusher', 'roland', 'system-1m', 'aira', 'acb'],
+      defaultSkin: 'industrial', rack: { hp: 10 },
+    },
+    params: [
+      { id: 'level', label: 'Level', min: 0, max: 1, default: 0.85, step: 0.01, units: '' },
+      { id: 'cv_amt', label: 'Env Amt', min: 0, max: 1, default: 1, step: 0.01, units: '' },
+      { id: 'tone', source: 'amp_tone', label: 'Tone', min: -100, max: 100, default: 0, step: 1, units: '%' },
+      { id: 'crusher', source: 'amp_crusher', label: 'Crusher', min: 0, max: 100, default: 0, step: 1, units: '%' },
+    ],
+    ports: [
+      { id: 'in', label: 'IN', direction: 'in', type: 'audio' },
+      { id: 'amp_cv', label: 'AMP ENV', direction: 'in', type: 'cv' },
+      { id: 'tone_cv', label: 'TONE CV', direction: 'in', type: 'cv' },
+      { id: 'crusher_cv', label: 'CRUSH CV', direction: 'in', type: 'cv' },
+      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
+    ],
+  },
+  {
+    id: 'sys1m_scatter',
+    blockId: 'pitchVoice',
+    metadata: {
+      name: 'SYS-1m SCAT', family: 'fx', version: '1.0.0',
+      description: 'Procesador rítmico AIRA Scatter de 16 pasos (gate, stutter 1/32, reverse, half/up-pitch y glitch) del Roland SYSTEM-1.',
+      tags: ['fx', 'aira', 'roland', 'system-1m', 'scatter'],
+      defaultSkin: 'industrial', rack: { hp: 10 },
+    },
+    params: [
+      {
+        id: 'type', source: 'scatter_type', label: 'Type', default: 1, step: 1,
+        choices: ['OFF', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10'],
+      },
+      { id: 'depth', source: 'scatter_depth', label: 'Depth', min: 0, max: 10, default: 5, step: 1, units: '' },
+      { id: 'bpm', label: 'BPM', min: 40, max: 240, default: 120, step: 1, units: 'bpm' },
+    ],
+    ports: [
+      { id: 'in_l', label: 'IN L', direction: 'in', type: 'audio' },
+      { id: 'in_r', label: 'IN R', direction: 'in', type: 'audio' },
+      { id: 'depth_cv', label: 'DEPTH CV', direction: 'in', type: 'cv' },
+      { id: 'out_l', label: 'OUT L', direction: 'out', type: 'audio' },
+      { id: 'out_r', label: 'OUT R', direction: 'out', type: 'audio' },
+    ],
+  },
+];
