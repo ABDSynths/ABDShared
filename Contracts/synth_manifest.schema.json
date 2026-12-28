@@ -63,6 +63,16 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "modularBay": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "maxSlots": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "slotPolicy": { "type": "string", "enum": ["fixed", "curated", "all"] },
+        "allowedModules": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
     "hardwareBridge": {
       "type": "object",
       "required": ["contractId", "defaultMode"],
