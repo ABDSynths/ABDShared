@@ -73,7 +73,7 @@
       "blockType": "WaveShaper",
       "controls": [
         { "id": "osc1_wave", "name": "OSC 1 Wave", "cc": 46, "min": 0, "max": 127, "defaultValue": 0 },
-        { "id": "osc1_variant", "name": "OSC 1 Bank (Std/Ext)", "cc": 105, "min": 0, "max": 127, "defaultValue": 0 },
+        { "id": "osc1_variant", "name": "OSC 1 Bank (Std/Ext)", "cc": 105, "min": 0, "max": 1, "defaultValue": 0 },
         { "id": "osc1_range", "name": "OSC 1 Range", "cc": 47, "min": 0, "max": 127, "defaultValue": 76 },
         { "id": "osc1_color", "name": "OSC 1 Color", "cc": 50, "min": 0, "max": 127, "defaultValue": 0 },
         { "id": "osc1_cross_mod", "name": "OSC 1 Cross Mod", "cc": 52, "min": 0, "max": 127, "defaultValue": 0 },
@@ -86,7 +86,7 @@
       "blockType": "WaveShaper",
       "controls": [
         { "id": "osc2_wave", "name": "OSC 2 Wave", "cc": 61, "min": 0, "max": 127, "defaultValue": 0 },
-        { "id": "osc2_variant", "name": "OSC 2 Bank (Std/Ext)", "cc": 106, "min": 0, "max": 127, "defaultValue": 0 },
+        { "id": "osc2_variant", "name": "OSC 2 Bank (Std/Ext)", "cc": 106, "min": 0, "max": 1, "defaultValue": 0 },
         { "id": "osc2_range", "name": "OSC 2 Range", "cc": 62, "min": 0, "max": 127, "defaultValue": 76 },
         { "id": "osc2_color", "name": "OSC 2 Color", "cc": 55, "min": 0, "max": 127, "defaultValue": 0 },
         { "id": "osc2_fine", "name": "OSC 2 Fine Tune", "cc": 56, "min": 0, "max": 127, "defaultValue": 64 },
@@ -167,7 +167,7 @@
         { "id": "portamento", "name": "Portamento", "cc": 5, "min": 0, "max": 127, "defaultValue": 0 },
         { "id": "legato", "name": "Legato", "cc": 116, "min": 0, "max": 127, "defaultValue": 0 },
         { "id": "tempo_sync", "name": "Tempo Sync", "cc": 118, "min": 0, "max": 127, "defaultValue": 0 },
-        { "id": "voice_mode", "name": "Voice Mode (Poly/Mono/Uni)", "cc": 119, "min": 0, "max": 127, "defaultValue": 0 }
+        { "id": "voice_mode", "name": "Voice Mode (Poly/Mono/Uni)", "cc": 119, "min": 0, "max": 127, "defaultValue": 127 }
       ]
     }
   ]
