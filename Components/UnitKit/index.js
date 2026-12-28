@@ -71,6 +71,10 @@ export {
   evaluateWhen,
   mountKitBlock,
 } from './unitKitBlocks.js';
+export {
+  mountBlockPortsStrip,
+  mountFaceplatePatchOverlay,
+} from './unitKitPatchOverlay.js';
 export { createBlockDrawer } from './unitBlockDrawer.js';
 export {
   resolveBlocksForLayout,

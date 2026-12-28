@@ -76,6 +76,27 @@ export const SYS1M_FX_PARAM_KEYS = Object.freeze([
   'delay_lpf', 'reverb_type', 'reverb_level', 'reverb_predelay',
 ]);
 
+export const SYS1M_OUT_PORTS = [
+  { port: 'osc1_out', idx: 1, label: 'OSC 1 OUT', signal: 'audio', direction: 'out' },
+  { port: 'osc2_out', idx: 2, label: 'OSC 2 OUT', signal: 'audio', direction: 'out' },
+  { port: 'mix_out', idx: 3, label: 'MIX OUT', signal: 'audio', direction: 'out' },
+  { port: 'lfo_out', idx: 4, label: 'LFO OUT', signal: 'cv', direction: 'out' },
+  { port: 'penv_out', idx: 5, label: 'P.ENV OUT', signal: 'cv', direction: 'out' },
+  { port: 'fenv_out', idx: 6, label: 'F.ENV OUT', signal: 'cv', direction: 'out' },
+  { port: 'aenv_out', idx: 7, label: 'A.ENV OUT', signal: 'cv', direction: 'out' },
+  { port: 'main_out', idx: 8, label: 'MAIN OUT', signal: 'audio', direction: 'out' },
+];
+
+export const SYS1M_IN_PORTS = [
+  { port: 'osc1_sync_in', paramKey: 'jack_osc1_sync_in', label: 'O1 SYNC IN', signal: 'cv', direction: 'in' },
+  { port: 'ring_in', paramKey: 'jack_ring_in', label: 'RING IN', signal: 'audio', direction: 'in' },
+  { port: 'ext_in', paramKey: 'jack_ext_in', label: 'EXT IN', signal: 'audio', direction: 'in' },
+  { port: 'filter_lfo_in', paramKey: 'jack_filter_lfo_in', label: 'FLT LFO IN', signal: 'cv', direction: 'in' },
+  { port: 'filter_env_in', paramKey: 'jack_filter_env_in', label: 'FLT ENV IN', signal: 'cv', direction: 'in' },
+  { port: 'amp_env_in', paramKey: 'jack_amp_env_in', label: 'AMP ENV IN', signal: 'cv', direction: 'in' },
+  { port: 'lfo_sync_in', paramKey: 'jack_lfo_sync_in', label: 'LFO SYNC IN', signal: 'cv', direction: 'in' },
+];
+
 export const SYS1M_BLOCK_ROWS = [
   {
     row: 'top',
@@ -84,21 +105,25 @@ export const SYS1M_BLOCK_ROWS = [
         id: 'lfo', title: 'LFO', titleEs: 'LFO',
         basic: [sp('lfo_rate', { size: 'md' }), sp('lfo_fade_time'), sp('lfo_pitch_depth'), sp('lfo_filter_depth'), sp('lfo_amp_depth'), sp('lfo_wave')],
         expanded: [sp('lfo_key_trig'), sp('jack_lfo_sync_in')],
+        ports: [SYS1M_OUT_PORTS[3], SYS1M_IN_PORTS[6]],
       },
       {
         id: 'osc1', title: 'OSC 1', titleEs: 'OSC 1',
         basic: [sp('osc1_color', { size: 'md' }), sp('osc1_cross_mod'), sp('osc1_wave'), sp('osc1_variant'), sp('osc1_range'), sp('osc1_color_mod')],
         expanded: [sp('jack_osc1_sync_in')],
+        ports: [SYS1M_OUT_PORTS[0], SYS1M_IN_PORTS[0]],
       },
       {
         id: 'osc2', title: 'OSC 2', titleEs: 'OSC 2',
         basic: [sp('osc2_color', { size: 'md' }), sp('osc2_fine'), sp('osc2_wave'), sp('osc2_variant'), sp('osc2_range'), sp('osc2_color_mod')],
         expanded: [sp('osc2_coarse'), sp('osc2_ring'), sp('osc2_sync'), sp('jack_ring_in')],
+        ports: [SYS1M_OUT_PORTS[1], SYS1M_IN_PORTS[1]],
       },
       {
         id: 'mixer', title: 'MIXER', titleEs: 'MEZCLADOR',
         basic: [sp('mix_osc1'), sp('mix_osc2'), sp('mix_sub'), sp('mix_noise'), sp('sub_type'), sp('noise_type')],
         expanded: [sp('jack_ext_in')],
+        ports: [SYS1M_OUT_PORTS[2], SYS1M_IN_PORTS[2]],
       },
     ],
   },
@@ -109,16 +134,19 @@ export const SYS1M_BLOCK_ROWS = [
         id: 'pitchVoice', title: 'PITCH & VOICE', titleEs: 'PITCH Y VOZ',
         basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay'), sp('portamento'), sp('scatter_type'), sp('scatter_depth'), sp('voice_mode'), sp('legato')],
         expanded: [sp('bend_range'), sp('transpose_st'), sp('master_pan'), sp('master_volume'), sp('tempo_sync'), sp('mod_assign')],
+        ports: [SYS1M_OUT_PORTS[4]],
       },
       {
         id: 'filter', title: 'VCF & FILTER ENV', titleEs: 'FILTRO Y ENV',
         basic: [sp('lpf_cutoff', { size: 'lg' }), sp('lpf_res', { size: 'md' }), sp('hpf_cutoff'), sp('filter_env_depth'), sp('filter_key_follow'), sp('lpf_type')],
         expanded: [sp('filter_attack'), sp('filter_decay'), sp('filter_sustain'), sp('filter_release'), sp('jack_filter_lfo_in'), sp('jack_filter_env_in')],
+        ports: [SYS1M_OUT_PORTS[5], SYS1M_IN_PORTS[3], SYS1M_IN_PORTS[4]],
       },
       {
         id: 'amp', title: 'AMP', titleEs: 'AMP',
         basic: [sp('amp_attack'), sp('amp_decay'), sp('amp_sustain'), sp('amp_release')],
         expanded: [sp('patch_level_db'), sp('jack_amp_env_in')],
+        ports: [SYS1M_OUT_PORTS[6], SYS1M_OUT_PORTS[7], SYS1M_IN_PORTS[5]],
       },
     ],
   },

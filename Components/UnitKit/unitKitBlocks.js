@@ -9,6 +9,7 @@ import { createKitCard } from './unitKitCards.js';
 import { mountKitSpecCell } from './unitKitControls.js';
 import { getSpecDefault, resolveSpecKey } from './unitKitParamMath.js';
 import { resolveUnitContext } from './unitKitRegistry.js';
+import { mountBlockPortsStrip } from './unitKitPatchOverlay.js';
 const TUNE_CLOSED_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="6" cy="4" r="1.6" fill="var(--color-panel-bg,currentColor)"/><circle cx="10" cy="8" r="1.6" fill="var(--color-panel-bg,currentColor)"/><circle cx="6" cy="12" r="1.6" fill="var(--color-panel-bg,currentColor)"/></svg>';
 const TUNE_OPEN_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="11" cy="4" r="2" fill="currentColor"/><circle cx="5" cy="8" r="2" fill="currentColor"/><circle cx="10" cy="12" r="2" fill="currentColor"/></svg>';
 export function evaluateWhen(when, state = {}) {
@@ -186,6 +187,9 @@ export function mountKitBlock(host, scope, bridge, blockSpec = {}, options = {})
   }
   if (instances) setActiveInstance(activeInstId);
   else evaluateConditions(options.initialState || {});
+  if (Array.isArray(blockSpec.ports) && blockSpec.ports.length > 0) {
+    mountBlockPortsStrip(card.bodyEl, blockSpec.ports, options.patchInstanceId || options.unitId || 'synth');
+  }
   card.cardEl.dataset.expanded = expanded ? 'true' : 'false';
   api.setActiveInstance = setActiveInstance; api.setExpanded = setExpanded;
   api.evaluateConditions = evaluateConditions; api.destroy = () => card.cardEl.remove();

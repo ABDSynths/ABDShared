@@ -59,3 +59,30 @@
     min-inline-size: 92px;
   }
 }
+
+.abd-faceplate-patch-host {
+  position: relative;
+  --sig-audio: var(--color-info);
+  --sig-cv: var(--color-danger);
+}
+.abd-faceplate-patch-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 12; overflow: visible;
+  transition: opacity 0.15s ease;
+}
+.abd-faceplate-patch-svg .cable-path { pointer-events: stroke; cursor: pointer; }
+.abd-faceplate-patch-svg.is-dimmed { opacity: 0.35; }
+.abd-kit-block-ports {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: var(--space-2); margin-top: auto; padding-top: var(--space-2);
+  border-top: 1px solid var(--color-panel-border-dim, var(--color-panel-border));
+}
+.abd-kit-block-ports .preview-port {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; min-inline-size: 46px;
+}
+.abd-faceplate-patch-host[data-mono-active="true"] .abd-kit-block-ports .mod-jack[data-jack-direction="out"] {
+  --jack-signal-color: var(--color-info); --jack-activity: 0.92;
+}
+.abd-faceplate-patch-host[data-mono-active="true"] .abd-kit-block-ports .mod-jack[data-jack-direction="in"] {
+  --jack-signal-color: var(--color-danger); --jack-activity: 0.92;
+}
