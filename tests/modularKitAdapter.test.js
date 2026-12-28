@@ -4,12 +4,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderModularChassis } from '../Components/ModularBay/renderModularChassis.js';
 
-const sys1mLfoSpec = JSON.parse(
-  fs.readFileSync(
-    path.resolve(process.cwd(), '../ABDModular/specs/modules/sys1m_lfo.module.json'),
-    'utf8',
-  ),
-);
+// Fuente real: ABDModular (ajabadia/ABDAXModular) como repo hermano. Si ABDShared se
+// clona aislado (job web de tests.yml), se usa este espejo minimo de sys1m_lfo.
+const SYS1M_LFO_FALLBACK = {
+  schemaVersion: '1.0',
+  id: 'sys1m_lfo',
+  metadata: { name: 'SYS-1m LFO', family: 'lfo', version: '1.0.0', defaultSkin: 'industrial', rack: { hp: 10 } },
+  params: {
+    rate: { label: 'Rate', min: 0, max: 1, default: 0.35, step: 0.01, units: '' },
+    fade: { label: 'Fade', min: 0, max: 1, default: 0, step: 0.01, units: '' },
+    wave: {
+      label: 'Wave', min: 0, max: 5, default: 0, step: 1, widget: 'segmented',
+      choices: ['SINE', 'TRI', 'SAW', 'SQR', 'S&H', 'CHAOS'].map((label, value) => ({ label, value })),
+    },
+    key_trig: {
+      label: 'Key Trig', min: 0, max: 1, default: 0, step: 1, widget: 'toggle', tier: 'expanded',
+      choices: [{ label: 'Off', value: 0 }, { label: 'On', value: 1 }],
+    },
+    bipolar: { label: 'Bipolar', min: 0, max: 1, default: 1, step: 1, widget: 'toggle', tier: 'expanded', units: '' },
+  },
+  ports: [
+    { id: 'rate_cv', label: 'RATE CV', direction: 'in', type: 'cv' },
+    { id: 'sync_in', label: 'SYNC IN', direction: 'in', type: 'gate' },
+    { id: 'out', label: 'OUT', direction: 'out', type: 'cv' },
+  ],
+  telemetry: [],
+  export: { profile: 'desktop_only' },
+};
+const sys1mLfoPath = path.resolve(process.cwd(), '../ABDModular/specs/modules/sys1m_lfo.module.json');
+const sys1mLfoSpec = fs.existsSync(sys1mLfoPath)
+  ? JSON.parse(fs.readFileSync(sys1mLfoPath, 'utf8'))
+  : SYS1M_LFO_FALLBACK;
 
 describe('ModularBay + UnitKit integration (renderModularChassis)', () => {
   it('renders UnitKit knobs/segmented controls, preserves DOM contracts, and syncs createBlockDrawer', () => {

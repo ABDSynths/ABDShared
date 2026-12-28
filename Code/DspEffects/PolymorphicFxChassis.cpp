@@ -42,10 +42,11 @@ float processSatSample(float x, const PolymorphicFxSlotState& st) noexcept
 } // namespace
 
 PolymorphicFxChassis::PolymorphicFxChassis(int slotCount)
-    : slotCount_(std::clamp(slotCount, 1, kMaxSlots)), dsp_(std::make_unique<std::array<SlotDsp, kMaxSlots>>())
+    : slotCount_(std::clamp(slotCount, 1, kMaxSlots))
 {
     for (int i = 0; i < kMaxSlots; ++i)
     {
+        dsp_[static_cast<std::size_t>(i)] = std::make_unique<SlotDsp>();
         states_[static_cast<std::size_t>(i)].slotIndex = i;
         states_[static_cast<std::size_t>(i)].engineType = PolymorphicFxEngine::Bypass;
     }
@@ -55,10 +56,11 @@ void PolymorphicFxChassis::prepare(double sampleRate) noexcept
 {
     sampleRate_ = (sampleRate > 1000.0) ? sampleRate : 44100.0;
     limiter_.prepare(sampleRate_);
-    if (dsp_)
     {
-        for (auto& s : *dsp_)
+        for (auto& sp : dsp_)
         {
+            if (!sp) continue;
+            auto& s = *sp;
             s.zita.prepare(sampleRate_); s.zita.setMixNorm(1.0f);
             s.delay.prepare(sampleRate_); s.chorus.prepare(sampleRate_); s.flanger.prepare(sampleRate_);
             s.midasEq.prepare(sampleRate_); s.fairComp.prepare(sampleRate_); s.moodFilter.prepare(sampleRate_);
@@ -80,9 +82,10 @@ void PolymorphicFxChassis::prepare(double sampleRate) noexcept
 void PolymorphicFxChassis::reset() noexcept
 {
     limiter_.reset();
-    if (!dsp_) return;
-    for (auto& s : *dsp_)
+    for (auto& sp : dsp_)
     {
+        if (!sp) continue;
+        auto& s = *sp;
         s.zita.reset(); s.delay.reset(); s.chorus.reset(); s.flanger.reset();
         s.midasEq.reset(); s.fairComp.reset(); s.moodFilter.reset();
         s.bossReverb.reset(); s.rolandChorus.reset(); s.rolandEq.reset();
@@ -126,7 +129,7 @@ void PolymorphicFxChassis::removeSlotEngine(int slotIdx) noexcept
     st.engineType = PolymorphicFxEngine::Bypass;
     st.algoId[0] = st.customName[0] = '\0';
     st.bypassed = false; st.sleeping = true; st.chainTargetSlot = -1;
-    if (dsp_) (*dsp_)[static_cast<std::size_t>(slotIdx)].tailSamplesRemaining = 0;
+    if (auto& p = dsp_[static_cast<std::size_t>(slotIdx)]) p->tailSamplesRemaining = 0;
     for (auto& other : states_)
         if (other.chainTargetSlot == slotIdx) other.chainTargetSlot = -1;
 }
@@ -135,7 +138,7 @@ void PolymorphicFxChassis::moveSlot(int fromIdx, int toIdx) noexcept
 {
     if (fromIdx < 0 || fromIdx >= slotCount_ || toIdx < 0 || toIdx >= slotCount_ || fromIdx == toIdx) return;
     std::swap(states_[static_cast<std::size_t>(fromIdx)], states_[static_cast<std::size_t>(toIdx)]);
-    if (dsp_) std::swap((*dsp_)[static_cast<std::size_t>(fromIdx)], (*dsp_)[static_cast<std::size_t>(toIdx)]);
+    std::swap(dsp_[static_cast<std::size_t>(fromIdx)], dsp_[static_cast<std::size_t>(toIdx)]);
     states_[static_cast<std::size_t>(fromIdx)].slotIndex = fromIdx;
     states_[static_cast<std::size_t>(toIdx)].slotIndex = toIdx;
     for (int i = 0; i < kMaxSlots; ++i)
@@ -158,8 +161,8 @@ int PolymorphicFxChassis::getSlotChainTarget(int slotIdx) const noexcept { retur
 PolymorphicFxSlotTelemetry PolymorphicFxChassis::getSlotTelemetry(int slotIdx) const noexcept
 {
     PolymorphicFxSlotTelemetry t {};
-    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_) return t;
-    const auto& d = (*dsp_)[static_cast<std::size_t>(slotIdx)];
+    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_[static_cast<std::size_t>(slotIdx)]) return t;
+    const auto& d = *dsp_[static_cast<std::size_t>(slotIdx)];
     t.peakInL = d.peakInL; t.peakInR = d.peakInR; t.peakOutL = d.peakOutL; t.peakOutR = d.peakOutR;
     t.isClipIn = d.clipHoldIn > 0.0f; t.isClipOut = d.clipHoldOut > 0.0f; t.isSleeping = states_[static_cast<std::size_t>(slotIdx)].sleeping;
     return t;
@@ -167,19 +170,19 @@ PolymorphicFxSlotTelemetry PolymorphicFxChassis::getSlotTelemetry(int slotIdx) c
 
 const PolymorphicFxSlotState& PolymorphicFxChassis::getSlotState(int slotIdx) const noexcept { static const PolymorphicFxSlotState kDummy {}; return (slotIdx >= 0 && slotIdx < slotCount_) ? states_[static_cast<std::size_t>(slotIdx)] : kDummy; }
 bool PolymorphicFxChassis::isSlotActive(int slotIdx) const noexcept { return (slotIdx >= 0 && slotIdx < slotCount_) && (states_[static_cast<std::size_t>(slotIdx)].engineType != PolymorphicFxEngine::Bypass); }
-bool PolymorphicFxChassis::hasSlotActivity(int slotIdx) const noexcept { if (!isSlotActive(slotIdx) || !dsp_) return false; const auto idx = static_cast<std::size_t>(slotIdx); return !states_[idx].bypassed && (*dsp_)[idx].tailSamplesRemaining > 0; }
+bool PolymorphicFxChassis::hasSlotActivity(int slotIdx) const noexcept { if (!isSlotActive(slotIdx)) return false; const auto idx = static_cast<std::size_t>(slotIdx); return dsp_[idx] && !states_[idx].bypassed && dsp_[idx]->tailSamplesRemaining > 0; }
 bool PolymorphicFxChassis::hasAnySlotActivity() const noexcept { for (int i = 0; i < slotCount_; ++i) if (hasSlotActivity(i)) return true; return false; }
 
 void PolymorphicFxChassis::processSlot(int slotIdx, const float* inL, const float* inR, float* outL, float* outR, int numSamples, bool sidechainDuck) noexcept
 {
     if (slotIdx < 0 || slotIdx >= slotCount_ || !outL || !outR || numSamples <= 0) return;
     auto& st = states_[static_cast<std::size_t>(slotIdx)];
-    if (!dsp_ || st.engineType == PolymorphicFxEngine::Bypass || st.bypassed || !inL || !inR) {
+    if (!dsp_[static_cast<std::size_t>(slotIdx)] || st.engineType == PolymorphicFxEngine::Bypass || st.bypassed || !inL || !inR) {
         if (inL && inR && inL != outL) { std::memcpy(outL, inL, sizeof(float) * numSamples); std::memcpy(outR, inR, sizeof(float) * numSamples); }
         st.sleeping = true; return;
     }
     const int n = std::min(numSamples, kMaxChunk);
-    auto& d = (*dsp_)[static_cast<std::size_t>(slotIdx)];
+    auto& d = *dsp_[static_cast<std::size_t>(slotIdx)];
     float pIn = 0.0f;
     for (int i = 0; i < n; ++i) { tempL_[i] = inL[i] * st.inGain; tempR_[i] = inR[i] * st.inGain; pIn = std::max(pIn, std::max(std::abs(inL[i]), std::abs(inR[i]))); }
     d.peakInL = std::max(pIn, d.peakInL * 0.88f); d.peakInR = std::max(pIn, d.peakInR * 0.88f);

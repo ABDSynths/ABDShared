@@ -9,9 +9,7 @@ const identity = (s) => String(s ?? '');
 const TUNE_CLOSED_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="6" cy="4" r="1.6" fill="var(--color-panel-bg,currentColor)"/><circle cx="10" cy="8" r="1.6" fill="var(--color-panel-bg,currentColor)"/><circle cx="6" cy="12" r="1.6" fill="var(--color-panel-bg,currentColor)"/></svg>';
 const TUNE_OPEN_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/><circle cx="11" cy="4" r="2" fill="currentColor"/><circle cx="5" cy="8" r="2" fill="currentColor"/><circle cx="10" cy="12" r="2" fill="currentColor"/></svg>';
 
-registerUnitOverride('modular_bay_faceplate', {
-    skin: 'vector', showKnobValue: false, knobTicks: false, knobSizes: { xs: 28, sm: 32, md: 34, lg: 40 },
-});
+registerUnitOverride('modular_bay_faceplate', { skin: 'vector', showKnobValue: false, knobTicks: false, knobSizes: { xs: 28, sm: 32, md: 34, lg: 40 } });
 registerUnitOverride('modular_bay_drawer', { skin: 'vector', showKnobValue: true, knobTicks: true });
 
 const sessionsByInstance = new Map();
@@ -37,17 +35,10 @@ const drawerProxyBridge = {
 const ensureSharedDrawer = (getLocale) => {
     if (sharedDrawer) return sharedDrawer;
     sharedDrawer = createBlockDrawer({
-        id: 'abd-modular-block-drawer',
-        unitId: 'modular_bay_drawer',
-        side: 'right',
-        bridge: drawerProxyBridge,
+        id: 'abd-modular-block-drawer', unitId: 'modular_bay_drawer', side: 'right', bridge: drawerProxyBridge,
         getLocale: () => sessionsByInstance.get(activeDrawerInstanceId)?.getLocale?.() || getLocale?.() || 'es',
         getState: () => drawerProxyBridge.getState(),
-        onClose: () => {
-            const prev = sessionsByInstance.get(activeDrawerInstanceId);
-            activeDrawerInstanceId = null;
-            updateExpandBtnState(prev?.expandBtn, false);
-        },
+        onClose: () => { const prev = sessionsByInstance.get(activeDrawerInstanceId); activeDrawerInstanceId = null; updateExpandBtnState(prev?.expandBtn, false); },
     });
     return sharedDrawer;
 };
@@ -80,17 +71,10 @@ const createInstanceSession = ({ spec, instance, onParamChange, getLocale }) => 
     const scope = new UnitBindingScope();
     const activeGestures = new Set();
     let suppressSync = false;
-    const getVal = (k) => {
-        const def = spec.params?.[k];
-        return instance.params?.[k] ?? def?.default ?? 0;
-    };
+    const getVal = (k) => instance.params?.[k] ?? spec.params?.[k]?.default ?? 0;
     const bridge = {
         getParam: getVal,
-        getState: () => {
-            const st = {};
-            for (const [k, def] of Object.entries(spec.params || {})) st[k] = instance.params?.[k] ?? def?.default ?? 0;
-            return st;
-        },
+        getState: () => Object.fromEntries(Object.entries(spec.params || {}).map(([k, def]) => [k, instance.params?.[k] ?? def?.default ?? 0])),
         beginGesture: (k) => { activeGestures.add(k); onParamChange?.(k, getVal(k), { phase: 'start' }); },
         endGesture: (k) => { activeGestures.delete(k); onParamChange?.(k, getVal(k), { phase: 'end' }); },
         setParam: (k, v) => {
@@ -99,14 +83,11 @@ const createInstanceSession = ({ spec, instance, onParamChange, getLocale }) => 
             const prevVal = getVal(k);
             if (instance.params) instance.params[k] = next;
             if (!suppressSync) {
-                suppressSync = true;
-                scope.setParamVisual(k, next);
+                suppressSync = true; scope.setParamVisual(k, next);
                 if (activeDrawerInstanceId === instance.instanceId && sharedDrawer?.isOpen?.()) sharedDrawer.sync();
                 suppressSync = false;
             }
-            if (next !== prevVal || activeGestures.has(k)) {
-                onParamChange?.(k, next, { phase: activeGestures.has(k) ? 'change' : 'reset' });
-            }
+            if (next !== prevVal || activeGestures.has(k)) onParamChange?.(k, next, { phase: activeGestures.has(k) ? 'change' : 'reset' });
         },
     };
     const session = { instance, spec, scope, bridge, expandBtn: prev?.expandBtn || null, getLocale };
@@ -121,12 +102,10 @@ const attachInlineEdit = (cell, labelEl, def, paramId, bridge) => {
         const cur = Number(bridge.getParam(paramId));
         const box = el('input', 'preview-ctrl__input', { type: 'text', value: String(Number(cur.toFixed(4))) });
         labelEl.replaceWith(box);
-        box.focus();
-        box.select();
+        box.focus(); box.select();
         let done = false;
         const finish = (apply) => {
-            if (done) return;
-            done = true;
+            if (done) return; done = true;
             if (apply) {
                 const parsed = Number(box.value.replace(',', '.'));
                 if (Number.isFinite(parsed)) bridge.setParam(paramId, clampVal(def, parsed));
@@ -134,8 +113,7 @@ const attachInlineEdit = (cell, labelEl, def, paramId, bridge) => {
             box.replaceWith(labelEl);
         };
         box.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
-            else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+            if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
         });
         box.addEventListener('blur', () => finish(true));
     });
@@ -145,14 +123,14 @@ export function mountModularFaceplateControls({ controlsEl, spec, instance, basi
     const { onParamChange, onParamContextMenu, onTextParamChange } = handlers;
     const session = createInstanceSession({ spec, instance, onParamChange, getLocale: labels.getLocale });
     const { scope, bridge } = session;
+    const syncDrawer = () => { if (activeDrawerInstanceId === instance.instanceId && sharedDrawer?.isOpen?.()) sharedDrawer.sync(); };
     for (const [paramId, def] of basicEntries) {
         if (def.type === 'text') {
             controlsEl.append(buildTextControl(instance.instanceId, paramId, def, instance.textParams?.[paramId], onTextParamChange, labels));
             continue;
         }
         const kitSpec = moduleParamToKitSpec(instance.instanceId, paramId, def, labels);
-        const mounted = mountKitSpecCell(controlsEl, scope, bridge, kitSpec, { unitId: 'modular_bay_faceplate', size: 'sm' });
-        const cell = mounted?.cell;
+        const cell = mountKitSpecCell(controlsEl, scope, bridge, kitSpec, { unitId: 'modular_bay_faceplate', size: 'sm' })?.cell;
         if (!cell) continue;
         cell.classList.add('preview-ctrl');
         cell.setAttribute('data-param-id', `${instance.instanceId}:${paramId}`);
@@ -183,30 +161,27 @@ export function mountModularFaceplateControls({ controlsEl, spec, instance, basi
             const next = clampVal(def, v);
             if (instance.params) instance.params[paramId] = next;
             scope.setParamVisual(paramId, next);
-            if (activeDrawerInstanceId === instance.instanceId && sharedDrawer?.isOpen?.()) sharedDrawer.sync();
+            syncDrawer();
         };
         cell.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); onParamContextMenu?.(paramId, bridge.getParam(paramId), e); });
     }
     scope.sync(bridge.getState(), bridge);
-    if (activeDrawerInstanceId === instance.instanceId && sharedDrawer?.isOpen?.()) sharedDrawer.sync();
+    syncDrawer();
     return session;
 }
 
 export function createModularExpandButton({ spec, instance, basicEntries, expandedEntries, labels = {} }) {
     const moduleName = labels.moduleName || ((s) => String(s?.metadata?.name ?? '').replace(/^ABD\s+/, ''));
     const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'abd-mod-drawer-btn';
+    btn.type = 'button'; btn.className = 'abd-mod-drawer-btn';
     btn.title = 'Ajuste fino / Advanced';
     btn.setAttribute('aria-label', 'Ajuste fino / Advanced');
-    const isCurrentlyOpen = Boolean(sharedDrawer?.isOpen?.() && activeDrawerInstanceId === instance.instanceId);
-    updateExpandBtnState(btn, isCurrentlyOpen);
+    updateExpandBtnState(btn, Boolean(sharedDrawer?.isOpen?.() && activeDrawerInstanceId === instance.instanceId));
     const existing = sessionsByInstance.get(instance.instanceId);
     if (existing) existing.expandBtn = btn;
     btn.addEventListener('pointerdown', (e) => e.stopPropagation());
     btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         const drawer = ensureSharedDrawer(labels.getLocale);
         if (drawer.isOpen() && activeDrawerInstanceId === instance.instanceId) { drawer.close(); return; }
         const prevSession = sessionsByInstance.get(activeDrawerInstanceId);

@@ -14,7 +14,7 @@ void PolymorphicFxChassis::setSlotInGain(int slotIdx, float gain) noexcept
 
 void PolymorphicFxChassis::setSlotParams(int slotIdx, float p1, float p2, float dryWetMix) noexcept
 {
-    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_) return;
+    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_[static_cast<std::size_t>(slotIdx)]) return;
     auto& st = states_[static_cast<std::size_t>(slotIdx)];
     st.p1 = std::clamp(p1, 0.0f, 1.0f);
     st.p2 = std::clamp(p2, 0.0f, 1.0f);
@@ -25,7 +25,7 @@ void PolymorphicFxChassis::setSlotParams(int slotIdx, float p1, float p2, float 
 
 void PolymorphicFxChassis::setSlotParamByKey(int slotIdx, std::string_view key, float value) noexcept
 {
-    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_) return;
+    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_[static_cast<std::size_t>(slotIdx)]) return;
     auto& st = states_[static_cast<std::size_t>(slotIdx)];
     const float v01 = std::clamp(value, 0.0f, 1.0f);
     // El faceplate traduce claves semantica a p1..p12 en WebUI/src/preview/fxRackDockModel.mjs.
@@ -50,9 +50,9 @@ void PolymorphicFxChassis::setSlotParamByKey(int slotIdx, std::string_view key, 
 
 void PolymorphicFxChassis::applySlotDspParams(int slotIdx) noexcept
 {
-    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_) return;
+    if (slotIdx < 0 || slotIdx >= slotCount_ || !dsp_[static_cast<std::size_t>(slotIdx)]) return;
     const auto& st = states_[static_cast<std::size_t>(slotIdx)];
-    auto& d = (*dsp_)[static_cast<std::size_t>(slotIdx)];
+    auto& d = *dsp_[static_cast<std::size_t>(slotIdx)];
     if (st.engineType == PolymorphicFxEngine::ZitaReverb) {
         d.zita.setDecayNorm(st.p1); d.zita.setDampingNorm(st.p2); d.zita.setSizeNorm(st.p3); d.zita.setPreDelayNorm(st.p4); d.zita.setMixNorm(1.0f);
     } else if (st.engineType == PolymorphicFxEngine::SpaceEcho) {

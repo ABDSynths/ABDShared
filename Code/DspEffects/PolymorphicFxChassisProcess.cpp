@@ -37,7 +37,7 @@ void PolymorphicFxChassis::processBlock(float* outL, float* outR, int numSamples
 
 void PolymorphicFxChassis::processStereo(float* dryL, float* dryR, int numSamples) noexcept
 {
-    if (!dryL || !dryR || numSamples <= 0 || !dsp_) return;
+    if (!dryL || !dryR || numSamples <= 0 || !dsp_[0]) return;
 
     bool anyActive = false;
     for (int i = 0; i < slotCount_; ++i)
@@ -152,7 +152,7 @@ void PolymorphicFxChassis::processMultiBus(const float* inL, const float* inR,
                                            float* outL, float* outR,
                                            const MultiBusParams& p, int numSamples) noexcept
 {
-    if (!inL || !inR || !outL || !outR || numSamples <= 0 || !dsp_) return;
+    if (!inL || !inR || !outL || !outR || numSamples <= 0 || !dsp_[0]) return;
 
     std::array<float, kMaxChunk> xL {}, xR {}, aL {}, aR {};
     for (int offset = 0; offset < numSamples; offset += kMaxChunk)

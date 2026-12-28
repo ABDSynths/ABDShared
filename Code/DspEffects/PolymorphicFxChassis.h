@@ -185,7 +185,8 @@ private:
     float scAttackMs_ { 5.0f };
     float scReleaseMs_ { 180.0f };
     std::array<PolymorphicFxSlotState, kMaxSlots> states_ {};
-    std::unique_ptr<std::array<SlotDsp, kMaxSlots>> dsp_;
+    // Un unique_ptr por bahia: moveSlot intercambia punteros (SlotDsp supera 1 MB y no cabe en pila).
+    std::array<std::unique_ptr<SlotDsp>, kMaxSlots> dsp_ {};
     std::array<float, kMaxChunk> tempL_ {}, tempR_ {};
 
     void applyPresetToSlot(int slotIdx, int presetIdx) noexcept;
