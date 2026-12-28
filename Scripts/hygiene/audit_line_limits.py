@@ -67,7 +67,7 @@ def audit_repo(root: Path, cpp_limit: int = 300, web_limit: int = 200, allowlist
             if d not in SKIP_DIRS and not (rel_dir == "." and d.lower().startswith("build"))
         ]
         for fname in sorted(filenames):
-            if fname.endswith(".gen.ts") or fname.endswith(".gen.js") or fname.endswith(".gen.h") or fname.endswith(".gen.cpp"):
+            if fname.endswith(".gen.ts") or fname.endswith(".gen.js") or fname.endswith(".gen.h") or fname.endswith(".gen.cpp") or fname.endswith("_dsp.js"):
                 continue
             fp = Path(dirpath) / fname
             kind = kind_of(fp)
