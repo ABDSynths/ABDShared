@@ -98,6 +98,7 @@
 #include "DspEffects/DspSchroederReverb.h"
 #include "DspEffects/DspShimmerDelay.h"
 #include "DspEffects/DspSolinaEnsemble.h"
+#include "DspEffects/tests/DspEffectsExtraSmokeTests.h"
 #include "DspEffects/DspSpectralDelay.h"
 #include "DspEffects/DspStereoChorus.h"
 #include "DspEffects/DspStereoDelay.h"
@@ -8495,6 +8496,8 @@ int main()
 
         std::printf("  [fase 6C] motores DspGranularDelay, DspPatternFreeze, DspSpectralDelay, DspNimbus, DspBonsai y DspTreemonster comprobados\n");
     }
+
+    testDspEffectsExtraSmoke(check);
 
     if (gFailures == 0)
     {

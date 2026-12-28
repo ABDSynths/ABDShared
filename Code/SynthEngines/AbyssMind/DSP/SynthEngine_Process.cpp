@@ -1,6 +1,6 @@
 #include <algorithm>
 #include <cassert>
-#include "DSPHelpers.h"
+#include "DmDSPHelpers.h"
 #include "SynthEngine.h"
 
 namespace ABD

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <algorithm>
-#include "DSPHelpers.h"
-#include "Oscillator.h"
+#include "DmDSPHelpers.h"
+#include "DmOscillator.h"
 
 namespace ABD
 {

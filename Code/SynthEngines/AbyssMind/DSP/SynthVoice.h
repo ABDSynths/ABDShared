@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
-#include "DSPHelpers.h"
+#include "DmDSPHelpers.h"
 #include "DmDriftEngine.h"
 #include "DmEnvelope.h"
 #include "Filter.h"

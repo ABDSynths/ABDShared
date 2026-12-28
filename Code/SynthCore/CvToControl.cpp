@@ -116,8 +116,7 @@ double CvToControl::computeCurrent() const noexcept
     // y el convertidor aplica el trimpot de escala de VTUNE a esa diferencia.
 
     // La entrada de teclado en voltios del par: semitonos -> voltios del arnes.
-    const double lnRatio = std::log(p.semitoneRatio > 1.0 ? p.semitoneRatio : 2.0);
-    const double keyVPerSemitone = (lnRatio / std::log(2.0)) * p.semitonesPerVolt;
+    const double keyVPerSemitone = p.semitonesPerVolt > 0.0 ? p.semitonesPerVolt : 12.0;
 
     const double vbe = p.vbe0
                        + p.tuneScale * (getTuneVoltage() + keyVPerSemitone * getKeyboardSemitones());
@@ -154,8 +153,7 @@ double CvToControl::keyboardSemitonesForCurrent(double current) const noexcept
     if (!(vt > 0.0))
         return 0.0;
 
-    const double lnRatio = std::log(p.semitoneRatio > 1.0 ? p.semitoneRatio : 2.0);
-    const double keyVPerSemitone = (lnRatio / std::log(2.0)) * p.semitonesPerVolt;
+    const double keyVPerSemitone = p.semitonesPerVolt > 0.0 ? p.semitonesPerVolt : 12.0;
 
     const double vbe = p.vbe0
                        + p.tuneScale * (getTuneVoltage() + keyVPerSemitone * getKeyboardSemitones());
@@ -179,8 +177,7 @@ double CvToControl::tuneVoltageForCurrent(double current) const noexcept
     if (!(vt > 0.0))
         return 0.0;
 
-    const double lnRatio = std::log(p.semitoneRatio > 1.0 ? p.semitoneRatio : 2.0);
-    const double keyVPerSemitone = (lnRatio / std::log(2.0)) * p.semitonesPerVolt;
+    const double keyVPerSemitone = p.semitonesPerVolt > 0.0 ? p.semitonesPerVolt : 12.0;
 
     const double vbe = p.vbe0
                        + p.tuneScale * (getTuneVoltage() + keyVPerSemitone * getKeyboardSemitones());

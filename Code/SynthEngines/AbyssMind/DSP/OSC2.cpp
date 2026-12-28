@@ -1,7 +1,7 @@
 #include "OSC2.h"
 #include <algorithm>
 #include <cmath>
-#include "DSPHelpers.h"
+#include "DmDSPHelpers.h"
 
 namespace ABD
 {

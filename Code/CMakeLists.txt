@@ -76,9 +76,14 @@ target_include_directories(ABDShared_DspCore INTERFACE
 )
 target_sources(ABDShared_DspCore INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/DspCem3320Vcf.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/DspCz1.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/DspCz101Filter.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/DspEnvelope.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/DspRolandTc6116.h
     ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/LatencyCompensator.h
     ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/LegoConcepts.h
     ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/MinimalWavCodec.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/NeuronVS/NeuronBlockPump.h
     ${CMAKE_CURRENT_SOURCE_DIR}/DspCore/OversampledOutput2x.h
 )
 target_compile_features(ABDShared_DspCore INTERFACE cxx_std_17)
@@ -87,9 +92,11 @@ option(ABDSHARED_BUILD_DSPCORE_TESTS "Build DspCore standalone tests" ${_abd_def
 if(ABDSHARED_BUILD_DSPCORE_TESTS)
     add_executable(ABDShared_DspCore_Tests
         DspCore/DspCoreTests.cpp
+        DspCore/DspCz101Filter.cpp
     )
     target_link_libraries(ABDShared_DspCore_Tests PRIVATE ABDShared_DspCore)
     target_compile_features(ABDShared_DspCore_Tests PRIVATE cxx_std_17)
+    add_test(NAME ABDShared_DspCore_Tests COMMAND ABDShared_DspCore_Tests)
 endif()
 
 # Audicion offline (WAV) del MoogLadderVCF: barrido de corte y resonancia para
@@ -120,6 +127,7 @@ add_library(ABDShared_SynthCore STATIC
     SynthCore/GrooveArpeggiatorInput.cpp
     SynthCore/GrooveArpeggiatorPatterns.cpp
     SynthCore/ControlSequencer.cpp
+    SynthCore/CvToControl.cpp
     SynthCore/ModSequencer.cpp
     SynthCore/MultiStageEnvelope.cpp
     SynthCore/VoxWaveOscillator.cpp
@@ -160,7 +168,6 @@ target_sources(ABDShared_SynthCore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/MiniJsonParser.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/HardwareProfileContract.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/HardwareProfileHydrator.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/DiagnosticSignalProbe.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/VirusArpPatterns.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/VirusSpectralWavetables.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/CalibrationParam.h
@@ -173,6 +180,11 @@ target_sources(ABDShared_SynthCore PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/PatchController.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/PolyVoiceAssembler.h
     ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/TuningManager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/ArpeggiatorJuno.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/CvToControl.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/MicroTuningTable.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/MidiClockFollower.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/SynthCore/MidiEffects/MidiEffects.h
 )
 
 # 2b. DiagnosticProbe Module (Aseptic 440 Hz Signal Probe, Pure C++20, Header-Only)

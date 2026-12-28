@@ -18,7 +18,7 @@ Además de `EnvelopeAnalog`, el código compartido aloja modelos especializados 
 - **`abd::synth::DualCurveAdsr` (`SynthCore/DualCurveAdsr.h`):** Envolvente ADSR dual Lineal/Exponencial con objetivo de caída configurable (`expUnder`) para curvas RC analógicas tipo Prophet/Pro-800.
 - **`Envelope5Stage.h` (`Code/SynthCore/Envelope5Stage.h`):** Envolvente de 5 etapas (incluyendo fase *Hold* / retención intermedia).
 - **`MultiStageEnvelope.h` (`Code/SynthCore/MultiStageEnvelope.h`):** Envolvente multi-etapa programable por puntos/segmentos.
-- **`DspProphetEnvelope.h` (`Code/DspCore/DspProphetEnvelope.h`):** Envolvente analógica específica de la familia Prophet/Pro-800 en `DspCore`.
+- **`DualCurveAdsr.h` (`Code/SynthCore/DualCurveAdsr.h`):** Envolvente analógica específica de la familia Pro-800/Prophet en `SynthCore`.
 - **`DspNeuronEnvelope.h` (`Code/DspCore/DspNeuronEnvelope.h`):** Envolvente dedicada para el motor Hartmann Neuron en `DspCore`.
 - **`abd::synth::EnvelopeAnalog` (`SynthCore/EnvelopeAnalog.h`):** Emulación analógica con tiempos en segundos, curvaturas continuas de $-1..+1$ (exponencial a logarítmica), modulación de curva por matriz, offset dinámico de sustain, escala de tiempo para drift y modos de repetición/one-shot.
 

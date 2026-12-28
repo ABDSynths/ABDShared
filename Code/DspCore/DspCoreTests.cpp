@@ -57,6 +57,7 @@
 #include "DspCore/DspCore.h"
 #include "DspCore/DspMidiBuffer.h"
 #include "DspCore/DspMidiMessage.h"
+#include "DspCore/tests/DspCoreSharedModulesTests.h"
 
 #include <cmath>
 #include <cstdio>
@@ -2584,6 +2585,7 @@ int main()
     testAnalogModeledFilters();
     testNonlinearFilterSweeps();
     testJunoVCF();
+    testDspCoreSharedModules(check);
 
     if (gFailures == 0)
     {

@@ -63,9 +63,10 @@ void operator delete(void* ptr, std::size_t) noexcept
 #include "PortamentoGlide.h"
 #include "VoiceAllocator.h"
 // Compat-shim coverage: the LutDSP path must keep aliasing the canonical type.
-#include "LutDSP/VoiceAllocator.h"
+#include "LutDSP/LutVoiceAllocatorShim.h"
 #include "MidiMonitorRingBuffer.h"
 #include "ModMatrix.h"
+#include "tests/SharedUtilitiesSmokeTests.h"
 #include "CddParamTranslator.h"
 #include "S950Calibration.h"
 #include "S950CalibrationHarness.h"
@@ -1407,6 +1408,7 @@ int main(int argc, char* argv[])
     RUN_TEST(testGrooveShuffleEngine);
     RUN_TEST(testLegoPolyVoiceAssembler);
     RUN_TEST(testMidiMonitorRingBuffer);
+    abd::synth::tests::testSharedUtilitiesSmoke(abd::synth::tests::check);
 
     // Un filtro que no casa con nada no puede salir en verde: cero checks no es
     // una suite que pase, es un nombre mal escrito o una funcion renombrada.

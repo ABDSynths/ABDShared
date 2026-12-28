@@ -1,6 +1,6 @@
 #include <algorithm>
 #include <cmath>
-#include "DSPHelpers.h"
+#include "DmDSPHelpers.h"
 #include "SynthVoice.h"
 
 namespace ABD

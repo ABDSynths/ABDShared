@@ -179,7 +179,7 @@ No hay error en estos huecos. Son ausencias frente a las funciones CV más usada
 | `SynthCore/PortamentoGlide.h` | Glide y portamento. Base para `slew_glide` |
 | `SynthCore/EnvelopeCurves.h` | Curvas de envolvente para `env_*` |
 | `DspCore/DspEnvelope.h`, `DspEnvelopeFollower.h` | Envolventes y seguidor de envolvente ya resueltos |
-| `DspCore/DspProphetLFO.h`, `DspProphetEnvelope.h`, `DspAnalog.h` | Fuentes de CV listas para usar |
+| `SynthCore/LfoAnalog.h`, `EnvelopeAnalog.h` | Fuentes de CV analógicas listas para usar |
 | `DspPrimitives/abd_sample_and_hold.hpp` | Primitiva de Sample & Hold |
 
 `SynthCore/LinearSmoother.h` ya se usa en `Wave1Modules`. El resto de `SynthCore` que usa ABDModular son osciladores, LFO y envolventes concretos (`ADSREnvelope`, `LFO`, `LfoAnalog`, `EnvelopeAnalog`, `ModSequencer`, `MultiStageEnvelope`).

@@ -27,8 +27,7 @@
     MSVC /O2 no contrae). El target WASM compila con -ffp-contract=off (ver
     wasm/CMakeLists.txt). Sin esa bandera, este modulo no garantiza paridad.
 
-    Precision MEDIDA (no estimada): con `DspCore/DspMathAudit.cpp`, que compara
-    contra la libm de la plataforma barrido a barrido,
+    Precision MEDIDA (no estimada): verificada en `DspCore/DspCoreTests.cpp` frente a la libm de la plataforma:
 
         sin [-8, 8]    max|err| = 3.6e-07      (3 ulp)
         cos [-8, 8]    max|err| = 4.2e-07      (3 ulp)

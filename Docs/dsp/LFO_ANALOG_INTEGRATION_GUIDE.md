@@ -3,7 +3,7 @@
 > **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/LfoAnalog.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
 >
 > **Estándar:** C++20 puro sin JUCE/GUI, *zero-alloc* y determinista en `nextSample()`.
-> **Referencias relacionadas:** `Code/DspCore/DspProphetLFO.h` y [`GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md`](../ui-ux/GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md).
+> **Referencias relacionadas:** `Code/SynthCore/LFO.h` y [`GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md`](../ui-ux/GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md).
 
 ---
 
@@ -13,10 +13,9 @@ El motor `abd::synth::LfoAnalog` es un oscilador de baja frecuencia multionda de
 
 Fue extraído y promovido a `Code/SynthCore` para estar a disposición de toda la suite **ABDSynths** (ABDEep, ABDMS2000, ABDCZ101, ABDNeural, WASM o nuevas arquitecturas).
 
-### Coexistencia con otros LFOs (`SynthCore/LFO.h` y `DspCore/DspProphetLFO.h`)
+### Coexistencia con otros LFOs (`SynthCore/LFO.h`)
 `ABDShared` mantiene implementaciones diferenciadas por perfil de hardware:
 - **`abd::synth::LFO` (`SynthCore/LFO.h`):** Emulación digital del Korg MS-2000 (formas LFO1/LFO2, `SquarePlus` con ancho aleatorio por ciclo, y tabla fija de divisiones métricas SysEx Korg).
-- **`DspProphetLFO` (`Code/DspCore/DspProphetLFO.h`):** LFO específico para la arquitectura Prophet/Pro-800 en `DspCore`.
 - **`abd::synth::LfoAnalog` (`SynthCore/LfoAnalog.h`):** Emulación analógica con 8 formas (`0..7`, incluyendo `kPulse25`), retardo de fade-in no lineal, limitador de pendiente analógica (*slew*) y rango extendido hasta banda de audio (1280 Hz). Para su interfaz modal compartida, véase [`GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md`](../ui-ux/GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md).
 
 Sigue el principio rector de diseño de `ABDShared/Code`:

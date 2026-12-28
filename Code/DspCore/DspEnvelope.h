@@ -47,6 +47,12 @@ struct Envelope8StageData {
     /* Bandera: ¿Datos válidos extraídos del SysEx/preset? */
     /* Cuando es false, el motor DSP usa los defaults seguros arriba. */
     bool isValid = false;
+
+    int sustainStage = 0;
+    int loopStartStage = 0;
+    int loopDepth = 0;
+    uint8_t kfMode[8] = {0};
+    int linkSplitMode = 0;
 };
 
 /** @brief Datos auténticos de CZ-101 factory presets.

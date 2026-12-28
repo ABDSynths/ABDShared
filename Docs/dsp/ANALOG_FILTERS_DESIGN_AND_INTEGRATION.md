@@ -3,7 +3,7 @@
 > **Tipo:** Guía de diseño · **Alcance:** `ABDShared/Code/DspCore/` (`ABDShared::DspCore`, namespace `abd::dsp`) · **Estado:** 🟡 Vigente con deuda ADR-002 (`2026-12-21`)
 >
 > **Estándar:** C++17 / C++20 puro (sin JUCE), *zero-alloc*, `noexcept`/RT-safe, acumuladores `double` y modelado no lineal de saturación analógica.
-> **Cabeceras principales:** `DspJunoVCF.h`, `DspVcfVoicing.h`, `DspVAOnePole.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspTb303DiodeLadder.h`, `DspEmaxHChipFilter.h`, `DspCem3320Vcf.h`, `DspProphetVCF.h`, `DspCz101Filter.h`, `DspRolandTc6116.h`.
+> **Cabeceras principales:** `DspJunoVCF.h`, `DspVcfVoicing.h`, `DspVAOnePole.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspTb303DiodeLadder.h`, `DspEmaxHChipFilter.h`, `DspCem3320Vcf.h`, `DspCz101Filter.h`, `DspRolandTc6116.h`.
 
 > **Estado de revisión:** Los filtros de este documento ya operan en topología ZDF/TPT (incluidos `MoogLadderVCF` y `KorgMS20VCF`, cuyo lazo resonante implícito ya está resuelto). Plan y prioridades vigentes: [`ADR-002-2026-dsp-filtros-oversampling.md`](../decisions/ADR-002-2026-dsp-filtros-oversampling.md) §2.1.
 
@@ -46,14 +46,14 @@ graph TD
         POLE --> KORG
     end
 
-    subgraph "ABDEep (Consumidor)"
+    subgraph "AbyssMind (Consumidor en SynthEngines/AbyssMind)"
         FILTER_BASE["Filter.h (Polimórfico)<br/>virtual void setCutoff / process"]
         
-        SHIM_JUNO["Source/DSP/JunoVCF_ZDF.h<br/>using JunoVCF_ZDF = abd::dsp::JunoVCF_ZDF;"]
-        SHIM_VOICE["Source/DSP/VcfVoicing.h<br/>using VcfVoicing = abd::dsp::VcfVoicing;"]
-        SHIM_POLE["Source/DSP/VAOnePoleFilter.h<br/>using VAOnePoleFilter = abd::dsp::VAOnePoleFilter;"]
-        SHIM_MOOG["Source/DSP/MoogLadderVCF.h<br/>class MoogLadderVCF : public Filter<br/>{ mFilter: abd::dsp::MoogLadderVCF }"]
-        SHIM_KORG["Source/DSP/KorgMS20VCF.h<br/>class KorgMS20VCF : public Filter<br/>{ mFilter: abd::dsp::KorgMS20VCF }"]
+        SHIM_JUNO["DSP/DmJunoVCF.h<br/>using JunoVCF_ZDF = abd::dsp::JunoVCF_ZDF;"]
+        SHIM_VOICE["DSP/VcfVoicing.h<br/>using VcfVoicing = abd::dsp::VcfVoicing;"]
+        SHIM_POLE["DSP/DmVAOnePoleFilter.h<br/>using VAOnePoleFilter = abd::dsp::VAOnePoleFilter;"]
+        SHIM_MOOG["DSP/DmMoogLadderVCF.h<br/>class MoogLadderVCF : public Filter<br/>{ mFilter: abd::dsp::MoogLadderVCF }"]
+        SHIM_KORG["DSP/DmKorgMS20VCF.h<br/>class KorgMS20VCF : public Filter<br/>{ mFilter: abd::dsp::KorgMS20VCF }"]
         
         FILTER_BASE --> SHIM_MOOG
         FILTER_BASE --> SHIM_KORG
@@ -168,8 +168,7 @@ Basado en la transformada conservadora de topología (*Topology-Preserving Trans
 
 ### 3.7. Otros Filtros en `DspCore` y Tablas Medidas (`LutDSP`)
 
-- `Code/DspCore/DspCem3320Vcf.h`: filtro OTA-C de 4 polos CEM3320 (2x TPT/ZDF, compensación de graves en realimentación).
-- `Code/DspCore/DspProphetVCF.h`: filtro analógico Prophet (CEM3320/SSM2040).
+- `Code/DspCore/DspCem3320Vcf.h`: filtro OTA-C de 4 polos CEM3320 (2x TPT/ZDF, compensación de graves en realimentación, calibrado en hardware Pro-800).
 - `Code/DspCore/DspCz101Filter.h`: filtro digital de fase/resonancia estilo Casio CZ-101.
 - `Code/DspCore/DspRolandTc6116.h`: filtro digital TVF estilo Roland TC6116.
 - **Filtros calibrados por LUT medida:** véase [LUT_DSP_AND_VOICE_DISPERSION_GUIDE.md](LUT_DSP_AND_VOICE_DISPERSION_GUIDE.md) (`ABDShared::LutDSP`).
@@ -224,6 +223,18 @@ La promoción cuenta con doble barrera de pruebas:
    * Verifica que `MoogLadderVCF` converge a $\tanh(1.0) \approx 0.762$, se mantenga acotado $\le 3.0$ a máxima resonancia con saturación suave, y atenúe frecuencias agudas (5 kHz con corte en 100 Hz $< 0.1$).
    * Verifica que `KorgMS20VCF` mantenga auto-oscilación acotada $\le 10.0$ gracias al clipper de diodos, rechace altas frecuencias y conmute entre modos LP y HP.
 
-2. **Suite de Integración de `ABDEep`:**
-   * `SynthEngineVCFUnitTests`: Comprueba las instancias polimórficas de `MoogLadderVCF` y `KorgMS20VCF` bajo `DEEP_TARGET_MODEL >= 2`.
-   * `SynthEngineRapidSweepTests`: Realiza barridos rápidos multidimensionales (corte, resonancia, submodos, polos) verificando ausencia total de NaN/Inf.
+2. **Suite de Integración de `AbyssMind` / `ABDEep`:**
+   * Verifica las instancias polimórficas de `MoogLadderVCF` y `KorgMS20VCF` en `AbyssMindSynth` con configuración `AbyssMindPro` en runtime.
+   * Realiza barridos rápidos multidimensionales (corte, resonancia, submodos, polos) verificando ausencia total de NaN/Inf.
+
+---
+
+## 6. Matriz O1 de Familias Canónicas y Divergencias de Circuito
+
+| Familia | Implementación canónica (`ABDShared`) | Shims / Consumidores | Divergencias Regla c (justificadas por `audio_baseline.json`) |
+|---|---|---|---|
+| **Juno VCF (IR3109/80017A)** | `DspCore/DspJunoVCF.h` | `AbyssMind/DSP/DmJunoVCF.h`, `StructuredRompler/RomplerFilterBank.h`, `ABDModular` | `ABDJUNiO601/Source/Synth/JunoVCF.h` (tabla DAC 14-bit 8051/uPD7811G + trimpots por voz) |
+| **Juno HPF** | `DspCore/DspJunoHPF.h` | `AbyssMind/DSP/DmJunoHPF.h`, `ABDJUNiO601/Source/Synth/JunoHPF.h` | — |
+| **BBD Chorus** | `DspEffects/JunoBBD.h`, `DspChorus.h`, `DspChorusD.h`, `DspStereoChorus.h` | `AbyssMind/DSP/FX/FXRolandBBDChorus.h`, `DspEffects/DspKr106Chorus.h` | `ABDJUNiO601/Source/Synth/ChorusBBD.h` (paridad `libm` / `ChorusBBDFrozen.h` / 60 Hz); `ABDCZ101/Source/DSP/Effects/BBDChorus.h` (etapa MN3009/3101 CZ) |
+| **Filters (Moog/MS20/CEM3320/TC6116)** | `DspMoogLadder.h`, `DspKorgMS20.h`, `DspCem3320Vcf.h`, `DspRolandTc6116.h`, `DspRolandTvf.h` | `AbyssMind/DSP/Dm*`, `Pro008Vcf3320.h`, `RomplerFilterBank.h`, `Mc303Voice.h` | `ABDMS2000/Source/DSP/Filters/MultiModeFilter.h` (tablas DSP56362 + `FilterResonanceComp.h`) |
+| **Envelopes** | `SynthCore/ADSREnvelope.h`, `EnvelopeAnalog.h`, `Envelope5Stage.h`, `MultiStageEnvelope.h` | `ABDMS2000`, `ABDPro008`, `ABDR*`, `ABDModular`, `RomplerEnvelope5Stage` | — |

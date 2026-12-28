@@ -1,6 +1,6 @@
 #include "SynthVoice.h"
 #include <cmath>
-#include "DSPHelpers.h"
+#include "DmDSPHelpers.h"
 #include "../Core/CalibrationSpec.h"
 
 namespace ABD

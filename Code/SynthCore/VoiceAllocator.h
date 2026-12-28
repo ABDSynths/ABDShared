@@ -8,7 +8,7 @@
  * Compatible with custom Voice implementations without hard JUCE GUI dependencies.
  *
  * Canonical home: ABDSharedCode/SynthCore (namespace abd::synth).
- * ABDSharedCode/LutDSP/VoiceAllocator.h re-exports it under abd::lutdsp for
+ * ABDShared/Code/LutDSP/LutVoiceAllocatorShim.h re-exports it under abd::lutdsp for
  * historical includes (compat shim).
  *
  * Stealing policy (generalized from ABDMS2000 VoiceManager::findVoiceToSteal):

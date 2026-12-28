@@ -8,6 +8,7 @@ import { runSynthCertify } from '../Scripts/audit/synth_certify.mjs';
 import { runSynthDoctor } from '../Scripts/audit/synth_doctor.mjs';
 import { syncRepoVersion } from '../Scripts/audit/sync_synth_version.mjs';
 import { allocateProductIds, runSynthNew } from '../Scripts/factory/synth_new.mjs';
+import { runOrphansAudit } from '../Scripts/audit/audit_orphans_homonyms.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SHARED_ROOT = path.resolve(HERE, '..');
@@ -105,5 +106,13 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     expect(byType.get('u220_synth')).toBe(30);
     expect(byType.get('mc303_synth')).toBe(53);
     expect(fs.existsSync(path.join(SHARED_ROOT, '_Deprecados', 'Code_JUCE'))).toBe(false);
+  });
+
+  it('audit:orphans --check reports 0 homonyms and 0 orphans in Code/', () => {
+    const logs = [];
+    const code = runOrphansAudit(['--check'], { log: (m) => logs.push(m), error: (m) => logs.push(m) });
+    expect(code).toBe(0);
+    expect(logs[0]).toContain('homonimias=0');
+    expect(logs[0]).toContain('huerfanos(DspCore/SynthCore)=0');
   });
 });

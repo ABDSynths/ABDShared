@@ -66,10 +66,10 @@ export function runOrphansAudit(argv, io = { log: console.log, error: console.er
   const check = (argv || []).includes('--check');
   const res = auditCodeOrphansAndHomonyms();
   io.log(`[audit:orphans] Code/ files=${res.totalFiles} | homonimias=${res.homonyms.length} | huerfanos(DspCore/SynthCore)=${res.orphans.length}`);
-  for (const h of res.homonyms.slice(0, 15)) io.log(`  [HOMONIMIA] ${h.name}: ${h.paths.join(', ')}`);
-  for (const o of res.orphans.slice(0, 15)) io.log(`  [HUERFANO] ${o}`);
-  if (check && res.orphans.length > 0) {
-    io.error(`[audit:orphans] FALLO: ${res.orphans.length} archivo(s) huerfano(s) detectado(s).`);
+  for (const h of res.homonyms) io.log(`  [HOMONIMIA] ${h.name}: ${h.paths.join(', ')}`);
+  for (const o of res.orphans) io.log(`  [HUERFANO] ${o}`);
+  if (check && (res.homonyms.length > 0 || res.orphans.length > 0)) {
+    io.error(`[audit:orphans] FALLO: ${res.homonyms.length} homonimia(s) y ${res.orphans.length} archivo(s) huerfano(s) detectado(s).`);
     return 1;
   }
   return 0;
