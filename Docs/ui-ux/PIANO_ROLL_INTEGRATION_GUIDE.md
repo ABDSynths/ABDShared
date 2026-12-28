@@ -1,6 +1,6 @@
 # `PianoRollModal` — Guía de Integración
 
-> **Tipo:** Guía de componente · **Alcance:** Editor musical modeless Piano Roll / Drum Grid (`ABDShared/Components/PianoRoll/`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Editor musical modeless Piano Roll / Drum Grid (`ABDShared/Components/PianoRoll/`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Motor C++:** `ABDShared/Code/SynthCore/PatternSequencerEngine.h` · **Contrato:** `ABDShared/Contracts/abd_pattern.schema.json` · **Estilos:** `ABDShared/Assets/styles/components/piano-roll.css` · **Ventana:** [`WebFrame v2`](WEB_FRONTEND_FRAMEWORK.md) (`createModalDialog`, `mode: 'modeless'`).
 

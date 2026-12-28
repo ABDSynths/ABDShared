@@ -1,6 +1,6 @@
 # Guía del Sistema de Diseño y Estilos — ABDShared
 
-> **Tipo:** Estándar · **Alcance:** Tokens CSS, paletas temáticas (`THEME_FAMILIES`), `@abdsynths/shared/rack-kit` y contratos de estilo en toda la suite `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Estándar · **Alcance:** Tokens CSS, paletas temáticas (`THEME_FAMILIES`), `@abdsynths/shared/rack-kit` y contratos de estilo en toda la suite `ABDSynths` · **Estado:** Vigente (`2026-12-25`)
 
 ---
 
@@ -135,7 +135,7 @@ Para racks modulares 3U (`UnitRackShell`, `PortSocket` y faceplates HP en `ABDMo
 
 ## 4b. Fondo tintable por tema (backgrounds.css)
 
-> ✅ **Resuelto 2026-11-08 (ADR-005 P4).** Regla dura, sin excepciones: **sólo el tile se embebe**. Ver §4b.1.
+> **[RESUELTO]** 2026-11-08 (ADR-005 P4).** Regla dura, sin excepciones: **sólo el tile se embebe**. Ver §4b.1.
 
 El fondo generico de la suite NO lleva el color encima: una textura de grano gris acromatico
 (media ~106, std ~24, R=G=B) modula el color que pone el tema. Un solo asset sirve para
@@ -224,7 +224,7 @@ Importa únicamente los estilos compartidos esenciales (`tokens.css` + `panels`,
 
 ## 6. Adaptadores de Componente (scope.css, keyboard.css)
 
-> ✅ **Resuelto 2026-11-08 (ADR-005 P4/P5).** Encabezado reparado y prefijo decidido: ver §6.1.
+> **[RESUELTO]** 2026-11-08 (ADR-005 P4/P5).** Encabezado reparado y prefijo decidido: ver §6.1.
 
 Cada modulo (ABDScope, MidiKeyboard) tiene su CSS canonico (layout + fallbacks) y un adaptador en `styles/components/` que mapea SU token set completo a los tokens del host con fallback:
 

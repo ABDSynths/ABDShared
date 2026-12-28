@@ -1,6 +1,6 @@
 # Estándares de Seguridad ABDSynths — Todos los proyectos
 
-> **Tipo:** Estándar · **Alcance:** Todo software `ABDSynths` (apps web, bridges locales Python, formatos, plugins `PluginWrapper` C++20) · **Estado:** ✅ Vigente (`2026-12-21`)  
+> **Tipo:** Estándar · **Alcance:** Todo software `ABDSynths` (apps web, bridges locales Python, formatos, plugins `PluginWrapper` C++20) · **Estado:** Vigente (`2026-12-21`)
 > **Origen:** Auditoría `2026-10-30` (XSS, SSRF, path traversal, DoS ZIP/sesión) y actualización `PluginWrapper` (`ADR-010`).
 
 ---

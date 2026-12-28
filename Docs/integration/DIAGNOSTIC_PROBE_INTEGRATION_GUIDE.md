@@ -1,9 +1,9 @@
 # Guía de Integración — `ABDShared::DiagnosticProbe` (Sonda de Señal 440 Hz)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared::DiagnosticProbe`, `@abdsynths/shared/diagnostic-probe`, C++20/WASM) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared::DiagnosticProbe`, `@abdsynths/shared/diagnostic-probe`, C++20/WASM) · **Estado:** Vigente (`2026-12-21`)
 
-> **Módulo canónico:** `ABDShared/Code/DiagnosticProbe/`  
-> **Exports JS/CSS:** `@abdsynths/shared/diagnostic-probe`, `@abdsynths/shared/diagnostic-probe/styles`  
+> **Módulo canónico:** `ABDShared/Code/DiagnosticProbe/`
+> **Exports JS/CSS:** `@abdsynths/shared/diagnostic-probe`, `@abdsynths/shared/diagnostic-probe/styles`
 > **Target CMake:** `ABDShared::DiagnosticProbe` (header-only C++20, JUCE-free, WASM-ready)
 
 ---

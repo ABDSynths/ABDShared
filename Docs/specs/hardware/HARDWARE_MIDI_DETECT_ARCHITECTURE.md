@@ -1,12 +1,12 @@
 ﻿# HardwareMidiDetect — Especificación Técnica y Arquitectura de Módulo Reutilizable
 
-> **Tipo:** Especificación · **Alcance:** Módulo `Code/HardwareMidiDetect` (`ABDShared::HardwareMidiDetect`) · **Estado:** ✅ Vigente (`2026-09-04`)
+> **Tipo:** Especificación · **Alcance:** Módulo `Code/HardwareMidiDetect` (`ABDShared::HardwareMidiDetect`) · **Estado:** Vigente (`2026-09-04`)
 
-**Versión:** 2.0.0  
-**Fecha:** 4 de Septiembre de 2026  
-**Autor:** Antigravity / ABDSynths Engineering Team  
-**Módulo:** `Code/HardwareMidiDetect`  
-**Target CMake:** `ABDShared::HardwareMidiDetect`  
+**Versión:** 2.0.0
+**Fecha:** 4 de Septiembre de 2026
+**Autor:** Antigravity / ABDSynths Engineering Team
+**Módulo:** `Code/HardwareMidiDetect`
+**Target CMake:** `ABDShared::HardwareMidiDetect`
 **Proyectos Consumidores:**
 - Sintetizadores VST3/AU/Standalone: `ABDMS2000`, `ABDCZ101`, `ABDJUNiO601`, `ABDEep`, `ABDPro008`, `ABDBassStation`, etc.
 - Herramientas Científicas y Calibración: `ABDAudioLab`.

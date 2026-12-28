@@ -1,6 +1,6 @@
 # Formato Nativo SysEx v2 de `ABDMS2000` (`0x7D 0x0A`)
 
-> **Tipo:** Proyecto (especificación de formato de producto) · **Alcance:** `ABDMS2000` (`modelId 0x0A`, contrato `abd-sm002`) · **Estado:** ✅ Referencia vigente (`2026-12-21`)  
+> **Tipo:** Proyecto (especificación de formato de producto) · **Alcance:** `ABDMS2000` (`modelId 0x0A`, contrato `abd-sm002`) · **Estado:** Referencia vigente (`2026-12-21`)
 > **Protocolo común de la suite:** [ABDSYNTHS_SYSEX_SPEC.md](../../specs/ABDSYNTHS_SYSEX_SPEC.md).
 
 Este documento recoge la memoria nativa de `ABDMS2000` y su coexistencia con el formato físico Korg MS2000, extraídas del protocolo general `0x7D`.
@@ -49,7 +49,7 @@ Reglas de despacho en `ABDMS2000/Source/MIDI/SysExManager.cpp`:
 
 ## 3. Contrato en `ABDShared` y Rutas de Referencia
 
-- **Contrato Bank Manager:** `ABDShared/Code/BankManager/Contracts/Models/korg-ms2000.ts` (`abd-sm002`, `sysexManufacturerId: [0x7D]`, `sysexModelId: { offset: 2, values: [0x0A] }`).
+- **Contrato Bank Manager:** `ABDShared/Packages/BankManager/Contracts/Models/korg-ms2000.ts` (`abd-sm002`, `sysexManufacturerId: [0x7D]`, `sysexModelId: { offset: 2, values: [0x0A] }`).
 - **Codec C++ compartido:** `ABDShared/Code/HardwareDrivers/SysExCodec.{h,cpp}` (`pack8to7` / `unpack7to8`).
 - **Implementación de producto:** `ABDMS2000/Source/MIDI/ABDSynthsSysEx.h`, `ABDMS2000/Source/MIDI/SysExManager.cpp`, `ABDMS2000/Source/MIDI/MS2000ProgramData.h`.
 - **Pendiente de hardware:** verificar frente a un Korg MS2000 físico la aceptación de volcados `0x0E` convertidos desde memoria nativa cuando no se recibió un `0x4C` previo.

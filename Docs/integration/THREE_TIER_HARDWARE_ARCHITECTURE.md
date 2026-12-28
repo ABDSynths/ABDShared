@@ -1,6 +1,6 @@
 # Arquitectura Hardware en Tres Niveles (`Three-Tier Hardware Architecture`)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`Contracts/*.json`, `Code/HardwareDrivers/`, `Code/SynthCore/NrpnCodec.h`, `Code/HardwareMidiDetect/`, `ABDAudioLab`, `ABDBankManager`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`Contracts/*.json`, `Code/HardwareDrivers/`, `Code/SynthCore/NrpnCodec.h`, `Code/HardwareMidiDetect/`, `ABDAudioLab`, `ABDBankManager`) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

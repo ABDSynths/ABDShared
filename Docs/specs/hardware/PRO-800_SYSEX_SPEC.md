@@ -1,6 +1,6 @@
 # Behringer Pro-800 — Referencia del formato SysEx (`Pro008SoundEngine` / `ABDPro008`)
 
-> **Tipo:** Especificación · **Alcance:** Formato SysEx Behringer Pro-800 (`0x77`/`0x78`), `Pro008SoundEngine` (`ABDPro008`) y contratos en `Code/BankManager/Contracts/` · **Estado:** 🟡 Vigente con deuda ADR-004 (`2026-12-21`)
+> **Tipo:** Especificación · **Alcance:** Formato SysEx Behringer Pro-800 (`0x77`/`0x78`), `Pro008SoundEngine` (`ABDPro008`) y contratos en `Packages/BankManager/Contracts/` · **Estado:** Vigente con deuda ADR-004 (`2026-12-21`)
 >
 > Las afirmaciones marcadas como verificadas están contrastadas empíricamente contra dumps reales de fábrica y **cruzadas** entre fuentes independientes: el **"Preset Structure Document" oficial de Behringer** (extraído por `steinachim/pro800_manager_plugin`), la probe del hardware de **samstaton** (`pro800syx.md`), las **notas extendidas de Defros** contra firmware **1.4.6** (`defros/pro800syx-defros.md` + `defros/firmware-1.4.6-defros.md`) y la herramienta **llamamusic**. La tabla de CC se cruzó adicionalmente con **pencilresearch/midi** (`Pro 800.csv`). Lo que **no** ha podido verificarse localmente se indica expresamente.
 
@@ -53,7 +53,7 @@ F0 00 20 32 00 01 24 00 | ZZ | (params...) | datos | F7
 | Tipo | Params | Significado |
 |---|---|---|
 | `0x01` | `00`=OK / `01`=FAIL / `01 00 01`=addr desconocida | Mensaje de estado genérico |
-| `0x02`/`0x03`/`0x04`/`0x0E` | — | Desconocidos | 
+| `0x02`/`0x03`/`0x04`/`0x0E` | — | Desconocidos |
 | `0x06` | `00` | Petición de nombre de dispositivo → responde `0x07 50 52 4F 2D 38 30 30 00` ("PRO-800") |
 | `0x07` | nombre… | Respuesta nombre de dispositivo |
 | `0x08` | `00` | Petición de versión de firmware → responde `09 00 xx yy zz` |
@@ -140,7 +140,7 @@ Conversión: `d = p - floor(p/8) - 1`  ⟷  p. Ej.: el nombre está en p=172 ⟺
 
 | d (decod) | d+1 | Parámetro | Unidad/escala |
 |---|---|---|---|
-| 5 | 6 | **Osc A Frequency** | 0–65535 | 
+| 5 | 6 | **Osc A Frequency** | 0–65535 |
 | 7 | 8 | **Osc A Level** | |
 | 9 | 10 | **Osc A Pulse Width** | |
 | 11 | 12 | **Osc B Frequency** | |
@@ -239,7 +239,7 @@ nota raíz. Comparten offsets con el patrón de unisono del parche.
 - 12TET = todo `00 00 00 00`. La escala **no es lineal** en cents (posiblemente logarítmica);
   `tuning.csv` (samstaton) da la tabla completa de **cents → valor float32 LE** (p. ej.
   `-24 cents = AE FF 7C BE`, `-17 = 98 51 35 BE`, `0 = 00 00 00 00`).
-- **✅ Validado empíricamente**: el parche `pro800-101-Meantone.syx` (samstaton) coincide
+- **[VALIDADO] Validado empíricamente**: el parche `pro800-101-Meantone.syx` (samstaton) coincide
   **byte a byte** en `d94–141` con el ejemplo quarter-comma meantone de Defros:
   `00 00 00 00 AE FF 7C BE 62 D6 9D BD 2B 0C D7 3D 1D 3D 07 BE E7 5A 03 3D …`
 - Patrones incluidos en el repo samstaton: `pro800-100-12TET`, `-101-Meantone`, `-102-Pythagorean`,
@@ -259,7 +259,7 @@ nota raíz. Comparten offsets con el patrón de unisono del parche.
   `d166–167 = 00 00` justo tras el nombre.
 - Versión **≥ 0x6F (111)**: campo **fijo de 16 bytes**; unused bytes a `0x00`, a veces `0x7F` **o
   `0x80`** (los 11 presets factory copiados tal cual rellenan con `80 80 80 00 80 …`; el resto a `0x00`).
-- ⚠️ Nunca confiar en que el relleno del nombre sea `0x00`: filtrar por **terminador `0x00` + no
+- [AVISO] Nunca confiar en que el relleno del nombre sea `0x00`: filtrar por **terminador `0x00` + no
   imprimibles**, no por "hasta 16" (en `0x6D` el registro termina en el primer `0x00`).
 - Longitudes reales máx. observadas: **15 chars** ("Classical Brass"). `patchNameMaxLength = 16`.
 - En crudo MIDI: posiciones del mensaje 172–189 (con overflow bytes en 176 y 184 que **no** participan en el nombre).
@@ -283,9 +283,7 @@ Todo el mapa anterior produce valores plausibles en los 100 presets + el parche 
 
 ---
 
-## 6. Versión del parche (109/110/111) — DIFERENTE SEGÚN FIRMWARE ✅
-
-El byte `d[4]` es la **versión del formato del parche**, y **depende de la versión de firmware**.
+## 6. Versión del parche (109/110/111) — DIFERENTE SEGÚN FIRMWARE [OK] El byte `d[4]` es la **versión del formato del parche**, y **depende de la versión de firmware**.
 **Verificado empíricamente en los dumps** (mismo preset = mismo blob salvo este byte y la cola):
 
 | d[4] | Decimal | Firmware | Campos adicionales | Longitud decodificada |
@@ -314,7 +312,7 @@ El byte `d[4]` es la **versión del formato del parche**, y **depende de la vers
 
 La respuesta trae el storage code `A5 16 61 00` + `0x6F` (misma cadena que el parche), el nº de
 parche actual y **todos** los ajustes globales. Offsets decodificados `d` (plano, sin overflow).
-⚠️ **sondeo de Defros contra fw 1.4.6 — no verificable localmente** (ningún dump en `DOCS`
+[AVISO] **sondeo de Defros contra fw 1.4.6 — no verificable localmente** (ningún dump en `DOCS`
 contiene un dump de sistema). Los offsets `d` se han **re-derivado aquí** desempaquetando el
 byte-stream crudo que publicó Defros (colector cada 8 bytes = `01 | 25 16 61 00 6F 7C 00 | 04 | 02
 02 7F 02 00 00 74 | 00 | 01 00 10 07 03 03 01 | 00 | 01 00 00 0C 02 00 01 | 00 | 02 01 00 00 01 01
@@ -536,7 +534,7 @@ Conflictos / bugs (firmware 1.4.6, Defros):
 
 ## 11. Notas para el emulador (`Pro008SoundEngine` / `ABDPro008`)
 
-> **Deuda abierta (`ADR-004`):** Este documento describe el formato binario pero el consumidor real (`Pro008SoundEngineParams.cpp` y `Code/BankManager/Contracts/Adapters/behringerPro800Adapter.ts`) debe garantizar validación normativa en la frontera `decode -> motor` (rango por parámetro, rechazo de `NaN`/`Inf` y reset al default si el byte cae fuera de cota). Ver [`ADR-004`](../../decisions/ADR-004-2026-specs-cdd-wire-bipolar.md).
+> **Deuda abierta (`ADR-004`):** Este documento describe el formato binario pero el consumidor real (`Pro008SoundEngineParams.cpp` y `Packages/BankManager/Contracts/Adapters/behringerPro800Adapter.ts`) debe garantizar validación normativa en la frontera `decode -> motor` (rango por parámetro, rechazo de `NaN`/`Inf` y reset al default si el byte cae fuera de cota). Ver [`ADR-004`](../../decisions/ADR-004-2026-specs-cdd-wire-bipolar.md).
 
 1. **Identificación**: `F0 00 20 32 00 01 24 00` + `0x78` + `F7`. Diferencia con el **DeepMind 12** (`0x0E` en byte 4, formato distinto de 242 bytes).
 2. **Parser**: datos desde byte 11, desempaquetar 7→8, usar offsets decodificados `d` de la §5.
@@ -552,13 +550,13 @@ Conflictos / bugs (firmware 1.4.6, Defros):
 
 ---
 
-## 12. Implementación de referencia en `ABDShared/Code/BankManager/`
+## 12. Implementación de referencia en `ABDShared/Packages/BankManager/`
 
-- `ABDShared/Code/BankManager/Contracts/Models/behringer-pro800.ts` — contrato canónico independiente del Pro-800
+- `ABDShared/Packages/BankManager/Contracts/Models/behringer-pro800.ts` — contrato canónico independiente del Pro-800
   (header, `0x77`/`0x78`, slot LSB/MSB, banco 4×100, nombre en 0x96, `patchDataSize=173`).
-- `ABDShared/Code/BankManager/Contracts/Models/behringer-dm12.ts` — solo DeepMind 12, sin spread.
-- `ABDShared/Code/BankManager/Contracts/Adapters/behringerPro800Adapter.ts` — adaptador Pro-800.
-- `ABDShared/Code/BankManager/Contracts/Adapters/behringerDm12Adapter.ts` — adaptador DeepMind 12.
+- `ABDShared/Packages/BankManager/Contracts/Models/behringer-dm12.ts` — solo DeepMind 12, sin spread.
+- `ABDShared/Packages/BankManager/Contracts/Adapters/behringerPro800Adapter.ts` — adaptador Pro-800.
+- `ABDShared/Packages/BankManager/Contracts/Adapters/behringerDm12Adapter.ts` — adaptador DeepMind 12.
 
 ```javascript
 const parsed = pro800.parsePatchSysEx(sysexMsg);       // { rawData: Uint8Array(173), slot }

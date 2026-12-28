@@ -173,7 +173,7 @@ using PhaseReal = double;
 - **WebUI (obligatorio):** prohibido usar `navigator.requestMIDIAccess` o escáneres ad-hoc. Reutilizar `WebMidiService`, `WebMidiDiscovery` y `hardwareIdentityMatcher.js` (`@abdsynths/shared/utils/Midi/`).
 - **Inyección acotada por sintetizador (obligatorio):** cada sinte importa e inyecta **únicamente** los contratos de los equipos que emula (`contracts: [...]` / `hardwareContracts: [...]` y `std::vector<HardwareContract>` en C++) para no empaquetar todo el catálogo en cada plugin. Solo herramientas multi-equipo (`ABDBankManager`, `ABDAudioLab`) cargan el catálogo completo.
 - **Nativo C++:** usar `ABDShared::HardwareMidiDetect` (`LibreMidiHardwareBackend.h`, `HardwareContract.h`, `MidiHardwareBackend.h`) y `ABDShared::HardwareDrivers` (`HardwareMidiTransport.h`, `SysExCodec.h`).
-- **Regla aséptica:** direcciones de memoria, capacidades (`bulk`, `dumpRequest`) y modos viven en `ModelContract` (`ABDShared/Code/BankManager/Contracts/Models/`), nunca hardcodeados en la UI.
+- **Regla aséptica:** direcciones de memoria, capacidades (`bulk`, `dumpRequest`) y modos viven en `ModelContract` (`ABDShared/Packages/BankManager/Contracts/Models/`), nunca hardcodeados en la UI.
 
 ### 6.7 Directorio de Trabajo Único (`<SuiteWorkspaceRoot>`) y CAS `_originals/`
 > **SSOT:** estructura `<SuiteWorkspaceRoot>/<Marca>/<Modelo>/Banks/<Origen>/`, CAS `_originals/` + `_covers/`, ingestión de `singles.abdbank` y bloqueo sin directorio en [`WORKSPACE_DISK_FIRST_STANDARD.md`](WORKSPACE_DISK_FIRST_STANDARD.md).

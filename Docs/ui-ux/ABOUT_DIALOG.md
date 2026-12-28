@@ -1,6 +1,6 @@
 # AboutDialog — Guía de Componente
 
-> **Tipo:** Guía de componente · **Alcance:** Diálogo modal universal de identidad, versión y actualizaciones (`ABDShared/Components/AboutDialog/`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Guía de componente · **Alcance:** Diálogo modal universal de identidad, versión y actualizaciones (`ABDShared/Components/AboutDialog/`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-25`)
 >
 > Implementación única sobre [`WebFrame v2`](WEB_FRONTEND_FRAMEWORK.md) (`createModalDialog`, `mode: 'modal'`).
 

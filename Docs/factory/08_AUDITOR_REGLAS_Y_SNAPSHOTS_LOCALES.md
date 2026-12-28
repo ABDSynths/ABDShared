@@ -15,9 +15,9 @@ Evaluación arquitectónica e implementación de dos herramientas complementaria
 | Severidad | Significado operativo | Ejemplos de reglas deterministas |
 |---|---|---|
 | `danger` | Bloqueante de seguridad o RT-audio; rompe CI | `RT-001` (`std::mutex`/`malloc`/`new` en `renderBlock`), `SEC-001` (`innerHTML` sin sanitizar), `SEC-002` (path traversal en `mountBankFromFile`) |
-| `high` | Violación estructural de frontera o contrato SSOT | `ARCH-001` (`#include <JuceHeader.h>` en código nuevo), `ARCH-002` (esquema JSON de parámetros local duplicado), `PATH-001` (`.abdbank` cruzado o `.css` fuera de `styles/`) |
-| `medium` | Deuda técnica o deriva visual/higiene | `UI-001` (literales `#hex`, `rgb()`, `rgba()`), `HYG-001` (C++ `>= 300` L, Web/Node `>= 200` L, `main.js >= 150` L) |
-| `low` | Aviso preventivo o metadato incompleto | `MAN-001` (campos opcionales ausentes en `synth.manifest.json`), `DOC-001` (enlace Obsidian desactualizado) |
+| `high` | Violación estructural de frontera o contrato SSOT | `ARCH-001` (`#include <JuceHeader.h>` en código nuevo), `ARCH-002` (esquema JSON de parámetros local duplicado), `MAN-003` (`workspace.abdSharedVersion` ausente o desalineado), `DOC-002` (deriva doc-árbol o emojis Unicode en `Docs/`), `PATH-001` / `PATH-003` (`.abdbank` cruzado o ruta `D:\`) |
+| `medium` | Deuda técnica o deriva visual/higiene | `MAN-001` / `MAN-002` (manifiesto o `version` SemVer), `UI-001` (literales `#hex`, `rgb()`, `rgba()`), `HYG-001` (C++ `< 300` L, Web/Node `< 200` L, `main.js < 150` L) |
+| `low` | Aviso preventivo o metadato incompleto | `PATH-002` (`.css` fuera de `styles/` o `components/`), `DOC-001` (enlace Obsidian desactualizado) |
 | `cosmetic` | Estilo o limpieza menor no bloqueante | `UI-002` (emojis Unicode en código/UI), `HYG-002` (comentarios `TODO` antiguos) |
 
 ### 1.2 Tipos de Motores de Regla y Selectores de Ámbito

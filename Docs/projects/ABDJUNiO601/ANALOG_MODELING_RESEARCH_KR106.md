@@ -122,7 +122,7 @@ setParam(kVcfEnvInv,  (val & 0x02) ? 1.f : 0.f); // Bit 1
 setParam(kVcaMode,    (val & 0x04) ? 1.f : 0.f); // Bit 2
 int hpf = 3 - ((val >> 3) & 0x03);
 ```
-Esta lógica ha sido extraída y contrastada directamente de la desensamblación del chip de control IC29 (`uPD7811G`) del Juno-106 real. 
+Esta lógica ha sido extraída y contrastada directamente de la desensamblación del chip de control IC29 (`uPD7811G`) del Juno-106 real.
 
 ### C. Resolución
 Adoptaremos la decodificación exacta de KR-106 para corregir la inversión en `JunoProtocol.h`. De esta forma, garantizamos que:
@@ -439,7 +439,7 @@ El decodificador extrae el empaquetado de bits físicos del Juno-106 de forma pr
 
 ### A. Formato de Archivo de Presets (CSV)
 En lugar de depender de formatos binarios cerrados o XML pesados, KR-106 gestiona sus volcados de bancos de memoria mediante un formato **CSV en texto plano** (`patchbank_v2.csv`) procesado a través de la clase `KR106PresetManager.h`. Esto facilita enormemente la portabilidad y modificación manual:
-* **Estructura del CSV:** 
+* **Estructura del CSV:**
   * La primera fila contiene las cabeceras: `name,kBenderDco,kBenderVcf,kArpRate...` (nombre seguido de los identificadores de todos los parámetros internos).
   * Las siguientes filas definen cada preset.
 * **Codificación de Valores:** Los valores continuos (como la frecuencia de corte o niveles) se guardan como texto decimal (ej. `0.543210`). Sin embargo, los valores enteros discretos (como modos, interruptores o cuantizaciones MIDI exactas de 127 pasos) se guardan entre corchetes, por ejemplo `[127]` o `[1]`, lo que permite al motor distinguir entre floats normalizados (0-1) y posiciones físicas exactas.
@@ -448,7 +448,7 @@ En lugar de depender de formatos binarios cerrados o XML pesados, KR-106 gestion
 ### B. Bancos de Fábrica (KR106_Presets_JUCE.h)
 KR-106 incorpora **256 presets integrados en código duro (hardcoded)**, repartidos en dos bancos, que son conversiones directas de la memoria original del hardware:
 * **Banco A (128 patches):** Volcados de cinta de casete decodificados del **Roland Juno-60** (convertidos de su formato bruto de 8 bits a la resolución de 7 bits). Contiene los famosos "A11 Strings 1", "A31 Bass 1", etc.
-* **Banco B (128 patches):** Volcados extraídos vía SysEx MIDI directo de los ajustes de fábrica originales del **Roland Juno-106** ("B11 Strings", "B14 Organ I", etc.). 
+* **Banco B (128 patches):** Volcados extraídos vía SysEx MIDI directo de los ajustes de fábrica originales del **Roland Juno-106** ("B11 Strings", "B14 Organ I", etc.).
 
 *(Dado que nuestro objetivo es recrear únicamente el Juno-106, el Banco B ("Juno-106 factory patches") es el único que tomaremos como referencia directa de valores (0-127) para validar matemáticamente nuestros sonidos base frente a sus 44 parámetros codificados).*
 
@@ -521,7 +521,7 @@ La siguiente hoja de ruta estructura la integración de todos estos algoritmos e
 - [ ] **Compensación Activa de Q:** Inyectar la compensación de ganancia `InputComp` a la entrada cuando el filtro aumente su resonancia.
 - [ ] **Ruido Térmico Inteligente:** Inyectar ruido base (`noiseLevel`) inversamente proporcional a la energía de la señal para encender y estabilizar la auto-oscilación de forma natural.
 - [ ] **Oversampling del VCF:** Meter el VCF y su saturación dentro de los bloques de sobremuestreo 2x (polyphase IIR halfband) para suprimir el aliasing residual.
-> **🟠 Marca de revisión (2026-11-07) — Fase 5 abierta: saturación a tasa base.**
+> **[PENDIENTE] Marca de revisión (2026-11-07) — Fase 5 abierta: saturación a tasa base.**
 > La tabla de §9 sigue registrando `Oversampling = 1x` y esta fase está sin marcar, así que la saturación OTA del VCF corre a la frecuencia del DAW. El resultado no es inestabilidad, es **aliasing armónico**: ningún test de estabilidad lo detecta porque no hay NaN, solo suciedad espectral que crece con la nota.
 > **Alternativa:** reutilizar el sobremuestreo polifásico IIR (Laurent de Soras) que ya existe en `DspJunoVCF.h`, en 2x o 4x según el parámetro `oversampling` (hoy por defecto en 1x).
 > **Matiz a la receta externa:** un half-band de 2–4 etapas da ~90–100 dB de rechazo con 2–4 muestras de latencia; ">100 dB con latencia despreciable" no es alcanzable — más atenuación exige más polos y más retardo, y ese retardo debe compensarse con `setLatencySamples`, no ignorarse.
@@ -548,7 +548,7 @@ Esta sección documenta el análisis módulo a módulo realizado comparando el e
 
 ---
 
-### 9.A HPF (High-Pass Filter) — ✅ IMPLEMENTADO (Build #29)
+### 9.A HPF (High-Pass Filter) — [OK] IMPLEMENTADO (Build #29)
 
 El HPF ha sido completamente migrado al modelo hardware-accurate de la referencia.
 
@@ -561,7 +561,7 @@ El HPF ha sido completamente migrado al modelo hardware-accurate de la referenci
 
 ---
 
-### 9.B VCF (Filtro Pasa-Bajo IR3109) — ⚠️ PENDIENTE DE MEJORAS
+### 9.B VCF (Filtro Pasa-Bajo IR3109) — [AVISO] PENDIENTE DE MEJORAS
 
 El VCF activo es musicalmente funcional pero presenta diferencias técnicas respecto al hardware real.
 
@@ -569,7 +569,7 @@ El VCF activo es musicalmente funcional pero presenta diferencias técnicas resp
 
 | Aspecto | Activo (`JunoVCF.cpp`) | Referencia (`KR106VCF.h`) | Impacto |
 |---|---|---|---|
-| Topología | 4-polo TPT ✅ | 4-polo TPT ✅ | — |
+| Topología | 4-polo TPT [OK] | 4-polo TPT [OK] | — |
 | Saturación por etapa | Padé 3/3 | Newton-Raphson sobre Padé 3/3 | Medio |
 | Feedback BA662 | Lineal: `k * lastOutput` | `OTASat(S * kFbScale) / kFbScale` — tanh con divisor 100K:1.5K real | **Alto** |
 | Oversampling | 1x (sin oversampling) | 2x/4x polyphase IIR (Laurent de Soras) | **Medio-Alto** |
@@ -589,8 +589,7 @@ A resonancia media, la diferencia puede ser de 3-5 dB en el pico del filtro.
 
 #### Cadena de modulación VCF
 
-- **Pipeline MCU 14-bits** (cutoff, LFO, bender, env, kbd tracking): correcto ✅
-- **Curva LFO→VCF**: activo es lineal; referencia usa `vcfLfoDepth106(t)` — lineal × 42 semitones máx (ROM $01B3)
+- **Pipeline MCU 14-bits** (cutoff, LFO, bender, env, kbd tracking): correcto [OK] - **Curva LFO→VCF**: activo es lineal; referencia usa `vcfLfoDepth106(t)` — lineal × 42 semitones máx (ROM $01B3)
 - **Curva ENV→VCF**: activo escala por `vcfEnvRange`; referencia usa tabla PCHIP calibrada (10.6 octavas máx)
 - **Slew VCF**: el activo tiene slew global; la referencia tiene `mVcfSlewCoeff` per-voice + timing DAC staggered por voz
 
@@ -607,19 +606,19 @@ A resonancia media, la diferencia puede ser de 3-5 dB en el pico del filtro.
 
 ---
 
-### 9.C ADSR + Interacción con VCF — ✅ NÚCLEO CORRECTO, ⚠️ PIPELINE TIMING PENDIENTE
+### 9.C ADSR + Interacción con VCF — [OK] NÚCLEO CORRECTO, [AVISO] PIPELINE TIMING PENDIENTE
 
-#### Núcleo D7811G (✅ equivalente)
+#### Núcleo D7811G ([OK] equivalente)
 
 | Aspecto | Activo | Referencia |
 |---|---|---|
-| `kDecRelTable` (128 entradas, 7 segmentos) | ✅ idéntico | ✅ |
-| `calcDecay` (3-parciales, VH×CH, VH×CL, VL×CH) | ✅ idéntico | ✅ |
-| Attack linear ramp con `AttackIncFromSlider` | ✅ idéntico | ✅ |
-| Decay → sustain con snap (`mSusInt = sustain * 0x3F80`) | ✅ | ✅ |
-| Release → cero por truncado integer | ✅ | ✅ |
-| Interpolación lineal entre ticks | ✅ | ✅ |
-| `kLoopPeriodMs = 4.2335 ms` | ✅ | ✅ |
+| `kDecRelTable` (128 entradas, 7 segmentos) | [OK] idéntico | [OK] |
+| `calcDecay` (3-parciales, VH×CH, VH×CL, VL×CH) | [OK] idéntico | [OK] |
+| Attack linear ramp con `AttackIncFromSlider` | [OK] idéntico | [OK] |
+| Decay → sustain con snap (`mSusInt = sustain * 0x3F80`) | [OK] | [OK] |
+| Release → cero por truncado integer | [OK] | [OK] |
+| Interpolación lineal entre ticks | [OK] | [OK] |
+| `kLoopPeriodMs = 4.2335 ms` | [OK] | [OK] |
 
 #### Diferencias ADSR
 
@@ -649,24 +648,24 @@ Este desfase hace que en acordes el filtro de cada voz abra en momentos ligerame
 
 ---
 
-### 9.D DCO (Oscilador) — ✅ MAYORMENTE CORRECTO, ⚠️ DETALLES
+### 9.D DCO (Oscilador) — [OK] MAYORMENTE CORRECTO, [AVISO] DETALLES
 
 #### Estado actual
 
 | Aspecto | Activo (`JunoDCO.cpp`) | Referencia (`KR106Oscillators.h`) | Estado |
 |---|---|---|---|
-| Cuantización 8253 (Intel timer) | ✅ `timerClock / round(timerClock/freq)` | `round(clock/freq)` | ✅ |
-| Polaridad sierra | Ascendente ✅ (corregida en Fase 4) | Ascendente ✅ | ✅ |
-| PWM invertido (`1 - duty`) | ✅ | ✅ | ✅ |
-| Sub-oscilador flip-flop | ✅ | ✅ | ✅ |
-| Amplitudes de mezcla | `kSawAmp=0.6, kSubAmp=0.75` calibrables | `kSawAmp=0.6, kPulseAmp=0.5, kSubAmp=0.75, kNoiseAmp=1.2` | ✅ |
-| PolyBLEP anti-aliasing | BLEP básico | PolyBLEP 4º orden (B-spline cúbico) | ⚠️ parcial |
-| Curvatura de carga (charge curve) | No | `saw = pos * (1 + 0.15 * (1 - pos))` | ⚠️ pendiente |
-| Discharge blip (undershoot) | No | Modelado | ⚠️ pendiente |
-| Tolerancias por voz | `voiceVariance` como cents | LCG determinista por voz: `mVcfFrqTrim`, `mVcfWidthTrim`, `mVcaGainScale`, `mPwMinOffset`, `mPwMaxOffset` | ⚠️ diferente granularidad |
-| Curva DCO sub (`dcoSubLevel_j106`) | Tabla 11 puntos calibrada ✅ | Idéntica ✅ | ✅ |
-| Curva Noise (`dcoNoiseLevel_j106`) | Implementado ✅ | Derivado de ngspice (SPICE) | ✅ |
-| Drift estático + walk | 3 senos independientes ✅ | LCG + 3 senos (0.07/0.13/0.31 Hz) | ✅ comparable |
+| Cuantización 8253 (Intel timer) | [OK] `timerClock / round(timerClock/freq)` | `round(clock/freq)` | [OK] |
+| Polaridad sierra | Ascendente [OK] (corregida en Fase 4) | Ascendente [OK] | [OK] |
+| PWM invertido (`1 - duty`) | [OK] | [OK] | [OK] |
+| Sub-oscilador flip-flop | [OK] | [OK] | [OK] |
+| Amplitudes de mezcla | `kSawAmp=0.6, kSubAmp=0.75` calibrables | `kSawAmp=0.6, kPulseAmp=0.5, kSubAmp=0.75, kNoiseAmp=1.2` | [OK] |
+| PolyBLEP anti-aliasing | BLEP básico | PolyBLEP 4º orden (B-spline cúbico) | [AVISO] parcial |
+| Curvatura de carga (charge curve) | No | `saw = pos * (1 + 0.15 * (1 - pos))` | [AVISO] pendiente |
+| Discharge blip (undershoot) | No | Modelado | [AVISO] pendiente |
+| Tolerancias por voz | `voiceVariance` como cents | LCG determinista por voz: `mVcfFrqTrim`, `mVcfWidthTrim`, `mVcaGainScale`, `mPwMinOffset`, `mPwMaxOffset` | [AVISO] diferente granularidad |
+| Curva DCO sub (`dcoSubLevel_j106`) | Tabla 11 puntos calibrada [OK] | Idéntica [OK] | [OK] |
+| Curva Noise (`dcoNoiseLevel_j106`) | Implementado [OK] | Derivado de ngspice (SPICE) | [OK] |
+| Drift estático + walk | 3 senos independientes [OK] | LCG + 3 senos (0.07/0.13/0.31 Hz) | [OK] comparable |
 
 #### Diferencias pendientes en DCO
 
@@ -680,18 +679,18 @@ Produce el carácter "cálido" del saw analógico. Actualmente nuestra sierra es
 
 ---
 
-### 9.E LFO — ✅ CORRECTO EN ESENCIA, ⚠️ MODO GLOBAL VS PER-VOICE
+### 9.E LFO — [OK] CORRECTO EN ESENCIA, [AVISO] MODO GLOBAL VS PER-VOICE
 
 | Aspecto | Activo (`JunoLFO.cpp`) | Referencia (`KR106LFO.h`) | Estado |
 |---|---|---|---|
-| Acumulador 14-bit triangular (`0x0000–0x1FFF`) | ✅ | ✅ | ✅ |
-| Tabla de velocidad ROM 128 entradas | ✅ (vía calibración) | ✅ `kLfoSpeedTbl` | ✅ |
-| Discretización de velocidad (coeff steps) | ✅ | ✅ | ✅ |
-| Holdoff (etapa 1 delay: acumulador ataque) | ✅ `mHoldoffAccum` | ✅ | ✅ |
-| Ramp (etapa 2 delay: fade-in lineal) | ✅ `mRampAccum` | ✅ `kLfoRampTable` | ✅ |
-| **Modo global vs per-voice** | **Global** (compartido entre voces) | Per-voice: cada voz tiene su propio delay onset | ⚠️ |
-| Raw triangle buffer separado | No | Sí (`mLFORawBuffer`) — para aritmética integer VCF | ⚠️ |
-| Onset envelope para VCF | No aplicado al VCF | `mLfoEnvAmp` modula profundidad LFO→VCF | ⚠️ |
+| Acumulador 14-bit triangular (`0x0000–0x1FFF`) | [OK] | [OK] | [OK] |
+| Tabla de velocidad ROM 128 entradas | [OK] (vía calibración) | [OK] `kLfoSpeedTbl` | [OK] |
+| Discretización de velocidad (coeff steps) | [OK] | [OK] | [OK] |
+| Holdoff (etapa 1 delay: acumulador ataque) | [OK] `mHoldoffAccum` | [OK] | [OK] |
+| Ramp (etapa 2 delay: fade-in lineal) | [OK] `mRampAccum` | [OK] `kLfoRampTable` | [OK] |
+| **Modo global vs per-voice** | **Global** (compartido entre voces) | Per-voice: cada voz tiene su propio delay onset | [AVISO] |
+| Raw triangle buffer separado | No | Sí (`mLFORawBuffer`) — para aritmética integer VCF | [AVISO] |
+| Onset envelope para VCF | No aplicado al VCF | `mLfoEnvAmp` modula profundidad LFO→VCF | [AVISO] |
 
 #### Impacto del LFO global
 
@@ -705,24 +704,24 @@ Nota: el header `JunoLFO.h` ya dice explícitamente: *"NOTE: Currently not used.
 
 ---
 
-### 9.F Chorus BBD (MN3009) — ⚠️ FUNCIONAL PERO INCOMPLETO
+### 9.F Chorus BBD (MN3009) — [AVISO] FUNCIONAL PERO INCOMPLETO
 
 | Aspecto | Activo (`ChorusBBD.cpp`) | Referencia (`KR106Chorus.h`) | Estado |
 |---|---|---|---|
-| Delay central Chorus I | 3.2 ms (calibrable) | **3.30 ms** (medido en hardware) | ⚠️ 100µs off |
-| Delay central Chorus II | 6.4 ms (calibrable) | **3.30 ms** (ambos modos usan el mismo centro) | ⚠️ erróneo |
-| Swing Chorus I | `calModDepth * 1.0` | **±2.13 ms** | ⚠️ sin verificar |
-| Swing Chorus II | `calModDepth * 0.8028` | **±1.71 ms** | ⚠️ sin verificar |
-| LFO Chorus I | 0.514 Hz (seno) | **0.514 Hz triangular** | ⚠️ forma de onda incorrecta |
-| LFO Chorus II | 0.842 Hz (seno) | **0.842 Hz triangular** | ⚠️ forma de onda incorrecta |
-| Interpolación de delay | Hermite cúbico ✅ | Lineal (el hardware es lineal) | ⚠️ exceso de suavidad |
-| Mezcla (`dry + wet`) | `outL += wetMix * (wet - dry)` | **`0.863 * dry + 1.257 * wet`** (sumador inversor IC6) | ⚠️ ganancias incorrectas |
-| Filtro post-BBD | 1-polo LP ~8 kHz | Biquad Butterworth 2-polo 9.6 kHz (medido en hardware) | ⚠️ orden y frecuencia |
-| Filtro pre-BBD | No | Biquad Butterworth 2-polo 9.6 kHz | ⚠️ ausente |
-| CTE Loss (pérdida de carga) | No | Modulación de ganancia wet según reloj BBD | ⚠️ ausente |
-| BBD Click transitorios | No | `BBDClick` bifásico en turnaround | ⚠️ ausente |
-| ClickRing (30 Hz, Q=18) | No | SVF Chamberlin resonante | ⚠️ ausente |
-| Saturación | `tanh(x * calSatBoost)` | Soft-knee compressor calibrado | ⚠️ diferente modelo |
+| Delay central Chorus I | 3.2 ms (calibrable) | **3.30 ms** (medido en hardware) | [AVISO] 100µs off |
+| Delay central Chorus II | 6.4 ms (calibrable) | **3.30 ms** (ambos modos usan el mismo centro) | [AVISO] erróneo |
+| Swing Chorus I | `calModDepth * 1.0` | **±2.13 ms** | [AVISO] sin verificar |
+| Swing Chorus II | `calModDepth * 0.8028` | **±1.71 ms** | [AVISO] sin verificar |
+| LFO Chorus I | 0.514 Hz (seno) | **0.514 Hz triangular** | [AVISO] forma de onda incorrecta |
+| LFO Chorus II | 0.842 Hz (seno) | **0.842 Hz triangular** | [AVISO] forma de onda incorrecta |
+| Interpolación de delay | Hermite cúbico [OK] | Lineal (el hardware es lineal) | [AVISO] exceso de suavidad |
+| Mezcla (`dry + wet`) | `outL += wetMix * (wet - dry)` | **`0.863 * dry + 1.257 * wet`** (sumador inversor IC6) | [AVISO] ganancias incorrectas |
+| Filtro post-BBD | 1-polo LP ~8 kHz | Biquad Butterworth 2-polo 9.6 kHz (medido en hardware) | [AVISO] orden y frecuencia |
+| Filtro pre-BBD | No | Biquad Butterworth 2-polo 9.6 kHz | [AVISO] ausente |
+| CTE Loss (pérdida de carga) | No | Modulación de ganancia wet según reloj BBD | [AVISO] ausente |
+| BBD Click transitorios | No | `BBDClick` bifásico en turnaround | [AVISO] ausente |
+| ClickRing (30 Hz, Q=18) | No | SVF Chamberlin resonante | [AVISO] ausente |
+| Saturación | `tanh(x * calSatBoost)` | Soft-knee compressor calibrado | [AVISO] diferente modelo |
 
 #### Problema más importante: LFO triangular vs sinusoidal
 
@@ -738,20 +737,20 @@ El Chorus II **no duplica el retardo** respecto al Chorus I. Ambos modos usan el
 
 | Prioridad | Módulo | Fix | Impacto auditivo |
 |---|---|---|---|
-| 🔴 1 | Chorus | Corregir delay Chorus II a 3.30 ms | **Muy alto** |
-| 🔴 2 | Chorus | Cambiar LFO de seno a triángulo | **Alto** |
-| 🔴 3 | VCF | Curva de resonancia `ResK_J106` (polinómica calibrada) | **Alto** |
-| 🔴 4 | VCF | Feedback BA662 (tanh con divisor 100K:1.5K) | **Alto** |
-| 🟠 5 | Chorus | Ganancias correctas `0.863 * dry + 1.257 * wet` | Medio-Alto |
-| 🟠 6 | Chorus | Filtro post-BBD: biquad Butterworth 9.6 kHz (2 polos) | Medio |
-| 🟠 7 | VCF | Post-VCF DC blocker (1.59 Hz, cap 1µF/100K) | Medio |
-| 🟠 8 | ADSR | Staggered VCF timing per-voice (shimmer de acordes) | Medio |
-| 🟠 9 | LFO | Per-voice onset delay (shimmer individual en arpegios) | Medio |
-| 🟡 10 | DCO | Charge curve del diente de sierra | Bajo-Medio |
-| 🟡 11 | VCF | `FreqCompensationClamped()` | Medio |
-| 🟡 12 | Chorus | CTE Loss (pérdida de eficiencia BBD) | Bajo-Medio |
-| 🟢 13 | VCF | Oversampling 4x polyphase IIR | Bajo (técnico) |
-| 🟢 14 | Chorus | BBDClick + ClickRing SVF 30Hz | Bajo |
+| [CRITICO] 1 | Chorus | Corregir delay Chorus II a 3.30 ms | **Muy alto** |
+| [CRITICO] 2 | Chorus | Cambiar LFO de seno a triángulo | **Alto** |
+| [CRITICO] 3 | VCF | Curva de resonancia `ResK_J106` (polinómica calibrada) | **Alto** |
+| [CRITICO] 4 | VCF | Feedback BA662 (tanh con divisor 100K:1.5K) | **Alto** |
+| [PENDIENTE] 5 | Chorus | Ganancias correctas `0.863 * dry + 1.257 * wet` | Medio-Alto |
+| [PENDIENTE] 6 | Chorus | Filtro post-BBD: biquad Butterworth 9.6 kHz (2 polos) | Medio |
+| [PENDIENTE] 7 | VCF | Post-VCF DC blocker (1.59 Hz, cap 1µF/100K) | Medio |
+| [PENDIENTE] 8 | ADSR | Staggered VCF timing per-voice (shimmer de acordes) | Medio |
+| [PENDIENTE] 9 | LFO | Per-voice onset delay (shimmer individual en arpegios) | Medio |
+| [PARCIAL] 10 | DCO | Charge curve del diente de sierra | Bajo-Medio |
+| [PARCIAL] 11 | VCF | `FreqCompensationClamped()` | Medio |
+| [PARCIAL] 12 | Chorus | CTE Loss (pérdida de eficiencia BBD) | Bajo-Medio |
+| [ALTA] 13 | VCF | Oversampling 4x polyphase IIR | Bajo (técnico) |
+| [ALTA] 14 | Chorus | BBDClick + ClickRing SVF 30Hz | Bajo |
 
 ---
 

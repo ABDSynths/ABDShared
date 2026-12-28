@@ -1,6 +1,6 @@
 # ABDMCS48SE — Arquitectura del Motor `ABDShared::Mcs48Synth`
 
-> **Tipo:** Proyecto · **Alcance:** `ABDMCS48SE` y motor `ABDShared/Code/SynthEngines/Mcs48/` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Proyecto · **Alcance:** `ABDMCS48SE` y motor `ABDShared/Code/SynthEngines/Mcs48/` · **Estado:** Vigente (`2026-12-25`)
 
 ---
 
@@ -19,7 +19,7 @@
    - Contrato único en `ABDShared/Contracts/abdmcs48_parameter_spec.json` (`12` parámetros, `6` macros de `PerformanceDeck`).
    - Registro generado determinísticamente (`ParameterRegistry.gen.h` + `registry.gen.js`) con IDs CLAP FNV-1a estables y `State Envelope v2`.
 3. **Thin-Shell `SynthFactory.cmake` (`ABDMCS48SE`):**
-   - `CMakeLists.txt` consume `abd_declare_synth_plugin(...)` generando `CLAP`, `VST3` y `Standalone` (`/MT`) sobre `PluginEngineBase` + `AudioPatchMailbox`, además del target obligatorio `Tier1Gate`.
+   - `CMakeLists.txt` y `dry/CMakeLists.txt` consumen `ABDRSynthTemplate.cmake` (`abd_synth_template_headless(...)`, `abd_synth_template_dry(...)` -> `abd_declare_synth_plugin_from_manifest(...)` en `SynthFactory.cmake`) generando `CLAP`, `VST3` y `Standalone` (`/MT`) sobre `PluginEngineBase` + `AudioPatchMailbox`, además del target obligatorio `Tier1Gate`.
    - Compilación WebAssembly unificada vía `WasmWrapper.cmake` (`WasmPluginBridge.cpp`) para AudioWorklet determinista.
 4. **Interfaz Dual-Host (`UnitKit`):**
    - Panel canónico `Mcs48EnginePanel` (`ABDShared/Components/SynthEngines/Mcs48/`), compartido entre `ABDMCX0X` y el standalone `ABDMCS48SE`.

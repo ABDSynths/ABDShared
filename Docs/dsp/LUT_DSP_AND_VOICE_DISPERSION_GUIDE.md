@@ -25,7 +25,7 @@
 
 ---
 
-## 3. Modelos Oficiales Incluidos (`Code/LutDSP/models/`)
+## 3. Modelos Oficiales Incluidos (`Code/LutDSP/models/` C++ y `Contracts/lut_models/` JSON)
 
 1. `lut_behringer_pro800_cem3320_vcf.h` — Behringer Pro-800 (CEM3320 VCF)
 2. `lut_casio_cz101_phase_distortion_resonant.h` — Casio CZ-101 (PD resonante)

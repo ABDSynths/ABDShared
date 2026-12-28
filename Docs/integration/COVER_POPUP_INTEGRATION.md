@@ -1,10 +1,10 @@
 # Guía de Integración — Componente `CoverPopup` (Hover Preview y Visor Ampliado)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`EngineHeaderBar`, `EnginePresetBrowser`, `MultiBusFxRackModal`, `FxPickerModal`, `UnifiedBankModal`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`EngineHeaderBar`, `EnginePresetBrowser`, `MultiBusFxRackModal`, `FxPickerModal`, `UnifiedBankModal`) · **Estado:** Vigente (`2026-12-21`)
 
-> **Código Fuente:** `ABDShared/Components/CoverPopup/coverPopup.js`, `ABDShared/Components/CoverPopup/coverPopup.d.ts`  
-> **Estilos CSS:** `ABDShared/Assets/styles/components/cover-popup.css` (reexportado por `Assets/styles/index.css` y `synth-engine-browser-overlays.css`)  
-> **Consumidores:** `EngineHeaderBar`, `EnginePresetBrowser`, `MultiBusFxRackModal`, `FxPickerModal` (`ABDShared`); `McxTrackCoverPopup`, `McxRackColumn` (`ABDMCX0X`); `fx_faceplate_modal.js` (`ABDEep`).  
+> **Código Fuente:** `ABDShared/Components/CoverPopup/coverPopup.js`, `ABDShared/Components/CoverPopup/coverPopup.d.ts`
+> **Estilos CSS:** `ABDShared/Assets/styles/components/cover-popup.css` (reexportado por `Assets/styles/index.css` y `synth-engine-browser-overlays.css`)
+> **Consumidores:** `EngineHeaderBar`, `EnginePresetBrowser`, `MultiBusFxRackModal`, `FxPickerModal` (`ABDShared`); `McxTrackCoverPopup`, `McxRackColumn` (`ABDMCX0X`); `fx_faceplate_modal.js` (`ABDEep`).
 > **Estándar:** Vanilla JS/CSS, Design Tokens CSS (`0` colores hardcodeados), `0` emoticonos, `< 200` líneas.
 
 ---

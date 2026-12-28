@@ -1,6 +1,6 @@
 # Guía de Iconografía Monocromática — ABDShared
 
-> **Tipo:** Estándar · **Alcance:** Iconografía vectorial monocromática (`Assets/icons/*.svg`, `@abdsynths/shared/icons/*`) y glifos JS (`Components/Icons/`, `Components/icons.js`) en toda la suite ABDSynths · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Iconografía vectorial monocromática (`Assets/icons/*.svg`, `@abdsynths/shared/icons/*`) y glifos JS (`Components/Icons/`, `Components/icons.js`) en toda la suite ABDSynths · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

@@ -1,6 +1,6 @@
 # Guía de Integración: Migrar un Sintetizador a `PluginWrapper`
 
-> **Tipo:** Procedimiento · **Alcance:** Sintetizadores de la suite `ABDSynths` (`ABDShared::PluginWrapper`) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Procedimiento · **Alcance:** Sintetizadores de la suite `ABDSynths` (`ABDShared::PluginWrapper`) · **Estado:** Vigente (`2026-12-25`)
 
 ---
 

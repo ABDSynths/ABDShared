@@ -1,6 +1,6 @@
 # Diccionario de Datos Común y Guía de Integración Universal (`v2.0`) — Suite ABDSynths
 
-> **Tipo:** Especificación · **Alcance:** `ABDShared/Contracts/` (`CDD v2.0`) y generación de registros C++/JS · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Especificación · **Alcance:** `ABDShared/Contracts/` (`CDD v2.0`) y generación de registros C++/JS · **Estado:** Vigente (`2026-12-21`)
 
 - **Esquema Normativo**: [`Contracts/parameter_dictionary.schema.json`](../../Contracts/parameter_dictionary.schema.json)
 - **Motor de Traducción TypeScript**: [`Contracts/MidiTranslationEngine.ts`](../../Contracts/MidiTranslationEngine.ts)
@@ -147,7 +147,7 @@ En la raíz del contrato, el bloque opcional **`"performanceDeck"`** asigna macr
 
 ## 6. Núcleo Universal de Sampler (`@abdsynths/shared/formats/sampler`)
 
-Ubicado en `ABDShared/Code/SamplerFormats/` y expuesto mediante `@abdsynths/shared/formats/sampler`:
+Ubicado en `ABDShared/Packages/SamplerFormats/` y expuesto mediante `@abdsynths/shared/formats/sampler`:
 - **`UniversalSamplerModel.ts`**: Conecta la especificación `Contracts/sampler_voice_parameter_spec.json` y `MidiTranslationEngine.ts` con el modelo jerárquico de 3 niveles (`UniversalSamplerInstrument`, `UniversalSamplerGroup`, `UniversalSamplerModRoute`, `ExtendedRegion` y `FormatCapabilities`).
 - **Puntos de entrada unificados**:
   - `parseUniversalSamplerInstrument(filename, buffer, siblingFiles, ...)`: Lee cualquier formato soportado (`.sf2`, `.sfz`, `.dspreset`, `.nki`, `.ncw`, `.vstpreset`, `.multisample`, `.xpm`, `.xpn`, `.xty`, `.xtd`, `.rx2`, `.ot`, cadenas `.wav`/`.aiff`) y devuelve un `UniversalSamplerInstrument` con su `audioPool` y diccionario de parámetros físicos/normalizados.

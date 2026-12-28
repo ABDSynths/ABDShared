@@ -1,6 +1,6 @@
 # Control Bidireccional `Hardware <-> Sintetizador` Gobernado por Contratos
 
-> **Tipo:** Estándar de Arquitectura MIDI y Hardware · **Alcance:** Sincronización bidireccional en tiempo real y volcados entre hardware físico y plugins/standalones · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Estándar de Arquitectura MIDI y Hardware · **Alcance:** Sincronización bidireccional en tiempo real y volcados entre hardware físico y plugins/standalones · **Estado:** Vigente (`2026-12-22`)
 
 Define cómo un único puente transversal gobernado por contratos JSON reemplaza el código MIDI/SysEx específico de cada sintetizador, ampliando [THREE_TIER_HARDWARE_ARCHITECTURE.md](../integration/THREE_TIER_HARDWARE_ARCHITECTURE.md) y [02_CONTRATO_UNICO_Y_MANIFIESTO.md](02_CONTRATO_UNICO_Y_MANIFIESTO.md).
 

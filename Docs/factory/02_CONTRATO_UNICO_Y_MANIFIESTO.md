@@ -104,6 +104,7 @@ Archivo ligero en la raíz del repositorio del sintetizador (~40 líneas) que co
     "fixturePath": "Tests/fixtures/Roland_D50.abdbank"
   },
   "workspace": {
+    "abdSharedVersion": "1.0.0",
     "requiredRepos": ["ABDShared", "ABDFactoryBanks"]
   },
   "fxRack": ["roland_tone_eq", "roland_multi_chorus", "roland_boss_reverb"],
@@ -126,7 +127,7 @@ Archivo ligero en la raíz del repositorio del sintetizador (~40 líneas) que co
 ```
 
 - **Regla `version` (SSOT, Fase 1):** `version` es obligatoria en el manifiesto (semver, con prerelease opcional, p. ej. `0.1.0-alpha`) y es la fuente única de la versión del producto: se propaga y se verifica con `abd-tools synth:sync-version --check` (`package.json`, `CMakeLists.txt`, `HANDOFF.md`, `CHANGELOG.md`, Paso 0 del `README.md`). En `CMakeLists.txt` solo se usa la parte numérica, porque `project(VERSION)` no acepta sufijos de prerelease.
-- **Regla `workspace`:** `workspace.requiredRepos` declara los repositorios hermanos que el sinte exige en el workspace (típicamente `ABDShared` y `ABDFactoryBanks`); `workspace.requiredBanks` declara los bancos requeridos. Las rutas absolutas de máquina están prohibidas (`PATH-003`).
+- **Regla `workspace`:** `workspace.abdSharedVersion` es obligatorio (`MAN-003` + gate CMake `[ABDShared Version Gate]`) y declara la versión SemVer de `ABDShared` contra la que compila el sinte; `workspace.requiredRepos` declara los repositorios hermanos exigidos en el workspace (típicamente `ABDShared` y `ABDFactoryBanks`); `workspace.requiredBanks` declara los bancos requeridos. Las rutas absolutas de máquina están prohibidas (`PATH-003`).
 - **Regla `graduatesFromBaseRompler`:** todo `dedicated_synth` que emula un instrumento graduado desde el rompler base debe marcar `"graduatesFromBaseRompler": true`.
 - **Correspondencia `tools` vs `extraActions`:** `mountStandaloneSynthApp` resuelve automáticamente `arpeggiator` (`openArpeggiator`), `pianoRoll` (`openPianoRoll`), `mpcPads` (`openMpcPads`), `midiLearn` (`openMidiLearn`), `openMidiEffects`, `openMidiMonitor`, `diagnosticProbe` y `audioMidiSettings`. Cualquier herramienta adicional (`importSyx`, `exportSyx`, `openWorkspaceBackup`, `factoryReset`, `openChordMemory`, `perfDeck`, `openScope`, `openRecordWav`) debe cablearse explícitamente en `extraActions`.
 

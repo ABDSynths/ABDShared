@@ -1,6 +1,6 @@
 # `StepMatrix` — Matriz de Pasos y Filas de Tracker (`ABDShared`)
 
-> **Tipo:** Guía de componente · **Alcance:** Matriz tabular de pasos y filas de tracker (`ABDShared/Components/Controls/stepMatrix.js`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Matriz tabular de pasos y filas de tracker (`ABDShared/Components/Controls/stepMatrix.js`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-21`)
 
 > **Propósito:** Matriz de pasos editable (nota, destino, valor, probabilidad, retardo, mutación) compartida por toda la suite. Es una **vista**: no tiene parámetro propio ni escribe audio.
 

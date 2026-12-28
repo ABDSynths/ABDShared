@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluateDocTreeRules } from './audit_docs_rules.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(HERE, '..', '..', 'Contracts', 'audit_rules_catalog.json');
@@ -63,6 +64,7 @@ function isExcludedPath(norm) {
 }
 
 function isArchTarget(norm) {
+  if (/^Tests\//i.test(norm)) return false;
   if (/^Source\/UI\/WebUI\//i.test(norm) && /\.(js|mjs|ts|css|html|json)$/i.test(norm)) return false;
   return norm === 'CMakeLists.txt'
     || /^dry\//i.test(norm)
@@ -180,5 +182,6 @@ export function evaluateRepoRules(repoInfo, files, { domain = 'all', minSeverity
       if (re.test(body)) pushRule(cr, norm, findLineNumber(body, re), cr.detail || cr.title);
     }
   }
+  evaluateDocTreeRules(repoInfo, files, push);
   return findings;
 }

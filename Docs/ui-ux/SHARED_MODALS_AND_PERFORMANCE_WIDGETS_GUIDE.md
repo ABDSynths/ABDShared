@@ -1,6 +1,6 @@
 # Guía de Modales Compartidos, Ajustes y Widgets de Performance
 
-> **Tipo:** Guía de componente · **Alcance:** `ABDShared/Components/` (módulos compartidos sin guía individual) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Guía de componente · **Alcance:** `ABDShared/Components/` (módulos compartidos sin guía individual) · **Estado:** Vigente (`2026-12-25`)
 
 Referencia rápida de los modales y módulos interactivos compartidos en `ABDShared/Components/` que complementan a [UNIT_UI_KIT_AND_SHELL_GUIDE.md](UNIT_UI_KIT_AND_SHELL_GUIDE.md) y [WEB_FRONTEND_FRAMEWORK.md](WEB_FRONTEND_FRAMEWORK.md).
 

@@ -1,6 +1,6 @@
 # Guía de Integración — ControlSequencer (`abd::synth::ControlSequencer`)
 
-> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/ControlSequencer.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/ControlSequencer.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Estándar:** C++20 puro sin JUCE/GUI, *zero-alloc* y determinista en `nextSample()` / `advanceBlock()`.
 

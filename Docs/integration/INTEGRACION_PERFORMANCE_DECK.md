@@ -1,6 +1,6 @@
 # Guía de Integración — Superficie Universal Aséptica `PerformanceDeck`
 
-> **Tipo:** Guía de componente y procedimiento de integración · **Alcance:** Toda la suite ABDSynths (sintetizadores standalone y plataformas multi-motor) · **Estado:** ✅ vigente (2026-11-25)
+> **Tipo:** Guía de componente y procedimiento de integración · **Alcance:** Toda la suite ABDSynths (sintetizadores standalone y plataformas multi-motor) · **Estado:** vigente (2026-11-25)
 
 ---
 

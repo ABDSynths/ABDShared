@@ -1,6 +1,6 @@
 # Protocolos de Captura, Operador Manual y Excitación de Hardware (`ABDAudioLab`)
 
-> **Tipo:** Proyecto (protocolos de laboratorio) · **Alcance:** `ABDAudioLab` (`0 %` JUCE, `miniaudio` / `libremidi` / `ABDShared/Code/TapeTools/`) · **Estado:** ✅ Vigente (`2026-12-21`)  
+> **Tipo:** Proyecto (protocolos de laboratorio) · **Alcance:** `ABDAudioLab` (`0 %` JUCE, `miniaudio` / `libremidi` / `ABDShared/Code/TapeTools/`) · **Estado:** Vigente (`2026-12-21`)
 > **Documento hermano:** [ABDAUDIOLAB_CLI_GUIDE.md](../../integration/ABDAUDIOLAB_CLI_GUIDE.md) · **SysEx AIRA Modular:** [ROLAND_AIRA_MODULAR_SYSEX_SPEC.md](../../specs/hardware/ROLAND_AIRA_MODULAR_SYSEX_SPEC.md).
 
 ---

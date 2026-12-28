@@ -1,21 +1,21 @@
-# 🎹 ABDShared
+# ABDShared
 
 > **Biblioteca universal compartida para la suite de sintetizadores e instrumentos ABD.**
 > **Entrada rápida para LLMs e ingeniería:** consulta el router [`Docs/00_LLM_ROUTER.md`](Docs/00_LLM_ROUTER.md) y el índice maestro [`Docs/README.md`](Docs/README.md).
 
 Este repositorio centraliza toda la infraestructura transversal compartida entre los sintetizadores e instrumentos de la suite (`ABDAudioLab`, `ABDBankManager`, `ABDAxionikVS`, `ABDCZ101`, `ABDEep`, `ABDEMLTR-I`, `ABDJUNiO601`, `ABDMCS48SE`, `ABDMCX0X`, `ABDMikroVius`, `ABDModular`, `ABDMS2000`, `ABDNeural`, `ABDNeuModMakr`, `ABDPro008`, `ABDRMC303`, además de la serie Roland `ABDRD50`/`ABDRMT32`/`ABDRD110`/`ABDRU220`/`ABDRJV880`/`ABDRD70`):
 
-* ⚙️ **`Code/`** — DSP nativo C++20 sin JUCE (`DspCore`, `SynthCore`, `SynthEngines`, `DspEffects`, `LutDSP`), `PluginWrapper` (`CLAP` + `clap-wrapper` + `CHOC` + `miniaudio` + `libremidi`), `HardwareDrivers`, `AutoUpdater`, `Scope`.
-* 📦 **`SDKs/`** — Dependencias vendoreadas offline (`clap`, `clap-wrapper`, `vst3sdk`, `vst2sdk`, `choc`, `miniaudio`, `libremidi`).
-* 📜 **`Contracts/`** — JSON Schemas, tipos TypeScript y perfiles de formato C++ <-> WebUI.
-* 🎛️ **`Components/`** — Componentes WebUI interactivos (`LiveSysExInspector`, `SynthNavBar`, `AboutDialog`, `Scope`, `FitStage`).
-* 🎨 **`Assets/`** — Sistema de diseño CSS (`tokens.css`), temas por sintetizador, iconos SVG y fuentes.
+* **`Code/`** — DSP nativo C++20 sin JUCE (`DspCore`, `SynthCore`, `SynthEngines`, `DspEffects`, `LutDSP`), `PluginWrapper` (`CLAP` + `clap-wrapper` + `CHOC` + `miniaudio` + `libremidi`), `HardwareDrivers`, `AutoUpdater`, `Scope`.
+* **`SDKs/`** — Dependencias vendoreadas offline (`clap`, `clap-wrapper`, `vst3sdk`, `vst2sdk`, `choc`, `miniaudio`, `libremidi`).
+* **`Contracts/`** — JSON Schemas, tipos TypeScript y perfiles de formato C++ <-> WebUI.
+* **`Components/`** — Componentes WebUI interactivos (`LiveSysExInspector`, `SynthNavBar`, `AboutDialog`, `Scope`, `FitStage`).
+* **`Assets/`** — Sistema de diseño CSS (`tokens.css`), temas por sintetizador, iconos SVG y fuentes.
 
 Consulta la guía completa de arquitectura en [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
-## Formatos de Sampler Universales (Code/SamplerFormats/)
+## Formatos de Sampler Universales (Packages/SamplerFormats/)
 
 ABDShared incluye el motor de compatibilidad e interoperabilidad de samplers mas exhaustivo de la suite, permitiendo la lectura, conversion y exportacion bidireccional limpia (clean-room en TypeScript puro, sin librerias externas pesadas) entre 35+ estandares:
 
@@ -32,16 +32,17 @@ ABDShared incluye el motor de compatibilidad e interoperabilidad de samplers mas
   - **Yamaha**: Serie A (.iso, .img, .hda) y Yamaha Motif/Montage/MODX (.x7u, .x8u, .x3a contenedor YSFC WVM1/WVD1).
   - **Synclavier**: Synclavier II / V / Regen (timbres, SYNX y desofuscacion LCG de 64 bits para streams SFLC).
   - **Fairlight CMI**: Series III (.cmi, .cmi3, .vc con mapeo de 128 zonas) y Series IIx (8 bits PCM).
-* **Decodificacion Universal de Audio (Code/NeuronFormats/UniversalAudioDecoder.ts)**:
+* **Decodificacion Universal de Audio (Packages/NeuronFormats/UniversalAudioDecoder.ts)**:
   - Soporte para .wav, .aif, .aiff, .aifc, .flac, .mp3, .mpa, .ogg, .oga, .m4a, .mp4, .aac, .opus, .webm, .caf, .ncw.
 
 ---
 
-## 📂 Estructura General
+## Estructura General
 
 ```text
 ABDShared/
 ├── Code/           # Motores C++20 / PluginWrapper / CMake (JUCE-free)
+├── Packages/       # Módulos TypeScript/JS (AiCore, SamplerFormats, NeuronFormats, Scope/WebUI, MidiKeyboard)
 ├── SDKs/           # Dependencias C++ vendoreadas offline (clap, clap-wrapper, choc...)
 ├── Contracts/      # Schemas JSON, perfiles y contratos
 ├── Components/     # Componentes WebUI (JS + CSS)
@@ -59,7 +60,7 @@ ABDShared/
 
 ---
 
-## 📐 Módulos header-only de `Code/SynthCore/`
+## Módulos header-only de `Code/SynthCore/`
 
 `Code/SynthCore` ya está en los `target_include_directories` de sus consumidores, así que estos
 dos headers no declaran target propio (a propósito): se usan con un `#include` normal.
@@ -73,7 +74,7 @@ Guía de consumo y referencias: [`Docs/dsp/LFO_ANALOG_INTEGRATION_GUIDE.md`](Doc
 
 ---
 
-## 🧪 Tests, lint y CI
+## Tests, lint y CI
 
 [![Tests](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml)
 [![Synth Factory Gate](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml)
@@ -113,7 +114,7 @@ en Windows (en el resto, el generador por defecto sirve).
 
 ---
 
-## 📦 Bootstrap de SDKs (clon limpio)
+## Bootstrap de SDKs (clon limpio)
 
 `SDKs/` no se versiona en Git. En un clon limpio, puebla los 7 SDKs fijados en [`Scripts/ci/sdk-pins.json`](Scripts/ci/sdk-pins.json) ejecutando:
 

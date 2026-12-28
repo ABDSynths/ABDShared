@@ -1,6 +1,6 @@
 # Especificación SysEx y CC — Roland AIRA Modular
 
-> **Tipo:** Especificación · **Alcance:** Protocolo USB MIDI SysEx (`RQ1`/`DT1`) y CC para la serie Roland AIRA Modular (`Bitrazer`, `Demora`, `Torcido`, `Scooper`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Especificación · **Alcance:** Protocolo USB MIDI SysEx (`RQ1`/`DT1`) y CC para la serie Roland AIRA Modular (`Bitrazer`, `Demora`, `Torcido`, `Scooper`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Protocolos de captura y excitación de `ABDAudioLab`:** [`HARDWARE_CAPTURE_AND_EXCITATION_PROTOCOLS.md`](../../projects/ABDAudioLab/HARDWARE_CAPTURE_AND_EXCITATION_PROTOCOLS.md).
 

@@ -1,6 +1,6 @@
 # Política de Deprecación (Deprecation Policy) — ABDShared
 
-> **Tipo:** Política · **Alcance:** Toda la suite `ABDSynths` y `ABDShared` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Política · **Alcance:** Toda la suite `ABDSynths` y `ABDShared` · **Estado:** Vigente (`2026-12-25`)
 
 Este documento define la política oficial para marcar y retirar funciones, módulos o arquitecturas obsoletas en la suite **ABD Synths**.
 
@@ -55,7 +55,7 @@ export function legacyUiHelper() {
 | **`ABDSharedCode`** | `ABDSynths/ABDSharedCode` | `ABDShared/Code/` | **Completado.** Consolidado en `ABDShared/Code/`. |
 | **`ABDSharedAssets`** | `ABDSynths/ABDSharedAssets` | `ABDShared/Assets/` y `ABDShared/Contracts/` | **Completado.** Consolidado en `ABDShared/Assets/` y `Contracts/`. |
 | **`convertSysExToCutoffHz`** | Global | `conversion::normToCutoffHz` | **Retirado.** |
-| **`_Deprecados/Code_JUCE/*`** (`AudioComparator`, `LcdDisplay` C++, `ScopeWebAssets`, `StudioTopologyAssets`, `MidiKeyboardCpp`, `HardwareMidiPickerAssets`, `ABDBankManagerCore`, `Pro800Midi`) | `ABDShared/Code/*` | `Code/AudioAnalytics/`, `Components/LcdDisplay/`, `Components/Scope/`, `Code/MidiKeyboard/`, `Code/HardwareMidiDetect/`, `Code/BankManager/`, `Code/SynthEngines/Pro008/` | **Archivado (`2026-12-09`).** Prohibido referenciarlos como targets activos. |
+| **`_Deprecados/Code_JUCE/*`** (`AudioComparator`, `LcdDisplay` C++, `ScopeWebAssets`, `StudioTopologyAssets`, `MidiKeyboardCpp`, `HardwareMidiPickerAssets`, `ABDBankManagerCore`, `Pro800Midi`) | `ABDShared/Code/*` | `Code/AudioAnalytics/`, `Components/LcdDisplay/`, `Components/Scope/`, `Packages/MidiKeyboard/`, `Code/HardwareMidiDetect/` + `Packages/HardwareMidiDetect/WebUI/`, `Code/BankManager/` + `Packages/BankManager/`, `Code/SynthEngines/Pro008/` | **Archivado (`2026-12-09`).** Prohibido referenciarlos como targets activos. |
 | **`iframe` `bankwebui://`** | `ABDBankManager` embebido por `iframe` | `UnifiedBankModal` + `BanksWorkspaceService` (`ADR-011`) | **Deprecado (`2026-12-11`, [`ADR-011`](../decisions/ADR-011-2026-bank-manager-unificado-y-workspace-bancos.md)).** Sustituido por modal nativo en el mismo DOM. |
 | **JUCE (`juce_*`, `APVTS`, `juce_add_plugin`, `juce_add_binary_data`, `juce::WebBrowserComponent`)** | `CMakeLists.txt` raíz de plugins y cabeceras legacy | [`ABDShared::PluginWrapper`](PLUGIN_WRAPPER_DRY_STANDARD.md) (`CLAP` + `clap-wrapper` + `CHOC` + `miniaudio` + `libremidi` + `embed_resources.py`) y `FlatParamStore` / `IPluginEngine` | **Erradicado (`2026-12-25`, [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)).** `0` dependencias JUCE en el `20/20` de instrumentos y hosts (`suite:audit = 0`). |
 | **`Code/WebView2Bridge/`** | `ABDShared/Code/WebView2Bridge/` | `Code/PluginWrapper/ChocWebViewHost.cpp` (`window.__ABD_BRIDGE__` + shim `__JUCE__`) | **Retirado (`2026-12-25`, [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)).** Sustituido íntegramente por `ChocWebViewHost`. |

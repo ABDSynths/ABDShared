@@ -1,7 +1,7 @@
 # Referencia Hardware Casio CZ-101 — Síntesis Phase Distortion y SysEx
 
-> **Tipo:** Referencia de producto (`ABDCZ101`)  
-> **Alcance:** Arquitectura DCO -> DCW -> DCA, envolventes de 8 etapas y protocolo SysEx nibble de Casio CZ-101  
+> **Tipo:** Referencia de producto (`ABDCZ101`)
+> **Alcance:** Arquitectura DCO -> DCW -> DCA, envolventes de 8 etapas y protocolo SysEx nibble de Casio CZ-101
 > **Estado:** Vigente como referencia de producto (reubicado desde `GUIA_CREACION_SINTETIZADORES.md` el `2026-12-09`)
 
 ---

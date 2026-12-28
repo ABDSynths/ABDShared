@@ -1,6 +1,6 @@
 # Generación Compartida de Registros de Parámetros (`REGISTRY_CODEGEN`)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared/Scripts/registry/`, C++20 y WebUI) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared/Scripts/registry/`, C++20 y WebUI) · **Estado:** Vigente (`2026-12-25`)
 
 > **SSOT de contratos relacionados:** [`COMMON_DATA_DICTIONARY_AND_INTEGRATION.md`](../specs/COMMON_DATA_DICTIONARY_AND_INTEGRATION.md).
 

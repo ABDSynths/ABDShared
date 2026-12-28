@@ -1,6 +1,6 @@
 # Patrón Dual-Engine Sanctuary — motor clásico intocable y motor expandido
 
-> **Tipo:** Patrón · **Alcance:** Separación entre motor de emulación vintage intocable y motor expandido con `ABDShared`, más paridad nativa <-> WASM · **Estado:** ✅ Vigente (`2026-12-21`, [`ADR-001`](../decisions/ADR-001-2026-arquitectura-modernizacion.md))
+> **Tipo:** Patrón · **Alcance:** Separación entre motor de emulación vintage intocable y motor expandido con `ABDShared`, más paridad nativa <-> WASM · **Estado:** Vigente (`2026-12-21`, [`ADR-001`](../decisions/ADR-001-2026-arquitectura-modernizacion.md))
 > **Plan de un producto concreto:** el plan histórico de `ABDCZ101` se archivó en [`PLAN_ESTANDARIZACION.md`](../../_Deprecados/Docs/PLAN_ESTANDARIZACION.md); este documento no contiene hojas de ruta.
 
 ## 1. Pilar 4 — Arquitectura DSP híbrida y seguridad en tiempo real

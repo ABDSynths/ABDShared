@@ -1,9 +1,9 @@
 # Especificación Canónica: Structured Rompler (4 Niveles), `.abdbank`, `.abdpreset` y CLI/MCP de ABDNeuModMakr
 
-> **Tipo:** Especificación · **Alcance:** Formato `.abdbank`/`.abdpreset` (`v1.1.0`), `StructuredRompler` y herramientas `ABDNeuModMakr` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Especificación · **Alcance:** Formato `.abdbank`/`.abdpreset` (`v1.1.0`), `StructuredRompler` y herramientas `ABDNeuModMakr` · **Estado:** Vigente (`2026-12-21`)
 >
-> **Esquema JSON:** [`Contracts/abd_structured_rompler.schema.json`](../../Contracts/abd_structured_rompler.schema.json)  
-> **Tipos TypeScript:** [`Contracts/abdStructuredRompler.ts`](../../Contracts/abdStructuredRompler.ts)  
+> **Esquema JSON:** [`Contracts/abd_structured_rompler.schema.json`](../../Contracts/abd_structured_rompler.schema.json)
+> **Tipos TypeScript:** [`Contracts/abdStructuredRompler.ts`](../../Contracts/abdStructuredRompler.ts)
 > **Motor C++ / WASM:** [`RomplerBankIndex.cpp`](../../Code/SynthEngines/StructuredRompler/RomplerBankIndex.cpp) · [`RomplerBankParsers.h`](../../Code/SynthEngines/StructuredRompler/RomplerBankParsers.h)
 
 ---

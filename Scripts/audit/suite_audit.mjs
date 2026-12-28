@@ -32,8 +32,9 @@ function parseArgs(argv) {
 
 function walkRelFiles(baseDir, prefix = '', acc = []) {
   for (const ent of fs.readdirSync(baseDir, { withFileTypes: true })) {
-    if (/^(_Deprecados|node_modules|dist|build[^/]*|\.git|SDKs|Docs|\.tools)$/i.test(ent.name)) continue;
+    if (/^(_Deprecados|node_modules|dist|build[^/]*|\.git|SDKs|\.tools)$/i.test(ent.name)) continue;
     const rel = prefix ? `${prefix}/${ent.name}` : ent.name;
+    if (/^Docs\/(_Deprecados|decisions)$/i.test(rel)) continue;
     const abs = path.join(baseDir, ent.name);
     if (ent.isDirectory()) walkRelFiles(abs, rel, acc);
     else if (ent.isFile()) acc.push(rel);
@@ -54,7 +55,11 @@ export function listFilesFast(repoDir) {
   const out = [];
   for (const rel of rels) {
     const norm = rel.replace(/\\/g, '/');
-    if (!/^(Source|Tests|tests|dry|wasm|Wasm|WebUI\/src|CMakeLists\.txt$|DspSources.*\.cmake$)|\.abdbank$/i.test(norm)) continue;
+    const isDocTarget = (/^Docs\/.*\.md$/i.test(norm) && !/^Docs\/(_Deprecados|decisions)\//i.test(norm))
+      || /^(README|ARCHITECTURE)\.md$/i.test(norm);
+    const isCodeTarget = /^(Source|Tests|tests|dry|wasm|Wasm|WebUI\/src|CMakeLists\.txt$|DspSources.*\.cmake$)|\.abdbank$/i.test(norm)
+      || /^(synth\.manifest\.json|package\.json|build\.bat|start\.bat)$/i.test(norm);
+    if (!isDocTarget && !isCodeTarget) continue;
     if (/\.(wasm|png|webp|jpe?g|gif|ico|icns|ttf|woff2?|syx|wav|mp3|ogg|flac|bin|pdf|zip)$/i.test(norm)) continue;
     const abs = path.join(repoDir, norm);
     if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;

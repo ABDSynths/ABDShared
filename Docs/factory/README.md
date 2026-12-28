@@ -1,6 +1,6 @@
 # Synth Factory v3 — Visión General y Frontera de Oro
 
-> **Tipo:** Arquitectura Maestra · **Alcance:** Nueva generación declarativa de la suite ABDSynths (`Synth Factory v3`) · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Arquitectura Maestra · **Alcance:** Nueva generación declarativa de la suite ABDSynths (`Synth Factory v3`) · **Estado:** Vigente (`2026-12-22`)
 
 Documentación maestra de la evolución **100 % DRY** formalizada en [ADR-012](../decisions/ADR-012-2026-arquitectura-declarativa-synth-factory-y-bancos.md). Su objetivo es que crear y mantener un sintetizador consista únicamente en **declarar su contrato, ensamblar sus piezas LEGO DSP (creando solo las que falten) y añadir sus especialidades propias**, heredando automáticamente todo el host, la UI base, el audio web WASM y la certificación de calidad.
 

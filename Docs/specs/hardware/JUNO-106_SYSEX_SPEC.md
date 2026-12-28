@@ -1,6 +1,6 @@
 # JUNO-106 / ABDJUNiO601 — Formato interno canónico de SysEx, presets y tape
 
-> **Tipo:** Especificación · **Alcance:** Layout canónico del patch Juno-106 (18 bytes, `SW1`/`SW2`), correspondencia con `SynthParams`, estado JSON y tape · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Especificación · **Alcance:** Layout canónico del patch Juno-106 (18 bytes, `SW1`/`SW2`), correspondencia con `SynthParams`, estado JSON y tape · **Estado:** Vigente (`2026-12-21`)
 >
 > **Norma relacionada:** [`ABDSYNTHS_SYSEX_SPEC.md`](../ABDSYNTHS_SYSEX_SPEC.md) y [`ADR-004`](../../decisions/ADR-004-2026-specs-cdd-wire-bipolar.md) §2.4.
 
@@ -25,7 +25,7 @@ Cada uno se serializa como entero de 0 a 127 a partir de un valor normalizado 0�
 
 ## 4. SW1 canónico [HARDWARE SPEC]
 
-`SW1` codifica chorus, rango DCO, pulse y saw. 
+`SW1` codifica chorus, rango DCO, pulse y saw.
 El layout canónico es:
 
 | Bits | Campo | Regla |

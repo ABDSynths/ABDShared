@@ -1,6 +1,6 @@
 # Estándar de Workspace Obligatorio y Operación Disk-First (WORKING FOLDER)
 
-> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (Standalone, CLAP, VST3, AUv2, VST2 y host `ABDMCX0X`) · **Estado:** ✅ Vigente (`2026-12-21`)  
+> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (Standalone, CLAP, VST3, AUv2, VST2 y host `ABDMCX0X`) · **Estado:** Vigente (`2026-12-21`)
 > **Relación:** Amplía [ADR-011](../decisions/ADR-011-2026-bank-manager-unificado-y-workspace-bancos.md) y se integra con [BANK_MANAGER_INTEGRATION.md](../integration/BANK_MANAGER_INTEGRATION.md).
 
 ---

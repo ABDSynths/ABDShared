@@ -1,6 +1,6 @@
 # Consola Web Administrativa de la Suite (`web:hub /admin/`)
 
-> **Tipo:** Arquitectura e Implementación · **Alcance:** Panel Web unificado para documentación Obsidian, auditoría, backups, certificación y releases de `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Arquitectura e Implementación · **Alcance:** Panel Web unificado para documentación Obsidian, auditoría, backups, certificación y releases de `ABDSynths` · **Estado:** Vigente (`2026-12-25`)
 
 Interfaz web administrativa servida en `http://127.0.0.1:5300/admin/` por [serve_web_hub.mjs](../../Scripts/webui/serve_web_hub.mjs) y los módulos de `Scripts/webui/admin/`, permitiendo operar `abd-tools.mjs` y explorar el Vault Obsidian desde el navegador.
 

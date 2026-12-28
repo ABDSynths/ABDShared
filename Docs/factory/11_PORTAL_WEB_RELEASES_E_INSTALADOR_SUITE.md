@@ -1,6 +1,6 @@
 # Portal Web por Contratos, Releases Multi-Canal e Instalador de Suite
 
-> **Tipo:** Arquitectura e Implementación · **Alcance:** `ABDSynthsWeb`, catálogo `ABDSynths-releases`, canales `alpha/beta/prod` y gestor desktop `ABDPluginManager` · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Arquitectura e Implementación · **Alcance:** `ABDSynthsWeb`, catálogo `ABDSynths-releases`, canales `alpha/beta/prod` y gestor desktop `ABDPluginManager` · **Estado:** Vigente (`2026-12-26`)
 
 Ecosistema unificado de publicación, descarga, actualización y distribución de la suite `ABDSynths`, generado directamente desde los contratos de `Synth Factory v3`.
 

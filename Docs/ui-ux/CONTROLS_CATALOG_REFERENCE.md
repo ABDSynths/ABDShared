@@ -1,6 +1,6 @@
 # Catálogo de Referencia: Familia de Controles Base (`ABDShared/Components/Controls` y `LcdDisplay`)
 
-> **Tipo:** Referencia · **Alcance:** Contratos individuales de la familia de controles UI (`Components/Controls/*`, `LcdDisplay`, `UnitKit v2` como API principal de consumo) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Referencia · **Alcance:** Contratos individuales de la familia de controles UI (`Components/Controls/*`, `LcdDisplay`, `UnitKit v2` como API principal de consumo) · **Estado:** Vigente (`2026-12-21`)
 
 Controles web reutilizables compartidos por toda la suite **ABDSynths**. Framework-agnostic: DOM + opciones dentro, callbacks fuera. Sin dependencias de JUCE, bridge ni React dentro de los controles.
 

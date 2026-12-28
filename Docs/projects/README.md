@@ -1,6 +1,6 @@
 # Documentación de producto
 
-> **Tipo:** Índice · **Alcance:** Documentos que describen un sintetizador o aplicación concreta de la suite, no una regla compartida · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Índice · **Alcance:** Documentos que describen un sintetizador o aplicación concreta de la suite, no una regla compartida · **Estado:** Vigente (`2026-12-21`)
 > **Regla:** si un documento de esta carpeta contradice un estándar de `architecture/`, `integration/`, `specs/` o `ui-ux/`, el estándar manda y el documento de producto está desactualizado.
 
 ---

@@ -1,6 +1,6 @@
 # Especificación de Integración: `GlobalLfoModal` (LFOs Globales)
 
-> **Tipo:** Guía de componente · **Alcance:** Modal flotante de LFOs Globales (`ABDShared/Components/GlobalLfo/{globalLfoModal.js, globalLfoViews.js}`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Modal flotante de LFOs Globales (`ABDShared/Components/GlobalLfo/{globalLfoModal.js, globalLfoViews.js}`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Motor DSP C++ asociado:** `ABDShared/Code/SynthCore/LfoAnalog.h` / `ABDShared/Code/DspEffects/DspMultiBusFxRack.h` · **Ventana:** [`WebFrame v2`](WEB_FRONTEND_FRAMEWORK.md) (`createModalDialog`, `mode: 'modeless'`, LIFO `Escape`).
 

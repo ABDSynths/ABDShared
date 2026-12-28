@@ -1,6 +1,6 @@
 # Web Frontend Framework (`@abdsynths/shared/components/webframe`)
 
-> **Tipo:** Estándar · **Alcance:** Marco de ventanas, barras superiores y cajones (`Components/WebFrame/`) en toda la suite `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Marco de ventanas, barras superiores y cajones (`Components/WebFrame/`) en toda la suite `ABDSynths` · **Estado:** Vigente (`2026-12-21`)
 
 Guía canónica de arquitectura e integración de frontales web compartidos para todos los proyectos de la suite ABDSynths (`ABDMCX0X`, `ABDNeuModMakr`, `ABDAudioLab`, `ABDBankManager` y plugins VST3/Web).
 

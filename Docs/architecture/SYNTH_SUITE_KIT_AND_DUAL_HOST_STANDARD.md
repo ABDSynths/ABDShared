@@ -1,6 +1,6 @@
 # ESTÁNDAR DEL KIT DE SINTETIZADORES Y ARQUITECTURA DUAL-HOST (`ABDSynths`)
 
-> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (plugins standalone icónicos y hosts multimotor / workstation) · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (plugins standalone icónicos y hosts multimotor / workstation) · **Estado:** Vigente (`2026-12-26`)
 
 ---
 

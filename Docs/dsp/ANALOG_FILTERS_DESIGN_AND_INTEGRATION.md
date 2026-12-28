@@ -1,6 +1,6 @@
 # Guía de Diseño e Integración — Filtros Analógicos Modelados (`abd::dsp`)
 
-> **Tipo:** Guía de diseño · **Alcance:** `ABDShared/Code/DspCore/` (`ABDShared::DspCore`, namespace `abd::dsp`) · **Estado:** 🟡 Vigente con deuda ADR-002 (`2026-12-21`)
+> **Tipo:** Guía de diseño · **Alcance:** `ABDShared/Code/DspCore/` (`ABDShared::DspCore`, namespace `abd::dsp`) · **Estado:** Vigente con deuda ADR-002 (`2026-12-21`)
 >
 > **Estándar:** C++17 / C++20 puro (sin JUCE), *zero-alloc*, `noexcept`/RT-safe, acumuladores `double` y modelado no lineal de saturación analógica.
 > **Cabeceras principales:** `DspJunoVCF.h`, `DspVcfVoicing.h`, `DspVAOnePole.h`, `DspMoogLadder.h`, `DspKorgMS20.h`, `DspTb303DiodeLadder.h`, `DspEmaxHChipFilter.h`, `DspCem3320Vcf.h`, `DspCz101Filter.h`, `DspRolandTc6116.h`.
@@ -36,11 +36,11 @@ graph TD
         JUNOVCF["DspJunoVCF.h<br/>abd::dsp::JunoVCF_ZDF<br/>• Resamplers IIR 2x/4x<br/>• Solver Newton-Raphson Padé 3/3<br/>• Modos J106 / DeepMind<br/>• 4-pole / 2-pole"]
 
         POLE["DspVAOnePole.h<br/>abd::dsp::VAOnePoleFilter<br/>• TPT ZDF 1-pole<br/>• Prewarp g = tan(pi fc / fs)<br/>• Subtractive lp + hp = in"]
-        
+
         MOOG["DspMoogLadder.h<br/>abd::dsp::MoogLadderVCF<br/>• 4x VAOnePoleFilter en cascada<br/>• Saturación tanh en entrada<br/>• Passband compensation 1/(1+k)<br/>• 4-pole (24dB) / 2-pole (12dB)<br/>• Submodos: LP, BP, HP"]
-        
+
         KORG["DspKorgMS20.h<br/>abd::dsp::KorgMS20VCF<br/>• Sallen-Key K35 (LP/HP cascada)<br/>• Diodo tanh en realimentación<br/>• k = 0.1 .. 6.1 auto-oscilación<br/>• 24dB / 12dB rolloff<br/>• Submodos: K35 LP / K35 HP"]
-        
+
         VOICING --> JUNOVCF
         POLE --> MOOG
         POLE --> KORG
@@ -48,13 +48,13 @@ graph TD
 
     subgraph "AbyssMind (Consumidor en SynthEngines/AbyssMind)"
         FILTER_BASE["Filter.h (Polimórfico)<br/>virtual void setCutoff / process"]
-        
+
         SHIM_JUNO["DSP/DmJunoVCF.h<br/>using JunoVCF_ZDF = abd::dsp::JunoVCF_ZDF;"]
         SHIM_VOICE["DSP/VcfVoicing.h<br/>using VcfVoicing = abd::dsp::VcfVoicing;"]
         SHIM_POLE["DSP/DmVAOnePoleFilter.h<br/>using VAOnePoleFilter = abd::dsp::VAOnePoleFilter;"]
         SHIM_MOOG["DSP/DmMoogLadderVCF.h<br/>class MoogLadderVCF : public Filter<br/>{ mFilter: abd::dsp::MoogLadderVCF }"]
         SHIM_KORG["DSP/DmKorgMS20VCF.h<br/>class KorgMS20VCF : public Filter<br/>{ mFilter: abd::dsp::KorgMS20VCF }"]
-        
+
         FILTER_BASE --> SHIM_MOOG
         FILTER_BASE --> SHIM_KORG
         JUNOVCF -.-> SHIM_JUNO
@@ -85,7 +85,7 @@ graph TD
   * **Juno-106:** Curva polinómica de 4º orden $ResK\_J106(res)$, ganancia unitaria, saturación estándar.
   * **DeepMind 12:** Curva $ResK\_J106(res)$ combinada con compensación de ganancia $1 / (1 + 2 res^2)$ y saturación de etapa en $0.70$.
 
-> **🔵 Marca de revisión (2026-11-07) — resolución implícita de 1 paso.**
+> **[REVISION] Marca de revisión (2026-11-07) — resolución implícita de 1 paso.**
 > El solucionador Newton-Raphson de **un solo paso** es suficiente mientras el residuo sea pequeño, pero con `res → 1` (cerca de la auto-oscilación) y `g` alto el error de la solución implícita crece y el timbre se separa del circuito.
 > **Alternativa:** segunda iteración **condicional** (`if (|f| > tol) y -= f/deriv`) o paso adaptativo; el coste en régimen normal es cero, porque el segundo paso casi nunca se ejecuta. Medir con benchmark antes de fijar `tol`.
 > **Prioridad:** media. Ver `ADR-002-2026-dsp-filtros-oversampling.md` §2.1 y el plan §3.
@@ -106,7 +106,7 @@ Basado en la transformada conservadora de topología (*Topology-Preserving Trans
   $$z_{1,\text{next}} = v_n + lp = 2 v_n + z_1$$
   $$hp = x_n - lp$$
 
-* **Protección denormal:**  
+* **Protección denormal:**
   Si $|z_1| < 10^{-15}$, se restablece $z_1 = 0$ para evitar degradación de rendimiento por números subnormales.
 
 ---

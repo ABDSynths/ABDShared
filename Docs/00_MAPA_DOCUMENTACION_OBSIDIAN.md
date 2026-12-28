@@ -12,7 +12,7 @@ updated: 2026-12-25
 
 # Mapa Maestro de Documentación (`ABDShared/Docs`)
 
-> **Tipo:** Índice / Mapa MOC Obsidian · **Alcance:** Vault completo `ABDShared/Docs` · **Estado:** ✅ Vigente (`2026-12-25`)  
+> **Tipo:** Índice / Mapa MOC Obsidian · **Alcance:** Vault completo `ABDShared/Docs` · **Estado:** Vigente (`2026-12-25`)
 > **Entrada rápida para LLMs:** [[00_LLM_ROUTER|00_LLM_ROUTER (Invariantes y Enrutador por Tarea)]] · **Grafo visual:** [[00_GRAFO_ARQUITECTURA.canvas|00_GRAFO_ARQUITECTURA.canvas]].
 
 ---

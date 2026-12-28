@@ -1,6 +1,6 @@
 # Guía Técnica y de Integración: `UnitKit v2`, `StandaloneSynthShell`, `UnitEngineShell` y `UnitFxShell` (`ABDShared`)
 
-> **Tipo:** Estándar · **Alcance:** Todos los motores de síntesis embebidos (`Components/SynthEngines/`), faceplates de efectos (`Components/FxFaceplates/`) y sintetizadores standalone de la suite `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Todos los motores de síntesis embebidos (`Components/SynthEngines/`), faceplates de efectos (`Components/FxFaceplates/`) y sintetizadores standalone de la suite `ABDSynths` · **Estado:** Vigente (`2026-12-21`)
 >
 > **Estándar dual-host relacionado:** [`SYNTH_SUITE_KIT_AND_DUAL_HOST_STANDARD.md`](../architecture/SYNTH_SUITE_KIT_AND_DUAL_HOST_STANDARD.md) · **Playbook histórico archivado:** [`../../_Deprecados/Docs/MASTER_EXECUTION_PLAYBOOK_UNITKIT.md`](../../_Deprecados/Docs/MASTER_EXECUTION_PLAYBOOK_UNITKIT.md).
 

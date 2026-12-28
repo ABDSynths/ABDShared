@@ -1,6 +1,6 @@
 # Acta de verificación en equipo limpio (Windows 11) — plantilla `T7.5`
 
-> **Tipo:** Plantilla + acta · **Alcance:** Toda la suite `ABDSynths` (`PluginWrapper`, `ChocWebViewHost`, distribución portable `S11.1`–`S11.12`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Plantilla + acta · **Alcance:** Toda la suite `ABDSynths` (`PluginWrapper`, `ChocWebViewHost`, distribución portable `S11.1`–`S11.12`) · **Estado:** Vigente (`2026-12-21`)
 
 > **SSOT relacionados:** [`PLUGIN_WRAPPER_DRY_STANDARD.md`](../architecture/PLUGIN_WRAPPER_DRY_STANDARD.md) (`ADR-010`), [`WORKSPACE_DISK_FIRST_STANDARD.md`](../architecture/WORKSPACE_DISK_FIRST_STANDARD.md) (`WorkspaceGateModal` + `FactoryBanks/<Modelo>/`), [`ROADMAP.md`](../../ROADMAP.md) `T7.5`.
 > **Para qué:** dar por buena una release solo después de instalar en una máquina Windows 11 **sin** Visual Studio, sin el repositorio y sin WebView2 Runtime preinstalado (o con el runtime mínimo soportado), y comprobar que la UI y el sembrado Disk-First no dependen de nada de la máquina de desarrollo.

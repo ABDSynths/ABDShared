@@ -1,6 +1,6 @@
 # Guía de Compilación WebAssembly y AudioWorklet — Suite ABDSynths
 
-> **Tipo:** Guía · **Alcance:** Compilación Emscripten WASM y puente AudioWorklet en toda la suite `ABDSynths` (`WasmWrapper.cmake`, `WasmPluginBridge.cpp`, `BaseWasmAudioBridge`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Compilación Emscripten WASM y puente AudioWorklet en toda la suite `ABDSynths` (`WasmWrapper.cmake`, `WasmPluginBridge.cpp`, `BaseWasmAudioBridge`) · **Estado:** Vigente (`2026-12-21`)
 
 > **Decisiones relacionadas:** [`ADR-001`](../decisions/ADR-001-2026-arquitectura-modernizacion.md) y [`ADR-003`](../decisions/ADR-003-2026-integration-puente-telemetria.md).
 

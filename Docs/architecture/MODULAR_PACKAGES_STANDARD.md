@@ -1,6 +1,6 @@
 # Estándar de Modularización y Subpaquetes — ABDShared
 
-> **Tipo:** Estándar · **Alcance:** Subpaquetes npm y modularización de `ABDShared` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Subpaquetes npm y modularización de `ABDShared` · **Estado:** Vigente (`2026-12-21`)
 
 ---
 
@@ -24,7 +24,7 @@ Cuando una aplicación ligera o herramienta satélite (como `ABDfxbloader` o `AB
 flowchart TD
     subgraph ABDShared["Repositorio Canónico: ABDShared"]
         CORE_CPP["C++ Core (CMake)<br/>ABDShared::DspCore / SynthCore"]
-        
+
         subgraph Subpackages["Subpaquetes Autónomos (@abdsynths/*)"]
             I18N["@abdsynths/i18n (~25 KB)<br/>Components/I18n"]
             KEYB["@abdsynths/midi-keyb (~100 KB)<br/>Packages/MidiKeyboard"]
@@ -32,7 +32,7 @@ flowchart TD
             CONTRACTS["@abdsynths/contracts (~60 KB)<br/>Contracts/"]
             UI["@abdsynths/ui (Próximo)<br/>Components/"]
         end
-        
+
         UMBRELLA["@abdsynths/shared (Metapaquete Sombrilla)"]
         UMBRELLA -.->|reexporta / agrupa| I18N
         UMBRELLA -.->|reexporta / agrupa| KEYB

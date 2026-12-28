@@ -1,6 +1,6 @@
 # Estándar Unificado de Rack FX 19"
 
-> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (sintes standalone y host `ABDMCX0X`) · **Estado:** ✅ Vigente (`2026-12-21`)  
+> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (sintes standalone y host `ABDMCX0X`) · **Estado:** Vigente (`2026-12-21`)
 > **Catálogo y faceplates:** [FX_FACEPLATES_AND_MODAL_INTEGRATION.md](../integration/FX_FACEPLATES_AND_MODAL_INTEGRATION.md) y [EFECTOS_CATALOGO_EMULACION.md](../dsp/EFECTOS_CATALOGO_EMULACION.md).
 
 El Armario Rack 19" polimórfico vive en `ABDShared` y es el estándar aséptico de toda la suite.

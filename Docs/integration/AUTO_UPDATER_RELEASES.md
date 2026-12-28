@@ -1,10 +1,10 @@
 # AutoUpdater y Releases Centralizadas (`ABDSynths-releases`)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared::AutoUpdater`, `AboutDialog`, `ABDSynths-releases`) · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDShared::AutoUpdater`, `AboutDialog`, `ABDSynths-releases`) · **Estado:** Vigente (`2026-12-26`)
 
-> **Repositorio de releases (público):** `https://github.com/ajabadia/ABDSynths-releases`  
-> **Módulo C++ (sin JUCE):** [`ABDShared/Code/AutoUpdater/`](../../Code/AutoUpdater/AutoUpdater.h)  
-> **Componente WebUI:** [`ABDShared/Components/AboutDialog/`](../../Components/AboutDialog/AboutDialog.js)  
+> **Repositorio de releases (público):** `https://github.com/ajabadia/ABDSynths-releases`
+> **Módulo C++ (sin JUCE):** [`ABDShared/Code/AutoUpdater/`](../../Code/AutoUpdater/AutoUpdater.h)
+> **Componente WebUI:** [`ABDShared/Components/AboutDialog/`](../../Components/AboutDialog/AboutDialog.js)
 > **Guía visual de UI:** [`ABOUT_DIALOG.md`](../ui-ux/ABOUT_DIALOG.md)
 
 ---

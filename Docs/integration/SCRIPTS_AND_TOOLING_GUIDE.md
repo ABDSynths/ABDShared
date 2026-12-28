@@ -1,6 +1,6 @@
 # Guía de Scripts y Tooling (`ABDShared/Scripts`)
 
-> **Tipo:** Guía de integración · **Alcance:** Toda la suite `ABDSynths` (`ABDShared/Scripts/`, `build.bat`, CI y tests) · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Guía de integración · **Alcance:** Toda la suite `ABDSynths` (`ABDShared/Scripts/`, `build.bat`, CI y tests) · **Estado:** Vigente (`2026-12-26`)
 
 ---
 

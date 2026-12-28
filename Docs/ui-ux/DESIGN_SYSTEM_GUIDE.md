@@ -1,6 +1,6 @@
 # Sistema de Diseño Visual y UX: Guía General de la Suite ABDSynths
 
-> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (`UnitKit v2`, `StandaloneSynthShell`, `WebFrame v2`, `THEME_FAMILIES`, `@abdsynths/midi-keyb`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Toda la suite `ABDSynths` (`UnitKit v2`, `StandaloneSynthShell`, `WebFrame v2`, `THEME_FAMILIES`, `@abdsynths/midi-keyb`) · **Estado:** Vigente (`2026-12-21`)
 
 Esta guía define el **estándar oficial de diseño visual, arquitectura de interfaz y experiencia de usuario (UI/UX)** para toda la suite de instrumentos, emuladores y herramientas de **ABDSynths**. Establece una identidad técnica común basada en sobriedad analítico-musical, tipografía de alta precisión, reducción de fatiga visual y ergonomía de estudio profesional.
 

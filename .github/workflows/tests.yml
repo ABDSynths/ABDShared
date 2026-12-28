@@ -102,6 +102,7 @@ jobs:
         run: |
           node Scripts/abd-tools.mjs audit:orphans --check
           node Scripts/abd-tools.mjs audit:partition --check
+          node Scripts/abd-tools.mjs suite:audit --scope shared --domain docs --fail-on high
 
   dsp:
     name: Tests C++ (MSVC)

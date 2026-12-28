@@ -1,6 +1,6 @@
 # Mz950 a ABDSynths: Estudio Clean-Room de Reaprovechamiento (Akai S950)
 
-> **Tipo:** Proyecto (investigación clean-room) · **Alcance:** `ABDNeural` (NEURONiK) y módulos `S950`/`DspResonantFilter`/`EnvelopePad` promovidos a `ABDShared` · **Estado:** ✅ Referencia (`2026-12-21`; nota: el modo standalone `akai_s950` fue retirado de `ABDNeural` el `2026-12-13`, pero `akai_s950_synth` y los módulos compartidos en `ABDShared` siguen activos)
+> **Tipo:** Proyecto (investigación clean-room) · **Alcance:** `ABDNeural` (NEURONiK) y módulos `S950`/`DspResonantFilter`/`EnvelopePad` promovidos a `ABDShared` · **Estado:** Referencia (`2026-12-21`; nota: el modo standalone `akai_s950` fue retirado de `ABDNeural` el `2026-12-13`, pero `akai_s950_synth` y los módulos compartidos en `ABDShared` siguen activos)
 
 Inventario de lo que el emulador **Akai S950** (`_RESOURCES/Mz950-main`) tiene resuelto y cómo se reimplementa en limpio (*clean-room*) dentro de `ABDSynths` sin copiar código AGPLv3. Para cada elemento: **qué es**, **a dónde va**, **en qué estado** y **qué prioridad tiene**.
 

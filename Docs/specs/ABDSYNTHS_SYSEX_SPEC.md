@@ -1,8 +1,8 @@
 # Protocolo SysEx Propietario ABDSynths (`F0 7D <modelId>`)
 
-> **Tipo:** Especificación · **Alcance:** Protocolo de cable SysEx de la suite ABDSynths (`F0 7D <modelId>`) y codec 7→8 (`Code/HardwareDrivers/SysExCodec.h`) · **Estado:** ✅ Vigente (`2026-12-21`, sobrecargas `std::span` zero-alloc en `SysExCodec`)
+> **Tipo:** Especificación · **Alcance:** Protocolo de cable SysEx de la suite ABDSynths (`F0 7D <modelId>`) y codec 7→8 (`Code/HardwareDrivers/SysExCodec.h`) · **Estado:** Vigente (`2026-12-21`, sobrecargas `std::span` zero-alloc en `SysExCodec`)
 >
-> **Decisión relacionada:** [`ADR-004-2026-specs-cdd-wire-bipolar.md`](../decisions/ADR-004-2026-specs-cdd-wire-bipolar.md).  
+> **Decisión relacionada:** [`ADR-004-2026-specs-cdd-wire-bipolar.md`](../decisions/ADR-004-2026-specs-cdd-wire-bipolar.md).
 > **Layout específico de `ABDMS2000` (384 B v2 / v1):** [`MS2000_NATIVE_SYSEX_V2.md`](../projects/ABDMS2000/MS2000_NATIVE_SYSEX_V2.md).
 
 ---
@@ -14,7 +14,7 @@ Los bloques nativos de los sintetizadores ABDSynths incluyen capacidades extendi
 Por eso el formato propio viaja identificado como **fabricante ABDSynths (`0x7D`), modelo propio (`<modelId>`)**:
 
 - **Fabricante `0x7D`**: reservado por la especificación MIDI 1.0 para uso **no comercial / educativo**. Si ABDSynths se comercializa, debe registrarse un ID de 3 bytes (p. ej. `00 20 xx`) y migrar las cabeceras.
-- **Modelo `<modelId>`**: asignado por producto desde los contratos de `Code/BankManager/Contracts/` (p. ej. `0x0A` para `ABDMS2000`).
+- **Modelo `<modelId>`**: asignado por producto desde los contratos de `Packages/BankManager/Contracts/` (p. ej. `0x0A` para `ABDMS2000`).
 
 ## 2. Tramas del cable
 

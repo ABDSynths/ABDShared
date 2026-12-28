@@ -57,7 +57,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node Scripts/abd-tools.mjs docs:check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node Scripts/abd-tools.mjs suite:audit --scope shared --fail-on danger
+          node Scripts/abd-tools.mjs suite:audit --scope shared --fail-on high
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Verify Ephemeral Synth Generation (C++20 + Vitest)

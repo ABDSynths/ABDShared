@@ -2,8 +2,8 @@
 
 > **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`ABDAudioLab_Cli`, contratos y verificación metrología DSP) · **Estado:** Vigente (`2026-12-21`)
 
-> **Binario canónico (0% JUCE):** `ABDAudioLab/build-dry/Release/ABDAudioLab_Cli.exe` *(o `ABDAudioLab_Cli_Dry.exe` cuando `ABDAudioLab_Cli.exe` está bloqueado por el servidor MCP)*  
-> **Contratos SSOT:** `ABDShared/Contracts/<modelo>.json` y `ABDShared/Contracts/<modelo>_parameter_spec.json`  
+> **Binario canónico (0% JUCE):** `ABDAudioLab/build-dry/Release/ABDAudioLab_Cli.exe` *(o `ABDAudioLab_Cli_Dry.exe` cuando `ABDAudioLab_Cli.exe` está bloqueado por el servidor MCP)*
+> **Contratos SSOT:** `ABDShared/Contracts/<modelo>.json` y `ABDShared/Contracts/<modelo>_parameter_spec.json`
 > **Referencias relacionadas:** [`COMMON_DATA_DICTIONARY_AND_INTEGRATION.md`](../specs/COMMON_DATA_DICTIONARY_AND_INTEGRATION.md), [`CALIDAD_Y_ESTANDARES_VST3.md`](../architecture/CALIDAD_Y_ESTANDARES_VST3.md), [`PLUGIN_WRAPPER_DRY_STANDARD.md`](../architecture/PLUGIN_WRAPPER_DRY_STANDARD.md), [`DIAGNOSTIC_PROBE_INTEGRATION_GUIDE.md`](DIAGNOSTIC_PROBE_INTEGRATION_GUIDE.md), [`LINEAR_ARITHMETIC_ENGINE_INTEGRATION.md`](LINEAR_ARITHMETIC_ENGINE_INTEGRATION.md)
 
 ---

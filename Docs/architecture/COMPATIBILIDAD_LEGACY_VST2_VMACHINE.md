@@ -1,6 +1,6 @@
 # Compatibilidad Legacy: VST 2.4, Win32 y Ejecución en SM Pro Audio V-Machine
 
-> **Tipo:** Estándar · **Alcance:** Arquitectura Win32/x86, VST 2.4 y hardware legacy SM Pro Audio V-Machine en `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Arquitectura Win32/x86, VST 2.4 y hardware legacy SM Pro Audio V-Machine en `ABDSynths` · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

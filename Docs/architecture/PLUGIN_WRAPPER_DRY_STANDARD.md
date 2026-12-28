@@ -1,8 +1,8 @@
 # Estándar Arquitectónico `PluginWrapper` 100 % DRY (Sin JUCE)
 
-> **Tipo:** Estándar arquitectónico  
-> **Alcance:** Toda la suite `ABDSynths` (plugins CLAP, VST3, VST2, AUv2 y Standalone)  
-> **Estado:** ✅ Vigente (`2026-12-21` — formalizado en [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md))
+> **Tipo:** Estándar arquitectónico
+> **Alcance:** Toda la suite `ABDSynths` (plugins CLAP, VST3, VST2, AUv2 y Standalone)
+> **Estado:** Vigente (`2026-12-21` — formalizado en [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md))
 
 ---
 

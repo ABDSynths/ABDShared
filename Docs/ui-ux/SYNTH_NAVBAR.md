@@ -1,6 +1,6 @@
 # SynthNavBar — Guía de Componente y Patrón Canónico
 
-> **Tipo:** Guía de componente · **Alcance:** Barra superior canónica de menús, atajos, `rightSlot` y menú compacto responsive (`ABDShared/Components/SynthNavBar/`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Barra superior canónica de menús, atajos, `rightSlot` y menú compacto responsive (`ABDShared/Components/SynthNavBar/`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

@@ -1,6 +1,6 @@
 # `RecordWavModal` y `createLiveRecordingSession` — Grabación WAV en vivo
 
-> **Tipo:** Guía de componente · **Alcance:** Grabación WAV en vivo (`RecordWavModal` y `createLiveRecordingSession`) en modo Web/WASM · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Grabación WAV en vivo (`RecordWavModal` y `createLiveRecordingSession`) en modo Web/WASM · **Estado:** Vigente (`2026-12-21`)
 >
 > Montado sobre [`WebFrame v2`](WEB_FRONTEND_FRAMEWORK.md) (`createModalDialog`, `mode: 'modal'`, arrastrable).
 

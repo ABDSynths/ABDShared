@@ -1,6 +1,6 @@
 # Integración del Motor Linear Arithmetic (`ABDShared::LinearArithmetic` / `la50_synth` / `cm32_synth` / `d110_synth`)
 
-> **Tipo:** Guía · **Alcance:** `ABDShared::LinearArithmetic`, `ABDRD50`, `ABDRMT32`, `ABDRD110` y `ABDMCX0X` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** `ABDShared::LinearArithmetic`, `ABDRD50`, `ABDRMT32`, `ABDRD110` y `ABDMCX0X` · **Estado:** Vigente (`2026-12-21`)
 
 > **Mapa y relacionados:** [`00_MAPA_DOCUMENTACION_OBSIDIAN.md`](../00_MAPA_DOCUMENTACION_OBSIDIAN.md) · [`PLUGIN_WRAPPER_DRY_STANDARD.md`](../architecture/PLUGIN_WRAPPER_DRY_STANDARD.md) · [`WORKSPACE_DISK_FIRST_STANDARD.md`](../architecture/WORKSPACE_DISK_FIRST_STANDARD.md) · [`LCD_GUIDE.md`](../ui-ux/LCD_GUIDE.md) · [`FX_RACK_CHASSIS_STANDARD.md`](../architecture/FX_RACK_CHASSIS_STANDARD.md) · [`ABDAUDIOLAB_CLI_GUIDE.md`](ABDAUDIOLAB_CLI_GUIDE.md)
 
@@ -30,7 +30,7 @@ El desarrollo evita reinventar infraestructura apoyándose directamente en los m
 3. **Serialización JSON y Enrutado Semántico (`Code/SynthCore/`):** `MiniJsonParser.h` y `SemanticRoleHash.h` (`role::kFilterCutoff`, `role::kFilterResonance`, `role::kAmpEnvAttack`, `role::kAmpEnvRelease`, `role::kPartReverbSend`, `role::kPartVolume`, `hashSemanticRole("ChorusMix")`, `hashSemanticRole("PitchOffset")`).
 4. **Contratos y SysEx (`Contracts/` + `Code/BankManager/`):**
    - Contratos declarativos en `Contracts/roland_d50.json`, `Contracts/roland_mt32.json`, `Contracts/roland_d50_parameter_spec.json` (`topology: "multi_part"`) y LUTs compartidas en `Contracts/lut_tables.json` (`roland_d50_lfo_rate_hz`, `roland_d50_depth_curve`) consumibles mediante `Contracts/lutRegistry.js`.
-   - Adaptador `Code/BankManager/Contracts/Models/roland-d50.ts` y `Adapters/rolandD50Adapter.ts`, reutilizando `yamahaChecksum` (checksum Roland DT1 complemento a 2 módulo 128), `splitSysexMessages`, `assemblePatches` y `toCanonicalSize` de `SysEx/codec.ts` y `SysEx/orchestration.ts`.
+   - Adaptador `Packages/BankManager/Contracts/Models/roland-d50.ts` y `Adapters/rolandD50Adapter.ts`, reutilizando `yamahaChecksum` (checksum Roland DT1 complemento a 2 módulo 128), `splitSysexMessages`, `assemblePatches` y `toCanonicalSize` de `SysEx/codec.ts` y `SysEx/orchestration.ts`.
 5. **UI Embebible (`Components/SynthEngines/LinearArithmetic/`):** `La50EnginePanel`, `La50ToneView`, `la50ParamSpecs.js` y `la50-panel.css` reutilizan `EngineHeaderBar`, `EnginePresetBrowser`, `Segmented`, `Select`, `Toggle`, `mountRomplerKnob` y `syncKeyMap` con CSS 100% tokenizado (`var(--color-*)`).
 
 ---

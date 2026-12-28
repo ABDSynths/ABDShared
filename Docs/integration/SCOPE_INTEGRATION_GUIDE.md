@@ -1,6 +1,6 @@
 # Guía de Integración — Módulo Scope (`ABDShared::ScopeCoreHeaders` + `@abdsynths/scope`)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`Code/Scope/`, `@abdsynths/scope`, `PluginWrapper` y WASM) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`Code/Scope/`, `@abdsynths/scope`, `PluginWrapper` y WASM) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 
@@ -11,7 +11,7 @@ El subsistema de telemetría y visualización osciloscópica multi-lane (`ABDSco
 | Capa | Ruta / Paquete | Responsabilidades |
 |---|---|---|
 | **Core C++20 Header-Only** | `Code/Scope/` (`ABDShared::ScopeCoreHeaders`) | `SpscRingBuffer.h`, `ScopeTap.h`, `ScopeTapType.h`, `ScopeDataCollector.h`, `TapId.h`, `TriggerDetector.h`, `ScopeFrameSerializer.h` |
-| **Frontend WebUI** | `@abdsynths/scope` (`Code/Scope/WebUI/src/`) | Layout multi-lane, renderers Canvas/WebGL, `PushInput`, `AnalyserInput`, temas `Assets/styles/themes/` |
+| **Frontend WebUI** | `@abdsynths/scope` (`Packages/Scope/WebUI/src/`) | Layout multi-lane, renderers Canvas/WebGL, `PushInput`, `AnalyserInput`, temas `Assets/styles/themes/` |
 | **Transporte Nativo** | `ABDShared::PluginWrapper` (`ChocWebViewHost`) | Entrega tramas de telemetría a 30–60 Hz (`getTelemetry` / `onTelemetry`) sin bloquear el hilo de audio |
 
 > **Regla de exclusión:** prohibido incluir `add_subdirectory(../ABDScope)` o `FetchContent` del repositorio histórico archivado `ABDScope/`.
@@ -82,7 +82,7 @@ La comunicación C++ -> `@abdsynths/scope` transmite tramas a 30–60 Hz mediant
 ## 6. Verificación y Checklist de Integración
 
 1. **Test C++ (`ABDScope_CppSmoke`):** verifica `SpscRingBuffer`, `ScopeDataCollector`, `TriggerDetector` y `ScopeFrameSerializer` sin dependencias externas.
-2. **Suite WebUI Vitest (`Code/Scope/WebUI/tests/`):** verifica `frame`, `icons`, `input`, `lane`, `renderers`, `scope`, `smoke`, `theme` y `trigger`.
+2. **Suite WebUI Vitest (`Packages/Scope/WebUI/tests/`):** verifica `frame`, `icons`, `input`, `lane`, `renderers`, `scope`, `smoke`, `theme` y `trigger`.
 
 Checklist mínimo por consumidor:
 - [ ] Enlazar exclusivamente `ABDShared::ScopeCoreHeaders` (sin `add_subdirectory(../ABDScope)`).

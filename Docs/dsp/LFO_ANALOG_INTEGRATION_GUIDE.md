@@ -1,6 +1,6 @@
 # Guía de Integración — LfoAnalog (`abd::synth::LfoAnalog`)
 
-> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/LfoAnalog.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/LfoAnalog.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Estándar:** C++20 puro sin JUCE/GUI, *zero-alloc* y determinista en `nextSample()`.
 > **Referencias relacionadas:** `Code/SynthCore/LFO.h` y [`GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md`](../ui-ux/GLOBAL_LFO_MODAL_INTEGRATION_GUIDE.md).
@@ -9,7 +9,7 @@
 
 ## 1. Filosofía y Arquitectura
 
-El motor `abd::synth::LfoAnalog` es un oscilador de baja frecuencia multionda de precisión a nivel de muestra (*sample-accurate*) modelado a partir del comportamiento analógico del hardware (DeepMind 12). 
+El motor `abd::synth::LfoAnalog` es un oscilador de baja frecuencia multionda de precisión a nivel de muestra (*sample-accurate*) modelado a partir del comportamiento analógico del hardware (DeepMind 12).
 
 Fue extraído y promovido a `Code/SynthCore` para estar a disposición de toda la suite **ABDSynths** (ABDEep, ABDMS2000, ABDCZ101, ABDNeural, WASM o nuevas arquitecturas).
 
@@ -71,10 +71,10 @@ El hardware analógico no introduce una rampa lineal simple desde el inicio de l
 
 $$\text{delaySamples} = \text{delayTime} \times \text{delayScale} \times F_s$$
 
-1. **Fase Silenciosa (40% inicial):**  
+1. **Fase Silenciosa (40% inicial):**
    Si $\text{samplesElapsed} < 0.4 \times \text{delaySamples}$, el multiplicador de amplitud es cero:
    $$\text{fadeGain} = 0.0f$$
-2. **Fase de Rampa Lineal (60% restante):**  
+2. **Fase de Rampa Lineal (60% restante):**
    Si $\text{samplesElapsed} \ge 0.4 \times \text{delaySamples}$, la ganancia crece linealmente de $0.0$ a $1.0$:
    $$\text{fadeGain} = \frac{\text{samplesElapsed} - 0.4 \cdot \text{delaySamples}}{0.6 \cdot \text{delaySamples}}$$
 

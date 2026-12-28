@@ -1,6 +1,6 @@
 # Protocolo del Puente WebView (`PluginWrapper` / `window.__ABD_BRIDGE__`)
 
-> **Tipo:** Contrato · **Alcance:** Toda la suite `ABDSynths` (`ChocWebViewHost`, `PluginEngineBase`, WebView2, WASM) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Contrato · **Alcance:** Toda la suite `ABDSynths` (`ChocWebViewHost`, `PluginEngineBase`, WebView2, WASM) · **Estado:** Vigente (`2026-12-21`)
 
 > **SSOT de implementación:** [`Code/PluginWrapper/ChocWebViewHost.cpp`](../../Code/PluginWrapper/ChocWebViewHost.cpp), [`Code/PluginWrapper/PluginEngineBase.h`](../../Code/PluginWrapper/PluginEngineBase.h) y [`Utils/WebViewBridgeClient.js`](../../Utils/WebViewBridgeClient.js).
 

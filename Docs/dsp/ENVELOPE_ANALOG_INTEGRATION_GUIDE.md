@@ -1,6 +1,6 @@
 # Guía de Integración — EnvelopeAnalog (`abd::synth::EnvelopeAnalog`)
 
-> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/EnvelopeAnalog.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/EnvelopeAnalog.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Estándar:** C++20 puro sin JUCE/GUI, *zero-alloc* y determinista en `nextSample()`.
 
@@ -66,10 +66,10 @@ El parámetro de curva para cada etapa toma un valor normalizado entre $-1.0f$ y
 $$\text{curvedProgress} = \text{applyCurve}(\text{progress}, \text{curveAmount})$$
 
 - Si $|\text{curveAmount}| < 0.005f$: Comportamiento lineal estricto ($\text{curvedProgress} = \text{progress}$).
-- Si $\text{curveAmount} < 0.0f$ (Exponencial):  
+- Si $\text{curveAmount} < 0.0f$ (Exponencial):
   $$\text{exponent} = 1.0f - \text{curveAmount} \times 3.0f \quad (\text{hasta } 4.0)$$
   $$\text{curvedProgress} = \text{progress}^{\text{exponent}}$$
-- Si $\text{curveAmount} > 0.0f$ (Logarítmica):  
+- Si $\text{curveAmount} > 0.0f$ (Logarítmica):
   $$\text{exponent} = \frac{1.0f}{1.0f + \text{curveAmount} \times 3.0f} \quad (\text{hasta } 0.25)$$
   $$\text{curvedProgress} = \text{progress}^{\text{exponent}}$$
 
@@ -90,9 +90,9 @@ Un guard de hot-path (`scale == timeScale`) evita recálculos innecesarios cuand
 
 ### 4.4. Modos de Ejecución Especiales
 
-1. **Loop Mode (`setLoopMode(true)`):**  
+1. **Loop Mode (`setLoopMode(true)`):**
    Al concluir la fase de Decay, la envolvente re-dispara automáticamente a Attack en bucle cerrado mientras la tecla permanezca pulsada. Al recibir `release()`, el loop se desactiva para completar el decaimiento hacia Idle.
-2. **One-Shot Mode (`setBypassSustain(true)`):**  
+2. **One-Shot Mode (`setBypassSustain(true)`):**
    Al terminar la fase de Decay, la envolvente salta directamente a Release, omitiendo la retención de Sustain. Diseñado para sonidos de percusión y disparos de un solo golpe.
 
 ---

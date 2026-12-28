@@ -1,6 +1,6 @@
 # Guía Maestra de Integración — ABDShared
 
-> **Tipo:** Índice · **Alcance:** Toda la suite `ABDSynths` (`ABDMCX0X`, `ABDCZ101`, `ABDMS2000`, `ABDEep`, `ABDJUNiO601`, `ABDNeural`, `ABDMCS48SE`, `ABDAxionikVS`, `ABDAudioLab`, `ABDNeuModMakr`, `ABDBankManager`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Índice · **Alcance:** Toda la suite `ABDSynths` (`ABDMCX0X`, `ABDCZ101`, `ABDMS2000`, `ABDEep`, `ABDJUNiO601`, `ABDNeural`, `ABDMCS48SE`, `ABDAxionikVS`, `ABDAudioLab`, `ABDNeuModMakr`, `ABDBankManager`) · **Estado:** Vigente (`2026-12-21`)
 
 > **Propósito:** Procedimiento oficial para conectar cualquier sintetizador, motor embebible, efecto o aplicación de audio de la suite a la biblioteca transversal **`ABDShared`** (libre de JUCE según [`ADR-010`](../decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)).
 

@@ -1,6 +1,6 @@
 # Gestos de Automatización — Contrato de la Suite
 
-> **Tipo:** Contrato · **Alcance:** Toda la suite `ABDSynths` (`UnitKit`, `Components/paramGesture.js`, `Utils/WebViewBridgeClient.js`, `PluginWrapper` CLAP/VST3/AUv2) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Contrato · **Alcance:** Toda la suite `ABDSynths` (`UnitKit`, `Components/paramGesture.js`, `Utils/WebViewBridgeClient.js`, `PluginWrapper` CLAP/VST3/AUv2) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

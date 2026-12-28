@@ -1,6 +1,6 @@
 # `CompactTransportBar` — Guía de Integración
 
-> **Tipo:** Guía de componente · **Alcance:** Barra de transporte universal (`ABDShared/Components/Controls/compactTransportBar.js`, `metronomeClicker.js`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Barra de transporte universal (`ABDShared/Components/Controls/compactTransportBar.js`, `metronomeClicker.js`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Estilos:** `ABDShared/Assets/styles/components/compact-transport-navbar.css` · **Características:** Aséptico, 100 % JS/TS/CSS sin dependencias externas.
 

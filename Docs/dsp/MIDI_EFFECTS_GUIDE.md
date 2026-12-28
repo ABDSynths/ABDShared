@@ -1,8 +1,8 @@
 # Guía de Efectos MIDI (`ABDShared::SynthCore` / `abd::midi_fx`)
 
-> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/MidiEffects/` (`ABDShared::SynthCore`, namespace `abd::midi_fx` y `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/MidiEffects/` (`ABDShared::SynthCore`, namespace `abd::midi_fx` y `abd::synth`) · **Estado:** Vigente (`2026-12-21`)
 >
-> **Estándar:** C++20 header-only, *zero-alloc* en tiempo real, sin dependencias de JUCE ni GUI.  
+> **Estándar:** C++20 header-only, *zero-alloc* en tiempo real, sin dependencias de JUCE ni GUI.
 > **Guía compañera:** [Creación e Integración de Efectos MIDI (WebUI + Dual-Host)](../integration/MIDI_EFFECTS_CREATION_AND_INTEGRATION.md)
 
 ---

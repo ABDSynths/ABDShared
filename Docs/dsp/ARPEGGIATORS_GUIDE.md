@@ -1,6 +1,6 @@
 # Arpegiadores en `ABDShared::SynthCore` (`Arpeggiator`, `ArpeggiatorJuno`, `GrooveArpeggiator`)
 
-> **Tipo:** Guía de diseño e integración · **Alcance:** `ABDShared/Code/SynthCore/` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de diseño e integración · **Alcance:** `ABDShared/Code/SynthCore/` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

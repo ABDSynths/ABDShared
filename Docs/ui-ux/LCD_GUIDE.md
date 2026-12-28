@@ -1,6 +1,6 @@
 # Guía del LCD Universal — `DisplayStateBus`, `mountUniversalLcd` y Máquina de Menú
 
-> **Tipo:** Estándar · **Alcance:** Pantallas LCD/OLED/7-segmentos, arbitraje de estado (`DisplayStateBus` `P0..P4`) y `mountUniversalLcd` en toda la suite `ABDSynths` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Estándar · **Alcance:** Pantallas LCD/OLED/7-segmentos, arbitraje de estado (`DisplayStateBus` `P0..P4`) y `mountUniversalLcd` en toda la suite `ABDSynths` · **Estado:** Vigente (`2026-12-21`)
 
 Un solo mecanismo para toda la suite: todos los instrumentos comparten el bus de arbitraje y la mecánica de pantalla; cada sintetizador aporta únicamente sus datos (árbol de menú, líneas de reposo, formato de valores) y sus callbacks de edición.
 
@@ -70,7 +70,6 @@ Los módulos canónicos viven en `Components/LcdDisplay/`:
 ## 3. Contraparte C++20 (`Code/SynthCore/`)
 
 Sin dependencias JUCE (`ADR-010`), el formateo de texto y menús LCD en C++20 puro reside en:
-- `ABDShared/Code/SynthCore/LcdMenuFormatter.h` — formateo de ítems, rutas y valores de menú en el motor/host.
 - `ABDShared/Code/SynthCore/LcdTextFormatter.h` — formateo determinista de líneas LCD, truncado y alineación tabular para envío hacia el frontend `CHOC` o telemetría.
 
 ---

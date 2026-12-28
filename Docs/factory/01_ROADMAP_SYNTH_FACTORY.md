@@ -1,6 +1,6 @@
 # Hoja de Ruta Maestra — Construcción de `Synth Factory v3` (`F0–F6`)
 
-> **Tipo:** Hoja de ruta maestra · **Alcance:** Reestructuración DRY de `ABDShared`, gestión de bancos, fábrica declarativa de sintetizadores y despliegue en flota · **Estado:** ✅ Completado (`F0–F6` cerradas, `2026-12-25`) — sincronizado con [`ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md`](../status/ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md)
+> **Tipo:** Hoja de ruta maestra · **Alcance:** Reestructuración DRY de `ABDShared`, gestión de bancos, fábrica declarativa de sintetizadores y despliegue en flota · **Estado:** Completado (`F0–F6` cerradas, `2026-12-25`) — sincronizado con [`ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md`](../status/ROADMAP_MODERNIZACION_SUITE_ABDSYNTHS.md)
 
 Plan ejecutable de extremo a extremo para transformar la suite hacia el estándar definido en [ADR-012](../decisions/ADR-012-2026-arquitectura-declarativa-synth-factory-y-bancos.md) y [Visión General Synth Factory v3](README.md).
 

@@ -1,6 +1,6 @@
 # Interfaces Visuales (`UnitKit v3`) y Utilidades Transversales
 
-> **Tipo:** Estándar de Arquitectura Visual y Host · **Alcance:** `UnitKit v3`, esqueumorfismo progresivo y utilidades transversales de `Synth Factory v3` · **Estado:** ✅ Vigente (`2026-12-22`)
+> **Tipo:** Estándar de Arquitectura Visual y Host · **Alcance:** `UnitKit v3`, esqueumorfismo progresivo y utilidades transversales de `Synth Factory v3` · **Estado:** Vigente (`2026-12-22`)
 
 Define cómo se construye cualquier frontal WebUI de la suite en `Synth Factory v3` sin clonar código de infraestructura y sin hacer que todos los instrumentos parezcan clones visuales. Complementa a [UNIT_UI_KIT_AND_SHELL_GUIDE.md](../ui-ux/UNIT_UI_KIT_AND_SHELL_GUIDE.md) y [02_CONTRATO_UNICO_Y_MANIFIESTO.md](02_CONTRATO_UNICO_Y_MANIFIESTO.md).
 

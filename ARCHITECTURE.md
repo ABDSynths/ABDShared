@@ -1,4 +1,4 @@
-# 🏛️ ABDShared — Arquitectura de Infraestructura Transversal
+# ABDShared — Arquitectura de Infraestructura Transversal
 
 > **Propósito:** Núcleo compartido universal de la suite de sintetizadores e instrumentos de **ABD Synths**.
 > Define la única fuente de verdad para DSP nativo, contratos de datos, componentes WebUI y activos visuales.
@@ -6,7 +6,7 @@
 
 ---
 
-## 🧭 Los Cuatro Cuadrantes de ABDShared
+## Los Cuatro Cuadrantes de ABDShared
 
 Para mantener un orden absoluto y evitar la dispersión de modelos en el código, todo recurso compartido pertenece de manera estricta a uno de los cuatro cuadrantes siguientes:
 
@@ -15,13 +15,13 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
                                   │
     ┌───────────────┬─────────────┴─────────────┬───────────────┐
     ▼               ▼                           ▼               ▼
- 📁 Code/      📁 Contracts/               📁 Components/   📁 Assets/
+    Code/          Contracts/                   Components/      Assets/
 [C++ / DSP]   [Schemas / Types]           [WebUI Reactiva] [Diseño Estático]
 ```
 
 ---
 
-### 1. ⚙️ `Code/` — Motores Nativos C++20 / CMake (JUCE-free)
+### 1. `Code/` — Motores Nativos C++20 / CMake (JUCE-free)
 * **Tecnología:** C++20 puro, CMake, bibliotecas de inclusión directa y wrapper unificado (`IPluginEngine` + `PluginWrapper`, ver [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md) y [`ADR-011`](Docs/decisions/ADR-011-2026-deprecacion-definitiva-juce-y-arquitectura-dry-unified.md)).
 * **Regla de oro:** **Exclusivamente código C++ nativo, CMakeLists.txt y `README.md` por módulo.** Cero archivos `.ts`, `.js`, `.py`, `.html` o `.css` (verificado por `audit:partition --check`).
 * **Targets paraguas O4:** `abd-dsp-core` (`DspCore` + `LutDSP` + `DspPrimitives`), `abd-synth-core` (`SynthCore` + `SynthEngines`), `abd-effects` (`DspEffects`), `abd-plugin-wrapper` (`PluginWrapper`, usando `Scripts/webui/embed_resources.py`) y `abd-banks` (`BanksWorkspace` + `BankManagerCore`).
@@ -36,12 +36,12 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
   * `AutoUpdater/`: Hilo en segundo plano de verificación de versiones en GitHub Releases.
   * `Scope/`: Backend C++ de telemetría de audio lock-free en tiempo real (`SpscRingBuffer`).
   * `BankManager/`: Utilidades C++ de migración y aleatorización determinista de presets.
-  * `WebView2Bridge/`: *(⚠️ Deprecado desde `2026-12-08`, ver [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md))* Adaptador legacy entre JUCE y WebView2; sustituido por `PluginWrapper/ChocWebViewHost.cpp`.
+  * `WebView2Bridge/`: *(Deprecado desde `2026-12-08`, ver [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md))* Adaptador legacy entre JUCE y WebView2; sustituido por `PluginWrapper/ChocWebViewHost.cpp`.
 * **Módulos No-C++ (`Packages/`):** `AiCore`, `BankManager` (`Contracts/` + `Core/`), `Certification`, `DiagnosticProbe/WebUI`, `DspCore` (`AcousticIntelligence/`, `NeuronAnalysis/`, `SlicerLoops/`, `TakeDsp/`), `HardwareMidiDetect/WebUI`, `MidiKeyboard`, `NeuronFormats`, `SamplerFormats`, `Scope/WebUI`, `visualizers` y `WebView2Bridge/testing` — todos reexportados desde `@abdsynths/shared` (`package.json`).
 
 ---
 
-### 2. 📜 `Contracts/` — La Frontera de Datos C++ <-> WebUI
+### 2. `Contracts/` — La Frontera de Datos C++ <-> WebUI
 * **Tecnología:** JSON Schema, TypeScript definitions, serializadores XML/JSON.
 * **Regla de oro:** **Define la verdad matemática y estructural de la información.** Todo formato que cruce el puente entre el motor C++ y la interfaz web debe estar formalizado aquí.
 * **Subdirectorios:**
@@ -52,7 +52,7 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
 
 ---
 
-### 3. 🎛️ `Components/` — Componentes de UI Web Interactivos
+### 3. `Components/` — Componentes de UI Web Interactivos
 * **Tecnología:** HTML5 semántico, Vanilla CSS modular, ES Modules nativos.
 * **Regla de oro:** **Todo componente que se dibuja y reacciona en el DOM de la WebUI.** Cada componente es autocontenido y proporciona una API formal (`show()`, `hide()`, `toggle()`, `isOpen()`, etc.).
 * **Componentes:**
@@ -69,7 +69,7 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
 
 ---
 
-### 4. 🎨 `Assets/` & `Styles/` — Recursos Gráficos, Tokens y Sistema de Diseño
+### 4. `Assets/` & `Styles/` — Recursos Gráficos, Tokens y Sistema de Diseño
 * **Tecnología:** CSS variables / design tokens, SVG vectoriales, archivos binarios de fuentes.
 * **Regla de oro:** **Recursos visuales pasivos de estilismo e identidad de marca.** No contienen lógica interactiva.
 * **Subdirectorios:**
@@ -80,7 +80,7 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
 
 ---
 
-### 5. 📚 `Docs/` — Centro de Documentación Técnica Transversal
+### 5. `Docs/` — Centro de Documentación Técnica Transversal
 * **Tecnología:** Markdown estructurado con diagramas y esquemas.
 * **Regla de oro:** **Toda la documentación técnica y guías transversales viven aquí**, divididas en subcarpetas temáticas. El índice y las convenciones están en [`Docs/README.md`](Docs/README.md):
   * `architecture/`: Normas de ingeniería, patrones y catálogo de módulos.
@@ -95,7 +95,7 @@ Para mantener un orden absoluto y evitar la dispersión de modelos en el código
 
 ---
 
-## 🚀 Integración en los Sintetizadores
+## Integración en los Sintetizadores
 
 Cada proyecto consumidor (`ABDCZ101`, `ABDMS2000`, `ABDEep`, etc.) referencia **únicamente a `ABDShared`**:
 

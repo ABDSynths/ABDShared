@@ -1,6 +1,6 @@
 # Guía de Integración — DriftEngine (`abd::synth::DriftEngine`)
 
-> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/DriftEngine.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** ✅ Vigente (`2026-12-21`, `fastTanh` Padé + `setSeed` + `setSharedBoardDrift`)
+> **Tipo:** Guía de integración · **Alcance:** `ABDShared/Code/SynthCore/DriftEngine.h` (`ABDShared::SynthCore`, namespace `abd::synth`) · **Estado:** Vigente (`2026-12-21`, `fastTanh` Padé + `setSeed` + `setSharedBoardDrift`)
 >
 > **Dependencias:** C++20 estándar, cero dependencias de JUCE/GUI, *zero-alloc* y determinista en `nextSample()`.
 
@@ -67,7 +67,7 @@ Para cumplir la estricta garantía de tiempo real sin contención de hilos y con
 - Generador lineal congruencial (LCG) interno de 32 bits ($a = 1664525$, $c = 1013904223$).
 - Cero llamadas a `std::rand()` o generadores con bloqueo de hilos.
 
-> **✅ Resuelto (`2026-12-21` — `ADR-002` P5):** `DriftEngine` sustituye `std::tanh` por `fastTanh` (Padé `[3/3]`), añade `setSeed(uint32_t)` y expone `setSharedBoardDrift(sharedPitch, sharedParam, correlationWeight)` para combinar deriva común de placa con la deriva independiente por voz.
+> **[RESUELTO] (`2026-12-21` — `ADR-002` P5):** `DriftEngine` sustituye `std::tanh` por `fastTanh` (Padé `[3/3]`), añade `setSeed(uint32_t)` y expone `setSharedBoardDrift(sharedPitch, sharedParam, correlationWeight)` para combinar deriva común de placa con la deriva independiente por voz.
 
 ---
 

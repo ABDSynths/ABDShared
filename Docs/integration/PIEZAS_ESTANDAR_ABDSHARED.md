@@ -1,7 +1,7 @@
 # Piezas Estándar de `ABDShared` — Catálogo de Integración
 
-> **Tipo:** Referencia · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, `ABDPro008`, `ABDMCX0X` y plugins individuales) · **Estado:** ✅ Vigente (`2026-12-21`)  
-> **SSOT:** Cada pieza listada vive en `ABDShared` y es reutilizable por cualquier sintetizador nuevo o existente sin duplicar código.  
+> **Tipo:** Referencia · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, `ABDPro008`, `ABDMCX0X` y plugins individuales) · **Estado:** Vigente (`2026-12-21`)
+> **SSOT:** Cada pieza listada vive en `ABDShared` y es reutilizable por cualquier sintetizador nuevo o existente sin duplicar código.
 > **Regla de oro:** antes de crear un módulo nuevo, compruebe aquí si ya existe uno equivalente para actualizarlo/extenderlo en lugar de duplicarlo.
 
 ---
@@ -23,29 +23,29 @@
 
 | Pieza | Ruta | Namespace / Export | Estado | Usado por |
 |---|---|---|---|---|
-| `OversampledOutput2x.h` | `ABDShared/Code/DspCore/OversampledOutput2x.h` | `abd::dsp::OversampledOutput2x` | ✅ Disponible | `ABDPro008` |
-| `DspCem3320Vcf.h` | `ABDShared/Code/DspCore/DspCem3320Vcf.h` | `abd::dsp::Cem3320Vcf` | ✅ Disponible | `ABDPro008` |
-| `DspRolandTvf.h` | `ABDShared/Code/DspCore/DspRolandTvf.h` | `abd::dsp::RolandTvf` (Fujitsu MB87424A Q28) | ✅ Disponible | `ABDRS760` (`RolandS7xxFilter.h`) |
-| `DspRolandSpInterp.h` | `ABDShared/Code/DspCore/DspRolandSpInterp.h` | `abd::dsp::RolandSpInterp` (MB87423A 128-fase) | ✅ Disponible | `ABDRS760` (`RolandS7xxSoundEngine.cpp`) |
-| `DualCurveAdsr.h` | `ABDShared/Code/SynthCore/DualCurveAdsr.h` | `abd::synth::DualCurveAdsr` | ✅ Disponible | `ABDPro008` (via `Pro008Env.h`) |
-| `MultiWavePolyBlepOsc.h` | `ABDShared/Code/SynthCore/MultiWavePolyBlepOsc.h` | `abd::synth::multiWavePolyBlepSample` | ✅ Disponible | `ABDPro008` (via `Pro008Osc.h`) |
-| `DspVirusPhaser.h` | `ABDShared/Code/DspEffects/DspVirusPhaser.h` | `abd::dsp::DspVirusPhaser` (1–6 etapas) | ✅ Disponible | Promovido de `MikroViusFx` |
-| `DspOnePoleShelf.h` | `ABDShared/Code/DspEffects/DspOnePoleShelf.h` | `abd::dsp::OnePoleShelf` (6 dB/oct) | ✅ Disponible | Promovido de `MikroViusFx` |
-| `MicroTuningTable.h` | `ABDShared/Code/SynthCore/MicroTuningTable.h` | `abd::synth::MicroTuningTable` | ✅ Disponible | Cualquier motor |
-| `MicroTuningModal.js` | `ABDShared/Components/MicroTuning/MicroTuningModal.js` | (UI Modal) | ✅ Disponible | Cualquier motor |
-| `MidiClockFollower.h` | `ABDShared/Code/SynthCore/MidiClockFollower.h` | `abd::synth::MidiClockFollower` | ✅ Disponible | Cualquier motor |
-| `MidiEffects / MidiFxChain.h` | `ABDShared/Code/SynthCore/MidiEffects/MidiEffects.h` | `abd::midi_fx` ([`MIDI_EFFECTS_GUIDE.md`](../dsp/MIDI_EFFECTS_GUIDE.md)) | ✅ Disponible | `ABDRD50`, cualquier motor |
-| `MidiFaceplateModal + StandaloneMidiFxChain` | `ABDShared/Components/MidiFaceplates/` | `@abdsynths/shared/components` ([`MIDI_EFFECTS_CREATION_AND_INTEGRATION.md`](MIDI_EFFECTS_CREATION_AND_INTEGRATION.md)) | ✅ Disponible | `ABDRD50`, `ABDPro008`, `ABDMCX0X` |
-| `StandaloneArpRunner` | `ABDShared/Components/Arpeggiator/StandaloneArpRunner.js` | `@abdsynths/shared/components` (`createStandaloneArpRunner`) | ✅ Disponible | `ABDRD50`, standalones |
-| `Base64Codec.h` | `ABDShared/Code/PluginWrapper/Base64Codec.h` | `abd::plugin::base64Encode/Decode` | ✅ Disponible | `ABDPro008` |
-| `PolymorphicFxChassis` | `ABDShared/Code/DspEffects/PolymorphicFxChassis.h` (+ `PolymorphicFxSlot.h`) | `abd::dsp::PolymorphicFxChassis` (1..8 bahías) | ✅ Disponible | `ABDPro008` (4 bahías), `ABDMCX0X` (8 bahías) |
-| `FxRackChassisPanel.js` | `ABDShared/Components/MultiBusFxRack/FxRackChassisPanel.js` | `@abdsynths/shared/components` → `FxRackChassisPanel` | ✅ Disponible | `ABDPro008` (horizontal 4), `ABDMCX0X` (vertical 8) |
-| `MultiBusFxRackAdapter.h` | `ABDShared/Code/PluginWrapper/MultiBusFxRackAdapter.h` | `abd::plugin::MultiBusFxRackAdapter` *(alternativo para `DspMultiBusFxRack`)* | ✅ Disponible | Racks `DspMultiBusFxRack` |
-| `createPatchHistory` | `ABDShared/Utils/patchHistory.js` | `@abdsynths/shared/utils` → `createPatchHistory` | ✅ Disponible | `ABDPro008` |
-| `Knob` con `knobTicks` | `ABDShared/Components/UnitKit/unitKitControls.js` / `unitKitRegistry.js` | `mountKitKnob` | ✅ Disponible | Cualquier motor |
-| `Toggle` con `glyph`/`iconOnly` | `ABDShared/Components/UnitKit/unitKitControls.js` | `mountKitToggle` | ✅ Disponible | Cualquier motor |
-| `unitKeyboardMasterStrip` | `ABDShared/Components/UnitKit/` | `mountKeyboardMasterStrip` | ✅ Disponible | Cualquier motor |
-| `mountKitVoiceLeds` (clicables) | `ABDShared/Components/UnitKit/unitKitMetrology.js` | `mountKitVoiceLeds` | ✅ Disponible | `ABDPro008` (Kill Voices) |
+| `OversampledOutput2x.h` | `ABDShared/Code/DspCore/OversampledOutput2x.h` | `abd::dsp::OversampledOutput2x` | Disponible | `ABDPro008` |
+| `DspCem3320Vcf.h` | `ABDShared/Code/DspCore/DspCem3320Vcf.h` | `abd::dsp::Cem3320Vcf` | Disponible | `ABDPro008` |
+| `DspRolandTvf.h` | `ABDShared/Code/DspCore/DspRolandTvf.h` | `abd::dsp::RolandTvf` (Fujitsu MB87424A Q28) | Disponible | `ABDRS760` (`RolandS7xxFilter.h`) |
+| `DspRolandSpInterp.h` | `ABDShared/Code/DspCore/DspRolandSpInterp.h` | `abd::dsp::RolandSpInterp` (MB87423A 128-fase) | Disponible | `ABDRS760` (`RolandS7xxSoundEngine.cpp`) |
+| `DualCurveAdsr.h` | `ABDShared/Code/SynthCore/DualCurveAdsr.h` | `abd::synth::DualCurveAdsr` | Disponible | `ABDPro008` (via `Pro008Env.h`) |
+| `MultiWavePolyBlepOsc.h` | `ABDShared/Code/SynthCore/MultiWavePolyBlepOsc.h` | `abd::synth::multiWavePolyBlepSample` | Disponible | `ABDPro008` (via `Pro008Osc.h`) |
+| `DspVirusPhaser.h` | `ABDShared/Code/DspEffects/DspVirusPhaser.h` | `abd::dsp::DspVirusPhaser` (1–6 etapas) | Disponible | Promovido de `MikroViusFx` |
+| `DspOnePoleShelf.h` | `ABDShared/Code/DspEffects/DspOnePoleShelf.h` | `abd::dsp::OnePoleShelf` (6 dB/oct) | Disponible | Promovido de `MikroViusFx` |
+| `MicroTuningTable.h` | `ABDShared/Code/SynthCore/MicroTuningTable.h` | `abd::synth::MicroTuningTable` | Disponible | Cualquier motor |
+| `MicroTuningModal.js` | `ABDShared/Components/MicroTuning/MicroTuningModal.js` | (UI Modal) | Disponible | Cualquier motor |
+| `MidiClockFollower.h` | `ABDShared/Code/SynthCore/MidiClockFollower.h` | `abd::synth::MidiClockFollower` | Disponible | Cualquier motor |
+| `MidiEffects / MidiFxChain.h` | `ABDShared/Code/SynthCore/MidiEffects/MidiEffects.h` | `abd::midi_fx` ([`MIDI_EFFECTS_GUIDE.md`](../dsp/MIDI_EFFECTS_GUIDE.md)) | Disponible | `ABDRD50`, cualquier motor |
+| `MidiFaceplateModal + StandaloneMidiFxChain` | `ABDShared/Components/MidiFaceplates/` | `@abdsynths/shared/components` ([`MIDI_EFFECTS_CREATION_AND_INTEGRATION.md`](MIDI_EFFECTS_CREATION_AND_INTEGRATION.md)) | Disponible | `ABDRD50`, `ABDPro008`, `ABDMCX0X` |
+| `StandaloneArpRunner` | `ABDShared/Components/Arpeggiator/StandaloneArpRunner.js` | `@abdsynths/shared/components` (`createStandaloneArpRunner`) | Disponible | `ABDRD50`, standalones |
+| `Base64Codec.h` | `ABDShared/Code/PluginWrapper/Base64Codec.h` | `abd::plugin::base64Encode/Decode` | Disponible | `ABDPro008` |
+| `PolymorphicFxChassis` | `ABDShared/Code/DspEffects/PolymorphicFxChassis.h` (+ `PolymorphicFxSlot.h`) | `abd::dsp::PolymorphicFxChassis` (1..8 bahías) | Disponible | `ABDPro008` (4 bahías), `ABDMCX0X` (8 bahías) |
+| `FxRackChassisPanel.js` | `ABDShared/Components/MultiBusFxRack/FxRackChassisPanel.js` | `@abdsynths/shared/components` → `FxRackChassisPanel` | Disponible | `ABDPro008` (horizontal 4), `ABDMCX0X` (vertical 8) |
+| `MultiBusFxRackAdapter.h` | `ABDShared/Code/PluginWrapper/MultiBusFxRackAdapter.h` | `abd::plugin::MultiBusFxRackAdapter` *(alternativo para `DspMultiBusFxRack`)* | Disponible | Racks `DspMultiBusFxRack` |
+| `createPatchHistory` | `ABDShared/Utils/patchHistory.js` | `@abdsynths/shared/utils` → `createPatchHistory` | Disponible | `ABDPro008` |
+| `Knob` con `knobTicks` | `ABDShared/Components/UnitKit/unitKitControls.js` / `unitKitRegistry.js` | `mountKitKnob` | Disponible | Cualquier motor |
+| `Toggle` con `glyph`/`iconOnly` | `ABDShared/Components/UnitKit/unitKitControls.js` | `mountKitToggle` | Disponible | Cualquier motor |
+| `unitKeyboardMasterStrip` | `ABDShared/Components/UnitKit/` | `mountKeyboardMasterStrip` | Disponible | Cualquier motor |
+| `mountKitVoiceLeds` (clicables) | `ABDShared/Components/UnitKit/unitKitMetrology.js` | `mountKitVoiceLeds` | Disponible | `ABDPro008` (Kill Voices) |
 
 ---
 
@@ -245,6 +245,6 @@ hist.destroy();
 
 ---
 
-> **Última actualización:** 2026-12-16  
-> **Mantenedor:** ABD Synths (ajabadia)  
+> **Última actualización:** 2026-12-16
+> **Mantenedor:** ABD Synths (ajabadia)
 > **Regla:** toda pieza promovida a `ABDShared` debe ser 100% aséptica (cero referencias a un sintetizador concreto), 0% JUCE en C++, C++ `< 300` líneas, JS/TS/CSS `< 200` líneas, y `0` literales `#hex/rgb/hsl` en CSS.

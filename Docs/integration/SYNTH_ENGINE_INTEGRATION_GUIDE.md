@@ -1,6 +1,6 @@
 # Guía Normativa de Integración de Motores de Síntesis (`ISoundEngine`)
 
-> **Tipo:** Procedimiento · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, `ABDMCX0X` y plugins individuales) · **Estado:** ✅ Vigente (`2026-12-26`)
+> **Tipo:** Procedimiento · **Alcance:** Toda la suite `ABDSynths` (`ABDShared`, `ABDMCX0X` y plugins individuales) · **Estado:** Vigente (`2026-12-26`)
 
 ---
 

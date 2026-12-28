@@ -1,6 +1,6 @@
 # `MiniWaveScope` — Visor de Onda Pequeño (`ABDShared`)
 
-> **Tipo:** Guía de componente · **Alcance:** Visor compacto de forma de onda en canvas (`ABDShared/Components/Scope/miniWaveScope.js`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Visor compacto de forma de onda en canvas (`ABDShared/Components/Scope/miniWaveScope.js`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-21`)
 
 > **Propósito:** Pintar una ventana corta de muestras en un canvas compacto con estética de osciloscopio retro (persistencia de fósforo, escalones de DAC, retícula). Es una **pantalla**: no toca el hilo de audio ni analiza espectro.
 

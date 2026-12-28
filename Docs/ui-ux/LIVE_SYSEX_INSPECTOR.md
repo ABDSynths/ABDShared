@@ -1,6 +1,6 @@
 # `LiveSysExInspector` — Guía de Componente
 
-> **Tipo:** Guía de componente · **Alcance:** Monitor y editor reactivo de tramas SysEx en tiempo real (`ABDShared/Components/LiveSysExInspector/`, `@abdsynths/shared/components`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Monitor y editor reactivo de tramas SysEx en tiempo real (`ABDShared/Components/LiveSysExInspector/`, `@abdsynths/shared/components`) · **Estado:** Vigente (`2026-12-21`)
 >
 > **Exportación:** `LiveSysExInspector`, `createLiveSysExInspector`, `decodeSysExHeader`, `toHexByte`, `validateSysExByte`.
 
@@ -18,7 +18,7 @@ A diferencia de un visor estático de bancos (`BankManager`), este componente es
 
 ## 2. Interface Pública (API Contract)
 
-> ✅ **Resuelto 2026-11-08 (ADR-005 P2).** `getByteMeta()`, `onByteEdited()` y `setByte()` existen y la edición se valida **antes** de escribir con `validateSysExByte()` (exportada desde el barrel). Ni la API ni la rejilla pueden escribir un byte que no pase la validación. Detalle en §5.
+> **[RESUELTO]** 2026-11-08 (ADR-005 P2).** `getByteMeta()`, `onByteEdited()` y `setByte()` existen y la edición se valida **antes** de escribir con `validateSysExByte()` (exportada desde el barrel). Ni la API ni la rejilla pueden escribir un byte que no pase la validación. Detalle en §5.
 
 ```typescript
 interface LiveSysExInspectorOptions {

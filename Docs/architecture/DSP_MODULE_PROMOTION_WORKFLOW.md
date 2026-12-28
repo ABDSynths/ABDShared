@@ -1,6 +1,6 @@
 # Checklist Canónico de Promoción a `ABDShared` (`DspCore` / `SynthCore` / `DspEffects`)
 
-> **Tipo:** Procedimiento · **Alcance:** Promoción de módulos DSP hacia `ABDShared` (`DspCore`, `SynthCore`, `DspEffects`) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Procedimiento · **Alcance:** Promoción de módulos DSP hacia `ABDShared` (`DspCore`, `SynthCore`, `DspEffects`) · **Estado:** Vigente (`2026-12-25`)
 
 Protocolo paso a paso para promover bloques DSP desde un sintetizador donante hacia `Code/DspCore/` (`INTERFACE`, `abd::dsp`), `Code/SynthCore/` (`STATIC`, `abd::synth`) o `Code/DspEffects/` (`INTERFACE`, `abd::dsp`/`abd::fx`) en C++20 puro (0 % JUCE, sin GUI ni dependencias de SO).
 

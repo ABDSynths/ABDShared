@@ -1,6 +1,6 @@
 # Estándar de Internacionalización (`i18n`) en 2 Capas para la Suite ABDSynths
 
-> **Tipo:** Estándar · **Alcance:** Internacionalización WebUI en 2 capas (`@abdsynths/shared/i18n` + sintes) · **Estado:** ✅ Vigente (`2026-12-21`)  
+> **Tipo:** Estándar · **Alcance:** Internacionalización WebUI en 2 capas (`@abdsynths/shared/i18n` + sintes) · **Estado:** Vigente (`2026-12-21`)
 > **Ubicación:** [`Components/I18n/`](../../Components/I18n/index.js) (`@abdsynths/shared/i18n`)
 
 ---

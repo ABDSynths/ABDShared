@@ -26,11 +26,11 @@ Todo módulo promocionado a `ABDShared` sigue una convención uniforme (sin llam
 
 | Categoría | Piezas Canónicas en `ABDShared` | Verificación / Estado |
 |---|---|---|
-| **Osciladores** | `OscPolyBlep`, `OscReference`, `OscVcoMinMg`, `MultiWavePolyBlepOsc`, `DwgsOscillator`, `VoxWaveOscillator` | ✅ `OscillatorNode` + `SynthCoreTests` |
-| **Filtros** | `DspCem3320Vcf`, `DspJunoVCF`, `JunoVCF_ZDF`, `KorgMS20VCF`, `MoogLadderVCF`, `DspTb303DiodeLadder`, `DspRolandTvf` | ✅ `SampleFilterNode` + `DspCoreTests` |
-| **Envolventes y LFO** | `EnvelopeAnalog`, `DualCurveAdsr`, `Envelope5Stage`, `MultiStageEnvelope`, `LfoAnalog`, `DriftEngine` | ✅ `EnvelopeNode` / `ModulatorNode` |
-| **Ensamblaje y Voces** | `PolyVoiceAssembler<VoiceT, N>`, `VoiceAllocator`, `VoiceDispersionModel`, `ModMatrix`, `CddParamTranslator` | ✅ `LegoVoiceAssemblerTests` + `LegoEmbeddedSmoke` |
-| **Motores `SynthEngines`** | `StructuredRompler`, `LinearArithmetic`, `Mcs48` *(100 % autónomo en `ABDShared`)*, `Tb303`, `Mc303`, `MikroVius`, `MinMg`, `TrDrums`, `Emax`, `Eos`, `Emulator1`, `AkaiS56/S950/S3K/Z48`, `RolandS7xx` | ✅ `SynthEngines` CMake + CTest |
+| **Osciladores** | `OscPolyBlep`, `OscReference`, `OscVcoMinMg`, `MultiWavePolyBlepOsc`, `DwgsOscillator`, `VoxWaveOscillator` | [OK] `OscillatorNode` + `SynthCoreTests` |
+| **Filtros** | `DspCem3320Vcf`, `DspJunoVCF`, `JunoVCF_ZDF`, `KorgMS20VCF`, `MoogLadderVCF`, `DspTb303DiodeLadder`, `DspRolandTvf` | [OK] `SampleFilterNode` + `DspCoreTests` |
+| **Envolventes y LFO** | `EnvelopeAnalog`, `DualCurveAdsr`, `Envelope5Stage`, `MultiStageEnvelope`, `LfoAnalog`, `DriftEngine` | [OK] `EnvelopeNode` / `ModulatorNode` |
+| **Ensamblaje y Voces** | `PolyVoiceAssembler<VoiceT, N>`, `VoiceAllocator`, `VoiceDispersionModel`, `ModMatrix`, `CddParamTranslator` | [OK] `LegoVoiceAssemblerTests` + `LegoEmbeddedSmoke` |
+| **Motores `SynthEngines`** | `StructuredRompler`, `LinearArithmetic`, `Mcs48` *(100 % autónomo en `ABDShared`)*, `Tb303`, `Mc303`, `MikroVius`, `MinMg`, `TrDrums`, `Emax`, `Eos`, `Emulator1`, `AkaiS56/S950/S3K/Z48`, `RolandS7xx` | [OK] `SynthEngines` CMake + CTest |
 
 ---
 

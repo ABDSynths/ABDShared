@@ -15,7 +15,8 @@
     { "id": "UI-001", "severity": "medium", "domain": "webui", "enabled": true, "title": "Color literal (#hex / rgb / rgba) en CSS standalone" },
     { "id": "HYG-001", "severity": "medium", "domain": "webui", "enabled": true, "title": "Archivo excede limite de lineas (<300 C++, <200 Web, <150 main.js)" },
     { "id": "PATH-002", "severity": "low", "domain": "webui", "enabled": true, "title": "Archivo .css fuera de styles/ o components/" },
-    { "id": "UI-002", "severity": "cosmetic", "domain": "webui", "enabled": true, "title": "Emoji Unicode detectado en codigo fuente o WebUI" }
+    { "id": "UI-002", "severity": "cosmetic", "domain": "webui", "enabled": true, "title": "Emoji Unicode detectado en codigo fuente o WebUI" },
+    { "id": "DOC-002", "severity": "high", "domain": "docs", "enabled": true, "title": "Deriva documental contra el arbol (manifiesto, CMake abd_*, rutas O4/version o emojis en Docs/)" }
   ],
   "customRules": []
 }

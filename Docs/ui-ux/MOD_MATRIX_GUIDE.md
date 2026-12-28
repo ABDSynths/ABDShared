@@ -1,6 +1,6 @@
 # Guía Técnica y de Integración: `ModMatrix v2` (`ABDShared`)
 
-> **Tipo:** Guía de componente · **Alcance:** Todos los sintetizadores y motores DSP de la suite `ABDSynths` con matriz de modulación (`Components/ModMatrix/`, `Code/SynthCore/ModMatrix.h`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía de componente · **Alcance:** Todos los sintetizadores y motores DSP de la suite `ABDSynths` con matriz de modulación (`Components/ModMatrix/`, `Code/SynthCore/ModMatrix.h`) · **Estado:** Vigente (`2026-12-21`)
 
 ---
 

@@ -1,6 +1,6 @@
 # Integración de Faceplates y Catálogo de 95 Efectos de Hardware (`FxFaceplates`)
 
-> **Tipo:** Guía · **Alcance:** `ABDShared/Components/MultiBusFxRack/`, `ABDShared/Components/FxFaceplates/`, `ABDShared/Components/UnitKit/` y consumidores (`ABDMCX0X`, `ABDEep`, `ABDJUNiO601`, `ABDMS2000`, `ABDAxionikVS`) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** `ABDShared/Components/MultiBusFxRack/`, `ABDShared/Components/FxFaceplates/`, `ABDShared/Components/UnitKit/` y consumidores (`ABDMCX0X`, `ABDEep`, `ABDJUNiO601`, `ABDMS2000`, `ABDAxionikVS`) · **Estado:** Vigente (`2026-12-21`)
 
 > **SSOT de chasis:** [`FX_RACK_CHASSIS_STANDARD.md`](../architecture/FX_RACK_CHASSIS_STANDARD.md) · **Estándar:** 100% DRY sobre `UnitKit`, CSS Design Tokens (`0 #hex`/`rgb`), `< 200` líneas por archivo JS/TS/CSS.
 
@@ -195,14 +195,14 @@ Ubicado en `ABDShared/Components/FxFaceplates/presets/fxPresetManager.ts`:
 Para consumir el rack de efectos y las carátulas en cualquier sintetizador de `ABDSynths`:
 
 ```typescript
-import { 
-  findAlgorithmById, 
-  getAllAlgorithms, 
-  FX_CATEGORIES 
+import {
+  findAlgorithmById,
+  getAllAlgorithms,
+  FX_CATEGORIES
 } from '@abdsynths/shared/components';
-import { 
-  FxFaceplateModal, 
-  getFxDescriptor 
+import {
+  FxFaceplateModal,
+  getFxDescriptor
 } from '@abdsynths/shared/components';
 
 // 1. Instanciar la modal
@@ -221,7 +221,7 @@ Para distribuir los assets fotográficos en producción, incluir en `vite.config
 ```typescript
 path.join('fx', 'models', '*.webp')
 ```
-Los archivos `.webp` se sirven en caliente durante desarrollo desde `ABDShared/Assets/assets/fx/models/` y se copian al bundle final en `dist/assets/fx/models/`.
+Los archivos `.webp` se sirven en caliente durante desarrollo desde `ABDShared/Assets/fx/models/` y se copian al bundle final en `dist/assets/fx/models/`.
 
 ---
 

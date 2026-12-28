@@ -1,6 +1,6 @@
 # Catálogo de Módulos Compartidos `ABDShared`
 
-> **Tipo:** Referencia · **Alcance:** Todos los módulos C++20, TypeScript/JS, contratos, assets y scripts de `ABDShared` · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Referencia · **Alcance:** Todos los módulos C++20, TypeScript/JS, contratos, assets y scripts de `ABDShared` · **Estado:** Vigente (`2026-12-25`)
 
 Inventario activo de `ABDShared` (100 % libre de `_Deprecados/Code_JUCE/`). Para reglas de integración CMake/npm véase [`INTEGRATION_GUIDE.md`](../integration/INTEGRATION_GUIDE.md) y [`PIEZAS_ESTANDAR_ABDSHARED.md`](../integration/PIEZAS_ESTANDAR_ABDSHARED.md).
 

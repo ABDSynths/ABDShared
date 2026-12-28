@@ -1,6 +1,6 @@
 # Guía de Compilación, Firmado y Despliegue Multiplataforma
 
-> **Tipo:** Procedimiento · **Alcance:** Toda la suite `ABDSynths` (`CLAP`, `VST3`, `AUv2`, `Standalone` vía `PluginWrapper`) · **Estado:** ✅ Vigente (`2026-12-25`)
+> **Tipo:** Procedimiento · **Alcance:** Toda la suite `ABDSynths` (`CLAP`, `VST3`, `AUv2`, `Standalone` vía `PluginWrapper`) · **Estado:** Vigente (`2026-12-25`)
 
 Este documento describe el pipeline de compilación, empaquetado, firmado digital y generación de instaladores para los formatos **CLAP, VST3, AUv2 y Standalone** de la suite usando `ABDShared::PluginWrapper` (`ADR-010`) y CMake.
 

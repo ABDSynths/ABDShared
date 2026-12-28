@@ -1,6 +1,6 @@
 # Creación e Integración de Efectos MIDI (`MidiFaceplates` + Dual-Host)
 
-> **Tipo:** Guía · **Alcance:** `ABDShared/Components/MidiFaceplates/`, `ABDShared/Code/SynthCore/MidiEffects/`, `ABDRD50`, `ABDPro008`, `ABDMCX0X` · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** `ABDShared/Components/MidiFaceplates/`, `ABDShared/Code/SynthCore/MidiEffects/`, `ABDRD50`, `ABDPro008`, `ABDMCX0X` · **Estado:** Vigente (`2026-12-21`)
 
 > **Ubicación WebUI:** `ABDShared/Components/MidiFaceplates/` · **Contratos:** `ABDShared/Contracts/midiFaceplateBridge.ts` · **DSP relacionado:** [`MIDI_EFFECTS_GUIDE.md`](../dsp/MIDI_EFFECTS_GUIDE.md)
 

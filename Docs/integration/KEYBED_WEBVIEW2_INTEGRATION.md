@@ -1,8 +1,8 @@
 # Integración del Teclado Compartido (`@abdsynths/midi-keyb`)
 
-> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`@abdsynths/midi-keyb`, `PluginEngineBase`, `ChocWebViewHost`, WebView2, WASM) · **Estado:** ✅ Vigente (`2026-12-21`)
+> **Tipo:** Guía · **Alcance:** Toda la suite `ABDSynths` (`@abdsynths/midi-keyb`, `PluginEngineBase`, `ChocWebViewHost`, WebView2, WASM) · **Estado:** Vigente (`2026-12-21`)
 
-El teclado virtual de la suite reside en `ABDShared/Code/MidiKeyboard` (`@abdsynths/midi-keyb`), consumido por todos los sintetizadores (`ABDMS2000`, `ABDEep`, `ABDCZ101`, `ABDRD50`, `ABDRMT32`, `ABDRD110`, `ABDMCX0X`, `ABDMCS48SE`, etc.).
+El teclado virtual de la suite reside en `ABDShared/Packages/MidiKeyboard` (`@abdsynths/midi-keyb`), consumido por todos los sintetizadores (`ABDMS2000`, `ABDEep`, `ABDCZ101`, `ABDRD50`, `ABDRMT32`, `ABDRD110`, `ABDMCX0X`, `ABDMCS48SE`, etc.).
 
 ---
 

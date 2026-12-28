@@ -20,7 +20,7 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
    - **Tabla de Puntos de Registro `N -> N+1` al añadir producto en `suite_products.json`:**
      - `ABDShared/Contracts/parameterSpecCatalog.js` (aliases de `engineTypeId` y `productId`).
      - `<SuiteRoot>/rebuild-all-wasm.ps1` (añadir `ABD<Modelo>\wasm\build_wasm.bat` en `$BatTargets`).
-     - `ABDShared/Code/MidiKeyboard/tests/host-strip-height.test.js` (añadir entry en `HOSTS`).
+     - `ABDShared/Packages/MidiKeyboard/tests/host-strip-height.test.js` (añadir entry en `HOSTS`).
      - `ABDShared/Scripts/ci/ci_tools.test.mjs`, `tests/fase5FactoryAndAudit.test.js`, `tests/fase6WebAndInstaller.test.js`, `tests/webAdminConsole.test.js`.
      - Ejecutar `node Scripts/abd-tools.mjs web:sync` tras compilar para alinear `ABDSynthsWeb` y `ABDSynths-releases`.
 
