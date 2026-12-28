@@ -57,7 +57,7 @@ Cada documento declara en su cabecera **Tipo**, **Alcance** y **Estado**:
 | **Acta / ADR** | «El día X decidimos esto y rechazamos aquello» | `decisions/` | **No.** Se supera con otro ADR o sección `Estado` |
 | **Histórico** | «Esto rigió y ya no rige» | `_Deprecados/Docs/` | **No** |
 
-**Leyenda de estado:** ![Vigente](../Assets/icons/check.svg) Vigente · ![Deuda](../Assets/icons/status-debt.svg) Vigente con deuda documentada · ![Activo](../Assets/icons/status-active.svg) Activo / en evolución · ![Histórico](../Assets/icons/status-archive.svg) Histórico.
+**Leyenda de estado:** ![Vigente](../Assets/icons/check.svg) Vigente · ![Deuda](../Assets/icons/status-debt.svg) Vigente con deuda documentada · ![Activo](../Assets/icons/status-active.svg) Activo / en evolución · ![Nota](../Assets/icons/status-note.svg) Nota / marca de revisión técnica · ![Histórico](../Assets/icons/status-archive.svg) Histórico.
 
 ---
 

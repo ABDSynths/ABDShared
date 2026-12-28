@@ -85,7 +85,7 @@ graph TD
   * **Juno-106:** Curva polinómica de 4º orden $ResK\_J106(res)$, ganancia unitaria, saturación estándar.
   * **DeepMind 12:** Curva $ResK\_J106(res)$ combinada con compensación de ganancia $1 / (1 + 2 res^2)$ y saturación de etapa en $0.70$.
 
-> **[REVISION] Marca de revisión (2026-11-07) — resolución implícita de 1 paso.**
+> ![Revisión](../../Assets/icons/status-note.svg) **[REVISION] Marca de revisión (2026-11-07) — resolución implícita de 1 paso.**
 > El solucionador Newton-Raphson de **un solo paso** es suficiente mientras el residuo sea pequeño, pero con `res → 1` (cerca de la auto-oscilación) y `g` alto el error de la solución implícita crece y el timbre se separa del circuito.
 > **Alternativa:** segunda iteración **condicional** (`if (|f| > tol) y -= f/deriv`) o paso adaptativo; el coste en régimen normal es cero, porque el segundo paso casi nunca se ejecuta. Medir con benchmark antes de fijar `tol`.
 > **Prioridad:** media. Ver `ADR-002-2026-dsp-filtros-oversampling.md` §2.1 y el plan §3.

@@ -11,7 +11,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SHARED_ROOT = path.resolve(HERE, '..', '..');
 const MANIFEST_SCHEMA_PATH = path.join(SHARED_ROOT, 'Contracts', 'synth_manifest.schema.json');
 
-const DOC_EMOJI_RE = /\p{Emoji_Presentation}|(?![\u00A9\u00AE\u2122\u2190-\u21FF\u25A0-\u25FF])\p{Extended_Pictographic}|\uFE0F/u;
+const DOC_EMOJI_RE = /\p{Emoji_Presentation}|(?![\u00A9\u00AE\u2122\u2190-\u21FF\u25A0-\u25FF])\p{Extended_Pictographic}|[\u2700-\u27BF\uFE0F]/u;
 const MOVED_O4_PATH_RE = /\bCode\/(?:AiCore|Certification|MidiKeyboard|NeuronFormats|SamplerFormats|BankManager\/(?:Contracts|Core)|Scope\/(?:WebUI|tools|docs)|DiagnosticProbe\/WebUI|HardwareMidiDetect\/WebUI|DspCore\/(?:AcousticIntelligence|NeuronAnalysis|SlicerLoops|TakeDsp)|visualizers\/SpectralCanvasVisualizer|WebView2Bridge\/testing|PluginWrapper\/embed_resources\.py|LutDSP\/models(?!\/))\b/;
 const LEGACY_ASSETS_RE = /\bAssets\/assets\//;
 const LEGACY_SCHEMA_RE = /Source\/State\/parameters_schema\.json/;

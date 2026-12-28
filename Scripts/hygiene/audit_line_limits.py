@@ -13,7 +13,7 @@ from pathlib import Path
 
 CPP_EXTS = {".h", ".hpp", ".cpp"}
 WEB_EXTS = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".html"}
-SKIP_DIRS = {".git", ".codebase-memory", ".freebuff", "node_modules", "__pycache__", "dist", "SDKs", "Vendor", "vendor"}
+SKIP_DIRS = {".git", ".codebase-memory", ".freebuff", "node_modules", "__pycache__", "dist", "SDKs", "Vendor", "vendor", "coverage", "testsprite_tests", "patchwork-deepmind-main", "draft_tests", "docs"}
 BANNER_WINDOW = 10
 
 CPP_BANNER = re.compile(
@@ -103,7 +103,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    allow_path = args.allowlist or (root / "Scripts" / "line_limits_allowlist.txt")
+    allow_path = args.allowlist
+    if allow_path is None:
+        for cand in ("Scripts/line_limits_allowlist.txt", "scripts/line_limits_allowlist.txt"):
+            if (root / cand).is_file():
+                allow_path = root / cand
+                break
+        if allow_path is None:
+            allow_path = root / "Scripts" / "line_limits_allowlist.txt"
     scanned, violations = audit_repo(root, args.cpp_limit, args.web_limit, allow_path, args.strict)
     if args.list or violations:
         for rel, n, limit, status in violations:

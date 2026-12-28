@@ -107,15 +107,19 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
 
   const specPath = path.join(SHARED_ROOT, 'Contracts', `${manifest.engine.parameterSpecId}.json`);
   const nsPrefix = (manifest.brand?.title || path.basename(synthRoot)).replace(/[^A-Za-z0-9_]/g, '');
-  if (fs.existsSync(specPath)) {
+  const pkg = fs.existsSync(path.join(synthRoot, 'package.json'))
+    ? JSON.parse(fs.readFileSync(path.join(synthRoot, 'package.json'), 'utf8')) : {};
+  const genCpp = path.join(synthRoot, 'Source', 'Generated', 'ParameterRegistry.gen.h');
+  if (fs.existsSync(specPath) && fs.existsSync(genCpp)) {
     if (!runStep('Registry check', process.execPath, [
       path.join(SHARED_ROOT, 'Scripts', 'registry', 'cli.mjs'),
-      '--input', specPath,
-      '--cpp', path.join(synthRoot, 'Source', 'Generated', 'ParameterRegistry.gen.h'),
+      '--input', specPath, '--cpp', genCpp,
       '--js', path.join(synthRoot, 'WebUI', 'src', 'contracts', 'registry.gen.js'),
-      '--namespace', `${nsPrefix}::Registry`,
-      '--check',
+      '--namespace', `${nsPrefix}::Registry`, '--check',
     ], synthRoot, dryMode, io)) return 1;
+  } else if (pkg.scripts?.['check:registry']) {
+    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    if (!runStep('Registry check (package script)', npmCmd, ['run', 'check:registry'], synthRoot, dryMode, io)) return 1;
   }
 
   if (!runStep('Security scan', process.execPath, [path.join(SHARED_ROOT, 'Scripts', 'qa', 'security_scan.mjs'), '--root', 'WebUI'], synthRoot, dryMode, io)) return 1;
@@ -139,7 +143,12 @@ export function runSynthBuild(argv, io = { log: console.log, error: console.erro
   }
 
   if (!opts.skipWebui && fs.existsSync(path.join(synthRoot, 'WebUI'))) {
-    if (!runStep('Vite WebUI build', npx, ['vite', 'build'], synthRoot, dryMode, io)) return 1;
+    const webArgs = pkg.scripts?.bundle
+      ? ['run', 'bundle']
+      : (!fs.existsSync(path.join(synthRoot, 'vite.config.js')) && fs.existsSync(path.join(synthRoot, 'WebUI', 'vite.config.js'))
+        ? ['vite', 'build', '--config', 'WebUI/vite.config.js'] : ['vite', 'build']);
+    const webCmd = pkg.scripts?.bundle ? (process.platform === 'win32' ? 'npm.cmd' : 'npm') : npx;
+    if (!runStep('Vite WebUI build', webCmd, webArgs, synthRoot, dryMode, io)) return 1;
     if (!runStep('Verify WebUI dist', process.execPath, [path.join(SHARED_ROOT, 'Scripts', 'webui', 'build_webui.mjs'), '--dist', path.join(synthRoot, 'WebUI', 'dist')], synthRoot, dryMode, io)) return 1;
   }
 

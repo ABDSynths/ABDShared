@@ -13,14 +13,15 @@ describe('DOC-002 Document-to-Tree Auditor', () => {
     expect(logs[0]).toContain('Hallazgos: 0');
   });
 
-  it('detects Unicode emojis in live Docs/ while leaving Docs/decisions/ untouched', () => {
+  it('detects Unicode emojis and dingbats in live Docs/ while leaving Docs/decisions/ untouched', () => {
     const repo = { repo: 'ABDShared', requiresManifest: false, hasManifest: false };
     const findings = evaluateRepoRules(repo, [
       { path: 'Docs/architecture/BAD.md', content: '# Title\n\nEstado: ✅ Vigente\n' },
-      { path: 'Docs/decisions/ADR-999-test.md', content: '# ADR\n\nEstado: ✅ Histórico 🟡\n' },
+      { path: 'Docs/architecture/BAD_DINGBAT.md', content: '# Title\n\nVector OK ✓ y cierre ✕\n' },
+      { path: 'Docs/decisions/ADR-999-test.md', content: '# ADR\n\nEstado: ✅ Histórico 🟡 ✓ ✕\n' },
     ], { domain: 'docs' });
-    expect(findings.map((f) => f.file)).toEqual(['Docs/architecture/BAD.md']);
-    expect(findings[0].ruleId).toBe('DOC-002');
+    expect(findings.map((f) => f.file)).toEqual(['Docs/architecture/BAD.md', 'Docs/architecture/BAD_DINGBAT.md']);
+    expect(findings.every((f) => f.ruleId === 'DOC-002')).toBe(true);
   });
 
   it('detects invalid manifest example, unknown abd_* CMake call, moved O4 path, missing C++ file and legacy schema', () => {

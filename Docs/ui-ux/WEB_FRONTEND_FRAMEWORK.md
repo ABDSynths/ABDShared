@@ -10,7 +10,7 @@ Guía canónica de arquitectura e integración de frontales web compartidos para
 
 Históricamente, cada diálogo modal y barra de navegación reinventaba:
 1. **La sombra proyectada (`box-shadow`):** Se utilizaban valores duros como `rgba(0, 0, 0, 0.85)` que creaban manchones negros en temas claros.
-2. **El botón de cierre (`close-btn`):** Coexistían `×` sueltas, botones rectangulares con borde, píldoras con texto `✕ Close` y SVGs de diferentes dimensiones.
+2. **El botón de cierre (`close-btn`):** Coexistían `×` sueltas, botones rectangulares con borde, píldoras con texto `X Close` y SVGs de diferentes dimensiones.
 3. **El apilamiento (`z-index`):** Conflictos entre la barra de menús desplegable, los drawers inferiores y las modales flotantes.
 
 El módulo **WebFrame** consolida una base única y reutilizable bajo la estricta política de diseño:
@@ -130,7 +130,7 @@ const modal = createModalDialog({
   actions: actionsWrap,
 });
 ```
-El framework insertará automáticamente el botón de cierre estándar `[✕]` (`26×26px`, centrado, SVG tokenizado) a la derecha de las acciones. Prohibido renderizar cabeceras o cierres `'X'` propios dentro de `.abd-modal-body`.
+El framework insertará automáticamente el botón de cierre estándar `[X]` (`26×26px`, centrado, SVG tokenizado) a la derecha de las acciones. Prohibido renderizar cabeceras o cierres `'X'` propios dentro de `.abd-modal-body`.
 
 ---
 

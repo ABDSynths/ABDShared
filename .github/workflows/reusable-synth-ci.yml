@@ -189,7 +189,13 @@ jobs:
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo ${{ inputs.synth_repo }}
           node ABDShared/Scripts/abd-tools.mjs banks:micro-fixture --out ${{ inputs.synth_repo }}/Tests/fixtures/micro.abdbank
           pnpm install --no-frozen-lockfile
-          pnpm --dir ${{ inputs.synth_repo }} exec vite build
+          if [ -f "${{ inputs.synth_repo }}/package.json" ] && node -e "const s=(require('./${{ inputs.synth_repo }}/package.json').scripts||{}); process.exit(s.bundle?0:1)"; then
+            pnpm --dir ${{ inputs.synth_repo }} run bundle
+          elif [ -f "${{ inputs.synth_repo }}/WebUI/vite.config.js" ] && [ ! -f "${{ inputs.synth_repo }}/vite.config.js" ]; then
+            pnpm --dir ${{ inputs.synth_repo }} exec vite build --config WebUI/vite.config.js
+          else
+            pnpm --dir ${{ inputs.synth_repo }} exec vite build
+          fi
 
       - name: Build and run C++ tests with ASan + UBSan
         run: |

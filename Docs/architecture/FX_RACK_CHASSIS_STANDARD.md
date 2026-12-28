@@ -19,7 +19,7 @@ Opciones principales:
 - `slotCount`: `4` (sintes monotímbricos como Pro008) u `8` (ABDMCX0X).
 - `collapsible`: `boolean`; en horizontal `initialCollapsed` es `true` por defecto.
 - `collapsedLabel`: por defecto `'EFFECTS RACK'`.
-- `lockedSlots`: `boolean` (`false` por defecto); si es `true`, fija los efectos de las bahías ocultando los botones de eliminar (`✕`) y enrutado por bahía.
+- `lockedSlots`: `boolean` (`false` por defecto); si es `true`, fija los efectos de las bahías ocultando los botones de eliminar (`X`) y enrutado por bahía.
 - `showTopology`: `boolean` (`true` por defecto); si es `false`, oculta el botón `TOPOLOGÍA` cuando la topología es fija.
 - Callbacks: `onOpenTopology`, `onOpenFaceplate(bayIdx)`, `onPickEffect(bayIdx, chosen)`, `onRemoveEffect(bayIdx)`, `onToggleBypass(bayIdx, bypass)`, `onChangeSendTarget(bayIdx, target)`.
 

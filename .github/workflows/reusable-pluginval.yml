@@ -35,7 +35,7 @@ on:
         description: Whether to install Microsoft.Web.WebView2 SDK on Windows.
         required: false
         type: boolean
-        default: true
+        default: false
       webui-dist-artifact:
         description: Optional artifact name containing a prebuilt WebUI dist/ directory.
         required: false
@@ -55,28 +55,85 @@ jobs:
     steps:
       - name: Checkout consumer repository
         uses: actions/checkout@v4
+        with:
+          path: consumer
 
       - name: Checkout ABDShared sibling
         uses: actions/checkout@v4
         with:
           repository: ajabadia/ABDShared
-          path: _deps/ABDShared
+          path: ABDShared
+
+      - name: Checkout ABDBankManager sibling
+        uses: actions/checkout@v4
+        with:
+          repository: ajabadia/ABDBankManager
+          path: ABDBankManager
+
+      - name: Cache ABDShared SDKs
+        uses: actions/cache@v4
+        with:
+          path: ABDShared/SDKs
+          key: abd-sdks-Windows-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bootstrap SDKs and workspace
+        shell: pwsh
+        run: |
+          node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo consumer
+          if ($LASTEXITCODE -ne 0) { throw "ci:bootstrap failed" }
+          pnpm install --no-frozen-lockfile
+          if ($LASTEXITCODE -ne 0) { throw "pnpm install failed" }
 
       - name: Download prebuilt WebUI dist
         if: inputs.webui-dist-artifact != ''
         uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.webui-dist-artifact }}
-          path: WebUI/dist
+          path: consumer/WebUI/dist
+
+      - name: Build WebUI dist if needed
+        if: inputs.webui-dist-artifact == ''
+        shell: pwsh
+        run: |
+          if (Test-Path 'consumer/WebUI') {
+            $pkg = if (Test-Path 'consumer/package.json') { Get-Content 'consumer/package.json' -Raw | ConvertFrom-Json } else { $null }
+            if ($pkg -and $pkg.scripts.bundle) {
+              pnpm --dir consumer run bundle
+            } elseif ($pkg -and $pkg.scripts.build) {
+              pnpm --dir consumer run build
+            } elseif (Test-Path 'consumer/WebUI/vite.config.js') {
+              pnpm --dir consumer exec vite build --config WebUI/vite.config.js
+            } else {
+              pnpm --dir consumer exec vite build
+            }
+            if ($LASTEXITCODE -ne 0) { throw "WebUI build failed" }
+          }
 
       - name: Setup WebView2 SDK
         if: inputs.install-webview2
-        uses: ./_deps/ABDShared/.github/actions/setup-webview2-sdk
+        uses: ./ABDShared/.github/actions/setup-webview2-sdk
 
       - name: Configure CMake (Release)
+        working-directory: consumer
         shell: pwsh
         env:
-          ABDSHARED_CODE_DIR: ${{ github.workspace }}/_deps/ABDShared/Code
+          ABDSHARED_CODE_DIR: ${{ github.workspace }}/ABDShared/Code
         run: |
           $argsList = @('-B', 'build', '-S', '${{ inputs.cmake-source-dir }}', '-DCMAKE_BUILD_TYPE=Release')
           if ('${{ inputs.cmake-extra-args }}'.Trim()) {
@@ -86,6 +143,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
 
       - name: Build VST3 target
+        working-directory: consumer
         shell: pwsh
         run: |
           cmake --build build --config Release --target '${{ inputs.vst3-target }}' --parallel
@@ -93,16 +151,16 @@ jobs:
 
       - name: Verify embedded WebUI bundle (VST3)
         if: inputs.verify-embedded-bundle
+        working-directory: consumer
         shell: pwsh
         run: |
           $vst3 = (Get-ChildItem -Path build -Recurse -Filter '${{ inputs.vst3-name }}' | Select-Object -First 1).FullName
           if (-not $vst3) { throw "${{ inputs.vst3-name }} not found under build/" }
-          node _deps/ABDShared/Scripts/webui/verify_embedded_bundle.mjs --binary "$vst3" --require index.html --require assets/
+          node "${{ github.workspace }}/ABDShared/Scripts/webui/verify_embedded_bundle.mjs" --binary "$vst3" --require index.html --require assets/
           if ($LASTEXITCODE -ne 0) { throw "verify_embedded_bundle failed" }
 
       - name: Verify zero WebView2Loader.dll dependency (dumpbin)
-        shell: pwsh
-        run: |
+        working-directory: consumer
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           if (-not (Test-Path $vswhere)) {
             Write-Warning "vswhere.exe not found; skipping dumpbin check"
@@ -128,12 +186,14 @@ jobs:
           Write-Host "dumpbin OK: zero WebView2Loader.dll dependencies."
 
       - name: Download pluginval
+        working-directory: consumer
         shell: pwsh
         run: |
           Invoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip" -OutFile pluginval.zip
           Expand-Archive pluginval.zip -DestinationPath pluginval
 
       - name: Run pluginval (strictness ${{ inputs.strictness-level }})
+        working-directory: consumer
         shell: pwsh
         run: |
           $exe = (Get-ChildItem -Path pluginval -Recurse -Filter pluginval.exe | Select-Object -First 1).FullName
@@ -153,6 +213,7 @@ jobs:
           if ($proc.ExitCode -ne 0) { throw "pluginval failed with exit code $($proc.ExitCode)" }
 
       - name: Verify non-empty pluginval report
+        working-directory: consumer
         shell: pwsh
         run: |
           $reports = @(Get-ChildItem -Path reports -Filter *.txt -File -ErrorAction SilentlyContinue)
@@ -166,5 +227,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pluginval-report
-          path: reports/
+          path: consumer/reports/
           if-no-files-found: warn

@@ -269,15 +269,15 @@ nota raíz. Comparten offsets con el patrón de unisono del parche.
 **"Organ I" (slot 0):** `version=0x6F`, storage `16A5 0061`; OscA square ON, OscB square ON,
 OscA Sync ON, LFO Dest=4 (PW), KeyTrk=2 (full), cut 0x9566, res 0x8480, AmpSus=0xFFFF,
 PB Range=0x6000 (12 semitonos). Cola `d[166..172] = 00 00 00 03 00 00 60` → LFO AT 0x0000,
-VoiceSpread=0, KeyRef=3, GlideMode=0, PitchRange 0x6000. ✓
+VoiceSpread=0, KeyRef=3, GlideMode=0, PitchRange 0x6000. [OK]
 
 **"Metallic I" (slot 4):** OscA level 0xFFFF, Tri A+B+Rect B ON, Sync OFF, PB Target=1 (VCO),
-MW Target=1 (Vib), ARP=6, VCA env Exp(1). ✓
+MW Target=1 (Vib), ARP=6, VCA env Exp(1). [OK]
 
-**"Alien" (slot 99):** Res=0xFFFF, Unison=1 ON, KeyTrk=off, Vol B=0. ✓
+**"Alien" (slot 99):** Res=0xFFFF, Unison=1 ON, KeyTrk=off, Vol B=0. [OK]
 
 **"Meantone" (parche `pro800-101-Meantone.syx`):** d94–141 = bytes de cuarto-coma mean-tone
-**idénticos** a los publicados por Defros (ver §5.5). Confirma tabla de afinación + offsets. ✓
+**idénticos** a los publicados por Defros (ver §5.5). Confirma tabla de afinación + offsets. [OK]
 
 Todo el mapa anterior produce valores plausibles en los 100 presets + el parche de temperamento.
 
