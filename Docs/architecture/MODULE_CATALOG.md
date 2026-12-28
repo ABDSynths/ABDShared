@@ -89,7 +89,7 @@ Extraídos de `Code/` en O4 para mantener `Code/` 100 % C++20 nativo (reexportad
 
 Exportados vía `@abdsynths/shared` (workspace pnpm):
 
-- **Carcasas y Kit Declarativo (`UnitKit v2/v3`):** `UnitKit/` (incluyendo `unitKitPatchOverlay` y `createSemiModularMatrixModal` para frontales semi-modulares), `StandaloneHost/`, `SynthEngines/` (paneles canónicos por motor), `SynthNavBar/`, `Theme/`, `Icons/`, `NoticeService/`, `WebFrame/`, `OverlayFocus/`, `Drawer/`, `AboutDialog/`, `CoverPopup/`.
+- **Carcasas y Kit Declarativo (`UnitKit v2/v3`):** `UnitKit/` (incluyendo `unitKitPatchOverlay` y `createSemiModularMatrixModal` para frontales semi-modulares), `ModularBay/` (`renderModularChassis` y `autoFaceplate*` compartidos con `ABDModular`), `StandaloneHost/`, `SynthEngines/` (paneles canónicos por motor), `SynthNavBar/`, `Theme/`, `Icons/`, `NoticeService/`, `WebFrame/`, `OverlayFocus/`, `Drawer/`, `AboutDialog/`, `CoverPopup/`.
 - **Controles e Instrumentos:** `Controls/` (`Knob`, `Toggle`, `Select`, `Segmented`, `Slider`, `XYPad`), `Envelopes/`, `GlobalLfo/`, `ModMatrix/`, `PatchCables/`, `Pads/` (`MpcPadModal`/`MpcPadMatrix`), `PianoRoll/`, `Arpeggiator/`, `GrooveShuffle/`, `ControlSequencer/`, `ChordMemory/`, `PerformanceDeck/`, `WavetableBrowser/`, `LcdDisplay/`.
 - **FX, MIDI, Diagnóstico y Bancos:** `MultiBusFxRack/`, `FxFaceplates/`, `MidiFaceplates/`, `MidiLearn/`, `MidiMonitor/`, `LiveSysExInspector/`, `MicroTuning/`, `CalibrationLab/`, `Scope/`, `CopilotShell/`, `AudioMidiSettings/` (`GlobalSettingsModal.js`), `BankManager/` (`UnifiedBankModal`, `ensureWorkspaceGate`) y `bank/`, `FitStage/`.
 

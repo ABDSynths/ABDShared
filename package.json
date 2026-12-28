@@ -42,6 +42,8 @@
       "types": "./Components/index.d.ts",
       "default": "./Components/index.js"
     },
+    "./modular-bay": "./Components/ModularBay/index.js",
+    "./modular-bay/*": "./Components/ModularBay/*",
     "./components/bank/bankShell.js": {
       "types": "./Components/bank/bankShell.d.ts",
       "default": "./Components/bank/bankShell.js"

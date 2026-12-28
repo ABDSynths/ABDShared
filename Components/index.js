@@ -151,6 +151,7 @@ export {
   createPortSocket,
   createUnitRackShell,
 } from './PatchCables/index.js';
+export { renderModularChassis } from './ModularBay/index.js';
 
 // Navegador de bancos NeuronDB (carcasa presentacional + tarjetas +
 // categorías): sirve selecciones, el host decide qué significa cargar.

@@ -1,0 +1,94 @@
+/* Controles discretos compartidos (UnitKit Segmented + Toggle) en auto-faceplate */
+.preview-ctrl--segmented,
+.preview-ctrl--toggle {
+  grid-column: 1 / -1;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.preview-ctrl__seg-slot .abd-segmented__group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--mod-section-border);
+  border-radius: 3px;
+  background: var(--mod-jack-well);
+}
+
+.preview-ctrl__seg-slot .abd-segmented__segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 20px;
+  padding: 1px 2px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--mod-ink-muted);
+  font-family: var(--mod-font-label);
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.preview-ctrl__seg-slot .abd-segmented__segment:hover {
+  color: var(--mod-ink);
+  background: color-mix(in srgb, var(--mod-ink) 8%, transparent);
+}
+
+.preview-ctrl__seg-slot .abd-segmented__segment[aria-checked="true"],
+.preview-ctrl__seg-slot .abd-segmented__segment.is-active {
+  background: var(--sig-audio);
+  color: var(--mod-jack-well);
+  font-weight: 700;
+}
+
+.preview-ctrl__seg-slot .abd-segmented__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-ctrl__seg-slot .abd-segmented__glyph svg {
+  width: 14px;
+  height: 10px;
+  display: block;
+}
+
+.preview-ctrl__seg-slot.is-glyphed-only .abd-segmented__text {
+  display: none;
+}
+
+.preview-ctrl__seg-slot.is-glyphed-only[data-count="6"] .abd-segmented__group {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.preview-ctrl__tog-slot .abd-toggle {
+  width: 100%;
+  height: 20px;
+  padding: 2px 6px;
+  border: 1px solid var(--mod-section-border);
+  border-radius: 3px;
+  background: var(--mod-jack-well);
+  color: var(--mod-ink-muted);
+  font-family: var(--mod-font-label);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.preview-ctrl__tog-slot .abd-toggle[aria-pressed="true"] {
+  border-color: var(--sig-audio);
+  background: color-mix(in srgb, var(--sig-audio) 18%, var(--mod-jack-well));
+  color: var(--sig-audio);
+}
