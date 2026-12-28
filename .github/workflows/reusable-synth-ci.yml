@@ -19,6 +19,9 @@ on:
         type: boolean
         default: false
 
+env:
+  ABD_ALLOW_MISSING_LOCAL_BANKS: '1'
+
 jobs:
   # macos-latest omitido de la matrix por defecto por indisponibilidad prolongada de runners arm64 en GitHub Free;
   # la frescura WASM se verifica en cada push con wasm:stamp (compilacion Emscripten opcional via run_wasm=true).

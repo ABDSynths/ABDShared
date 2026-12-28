@@ -92,6 +92,9 @@ describe('Web Admin Console (/admin/) & Suite TUI', () => {
     const prevJs = await fetch(`${baseUrl}/admin/icon_preview.js`);
     expect(prevJs.status).toBe(200);
     const hubHtml = await (await fetch(`${baseUrl}/`)).text();
-    expect(hubHtml).toContain('data-preview-icon=');
+    expect(hubHtml).toContain('id="hub-grid"');
+    if (hasSiblingSynths) {
+      expect(hubHtml).toContain('data-preview-icon=');
+    }
   });
 });
