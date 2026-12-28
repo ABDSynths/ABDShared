@@ -191,5 +191,5 @@ jobs:
       - name: Build and run C++ tests with ASan + UBSan
         run: |
           cmake -B ${{ inputs.synth_repo }}/build-san -S ${{ inputs.synth_repo }}/dry -DCMAKE_BUILD_TYPE=RelWithDebInfo -DABDSHARED_ENABLE_SANITIZERS=ON
-          cmake --build ${{ inputs.synth_repo }}/build-san --parallel
+          cmake --build ${{ inputs.synth_repo }}/build-san --parallel 2
           ctest --test-dir ${{ inputs.synth_repo }}/build-san --output-on-failure
