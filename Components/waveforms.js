@@ -62,3 +62,39 @@ export function waveformName (index)
 {
     return WAVEFORM_NAMES[index] ?? '';
 }
+
+/** Extended AIRA / supersaw / chaos glyphs sharing the exact 24x16 mid-band SVG contract. */
+export const EXTENDED_WAVEFORM_GLYPHS = Object.freeze({
+    supersaw: svg(`<path d="M2 12 L10 4 L10 12 L18 4 L18 12 M5 12 L13 4 L13 12 L21 4 L21 12" ${STROKE}/>`),
+    supersqr: svg(`<path d="M2 12 L2 5 L10 5 L10 12 L18 12 L18 5 M5 11 L5 4 L13 4 L13 11 L21 11 L21 4" ${STROKE}/>`),
+    supertri: svg(`<path d="M2 11 L6 4 L10 12 L14 4 L18 12 M5 11 L9 4 L13 12 L17 4 L21 12" ${STROKE}/>`),
+    chaos: svg(`<path d="M2 8 L4 4 L6 12 L8 5 L10 13 L12 4 L14 11 L16 3 L18 12 L20 6 L22 9" ${STROKE}/>`),
+});
+
+const WAVEFORM_GLYPH_ALIASES = Object.freeze({
+    SINE: WAVEFORM_GLYPHS[0],
+    SIN: WAVEFORM_GLYPHS[0],
+    TRI: WAVEFORM_GLYPHS[1],
+    SAW: WAVEFORM_GLYPHS[2],
+    'SAW↑': WAVEFORM_GLYPHS[2],
+    'SAW↓': WAVEFORM_GLYPHS[3],
+    RAMP: WAVEFORM_GLYPHS[3],
+    SQR: WAVEFORM_GLYPHS[4],
+    PULSE: WAVEFORM_GLYPHS[4],
+    'S&H': WAVEFORM_GLYPHS[5],
+    SH: WAVEFORM_GLYPHS[5],
+    RND: WAVEFORM_GLYPHS[5],
+    'S-SAW': EXTENDED_WAVEFORM_GLYPHS.supersaw,
+    SUPERSAW: EXTENDED_WAVEFORM_GLYPHS.supersaw,
+    'S-SQR': EXTENDED_WAVEFORM_GLYPHS.supersqr,
+    SUPERSQR: EXTENDED_WAVEFORM_GLYPHS.supersqr,
+    'S-TRI': EXTENDED_WAVEFORM_GLYPHS.supertri,
+    SUPERTRI: EXTENDED_WAVEFORM_GLYPHS.supertri,
+    CHAOS: EXTENDED_WAVEFORM_GLYPHS.chaos,
+});
+
+/** Resolves an inline SVG waveform glyph from a discrete option label, or '' if none matches. */
+export function resolveWaveformGlyph (label)
+{
+    return WAVEFORM_GLYPH_ALIASES[String(label ?? '').trim().toUpperCase()] ?? '';
+}

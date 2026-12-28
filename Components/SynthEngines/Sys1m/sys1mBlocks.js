@@ -4,14 +4,8 @@
  * Strictly < 140 lines.
  */
 
-import { WAVEFORM_GLYPHS } from '../../waveforms.js';
+import { WAVEFORM_GLYPHS, EXTENDED_WAVEFORM_GLYPHS } from '../../waveforms.js';
 import { SYS1M_PARAM_LOOKUP } from './sys1mParamSpecs.js';
-
-const svg24 = (d) => `<svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false"><path d="${d}" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const SUPERSAW_GLYPH = svg24('M2 12 L10 4 L10 12 L18 4 L18 12 M5 12 L13 4 L13 12 L21 4 L21 12');
-const SUPERSQR_GLYPH = svg24('M2 12 L2 5 L10 5 L10 12 L18 12 L18 5 M5 11 L5 4 L13 4 L13 11 L21 11 L21 4');
-const SUPERTRI_GLYPH = svg24('M2 11 L6 4 L10 12 L14 4 L18 12 M5 11 L9 4 L13 12 L17 4 L21 12');
-const CHAOS_GLYPH = svg24('M2 8 L4 4 L6 12 L8 5 L10 13 L12 4 L14 11 L16 3 L18 12 L20 6 L22 9');
 
 const LFO_WAVE_CHOICES = [
   { value: 0, label: 'SINE', glyph: WAVEFORM_GLYPHS[0] },
@@ -19,16 +13,16 @@ const LFO_WAVE_CHOICES = [
   { value: 2, label: 'SAW', glyph: WAVEFORM_GLYPHS[2] },
   { value: 3, label: 'SQR', glyph: WAVEFORM_GLYPHS[4] },
   { value: 4, label: 'S&H', glyph: WAVEFORM_GLYPHS[5] },
-  { value: 5, label: 'CHAOS', glyph: CHAOS_GLYPH },
+  { value: 5, label: 'CHAOS', glyph: EXTENDED_WAVEFORM_GLYPHS.chaos },
 ];
 
 const OSC_WAVE_CHOICES = [
   { value: 0, label: 'SAW', glyph: WAVEFORM_GLYPHS[2] },
   { value: 1, label: 'SQR', glyph: WAVEFORM_GLYPHS[4] },
   { value: 2, label: 'TRI', glyph: WAVEFORM_GLYPHS[1] },
-  { value: 3, label: 'S-SAW', glyph: SUPERSAW_GLYPH },
-  { value: 4, label: 'S-SQR', glyph: SUPERSQR_GLYPH },
-  { value: 5, label: 'S-TRI', glyph: SUPERTRI_GLYPH },
+  { value: 3, label: 'S-SAW', glyph: EXTENDED_WAVEFORM_GLYPHS.supersaw },
+  { value: 4, label: 'S-SQR', glyph: EXTENDED_WAVEFORM_GLYPHS.supersqr },
+  { value: 5, label: 'S-TRI', glyph: EXTENDED_WAVEFORM_GLYPHS.supertri },
 ];
 
 const JACK_SRC_CHOICES = ['NORM', 'O1', 'O2', 'MIX', 'LFO', 'P.E', 'F.E', 'A.E', 'MAIN'];

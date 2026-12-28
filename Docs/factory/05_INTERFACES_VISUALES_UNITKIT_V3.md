@@ -104,3 +104,11 @@ Queda prohibido mantener archivos `*ParamSpecs.js` paralelos con etiquetas o ran
 - **Implementación `UnitKit v3`:** `Components/UnitKit/unitKitV3Contract.js` (`mountUnitKitV3Surface`, `resolveCddControlSpec`, `resolveVariationCascade`), `unitKitVisualCells.js` (unificación de `step-strip`, `led`, `vu`, `lcd`, `adsr`, `xy-pad`, `mod-matrix`) y `Assets/styles/components/unit-kit-v3.css` (`0 #hex`, `0 rgb()`).
 - **Escaparate interactivo (`abd-tools ui:gallery`):** implementado en `Scripts/webui/serve_ui_gallery.mjs` + `demo/gallery.{html,css,js}` para inspeccionar y validar en vivo cada combinación `kind x variant x chassis x 20 temas (Claro/Oscuro)` conectada por `paramId` puro a `Contracts/roland_d50_parameter_spec.json` (`--check` offline disponible para CI).
 - **Paridad de 20 familias de temas:** completada en `Assets/styles/index.css` (incluyendo `s760-dark.css` y `s760-light.css`) y certificada por `tests/themeSystemContract.test.js` y `tests/bloque5SuiteAudit.test.js` (`20` familias, `40` hojas CSS).
+
+### Puente Compartido `UnitKit` ↔ `ABDModular` (`autoFaceplate`)
+
+Los módulos Eurorack de `ABDModular` sin bloque `ui` manual comparten los mismos controles discretos e iconos SVG de `@abdsynths/shared/components` de forma **opt-in** sin romper el catálogo existente:
+
+- **Contrato en `.module.json` (`specs/schema/module.schema.json`):** cualquier parámetro numérico con `choices` puede declarar `"widget": "segmented" | "toggle" | "knob"` (por defecto `"knob"`).
+- **Iconos de forma de onda compartidos (`Components/waveforms.js`):** `WAVEFORM_GLYPHS`, `EXTENDED_WAVEFORM_GLYPHS` (`S-SAW`, `S-SQR`, `S-TRI`, `CHAOS`) y `resolveWaveformGlyph(label)` proporcionan el mismo SVG `24x16` tanto a `UnitKit` (`sys1mBlocks.js`) como a `autoFaceplateDiscrete.mjs` (`Segmented` / `Toggle`).
+- **Orden visual canónico:** en módulos con parámetros mixtos, los knobs continuos se declaran arriba y las tiras `segmented` / `toggle` debajo, seguidas por la bahía de jacks.

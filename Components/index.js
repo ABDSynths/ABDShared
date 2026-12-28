@@ -44,7 +44,13 @@ export { ThemeSwitcher } from './themeSwitcher.js';
 export { THEME_FAMILIES, getThemeFamily, listThemeIds } from './Theme/themeCatalog.js';
 export { computeFit, mountFitStage } from './fitStage.js';
 export { registerSkin, getSkin, applySkin, skinNames } from './skins/index.js';
-export { WAVEFORM_GLYPHS, WAVEFORM_NAMES, waveformName } from './waveforms.js';
+export {
+  WAVEFORM_GLYPHS,
+  WAVEFORM_NAMES,
+  EXTENDED_WAVEFORM_GLYPHS,
+  waveformName,
+  resolveWaveformGlyph,
+} from './waveforms.js';
 // El EnvelopePad (control editable), la VISTA de fabrica y la geometria
 // pura: el consumidor pinta curvas sin montar DOM. El gesto vive aparte
 // (envelopeGestures) y solo lo consume el pad: no es API del barrel.
