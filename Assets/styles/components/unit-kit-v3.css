@@ -112,7 +112,8 @@
   border-color: var(--color-accent); color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 16%, var(--color-panel-bg));
 }
-.abd-kit-suprablock-tab[data-has-cables="true"]::after {
+.abd-kit-suprablock-tab[data-has-cables="true"]::after,
+.abd-kit-inst-btn[data-has-cables="true"]::after {
   content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 5px;
   border-radius: 50%; background: var(--color-accent); vertical-align: middle;
 }

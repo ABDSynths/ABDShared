@@ -7,7 +7,7 @@
 
 import { mountKitBlock } from './unitKitBlocks.js';
 import { resolveUnitContext } from './unitKitRegistry.js';
-import { createSuprablockShell } from './unitKitSuprablock.js';
+import { createSuprablockShell, mountTabbedSuprablock } from './unitKitSuprablock.js';
 
 export const CHASSIS_SURFACES = Object.freeze(['metal-brushed', 'anodized-dark', 'powder-coated', 'polycarbonate']);
 export const CHASSIS_CHEEKS = Object.freeze(['wood-walnut', 'wood-rosewood', 'rack-ears', 'none']);
@@ -121,6 +121,22 @@ export function mountUnitKitV3Surface(host, scope, bridge, layoutSpec = {}, opti
   const mounted = [];
   for (const rawBlock of sortedBlocks) {
     const sb = supraByBlock.get(rawBlock.id) || null;
+    if (sb?.mode === 'tabs') {
+      if (supraShells.has(sb.id)) continue;
+      const sbSkin = sb?.skin || {};
+      const members = (sb.blocks || [])
+        .map((bid) => sortedBlocks.find((b) => b.id === bid))
+        .filter(Boolean)
+        .map((rb) => hydrateBlockV3(rb, cddIndex, uiDefaults, sbSkin));
+      const skin = sbSkin.variant || members[0]?.skin?.variant || uiDefaults.variant || options.skin || 'ms2000';
+      const ctx = resolveUnitContext(options.unitId || layoutSpec.productId || '', { ...options, skin });
+      const api = mountTabbedSuprablock(grid, scope, bridge, sb, members, {
+        ...options, locale, context: ctx, onOpenDrawer: options.onOpenDrawer,
+      });
+      supraShells.set(sb.id, api);
+      mounted.push(api);
+      continue;
+    }
     const sbSkin = sb?.skin || {};
     const block = hydrateBlockV3(rawBlock, cddIndex, uiDefaults, sbSkin);
     const skin = sbSkin.variant || block.skin?.variant || uiDefaults.variant || options.skin || 'ms2000';

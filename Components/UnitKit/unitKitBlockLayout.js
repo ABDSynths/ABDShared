@@ -7,7 +7,7 @@
 import { createKitSubTabs } from './unitKitCards.js';
 import { mountKitBlock } from './unitKitBlocks.js';
 import { resolveUnitContext } from './unitKitRegistry.js';
-import { createSuprablockShell } from './unitKitSuprablock.js';
+import { createSuprablockShell, mountTabbedSuprablock } from './unitKitSuprablock.js';
 
 export function resolveBlocksForLayout(blocks = [], instanceLayout = 'switcher') {
   if (instanceLayout !== 'split') return blocks;
@@ -58,6 +58,14 @@ export function mountKitBlockGroup(host, scope, bridge, blocks = [], options = {
   const mounted = [];
   for (const sec of resolved) {
     const sb = supraByBlock.get(sec.id) || null;
+    if (sb?.mode === 'tabs') {
+      if (supraShells.has(sb.id)) continue;
+      const members = (sb.blocks || []).map((bid) => resolved.find((b) => b.id === bid)).filter(Boolean);
+      const api = mountTabbedSuprablock(host, scope, bridge, sb, members, { ...options, context: ctx });
+      supraShells.set(sb.id, api);
+      mounted.push(api);
+      continue;
+    }
     const shell = sb ? ensureShell(sb) : null;
     const api = mountKitBlock(shell ? shell.gridEl : host, scope, bridge, sec, {
       ...options, context: ctx, suppressPorts: Boolean(shell?.suppressChildPorts),

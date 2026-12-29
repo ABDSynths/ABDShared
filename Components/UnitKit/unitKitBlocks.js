@@ -53,9 +53,8 @@ export function mountKitBlock(host, scope, bridge, blockSpec = {}, options = {})
   const isBtnKind = (s, z) => !['fader', 'knob', 'slider'].includes(ctx.resolveControlKind(s, z));
   const conditionalCells = [];
   const mountList = (targetEl, list, zone = 'basic') => {
-    const faderMode = ctx.controlMap?.continuous === 'fader';
-    const sliders = faderMode ? list.filter((s) => !isBtnKind(s, zone)) : list;
-    const buttons = faderMode ? list.filter((s) => isBtnKind(s, zone)) : [];
+    const sliders = list.filter((s) => !isBtnKind(s, zone));
+    const buttons = list.filter((s) => isBtnKind(s, zone));
     const mountOne = (spec) => {
       const size = zone === 'basic' && spec.cardSize ? { size: spec.cardSize } : {};
       const res = mountKitSpecCell(targetEl, scope, bridge, spec, { ...options, context: ctx, zone, ...size });
@@ -94,6 +93,7 @@ export function mountKitBlock(host, scope, bridge, blockSpec = {}, options = {})
       pane.className = 'abd-kit-controls abd-kit-inst-pane';
       pane.dataset.instancePane = String(inst.id);
       mountList(pane, inst.basic || [], 'basic');
+      if (options.perInstancePorts && inst.ports?.length) mountBlockPortsStrip(pane, inst.ports, options.patchInstanceId || options.unitId || 'synth', options.hostTarget || 'synth');
       basicEl.appendChild(pane); basicPanes.set(inst.id, pane);
     }
     if (sharedBasic.length) {

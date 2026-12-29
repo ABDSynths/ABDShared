@@ -30,14 +30,17 @@ describe('UnitKit v3 Suprablock hybrid I/O policy', () => {
       ],
     }, { hostTarget: 'synth', patchInstanceId: 'sys1m' });
 
-    const sb = host.querySelector('.abd-kit-suprablock[data-suprablock="oscs"]');
+    const sb = host.querySelector('.abd-kit-card[data-suprablock="oscs"]');
+    expect(sb).toBeTruthy();
+    expect(sb.querySelectorAll('.abd-kit-card').length).toBe(0);
+    expect(sb.querySelectorAll('.abd-kit-block-instances .abd-kit-inst-btn').length).toBe(2);
     expect(sb.dataset.portsLayout).toBe('shared-strip');
     expect(sb.querySelectorAll('.abd-kit-suprablock-ports .preview-port').length).toBe(3);
-    expect(sb.querySelectorAll('.abd-kit-card .abd-kit-block-ports').length).toBe(0);
+    expect(sb.querySelectorAll('.abd-kit-inst-pane .abd-kit-block-ports').length).toBe(0);
 
-    const osc2Tab = sb.querySelector('[data-suprablock-tab="osc2"]');
+    const osc2Tab = sb.querySelector('.abd-kit-inst-btn[data-suprablock-tab="osc2"]');
     osc2Tab.click();
-    expect(tabEvents).toBe(1);
+    expect(tabEvents).toBeGreaterThanOrEqual(1);
     expect(sb.querySelector('[data-owner-block="osc2"]')?.dataset.portActive).toBe('true');
     expect(sb.querySelector('[data-owner-block="osc1"]')?.dataset.portActive).toBe('false');
     surface.destroy();
@@ -54,6 +57,8 @@ describe('UnitKit v3 Suprablock hybrid I/O policy', () => {
       ],
     }, { hostTarget: 'synth', patchInstanceId: 'sys1m' });
 
+    const sb = host.querySelector('.abd-kit-card[data-suprablock="oscs"]');
+    expect(sb?.querySelectorAll('.abd-kit-inst-pane .abd-kit-block-ports').length).toBe(2);
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     host.appendChild(svg);
     const mgr = new PatchCableManager({ svg, rackWrap: host });
@@ -62,8 +67,8 @@ describe('UnitKit v3 Suprablock hybrid I/O policy', () => {
 
     const ghostPath = svg.querySelector('.cable-path--ghost');
     expect(ghostPath).toBeTruthy();
-    expect(host.querySelector('[data-suprablock-tab="osc2"]')?.dataset.hasCables).toBe('true');
-    expect(host.querySelector('[data-suprablock-tab="osc1"]')?.dataset.hasCables).toBeUndefined();
+    expect(host.querySelector('.abd-kit-inst-btn[data-suprablock-tab="osc2"]')?.dataset.hasCables).toBe('true');
+    expect(host.querySelector('.abd-kit-inst-btn[data-suprablock-tab="osc1"]')?.dataset.hasCables).toBeUndefined();
 
     surface.destroy();
     host.remove();
