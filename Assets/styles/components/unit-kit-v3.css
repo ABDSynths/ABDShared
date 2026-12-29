@@ -86,3 +86,19 @@
 .abd-faceplate-patch-host[data-mono-active="true"] .abd-kit-block-ports .mod-jack[data-jack-direction="in"] {
   --jack-signal-color: var(--color-danger); --jack-activity: 0.92;
 }
+.abd-kit-suprablock {
+  grid-column: 1 / -1;
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md, 6px);
+  border: 1px solid var(--color-panel-border-strong, var(--color-panel-border));
+  background: color-mix(in srgb, var(--color-panel-surface) 70%, var(--color-bg-base));
+}
+.abd-kit-suprablock-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-panel-border-dim, var(--color-panel-border));
+}
+.abd-kit-suprablock-title {
+  margin: 0; font-family: var(--font-mono); font-size: var(--text-xs);
+  font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-accent);
+}
+.abd-kit-suprablock-grid { inline-size: 100%; }

@@ -56,18 +56,18 @@ export function resolveCddControlSpec(controlDef = {}, cddIndexOrSpec = null) {
   };
 }
 
-export function resolveVariationCascade({ suiteDefaults = {}, uiDefaults = {}, blockSkin = {}, controlSpec = {} } = {}) {
-  const variant = controlSpec.variant || blockSkin.variant || uiDefaults.variant || suiteDefaults.variant || 'ms2000';
-  const size = controlSpec.size || blockSkin.size || uiDefaults.size || suiteDefaults.size || 'md';
-  const accent = controlSpec.accent || blockSkin.accent || uiDefaults.accent || suiteDefaults.accent || '';
+export function resolveVariationCascade({ suiteDefaults = {}, uiDefaults = {}, suprablockSkin = {}, blockSkin = {}, controlSpec = {} } = {}) {
+  const variant = controlSpec.variant || suprablockSkin.variant || blockSkin.variant || uiDefaults.variant || suiteDefaults.variant || 'ms2000';
+  const size = controlSpec.size || suprablockSkin.size || blockSkin.size || uiDefaults.size || suiteDefaults.size || 'md';
+  const accent = controlSpec.accent || suprablockSkin.accent || blockSkin.accent || uiDefaults.accent || suiteDefaults.accent || '';
   return { variant, size, accent, skin: variant };
 }
 
-function hydrateBlockV3(block, cddIndex, uiDefaults) {
+function hydrateBlockV3(block, cddIndex, uiDefaults, suprablockSkin = {}) {
   const blockSkin = block.skin || {};
   const hydrate = (list = []) => list.map((ctrl) => {
     const base = resolveCddControlSpec(ctrl, cddIndex);
-    const v = resolveVariationCascade({ uiDefaults, blockSkin, controlSpec: base });
+    const v = resolveVariationCascade({ uiDefaults, suprablockSkin, blockSkin, controlSpec: base });
     return { ...base, variant: v.variant, size: v.size, accent: v.accent };
   });
   const subgroups = Array.isArray(block.subgroups) ? block.subgroups : null;
@@ -100,12 +100,39 @@ export function mountUnitKitV3Surface(host, scope, bridge, layoutSpec = {}, opti
   host.appendChild(root);
 
   const sortedBlocks = [...(layoutSpec.blocks || [])].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  const supraByBlock = new Map();
+  const supraContainers = new Map();
+  for (const sb of layoutSpec.suprablocks || []) {
+    if (!sb?.id || !Array.isArray(sb.blocks)) continue;
+    for (const bid of sb.blocks) supraByBlock.set(bid, sb);
+  }
+  const ensureSupraGrid = (sb) => {
+    if (supraContainers.has(sb.id)) return supraContainers.get(sb.id);
+    const sec = document.createElement('section');
+    sec.className = 'abd-kit-suprablock';
+    sec.dataset.suprablock = sb.id;
+    const head = document.createElement('div');
+    head.className = 'abd-kit-suprablock-head';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'abd-kit-suprablock-title';
+    titleEl.textContent = locale === 'es' ? (sb.titleEs || sb.title || sb.id) : (sb.title || sb.id);
+    head.appendChild(titleEl);
+    const subGrid = document.createElement('div');
+    subGrid.className = 'abd-kit-grid abd-kit-grid--blocks abd-kit-suprablock-grid';
+    sec.append(head, subGrid);
+    grid.appendChild(sec);
+    supraContainers.set(sb.id, subGrid);
+    return subGrid;
+  };
   const mounted = [];
   for (const rawBlock of sortedBlocks) {
-    const block = hydrateBlockV3(rawBlock, cddIndex, uiDefaults);
-    const skin = block.skin?.variant || uiDefaults.variant || options.skin || 'ms2000';
+    const sb = supraByBlock.get(rawBlock.id) || null;
+    const sbSkin = sb?.skin || {};
+    const block = hydrateBlockV3(rawBlock, cddIndex, uiDefaults, sbSkin);
+    const skin = sbSkin.variant || block.skin?.variant || uiDefaults.variant || options.skin || 'ms2000';
     const ctx = resolveUnitContext(options.unitId || layoutSpec.productId || '', { ...options, skin });
-    const api = mountKitBlock(grid, scope, bridge, block, {
+    const targetGrid = sb ? ensureSupraGrid(sb) : grid;
+    const api = mountKitBlock(targetGrid, scope, bridge, block, {
       ...options, locale, context: ctx, onOpenDrawer: options.onOpenDrawer,
     });
     if (Array.isArray(rawBlock.subgroups) && rawBlock.subgroups.length > 0 && api?.card?.cardEl) {

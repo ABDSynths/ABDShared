@@ -1,7 +1,7 @@
 /**
  * ABDShared — Components/SynthEngines/Sys1m/sys1mModularHelp.js
  * Bilingual help entries (ES/EN) projected into ABDModular/specs/docs/modules_help.json.
- * Strictly < 120 lines.
+ * Strictly < 135 lines.
  */
 
 export const SYS1M_MODULAR_HELP = {
@@ -33,18 +33,32 @@ export const SYS1M_MODULAR_HELP = {
       en: ['Instantiate two `sys1m_osc` modules to recreate OSC 1 + OSC 2 with Cross Mod or Hard Sync.'],
     },
   },
-  sys1m_mixer: {
+  sys1m_noise: {
     summary: {
-      es: 'Mezclador de 3 entradas (OSC 1, OSC 2, SUB/EXT) con la curva logarítmica calibrada del SYSTEM-1m y generador de ruido White/Pink.',
-      en: '3-input mixer (OSC 1, OSC 2, SUB/EXT) using the calibrated SYSTEM-1m gain law plus internal White/Pink noise generator.',
+      es: 'Generador de ruido blanco y rosa (filtro Kellet de 3 polos) del Roland SYSTEM-1m.',
+      en: 'White and pink noise generator (3-pole Kellet filter) from the Roland SYSTEM-1m.',
     },
     signalFlow: {
-      es: 'Conecta los osciladores en `in_1`, `in_2` y `in_sub` (o EXT) y lleva `out` hacia `sys1m_vcf`.',
-      en: 'Patch oscillators into `in_1`, `in_2` and `in_sub` (or EXT) and send `out` to `sys1m_vcf`.',
+      es: 'Conecta `out` hacia `in_noise` de `sys1m_mixer` o a entradas de modulación (`xmod_in`, S&H).',
+      en: 'Route `out` into `sys1m_mixer` `in_noise` or modulation inputs (`xmod_in`, S&H).',
     },
     tips: {
-      es: ['Sube `noise` aunque no haya cables en `in_sub` para añadir aire blanco o rosa al filtro.'],
-      en: ['Raise `noise` even with unpatched inputs to blend white or pink noise into the filter.'],
+      es: ['El ruido rosa aporta cuerpo grave ideal para percusión o viento; el blanco añade brillo siseante.'],
+      en: ['Pink noise gives warm low-end body for percussion and wind; white noise adds crisp sibilance.'],
+    },
+  },
+  sys1m_mixer: {
+    summary: {
+      es: 'Mezclador puro de 4 canales (OSC 1, OSC 2, SUB/EXT, NOISE) con la curva logarítmica calibrada del Roland SYSTEM-1m.',
+      en: 'Clean 4-channel mixer (OSC 1, OSC 2, SUB/EXT, NOISE) using the calibrated logarithmic gain law of the Roland SYSTEM-1m.',
+    },
+    signalFlow: {
+      es: 'Conecta osciladores y `sys1m_noise` en `in_1`, `in_2`, `in_sub` e `in_noise` y lleva `out` hacia `sys1m_vcf`.',
+      en: 'Patch oscillators and `sys1m_noise` into `in_1`, `in_2`, `in_sub` and `in_noise`, and send `out` to `sys1m_vcf`.',
+    },
+    tips: {
+      es: ['Al pasar de mitad de recorrido satura musicalmente el filtro Ladder como en el hardware original.'],
+      en: ['Pushing channel levels past noon drives the Ladder filter musically just like the hardware.'],
     },
   },
   sys1m_pitch_env: {

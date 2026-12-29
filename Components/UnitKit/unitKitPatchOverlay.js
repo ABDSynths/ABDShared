@@ -30,11 +30,17 @@ function saveCablePrefs(prefs) {
   } catch {}
 }
 
-export function mountBlockPortsStrip(cardBodyEl, ports = [], instanceId = 'synth') {
-  if (!cardBodyEl || !Array.isArray(ports) || ports.length === 0) return null;
+export function filterExposedPorts(ports = [], target = 'synth') {
+  if (!Array.isArray(ports) || !target) return [];
+  return ports.filter((p) => Array.isArray(p?.exposeIn) && p.exposeIn.includes(target));
+}
+
+export function mountBlockPortsStrip(cardBodyEl, ports = [], instanceId = 'synth', hostTarget = 'synth') {
+  const exposed = filterExposedPorts(ports, hostTarget);
+  if (!cardBodyEl || exposed.length === 0) return null;
   const strip = document.createElement('div');
   strip.className = 'abd-kit-block-ports';
-  for (const p of ports) {
+  for (const p of exposed) {
     const id = `${instanceId}.${p.port}`;
     const sock = createPortSocket({
       id,

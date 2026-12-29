@@ -1,7 +1,7 @@
 /**
  * ABDShared — Components/SynthEngines/Sys1m/sys1mModularExport.js
- * Declarative projection from SYS1M_BLOCK_ROWS + CDD v2.0 -> 8 ABDModular .module.json specs.
- * Strictly < 155 lines.
+ * Declarative projection from SYS1M_BLOCK_ROWS + exposeIn ports -> 9 ABDModular specs.
+ * Strictly < 150 lines.
  */
 
 import { SYS1M_MODULAR_HELP } from './sys1mModularHelp.js';
@@ -23,11 +23,6 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'wave', source: 'lfo_wave', label: 'Wave', widget: 'segmented' },
       { id: 'key_trig', source: 'lfo_key_trig', label: 'Key Trig', widget: 'toggle', tier: 'expanded' },
       { id: 'bipolar', label: 'Bipolar', min: 0, max: 1, default: 1, step: 1, widget: 'toggle', tier: 'expanded' },
-    ],
-    ports: [
-      { id: 'rate_cv', label: 'RATE CV', direction: 'in', type: 'cv' },
-      { id: 'sync_in', label: 'SYNC IN', direction: 'in', type: 'gate' },
-      { id: 'out', label: 'OUT', direction: 'out', type: 'cv' },
     ],
   },
   {
@@ -51,15 +46,19 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'variant', source: 'osc2_variant', label: 'Bank', widget: 'segmented' },
       { id: 'ring', source: 'osc2_ring', label: 'Ring Mod', widget: 'toggle', tier: 'expanded' },
     ],
-    ports: [
-      { id: 'v_oct', label: 'V/OCT', direction: 'in', type: 'cv' },
-      { id: 'color_cv', label: 'COLOR CV', direction: 'in', type: 'cv' },
-      { id: 'xmod_in', label: 'XMOD IN', direction: 'in', type: 'audio' },
-      { id: 'sync_in', label: 'SYNC IN', direction: 'in', type: 'audio' },
-      { id: 'ring_in', label: 'RING IN', direction: 'in', type: 'audio' },
-      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
-      { id: 'sub_1', label: 'SUB -1', direction: 'out', type: 'audio' },
-      { id: 'sub_2', label: 'SUB -2', direction: 'out', type: 'audio' },
+  },
+  {
+    id: 'sys1m_noise',
+    blockId: 'noise',
+    metadata: {
+      name: 'SYS-1m NOISE', family: 'utility', version: '1.0.0',
+      description: 'Generador de ruido White/Pink (filtro Kellet) del Roland SYSTEM-1m.',
+      tags: ['noise', 'white', 'pink', 'roland', 'system-1m', 'aira', 'acb'],
+      defaultSkin: 'industrial',
+    },
+    help: SYS1M_MODULAR_HELP.sys1m_noise,
+    params: [
+      { id: 'noise_type', source: 'noise_type', label: 'Type', widget: 'segmented', choiceLabels: ['Pink', 'White'] },
     ],
   },
   {
@@ -67,8 +66,8 @@ export const SYS1M_MODULAR_EXPORT = [
     blockId: 'mixer',
     metadata: {
       name: 'SYS-1m MIXER', family: 'utility', version: '1.0.0',
-      description: 'Mezclador calibrado de 3 canales (OSC1/OSC2/SUB-EXT) con generador de ruido White/Pink del Roland SYSTEM-1m.',
-      tags: ['mixer', 'noise', 'roland', 'system-1m', 'aira', 'acb'],
+      description: 'Mezclador puro de 4 canales (OSC1, OSC2, SUB/EXT, NOISE) con curva calibrada del Roland SYSTEM-1m.',
+      tags: ['mixer', 'roland', 'system-1m', 'aira', 'acb'],
       defaultSkin: 'industrial',
     },
     help: SYS1M_MODULAR_HELP.sys1m_mixer,
@@ -77,13 +76,6 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'osc2', source: 'mix_osc2', label: 'OSC 2', min: 0, max: 1, default: 0.5, step: 0.01, units: '' },
       { id: 'sub', source: 'mix_sub', label: 'Sub/Ext', min: 0, max: 1, default: 0, step: 0.01, units: '' },
       { id: 'noise', source: 'mix_noise', label: 'Noise', min: 0, max: 1, default: 0, step: 0.01, units: '' },
-      { id: 'noise_type', source: 'noise_type', label: 'Noise Type', widget: 'segmented', choiceLabels: ['Pink', 'White'] },
-    ],
-    ports: [
-      { id: 'in_1', label: 'OSC 1', direction: 'in', type: 'audio' },
-      { id: 'in_2', label: 'OSC 2', direction: 'in', type: 'audio' },
-      { id: 'in_sub', label: 'SUB/EXT', direction: 'in', type: 'audio' },
-      { id: 'out', label: 'MIX OUT', direction: 'out', type: 'audio' },
     ],
   },
   {
@@ -100,10 +92,6 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'depth', source: 'pitch_env_depth', label: 'Env', min: -1, max: 1, default: 0, step: 0.01, units: '' },
       { id: 'attack', source: 'pitch_env_attack', label: 'Attack', min: 0, max: 1, default: 0, step: 0.01, units: '' },
       { id: 'decay', source: 'pitch_env_decay', label: 'Decay', min: 0, max: 1, default: 0.25, step: 0.01, units: '' },
-    ],
-    ports: [
-      { id: 'gate', label: 'GATE IN', direction: 'in', type: 'gate' },
-      { id: 'out', label: 'CV OUT', direction: 'out', type: 'cv' },
     ],
   },
   {
@@ -124,14 +112,6 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'lfo_amt', label: 'LFO Amt', min: -1, max: 1, default: 0.25, step: 0.01, units: '', tier: 'expanded' },
       { id: 'key_track', source: 'filter_key_follow', label: 'Key', min: -1, max: 1, default: 0, step: 0.01, units: '', tier: 'expanded' },
       { id: 'slope', source: 'lpf_type', label: 'Slope', widget: 'segmented', choiceLabels: ['-24 dB', '-12 dB'] },
-    ],
-    ports: [
-      { id: 'in', label: 'IN', direction: 'in', type: 'audio' },
-      { id: 'ext_in', label: 'EXT IN', direction: 'in', type: 'audio' },
-      { id: 'cutoff_cv', label: 'CUTOFF CV', direction: 'in', type: 'cv' },
-      { id: 'lfo_in', label: 'LFO IN', direction: 'in', type: 'cv' },
-      { id: 'v_oct', label: 'V/OCT', direction: 'in', type: 'cv' },
-      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
     ],
   },
   {
@@ -193,13 +173,6 @@ export const SYS1M_MODULAR_EXPORT = [
       },
       { id: 'depth', source: 'scatter_depth', label: 'Depth', min: 0, max: 10, default: 5, step: 1, units: '' },
       { id: 'bpm', label: 'BPM', min: 40, max: 240, default: 120, step: 1, units: 'bpm' },
-    ],
-    ports: [
-      { id: 'in_l', label: 'IN L', direction: 'in', type: 'audio' },
-      { id: 'in_r', label: 'IN R', direction: 'in', type: 'audio' },
-      { id: 'depth_cv', label: 'DEPTH CV', direction: 'in', type: 'cv' },
-      { id: 'out_l', label: 'OUT L', direction: 'out', type: 'audio' },
-      { id: 'out_r', label: 'OUT R', direction: 'out', type: 'audio' },
     ],
   },
 ];

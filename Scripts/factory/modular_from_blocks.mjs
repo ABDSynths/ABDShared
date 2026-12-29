@@ -72,15 +72,28 @@ export function computeModuleHp(params = {}, ports = [], overrideHp = null) {
   return Math.max(6, Math.ceil(hp / 2) * 2);
 }
 
+export function projectModularPorts(blockPorts = []) {
+  return (blockPorts || [])
+    .filter((p) => Array.isArray(p?.exposeIn) && p.exposeIn.includes('modular'))
+    .map((p) => ({
+      id: p.modularId || p.id || p.port,
+      label: p.modularLabel || p.label || p.port,
+      direction: p.direction || 'in',
+      type: p.signal || p.type || 'audio',
+    }));
+}
+
 export function compileModulesFromBlockCatalog(catalog) {
   const blocks = typeof catalog.buildSys1mBlocks === 'function' ? catalog.buildSys1mBlocks() : (catalog.blocks || []);
+  const blockById = new Map((blocks || []).map((b) => [b.id, b]));
   const cddLookup = catalog.SYS1M_CDD_LOOKUP || catalog.cddLookup || new Map();
   const blockParams = indexBlockParams(blocks);
   const specs = catalog.SYS1M_MODULAR_EXPORT || catalog.MODULAR_EXPORT || [];
   return specs.map((mod) => {
     const params = {};
     for (const entry of mod.params || []) params[entry.id] = buildParamDef(entry, blockParams, cddLookup);
-    const ports = mod.ports || [];
+    const srcBlock = mod.blockId ? blockById.get(mod.blockId) : null;
+    const ports = Array.isArray(mod.ports) ? mod.ports : projectModularPorts(srcBlock?.ports);
     const hp = computeModuleHp(params, ports, mod.metadata?.rack?.hp);
     return {
       schemaVersion: '1.0',
