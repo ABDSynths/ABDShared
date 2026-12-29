@@ -1,4 +1,5 @@
 #include "La50SoundEngine.h"
+#include "DspCore/DspCore.h"
 #include "Cm32FactoryPresets.gen.h"
 #include "D110FactoryPresets.gen.h"
 #include "La50FactoryPresets.h"
@@ -231,6 +232,7 @@ void La50SoundEngine::setSustainPedal(bool down) noexcept
 bool La50SoundEngine::renderBlock(float* outL, float* outR, int numSamples) noexcept
 {
     if (!outL || !outR || numSamples <= 0) return false;
+    const abd::dsp::ScopedNoDenormals noDenormals;
     if (!kernel_ || (!(kernel_->upperTone.anySounding() || kernel_->lowerTone.anySounding() || kernel_->chase.hasPending()) && reverbTailCounter_ <= 0))
     {
         if (kernel_) { kernel_->upperTone.advanceCommonLfos(numSamples); if (patch_.keyMode != la50::KeyMode::kWhole) kernel_->lowerTone.advanceCommonLfos(numSamples); }
