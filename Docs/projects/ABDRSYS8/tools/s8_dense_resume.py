@@ -77,7 +77,8 @@ def main():
     def save():
         meta = [{"name": t["name"], "phase": t["phase"], "dur": t["dur"], "pre": t["pre"], "sr": t["sr"],
                  "notes": t["notes"], "ccs": t["ccs"], "bend": t["bend"], "at": t["at"], "pc": t["pc"],
-                 "chan": t["chan"], "plugin": t["plugin"], "meta": t["meta"]} for t in takes]
+                 "chan": t["chan"], "plugin": t["plugin"], "meta": t["meta"],
+                 "base": t["base"], "variation": t["variation"], "cc_state": t["cc_state"]} for t in takes]
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "01_oscillators_f6_takes.json").write_text(json.dumps(meta), encoding="utf-8")
         res = [results.get(t["name"], {"name": t["name"], "phase": t["phase"], "ok": False,

@@ -924,27 +924,89 @@ def analyze3():
     out["tables"]["lfo_depth"] = rows
 
     # ---- Portamento
+    # Short takes porta_* for CC5 0..80 (legacy method: note2 G3 at 0.5 s, window 0.4..1.25 s,
+    # shared plugin instance). Clean long takes f3p_porta_* for CC5 96/112/127: fresh plugin
+    # instance per take, note1 C3 held 0..2.75 s (settles at 130.81 Hz by ~2.0-2.8 s), note2 G3
+    # on at 2.5 s (legato onset) held to the end. Times below are measured from the legato
+    # note-on (0.5 s for short, 2.5 s for clean long takes).
+    F_START = 130.81
+    F_TARGET = 196.0
     rows = []
+    long_rows = []
     for v in ENV:
-        d = load(f"porta_{v}")
+        lname = f"f3p_porta_{v}"
+        long_mode = lname in _results()
+        name = lname if long_mode else f"porta_{v}"
+        d = load(name)
         sr = d["sr"]
+        dur = d["n"] / sr
+        leg = 2.5 if long_mode else 0.5
         ts = []; fs = []
-        tt = 0.40
-        while tt + 0.05 <= 1.25:
+        tt = (leg - 0.2) if long_mode else 0.40
+        t_lim = (dur - 0.06) if long_mode else 1.25
+        step = 0.01 if long_mode else 0.005
+        while tt + 0.05 <= t_lim:
             fs.append(f0_ac(seg(d, tt, tt + 0.05), sr, 60.0, 500.0))
             ts.append(tt + 0.025)
-            tt += 0.005
+            tt += step
         ts = np.array(ts); fs = np.array(fs)
         m = fs > 0
         if m.sum() >= 3:
             fs = np.interp(ts, ts[m], fs[m])
-        target = 196.0
-        t5 = next((ts[i] for i in range(len(fs)) if fs[i] >= 0.95 * target and all(fs[j] >= 0.95 * target for j in range(i, min(len(fs), i + 3)))), None)
-        rows.append({"portaCC": v,
-                     "timeToTarget5pctMs": round((t5 - 0.5) * 1000.0, 0) if t5 is not None else None,
-                     "f0At590ms": round(float(np.median(fs[(ts >= 0.55) & (ts <= 0.63)])), 1) if len(fs) else None,
-                     "f0At1100ms": round(float(np.median(fs[-6:])), 1) if len(fs) else None})
+
+        def first_cross(ff):
+            if len(fs) == 0:
+                return None
+            for i in range(len(fs)):
+                if fs[i] >= ff and all(fs[j] >= ff for j in range(i, min(len(fs), i + 3))):
+                    return float(ts[i])
+            return None
+
+        def f_at(tq):
+            sel = fs[(ts >= tq - 0.05) & (ts <= tq + 0.05)]
+            return round(float(np.median(sel)), 1) if len(sel) else None
+
+        t5 = first_cross(0.95 * F_TARGET)
+        if long_mode:
+            f590 = f_at(leg + 0.09)
+            f1100 = f_at(leg + 0.6)
+        else:
+            f590 = round(float(np.median(fs[(ts >= 0.55) & (ts <= 0.63)])), 1) if len(fs) else None
+            f1100 = round(float(np.median(fs[-6:])), 1) if len(fs) else None
+        row = {"portaCC": v, "source": name,
+               "timeToTarget5pctMs": round((t5 - leg) * 1000.0, 0) if t5 is not None else None,
+               "f0At590ms": f590,
+               "f0At1100ms": f1100}
+        rows.append(row)
+        if long_mode:
+            def span(frac):
+                return F_START + frac * (F_TARGET - F_START)
+
+            def tc(ff):
+                t = first_cross(ff)
+                return round((t - leg) * 1000.0, 0) if t is not None else None
+
+            far = np.where(np.abs(fs - F_TARGET) > 0.3)[0]
+            settle_t = (float(ts[far[-1] + 1]) if len(far) and far[-1] + 1 < len(ts)
+                        else (float(ts[0]) if len(far) == 0 else None))
+            lr = {"portaCC": v, "take": name, "takeDurMs": round(dur * 1000.0, 0),
+                  "legatoAtMs": round(leg * 1000.0, 0),
+                  "preLegatoF0Hz": f_at(leg - 0.06),
+                  "timeTo50pctSpanMs": tc(span(0.50)), "timeTo90pctSpanMs": tc(span(0.90)),
+                  "timeTo95pctSpanMs": tc(span(0.95)), "timeTo99pctSpanMs": tc(span(0.99)),
+                  "timeTo95pctTargetHzMs": row["timeToTarget5pctMs"],
+                  "timeTo99pctTargetHzMs": tc(0.99 * F_TARGET),
+                  "settleMs": (round((settle_t - leg) * 1000.0, 0) if settle_t is not None else None),
+                  "f0AtLeg90ms": f590, "f0AtLeg600ms": f1100,
+                  "f0AtLeg1s": f_at(leg + 1.0), "f0AtLeg1_5s": f_at(leg + 1.5),
+                  "f0AtLeg2s": f_at(leg + 2.0), "f0AtLeg3s": f_at(leg + 3.0),
+                  "f0AtLeg5s": f_at(leg + 5.0), "f0EndHz": round(float(np.median(fs[-6:])), 1) if len(fs) else None,
+                  "cappedAtEnd": bool(len(fs) == 0 or fs[-1] < 0.95 * F_TARGET),
+                  "nanInfCount": int(rs(name)["metrics"].get("nanInfCount") or 0)}
+            long_rows.append(lr)
     out["tables"]["portamento"] = rows
+    if long_rows:
+        out["tables"]["long_portamento"] = long_rows
 
     # ---- Velocity sens
     rows = []
@@ -1348,13 +1410,27 @@ def analyze_dense():
             for c in colors:
                 vals = [cent[(osc, i, w, c)] for i in idxs if (osc, i, w, c) in cent]
                 rv = [rmsd[(osc, i, w, c)] for i in idxs if (osc, i, w, c) in rmsd]
-                vals_hi = [cent[(osc, i, w, c)] for i in (2, 4, 6, 7) if (osc, i, w, c) in cent]
-                rv_hi = [rmsd[(osc, i, w, c)] for i in (2, 4, 6, 7) if (osc, i, w, c) in rmsd]
+                vals_hi = [cent[(osc, i, w, c)] for i in (2, 3, 4, 5, 6, 7, 8) if (osc, i, w, c) in cent]
+                rv_hi = [rmsd[(osc, i, w, c)] for i in (2, 3, 4, 5, 6, 7, 8) if (osc, i, w, c) in rmsd]
+                v358 = [cent[(osc, i, w, c)] for i in (3, 5, 8) if (osc, i, w, c) in cent]
+                v467 = [cent[(osc, i, w, c)] for i in (4, 6, 7) if (osc, i, w, c) in cent]
+                r358 = [rmsd[(osc, i, w, c)] for i in (3, 5, 8) if (osc, i, w, c) in rmsd]
+                r467 = [rmsd[(osc, i, w, c)] for i in (4, 6, 7) if (osc, i, w, c) in rmsd]
+                d358_467 = None
+                if v358 and v467:
+                    d358_467 = round(max(abs(a - b) for a in v358 for b in v467), 0)
+                dr358_467 = None
+                if r358 and r467:
+                    dr358_467 = round(max(abs(a - b) for a in r358 for b in r467), 2)
                 cmp_rows.append({"osc": osc, "wave": w, "colorCC": c,
                                  "centSpreadAll": round(max(vals) - min(vals), 0),
                                  "rmsSpreadAll": round(max(rv) - min(rv), 2),
-                                 "centSpread247": round(max(vals_hi) - min(vals_hi), 0) if vals_hi else None,
-                                 "rmsSpread247": round(max(rv_hi) - min(rv_hi), 2) if rv_hi else None})
+                                 "centSpreadMorph": round(max(vals_hi) - min(vals_hi), 0) if vals_hi else None,
+                                 "rmsSpreadMorph": round(max(rv_hi) - min(rv_hi), 2) if rv_hi else None,
+                                 "centSpread358": round(max(v358) - min(v358), 0) if v358 else None,
+                                 "centSpread467": round(max(v467) - min(v467), 0) if v467 else None,
+                                 "centDiff358_467": d358_467,
+                                 "rmsDiff358_467": dr358_467})
     out["tables"]["dense_idx_spread"] = cmp_rows
     summary = []
     for osc in (1, 2):
