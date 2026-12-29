@@ -82,6 +82,12 @@ export {
   mountKitBlockGroup,
   mountKitBlockSubTabs,
 } from './unitKitBlockLayout.js';
+export {
+  SUPRABLOCK_SHARED_PORTS_MAX,
+  resolveSuprablockPortsLayout,
+  mountTabbedSuprablock,
+  createSuprablockShell,
+} from './unitKitSuprablock.js';
 
 export { UnitEngineShell, createManifestEnginePanel } from './unitEngineShell.js';
 export { attachShellUniversalLcd } from './unitEngineShellLcd.js';
