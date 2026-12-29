@@ -84,10 +84,9 @@ export function createBlockDrawer({
     sec.append(h, grid);
     parent.appendChild(sec);
     const zone = kind === 'primary' ? 'basic' : 'expanded';
-    const faderMode = ctx.controlMap?.continuous === 'fader';
     const isBtn = (s) => !['fader', 'knob', 'slider'].includes(ctx.resolveControlKind(s, zone));
-    const sliders = faderMode ? specs.filter((s) => !isBtn(s)) : specs;
-    const buttons = faderMode ? specs.filter(isBtn) : [];
+    const sliders = specs.filter((s) => !isBtn(s));
+    const buttons = specs.filter(isBtn);
     const mountOne = (spec) => {
       const res = mountKitSpecCell(grid, scope, bridge, spec, {
         locale: loc, context: ctx, zone,
