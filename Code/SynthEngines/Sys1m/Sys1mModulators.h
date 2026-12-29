@@ -49,10 +49,10 @@ public:
         const float hz = tempoSync ? tempoSyncLfoHz(rateHz, tempoBpm) : std::clamp(rateHz, 0.045f, 200.0f);
         phase_ += hz * dt;
         if (phase_ >= 1.0f) phase_ -= 1.0f;
-        // HW S&H updates ~1/3 of the LFO clock; Chaos glides between random targets at ~1/4 clock.
-        shPhase_ += hz * (1.0f / 3.0f) * dt;
+        // HW S&H updates at the LFO clock rate (S&H rate ~= LFO rate); Chaos glides at ~1/2 clock.
+        shPhase_ += hz * 1.0f * dt;
         if (shPhase_ >= 1.0f) { shPhase_ -= 1.0f; shVal_ = nextRandBipolar(); }
-        chaosPhase_ += hz * 0.25f * dt;
+        chaosPhase_ += hz * 0.5f * dt;
         if (chaosPhase_ >= 1.0f) { chaosPhase_ -= 1.0f; smoothCurrent_ = smoothTarget_; smoothTarget_ = nextRandBipolar(); }
 
         float raw = 0.0f;

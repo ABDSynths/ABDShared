@@ -222,7 +222,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     xmodPhase_ += f2 / static_cast<float>(sampleRate_);
     if (xmodPhase_ >= 1.0f) xmodPhase_ -= 1.0f;
     const float xmodMod = 6.0f * (xmodPhase_ * xmodPhase_ - xmodPhase_ + 0.16666667f);
-    const float xmodCycles = std::clamp(xmodAmt * xmodAmt * 2.6f * (f1 / std::max(f2, 1.0f)), 0.0f, 64.0f) * xmodMod;
+    const float xmodCycles = std::clamp(xmodAmt * xmodAmt * 3.4f * (f1 / std::max(f2, 1.0f)), 0.0f, 64.0f) * xmodMod; // XMOD centroide CC127 -17..-22% bajo; se aumenta profundidad
     const float o1 = osc1_.processSample(f1, patch.osc1Wave, patch.osc1Variant, color1, xmodCycles * kTwoPi, wrap1, frac1, sub1, sub2);
     if (patch.osc2Sync && wrap1)
         osc2_.forceSyncReset(frac1 * (f2 / std::max(f1, 1.0f)));
@@ -234,15 +234,15 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     pinkB0_ = abd::dsp::flushDenorm(0.99765f * pinkB0_ + white * 0.0990460f);
     pinkB1_ = abd::dsp::flushDenorm(0.96300f * pinkB1_ + white * 0.2965164f);
     pinkB2_ = abd::dsp::flushDenorm(0.57000f * pinkB2_ + white * 1.0526913f);
-    const float pink = (pinkB0_ + pinkB1_ + pinkB2_ + white * 0.1848f) * 0.264f;
-    const float noise = patch.noiseWhite ? (white * 2.82f) : pink;
+    const float pink = (pinkB0_ + pinkB1_ + pinkB2_ + white * 0.1848f) * 0.145f; // HW: ruido rosa ~-18 dBFS (era +5.7 dB alto)
+    const float noise = patch.noiseWhite ? (white * 1.55f) : pink; // HW: ruido blanco ~-12.8 dBFS (era +5.3 dB alto)
 
     const float osc2Sig = (monoJacks && patch.ringIn != Sys1mPatch::JackSource::Normalled)
                               ? (o1 * pickLiveJack(patch.ringIn, o2) * 1.4f)
                               : (patch.osc2Ring ? (o1 * o2 * 1.4f) : o2);
     const float extOrSubSig = (monoJacks && patch.extIn != Sys1mPatch::JackSource::Normalled)
                                   ? pickLiveJack(patch.extIn, subLast_)
-                                  : (subLast_ * 0.72f);
+                                  : (subLast_ * 0.40f); // HW sub ~-12.4 dBFS (era +3.7/+5.3 dB alto)
     const float mix = mixerLinearGain(patch.mixOsc1Pct * 0.01f) * o1
                     + mixerLinearGain(patch.mixOsc2Pct * 0.01f) * osc2Sig
                     + mixerLinearGain(patch.mixSubPct * 0.01f) * extOrSubSig
@@ -259,7 +259,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     if (monoJacks && patch.filterEnvIn != Sys1mPatch::JackSource::Normalled)
         fEnv = std::clamp(pickLiveJack(patch.filterEnvIn, fEnv), -1.0f, 1.0f);
 
-    const float keyFollowSt = (patch.filterKeyFollowPct * 0.01f) * (currentPitchNote_ + static_cast<float>(patch.transposeSemitones) - 48.0f);
+    const float keyFollowSt = std::clamp((patch.filterKeyFollowPct * 0.01f) * (currentPitchNote_ + static_cast<float>(patch.transposeSemitones) - 48.0f), -24.0f, 24.0f);
     const float modOct = (hwFilterEnvOct(patch.filterEnvDepthPct * 0.01f) * fEnv)
                        + fltLfoModOct
                        + ((patch.modAssign == 0) ? (patch.modWheel * 3.0f) : 0.0f)

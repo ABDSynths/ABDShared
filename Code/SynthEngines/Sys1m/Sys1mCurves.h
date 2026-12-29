@@ -22,10 +22,11 @@ inline constexpr float kTwoPi = 2.0f * kPi;
 }
 
 // SuperSaw/SuperSquare/SuperTri detune spread: HW plateau ~28 c, rising late to ~136 c at Color=100%.
+// Recalibrado: spread SW (17.6/53.7 c) era excesivo vs HW (8.9/41.0 c); se reduce la curva.
 [[nodiscard]] inline float superDetuneCents(float color01) noexcept
 {
     const float u = std::clamp(color01, 0.0f, 1.0f);
-    return 28.0f + 108.0f * u * u * u * u;
+    return 22.0f + 75.0f * u * u * u * u;
 }
 
 [[nodiscard]] inline float rangeOctaveMultiplier(int rangeIdx0_5) noexcept

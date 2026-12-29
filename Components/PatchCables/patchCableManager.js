@@ -22,6 +22,7 @@ export class PatchCableManager {
         this.hiddenTypes = new Set();
         this.selectedCable = null;
         this.onStateChange = opts.onStateChange || (() => {});
+        this.extraListeners = new Set();
         this.interaction = new CableInteraction({
             manager: this,
             rackWrap: this.rackWrap,
@@ -78,8 +79,19 @@ export class PatchCableManager {
         this.cables.set(cable.id, cable);
         if (normalled) this.normalled.set(toId, cable);
 
-        this.onStateChange();
+        this._notifyStateChange();
         return cable;
+    }
+
+    addStateListener(fn) {
+        if (typeof fn !== 'function') return () => {};
+        this.extraListeners.add(fn);
+        return () => this.extraListeners.delete(fn);
+    }
+
+    _notifyStateChange() {
+        this.onStateChange();
+        for (const fn of this.extraListeners) fn();
     }
 
     markNormalledForInput(toId, cable) {
@@ -91,7 +103,7 @@ export class PatchCableManager {
             if (cable.toId === toId) {
                 this.cables.delete(id);
                 this.normalled.delete(toId);
-                this.onStateChange();
+                this._notifyStateChange();
                 return cable;
             }
         }
@@ -116,33 +128,33 @@ export class PatchCableManager {
     disconnectCable(cableId) {
         this.cables.delete(cableId);
         if (this.selectedCable === cableId) this.selectedCable = null;
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     selectCable(cableId) {
         this.selectedCable = cableId ?? null;
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     toggleCables() {
         this.cablesHidden = !this.cablesHidden;
-        this.onStateChange();
+        this._notifyStateChange();
         return this.cablesHidden;
     }
 
     setShowNormalled(show) {
         this.showNormalled = show;
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     setCableTension(tension) {
         this.cableTension = Math.max(0, Math.min(1, Number(tension) || 0));
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     setSignalPulse(enabled) {
         this.signalPulse = Boolean(enabled);
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     setSignalVisible(types, visible) {
@@ -150,7 +162,7 @@ export class PatchCableManager {
             if (visible) this.hiddenTypes.delete(t);
             else this.hiddenTypes.add(t);
         }
-        this.onStateChange();
+        this._notifyStateChange();
     }
 
     render(svg = this.svg, rackWrap = this.rackWrap) {
@@ -159,28 +171,21 @@ export class PatchCableManager {
         svg.setAttribute('viewBox', `0 0 ${Math.max(1, Math.round(hostRect.width))} ${Math.max(1, Math.round(hostRect.height))}`);
         svg.replaceChildren();
         this.rendered = [];
-
+        for (const t of rackWrap.querySelectorAll('[data-suprablock-tab]')) delete t.dataset.hasCables;
         if (this.cablesHidden) return;
-
-        const positions = this.jackRegistry.getPositionsByIds(
-            [...this.cables.values()].flatMap(c => [c.fromId, c.toId]),
-            rackWrap
-        );
-
+        const positions = this.jackRegistry.getPositionsByIds([...this.cables.values()].flatMap(c => [c.fromId, c.toId]), rackWrap);
         for (const cable of this.cables.values()) {
             const fromPos = positions[cable.fromId];
             const toPos = positions[cable.toId];
             if (!fromPos || !toPos) continue;
-
             const sag = getSag(Math.hypot(toPos.x - fromPos.x, toPos.y - fromPos.y), this.cableTension);
             const cableColor = cable.color || null;
             const portType = this.portTypes.get(cable.fromId) || 'audio';
-
             if ((cable.normalled && !this.showNormalled) || this.hiddenTypes.has(portType)) continue;
-
-            const { path, flowPath } = renderCablePath(svg, fromPos.x, fromPos.y, toPos.x, toPos.y,
-                portType, cableColor, cable.normalled, sag, this.signalPulse && !cable.normalled);
+            const ghost = Boolean(fromPos.ghost || toPos.ghost);
+            const { path, flowPath } = renderCablePath(svg, fromPos.x, fromPos.y, toPos.x, toPos.y, portType, cableColor, cable.normalled, sag, this.signalPulse && !cable.normalled && !ghost);
             path.setAttribute('data-cable-id', cable.id);
+            if (ghost) { path.classList.add('cable-path--ghost'); if (fromPos.tabEl) fromPos.tabEl.dataset.hasCables = 'true'; if (toPos.tabEl) toPos.tabEl.dataset.hasCables = 'true'; }
             this.rendered.push({ fromPos, toPos, sag, path, flowPath });
             if (this.selectedCable === cable.id) {
                 path.setAttribute('stroke-width', String(CABLE_PHYSICS.STROKE_WIDTH + 2));

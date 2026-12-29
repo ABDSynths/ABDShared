@@ -165,7 +165,7 @@ private:
                 if (sp >= 1.0f) sp -= 1.0f;
             }
             (void)sr;
-            return sum * 0.36f;
+            return sum * 0.45f; // nivel Super ~-4..-5.8 dB bajo vs HW; se sube 0.36->0.45
         }
         default:
             return 0.0f;
