@@ -1,0 +1,36 @@
+LOGBEGIN
+START n=30 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/30 o1cd_i6_w5_c48 ok=true size=730292
+TAKE 2/30 o1cd_i6_w5_c64 ok=true size=730292
+TAKE 3/30 o1cd_i6_w5_c80 ok=true size=730292
+TAKE 4/30 o1cd_i6_w5_c96 ok=true size=730292
+TAKE 5/30 o1cd_i6_w5_c112 ok=true size=730292
+TAKE 6/30 o1cd_i6_w5_c127 ok=true size=730292
+TAKE 7/30 o1cd_i7_w0_c0 ok=true size=730292
+TAKE 8/30 o1cd_i7_w0_c16 ok=true size=730292
+TAKE 9/30 o1cd_i7_w0_c32 ok=true size=730292
+TAKE 10/30 o1cd_i7_w0_c48 ok=true size=730292
+TAKE 11/30 o1cd_i7_w0_c64 ok=true size=730292
+TAKE 12/30 o1cd_i7_w0_c80 ok=true size=730292
+TAKE 13/30 o1cd_i7_w0_c96 ok=true size=730292
+TAKE 14/30 o1cd_i7_w0_c112 ok=true size=730292
+TAKE 15/30 o1cd_i7_w0_c127 ok=true size=730292
+TAKE 16/30 o1cd_i7_w1_c0 ok=true size=730292
+TAKE 17/30 o1cd_i7_w1_c16 ok=true size=730292
+TAKE 18/30 o1cd_i7_w1_c32 ok=true size=730292
+TAKE 19/30 o1cd_i7_w1_c48 ok=true size=730292
+TAKE 20/30 o1cd_i7_w1_c64 ok=true size=730292
+TAKE 21/30 o1cd_i7_w1_c80 ok=true size=730292
+TAKE 22/30 o1cd_i7_w1_c96 ok=true size=730292
+TAKE 23/30 o1cd_i7_w1_c112 ok=true size=730292
+TAKE 24/30 o1cd_i7_w1_c127 ok=true size=730292
+TAKE 25/30 o1cd_i7_w2_c0 ok=true size=730292
+TAKE 26/30 o1cd_i7_w2_c16 ok=true size=730292
+TAKE 27/30 o1cd_i7_w2_c32 ok=true size=730292
+TAKE 28/30 o1cd_i7_w2_c48 ok=true size=730292
+TAKE 29/30 o1cd_i7_w2_c64 ok=true size=730292
+TAKE 30/30 o1cd_i7_w2_c80 ok=true size=730292
+FAILS 0
+ALLDONE
+LOGEND

@@ -1,0 +1,66 @@
+LOGBEGIN
+START n=60 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/60 o1cd_i1_w0_c0 ok=true size=730292
+TAKE 2/60 o1cd_i1_w0_c16 ok=true size=730292
+TAKE 3/60 o1cd_i1_w0_c32 ok=true size=730292
+TAKE 4/60 o1cd_i1_w0_c48 ok=true size=730292
+TAKE 5/60 o1cd_i1_w0_c64 ok=true size=730292
+TAKE 6/60 o1cd_i1_w0_c80 ok=true size=730292
+TAKE 7/60 o1cd_i1_w0_c96 ok=true size=730292
+TAKE 8/60 o1cd_i1_w0_c112 ok=true size=730292
+TAKE 9/60 o1cd_i1_w0_c127 ok=true size=730292
+TAKE 10/60 o1cd_i1_w1_c0 ok=true size=730292
+TAKE 11/60 o1cd_i1_w1_c16 ok=true size=730292
+TAKE 12/60 o1cd_i1_w1_c32 ok=true size=730292
+TAKE 13/60 o1cd_i1_w1_c48 ok=true size=730292
+TAKE 14/60 o1cd_i1_w1_c64 ok=true size=730292
+TAKE 15/60 o1cd_i1_w1_c80 ok=true size=730292
+TAKE 16/60 o1cd_i1_w1_c96 ok=true size=730292
+TAKE 17/60 o1cd_i1_w1_c112 ok=true size=730292
+TAKE 18/60 o1cd_i1_w1_c127 ok=true size=730292
+TAKE 19/60 o1cd_i1_w2_c0 ok=true size=730292
+TAKE 20/60 o1cd_i1_w2_c16 ok=true size=730292
+TAKE 21/60 o1cd_i1_w2_c32 ok=true size=730292
+TAKE 22/60 o1cd_i1_w2_c48 ok=true size=730292
+TAKE 23/60 o1cd_i1_w2_c64 ok=true size=730292
+TAKE 24/60 o1cd_i1_w2_c80 ok=true size=730292
+TAKE 25/60 o1cd_i1_w2_c96 ok=true size=730292
+TAKE 26/60 o1cd_i1_w2_c112 ok=true size=730292
+TAKE 27/60 o1cd_i1_w2_c127 ok=true size=730292
+TAKE 28/60 o1cd_i1_w3_c0 ok=true size=730292
+TAKE 29/60 o1cd_i1_w3_c16 ok=true size=730292
+TAKE 30/60 o1cd_i1_w3_c32 ok=true size=730292
+TAKE 31/60 o1cd_i1_w3_c48 ok=true size=730292
+TAKE 32/60 o1cd_i1_w3_c64 ok=true size=730292
+TAKE 33/60 o1cd_i1_w3_c80 ok=true size=730292
+TAKE 34/60 o1cd_i1_w3_c96 ok=true size=730292
+TAKE 35/60 o1cd_i1_w3_c112 ok=true size=730292
+TAKE 36/60 o1cd_i1_w3_c127 ok=true size=730292
+TAKE 37/60 o1cd_i1_w4_c0 ok=true size=730292
+TAKE 38/60 o1cd_i1_w4_c16 ok=true size=730292
+TAKE 39/60 o1cd_i1_w4_c32 ok=true size=730292
+TAKE 40/60 o1cd_i1_w4_c48 ok=true size=730292
+TAKE 41/60 o1cd_i1_w4_c64 ok=true size=730292
+TAKE 42/60 o1cd_i1_w4_c80 ok=true size=730292
+TAKE 43/60 o1cd_i1_w4_c96 ok=true size=730292
+TAKE 44/60 o1cd_i1_w4_c112 ok=true size=730292
+TAKE 45/60 o1cd_i1_w4_c127 ok=true size=730292
+TAKE 46/60 o1cd_i1_w5_c0 ok=true size=730292
+TAKE 47/60 o1cd_i1_w5_c16 ok=true size=730292
+TAKE 48/60 o1cd_i1_w5_c32 ok=true size=730292
+TAKE 49/60 o1cd_i1_w5_c48 ok=true size=730292
+TAKE 50/60 o1cd_i1_w5_c64 ok=true size=730292
+TAKE 51/60 o1cd_i1_w5_c80 ok=true size=730292
+TAKE 52/60 o1cd_i1_w5_c96 ok=true size=730292
+TAKE 53/60 o1cd_i1_w5_c112 ok=true size=730292
+TAKE 54/60 o1cd_i1_w5_c127 ok=true size=730292
+TAKE 55/60 o1cd_i2_w0_c0 ok=true size=730292
+TAKE 56/60 o1cd_i2_w0_c16 ok=true size=730292
+TAKE 57/60 o1cd_i2_w0_c32 ok=true size=730292
+TAKE 58/60 o1cd_i2_w0_c48 ok=true size=730292
+TAKE 59/60 o1cd_i2_w0_c64 ok=true size=730292
+TAKE 60/60 o1cd_i2_w0_c80 ok=true size=730292
+FAILS 0
+ALLDONE
+LOGEND

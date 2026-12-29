@@ -1,0 +1,35 @@
+[run_batch 01_oscillators_f6_b00] takes=60 ok=60 missing=0 done=True 96.7s
+[01_oscillators_f6] chunk 1/9 done 97s
+[run_batch 01_oscillators_f6_b01] takes=60 ok=0 missing=60 done=False 3.2s
+  MISSING: ['o1cd_i2_w0_c96', 'o1cd_i2_w0_c112', 'o1cd_i2_w0_c127', 'o1cd_i2_w1_c0', 'o1cd_i2_w1_c16', 'o1cd_i2_w1_c32', 'o1cd_i2_w1_c48', 'o1cd_i2_w1_c64', 'o1cd_i2_w1_c80', 'o1cd_i2_w1_c96'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 2/9 done 101s
+[run_batch 01_oscillators_f6_b02] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o1cd_i4_w1_c48', 'o1cd_i4_w1_c64', 'o1cd_i4_w1_c80', 'o1cd_i4_w1_c96', 'o1cd_i4_w1_c112', 'o1cd_i4_w1_c127', 'o1cd_i4_w2_c0', 'o1cd_i4_w2_c16', 'o1cd_i4_w2_c32', 'o1cd_i4_w2_c48'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 3/9 done 102s
+[run_batch 01_oscillators_f6_b03] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o1cd_i6_w2_c0', 'o1cd_i6_w2_c16', 'o1cd_i6_w2_c32', 'o1cd_i6_w2_c48', 'o1cd_i6_w2_c64', 'o1cd_i6_w2_c80', 'o1cd_i6_w2_c96', 'o1cd_i6_w2_c112', 'o1cd_i6_w2_c127', 'o1cd_i6_w3_c0'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 4/9 done 104s
+[run_batch 01_oscillators_f6_b04] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o1cd_i7_w2_c96', 'o1cd_i7_w2_c112', 'o1cd_i7_w2_c127', 'o1cd_i7_w3_c0', 'o1cd_i7_w3_c16', 'o1cd_i7_w3_c32', 'o1cd_i7_w3_c48', 'o1cd_i7_w3_c64', 'o1cd_i7_w3_c80', 'o1cd_i7_w3_c96'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 5/9 done 105s
+[run_batch 01_oscillators_f6_b05] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o2cd_i1_w3_c48', 'o2cd_i1_w3_c64', 'o2cd_i1_w3_c80', 'o2cd_i1_w3_c96', 'o2cd_i1_w3_c112', 'o2cd_i1_w3_c127', 'o2cd_i1_w4_c0', 'o2cd_i1_w4_c16', 'o2cd_i1_w4_c32', 'o2cd_i1_w4_c48'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 6/9 done 107s
+[run_batch 01_oscillators_f6_b06] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o2cd_i2_w4_c0', 'o2cd_i2_w4_c16', 'o2cd_i2_w4_c32', 'o2cd_i2_w4_c48', 'o2cd_i2_w4_c64', 'o2cd_i2_w4_c80', 'o2cd_i2_w4_c96', 'o2cd_i2_w4_c112', 'o2cd_i2_w4_c127', 'o2cd_i2_w5_c0'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 7/9 done 109s
+[run_batch 01_oscillators_f6_b07] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o2cd_i4_w4_c96', 'o2cd_i4_w4_c112', 'o2cd_i4_w4_c127', 'o2cd_i4_w5_c0', 'o2cd_i4_w5_c16', 'o2cd_i4_w5_c32', 'o2cd_i4_w5_c48', 'o2cd_i4_w5_c64', 'o2cd_i4_w5_c80', 'o2cd_i4_w5_c96'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 8/9 done 110s
+[run_batch 01_oscillators_f6_b08] takes=60 ok=0 missing=60 done=False 1.6s
+  MISSING: ['o2cd_i6_w5_c48', 'o2cd_i6_w5_c64', 'o2cd_i6_w5_c80', 'o2cd_i6_w5_c96', 'o2cd_i6_w5_c112', 'o2cd_i6_w5_c127', 'o2cd_i7_w0_c0', 'o2cd_i7_w0_c16', 'o2cd_i7_w0_c32', 'o2cd_i7_w0_c48'] ...
+  LOG TAIL: 
+[01_oscillators_f6] chunk 9/9 done 112s
+[01_oscillators_f6] COMPLETE ok=60/540 elapsed=112s
