@@ -7,12 +7,12 @@ tags:
   - moc
   - obsidian
   - arquitectura
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Mapa Maestro de Documentación (`ABDShared/Docs`)
 
-> **Tipo:** Índice / Mapa MOC Obsidian · **Alcance:** Vault completo `ABDShared/Docs` · **Estado:** Vigente (`2026-12-25`)
+> **Tipo:** Índice / Mapa MOC Obsidian · **Alcance:** Vault completo `ABDShared/Docs` · **Estado:** Vigente (`2026-12-28`)
 > **Entrada rápida para LLMs:** [[00_LLM_ROUTER|00_LLM_ROUTER (Invariantes y Enrutador por Tarea)]] · **Grafo visual:** [[00_GRAFO_ARQUITECTURA.canvas|00_GRAFO_ARQUITECTURA.canvas]].
 
 ---
@@ -128,9 +128,11 @@ flowchart LR
 - [[ADR-012-2026-arquitectura-declarativa-synth-factory-y-bancos]]
 - [[decisions/README|decisions/README]]
 
-### `dsp/` — 10 documentos
+### `dsp/` — 12 documentos
+- [[ACB_MODELING_METHODOLOGY]]
 - [[ANALOG_FILTERS_DESIGN_AND_INTEGRATION]]
 - [[ARPEGGIATORS_GUIDE]]
+- [[AUDIO_BASELINE_METHODOLOGY]]
 - [[CONTROL_SEQUENCER_INTEGRATION_GUIDE]]
 - [[DRIFT_ENGINE_GUIDE]]
 - [[EFECTOS_CATALOGO_EMULACION]]
@@ -140,7 +142,7 @@ flowchart LR
 - [[LUT_DSP_AND_VOICE_DISPERSION_GUIDE]]
 - [[MIDI_EFFECTS_GUIDE]]
 
-### `factory/` — 13 documentos
+### `factory/` — 14 documentos
 - [[01_ROADMAP_SYNTH_FACTORY]]
 - [[02_CONTRATO_UNICO_Y_MANIFIESTO]]
 - [[03_CATALOGO_LEGO_DSP_Y_RUNTIME]]
@@ -153,6 +155,7 @@ flowchart LR
 - [[10_CONSOLA_WEB_ADMINISTRATIVA_SUITE]]
 - [[11_PORTAL_WEB_RELEASES_E_INSTALADOR_SUITE]]
 - [[12_ROADMAP_EXCELENCIA_TIER1_INFRAESTRUCTURA]]
+- [[13_NEW_MODEL_RESEARCH_PROTOCOL]]
 - [[factory/README|factory/README]]
 
 ### `integration/` — 23 documentos
@@ -180,7 +183,7 @@ flowchart LR
 - [[WASM_DSP_BUILD_GUIDE]]
 - [[WEBVIEW_BRIDGE_PROTOCOL]]
 
-### `projects/` — 8 documentos
+### `projects/` — 17 documentos
 - [[HARDWARE_CAPTURE_AND_EXCITATION_PROTOCOLS]]
 - [[CZ101_PD_SYSEX_REFERENCE]]
 - [[ANALOG_MODELING_RESEARCH_KR106]]
@@ -188,6 +191,15 @@ flowchart LR
 - [[MCS48_ENGINE_ARCHITECTURE]]
 - [[MS2000_NATIVE_SYSEX_V2]]
 - [[MZ950_REAPROVECHAMIENTO]]
+- [[COMMUNITY_MAP]]
+- [[DRAFT_NOTES]]
+- [[ENCARGO_FREEBUFF_MEDICIONES_SYSTEM8]]
+- [[ENCARGO_FREEBUFF_SYSEX_SYSTEM8]]
+- [[PARAMETER_INVENTORY]]
+- [[RESEARCH_BRIEF]]
+- [[S8P_LAYOUT]]
+- [[SOURCES]]
+- [[SYSEX_MAP]]
 - [[projects/README|projects/README]]
 
 ### `specs/` — 8 documentos
@@ -243,12 +255,12 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 | Carpeta | Documentos | Enlaces entrantes |
 |---|---:|---:|
 | `Docs/` | 2 | 4 |
-| `architecture/` | 17 | 122 |
+| `architecture/` | 17 | 123 |
 | `decisions/` | 13 | 42 |
-| `dsp/` | 10 | 31 |
-| `factory/` | 13 | 84 |
-| `integration/` | 23 | 135 |
-| `projects/` | 8 | 17 |
+| `dsp/` | 12 | 36 |
+| `factory/` | 14 | 94 |
+| `integration/` | 23 | 134 |
+| `projects/` | 17 | 17 |
 | `specs/` | 8 | 27 |
 | `status/` | 3 | 13 |
 | `ui-ux/` | 19 | 111 |
@@ -264,5 +276,5 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 - `specs/COMMON_DATA_DICTIONARY_AND_INTEGRATION.md` (14)
 - `architecture/CALIDAD_Y_ESTANDARES_VST3.md` (13)
 - `architecture/SYNTH_SUITE_KIT_AND_DUAL_HOST_STANDARD.md` (13)
-- `integration/SYNTH_ENGINE_INTEGRATION_GUIDE.md` (13)
+- `architecture/PLUGINVAL_Y_CONVENCIONES_CI.md` (12)
 <!-- AUTO-RELATIONS:END -->

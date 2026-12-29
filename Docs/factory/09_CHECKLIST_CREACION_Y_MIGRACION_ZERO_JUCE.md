@@ -1,23 +1,25 @@
 # Checklist Operativo — Creación (`synth:new`) y Migración Zero-JUCE
 
-> **Tipo:** Runbook / Checklist Verificable · **Alcance:** Creación de nuevos sintes y migración de flota existente (`ADR-010` + `ADR-012`) · **Estado:** Vigente (`2026-12-26`)
+> **Tipo:** Runbook / Checklist Verificable · **Alcance:** Creación de nuevos sintes y migración de flota existente (`ADR-010` + `ADR-012`) · **Estado:** Vigente (`2026-12-29`)
 
-Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El detalle normativo de cada capa vive en [Visión General Synth Factory v3](README.md) y en [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md).
+Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El detalle normativo de cada capa vive en [Visión General Synth Factory v3](README.md) y en [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md): las reglas de cumplimiento se citan por su sección del checklist maestro y no se reescriben aquí.
 
 ---
 
 ## 1. Flujo A — Creación de un Sintetizador Nuevo (`abd-tools synth:new`)
 
+**Pre-requisito para emulaciones de hardware:** antes del Paso 0, la investigación del modelo sigue [13_NEW_MODEL_RESEARCH_PROTOCOL.md](13_NEW_MODEL_RESEARCH_PROTOCOL.md) (capturas HW, metodología ACB, baseline de referencia).
+
 0. **Pre-vuelo de Repositorio, Corpus y Assets (Paso 0):**
    - Si el directorio se crea nuevo, inicializar Git (`git init -b main`) con `.gitignore` completo (`node_modules/`, `WebUI/dist/`, `build*/`, `wasm/build_wasm/`, `reports/`, `__pycache__/`, `*.pyc`) y `.gitattributes` (`* text=auto eol=lf`, `*.bat text eol=crlf`, y `binary` para `.png`, `.webp`, `.ico`, `.icns`, `.abdbank`, `.syx`).
-   - **Aislamiento de corpus pesados:** los WAV de captura hardware (p. ej. 96 kHz) y JSONs masivos de análisis viven fuera de Git en `<SuiteWorkspaceRoot>/_captures/<Modelo>/`; dentro del repo solo van informes resumidos (`DOCS/`), scripts `< 300` líneas y `Tests/fixtures/golden_audio.json` (`< 50 KB`).
-   - **Iconos y frontera entre repositorios:** prohibido escribir o copiar `.webp` dentro de otros repos de sintes (como `ABDMS2000`). Generar la miniatura/imagen del modelo exclusivamente en `ABDShared/Assets/models/` mediante `abd-tools assets:model-webp`. Si existe arte oficial del instrumento, generar los iconos de aplicación en `<Repo>/Assets/icons/` con `node Scripts/abd-tools.mjs assets:app-icons --input <imagen_oficial.png> --name abd<modelo> --out-dir ../ABD<Modelo>/Assets/icons --trim` (`.ico`, `.icns`, `.rc` y `_{32,192,256,512}.png`). **Prohibido inventar o sintetizar iconos placeholder** si falta arte oficial: dejarlo ausente para que la auditoría visual detecte los faltantes.
+   - **Aislamiento de corpus pesados:** los WAV de captura hardware (p. ej. 96 kHz) y JSONs masivos de análisis viven fuera de Git en `<SuiteWorkspaceRoot>/_captures/<Modelo>/`; dentro del repo solo van informes resumidos (`DOCS/`), scripts `< 300` líneas (recomendación — ver checklist maestro §E) y `Tests/fixtures/golden_audio.json` (`< 50 KB`).
+   - **Iconos y frontera entre repositorios:** frontera `.webp` según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §A. Generar la miniatura/imagen del modelo exclusivamente en `ABDShared/Assets/models/` mediante `abd-tools assets:model-webp`. Si existe arte oficial del instrumento, generar los iconos de aplicación en `<Repo>/Assets/icons/` con `node Scripts/abd-tools.mjs assets:app-icons --input <imagen_oficial.png> --name abd<modelo> --out-dir ../ABD<Modelo>/Assets/icons --trim` (`.ico`, `.icns`, `.rc` y `_{32,192,256,512}.png`). **Prohibido inventar o sintetizar iconos placeholder** si falta arte oficial: dejarlo ausente para que la auditoría visual detecte los faltantes.
 
 1. **Identidad, Tema y Alta `N -> N+1` (`Contracts/suite_products.json`):**
    - Elegir `productId` en minúsculas (`abd<modelo>`), carpeta `ABD<Modelo>`, `engineTypeId` (`<modelo>_synth`) y `theme.defaultFamily` (prohibido usar `audiolab` en sintes musicales; reutilizar una familia hardware afín o dar de alta la familia `N+1` en `Components/Theme/themeCatalog.js` + `Assets/styles/themes/<familia>{,-light}.css`).
    - En todo `dedicated_synth` de hardware graduado, declarar `"graduatesFromBaseRompler": true` en `synth.manifest.json`.
-   - **`--mode incubate` vs Promoción Dual-Host a `ABDMCX0X`:** todo sintetizador musical de la suite tiene como destino canónico la arquitectura Dual-Host (standalone + motor seleccionable en `ABDMCX0X` siguiendo [SYNTH_ENGINE_INTEGRATION_GUIDE.md](../integration/SYNTH_ENGINE_INTEGRATION_GUIDE.md)). `--mode incubate` (`STANDALONE_SPEC_IDS` en `tests/engineTypeIdContract.test.js`) es únicamente un andamio temporal de incubación o para herramientas no multitímbricas; al promover el motor a `ABDShared` + `ABDMCX0X`, **debe** retirarse de `STANDALONE_SPEC_IDS`, completar `engineMetadata.js` (`CoverPopup`) y mantener `"graduatesFromBaseRompler": true` en `synth.manifest.json`.
-   - **Tabla de Puntos de Registro `N -> N+1` al añadir producto en `suite_products.json`:**
+   - **`--mode incubate` vs Promoción Dual-Host a `ABDMCX0X`:** destino canónico Dual-Host según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §A. `--mode incubate` (`STANDALONE_SPEC_IDS` en `tests/engineTypeIdContract.test.js`) es únicamente un andamio temporal de incubación o para herramientas no multitímbricas; al promover el motor a `ABDShared` + `ABDMCX0X`, **debe** retirarse de `STANDALONE_SPEC_IDS`, completar `engineMetadata.js` (`CoverPopup`) y mantener `"graduatesFromBaseRompler": true` en `synth.manifest.json`.
+   - **Tabla de Puntos de Registro `N -> N+1` al añadir producto en `suite_products.json`** (puntos según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §A; aquí el detalle de ficheros):
      - `ABDShared/Contracts/parameterSpecCatalog.js` (aliases de `engineTypeId` y `productId`).
      - `<SuiteRoot>/rebuild-all-wasm.ps1` (añadir `ABD<Modelo>\wasm\build_wasm.bat` en `$BatTargets`).
      - `ABDShared/Packages/MidiKeyboard/tests/host-strip-height.test.js` (añadir entry en `HOSTS`).
@@ -36,20 +38,20 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
 
 4. **Ensamblaje *Voice Blueprint* C++20 y Adaptador Lock-Free:**
    - Cablear `DspCore`, `SynthCore`, `DspEffects` y `LutDSP` sobre `abd::dsp::PhaseReal`, `DspMath.h`, FTZ/DAZ al entrar a `renderBlock()`, `LinearSmoother` anti-zipper en corte/volumen/pan y colas Delay/Reverb drenando entrada `0.0f` en `processBlockBypassed()` (prohibido `clearOnBypass()`).
-   - **0 parámetros muertos:** todo parámetro declarado en el contrato debe probar en `Tests/` que altera el audio renderizado (`min` vs `max` produce delta medible).
-   - **Sincronización RT:** usar `PluginEngineBase` + `AudioPatchMailbox<SnapshotT>` (control escribe bajo `controlMutex_` y publica snapshot; audio consume con `tryConsumeForAudio()` y devuelve CC/PC vía cola SPSC `audioToControl`), prohibido `std::array<std::atomic<float>, N>` escrito desde `renderBlock()`. Límites: `< 300` líneas por `.h`/`.cpp` y `0` `std::vector` en hot paths.
+   - **0 parámetros muertos:** según checklist maestro §C (delta audible medido en `Tests/` al variar `min` vs `max`).
+   - **Sincronización RT:** según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §C (`PluginEngineBase` + `AudioPatchMailbox<SnapshotT>` + cola SPSC `audioToControl`, `0` `std::vector` en hot paths; tope `< 300` líneas por `.h`/`.cpp` como recomendación).
 
 5. **Bancos Disk-First Reales y Formatos Propios Isomórficos (Nativo + WASM):**
-   - Elegir `"presets"` (`supportsBankArchives = false`) si el VA solo usa presets internos, o `"abdbank"`/`"sysex"` si carga bancos reales en `mountBankFromFile()`, `IPluginEngine::mountBankMemory()` (WASM) y `UnifiedBankModal` (`getBankPresets(bank)` lee realmente el banco seleccionado; prohibidos stubs no-op o `.abdbank` con WAVs mudos falsos). En `FactoryBankSeed`, embeber datos reales (`embeddedData`/`embeddedSize`) o hidratar `ABDFactoryBanks`.
+   - Elegir el modo de bancos según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §F (`presets` / `abdbank` / `sysex`, con `supportsBankArchives` acorde) y cablear `mountBankFromFile()`, `IPluginEngine::mountBankMemory()` (WASM) y `UnifiedBankModal` (`getBankPresets(bank)` lee realmente el banco seleccionado; prohibidos stubs no-op o `.abdbank` con WAVs mudos falsos). En `FactoryBankSeed`, embeber datos reales (`embeddedData`/`embeddedSize`) o hidratar `ABDFactoryBanks`.
    - Todo importador/exportador de archivo invocado desde UI (`.PRM`, `.syx`, etc.) debe implementar su codec en JS (`-> bridge.setStateJson(...)`), porque `WasmPluginBridge.cpp` no expone `handleCustomBridgeCall`.
 
 6. **Interfaz `UnitKit v3`, `i18n` de 2 Capas y Límites:**
-   - Montar `mountStandaloneSynthApp` con sub-paths directos, `i18n` de 2 capas (`@abdsynths/shared/i18n`: `SHARED_ES`/`SHARED_EN` + `deepMergeLocales`), tokens CSS (`0` `#hex`/`rgb()`, `0` emojis, `< 200` L en Web/MJS y `< 300` L en `Scripts/**/*.py`).
-   - **Atomización de bloques y suprabloques (`UnitKit v3`):** definir cada sección funcional como bloque atómico independiente (`<modelo>BlockCatalog.js` + `exposeIn` por puerto para proyección `modular:from-blocks` a `ABDModular`) y agrupar visualmente en el sinte/`ABDMCX0X` mediante `suprablocks` (`mode: "tabs"` → `mountTabbedSuprablock`, tarjeta única de 4 bandas estilo `ABDRD50`: cabecera + pestañas debajo + continuos arriba / tiras de botones debajo + jacks híbridos `shared-strip`/`per-tab`).
+   - Montar `mountStandaloneSynthApp` con sub-paths directos; `i18n`, tokens y topes según [SUITE_COMPLIANCE_CHECKLIST.md](../architecture/SUITE_COMPLIANCE_CHECKLIST.md) §E.
+   - **Atomización de bloques y suprabloques (`UnitKit v3`):** según checklist maestro §E. Crear `<modelo>BlockCatalog.js` (+ `exposeIn` por puerto) y agrupar visualmente en el sinte/`ABDMCX0X` mediante `suprablocks` (`mode: "tabs"` → `mountTabbedSuprablock`, tarjeta única de 4 bandas estilo `ABDRD50`: cabecera + pestañas debajo + continuos arriba / tiras de botones debajo + jacks híbridos `shared-strip`/`per-tab`).
    - Cablear en `extraActions` cualquier acción fuera de las integradas por defecto (`importSyx`, `exportSyx`, `openWorkspaceBackup`, `factoryReset`, `openChordMemory`, `perfDeck`, `openScope`, `openRecordWav`).
 
 7. **Baseline `golden_audio.json`, WASM y Certificación Final:**
-   - Ejecutar `<Synth>_Tier1Gate.exe --write-golden Tests/fixtures/golden_audio.json` y verificar `ctest` (`rtAllocs = 0`).
+   - Ejecutar `<Synth>_Tier1Gate.exe --write-golden Tests/fixtures/golden_audio.json` y verificar `ctest` (`rtAllocs = 0`). La baseline de referencia sigue [AUDIO_BASELINE_METHODOLOGY.md](../dsp/AUDIO_BASELINE_METHODOLOGY.md).
    - Compilar `wasm/build_wasm.bat`, sellar con `wasm:stamp --repo abd<modelo> --write`, validar `synth:certify --repo abd<modelo> --with-cpp`, `binary:deps` y probar **tanto Nativo como navegador WASM** en `abd-tools web:hub` (incluyendo presets, `Import/Export` y `UnifiedBankModal`).
 
 8. **Ecosistema de Publicación (GitHub, GitHub Actions, `ABDPluginManager`, `AutoUpdater` y `ABDSynthsWeb`):**
@@ -91,6 +93,6 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
 | Sincronizar workflows CI | `node Scripts/abd-tools.mjs ci:sync-workflows --repo <Repo> --check` | `ci.yml` y `release.yml` alineados |
 | Sincronizar web y releases | `node Scripts/abd-tools.mjs web:sync --check` | `ABDSynths-releases` + `ABDSynthsWeb` al día |
 | Empaquetar para ABDPluginManager | `node Scripts/abd-tools.mjs synth:package --product <id> --version <X.Y.Z>` | ZIP multi-formato + `SHA-256` en staging |
-| Semáforo de toda la flota | `node Scripts/abd-tools.mjs synth:doctor --all` | `20/20` instrumentos/hosts con `juce=0` |
+| Semáforo de toda la flota | `node Scripts/abd-tools.mjs synth:doctor --all` | Toda la flota según `Contracts/suite_products.json` con `juce=0` |
 
-- **Frontera `suite_tool`:** `20/20` instrumentos/hosts y `ABDBankManager` + `ABDNeuModMakr` + `ABDPluginManager` operan `100 %` libres de JUCE y en `/MT` (`binary:deps` + `Tier1Gate` `18/18` en toda la flota de sintes); `ABDAudioLab_DryApp.exe` también compila en `/MT` Zero-JUCE (`Web Hub` `0` errores).
+- **Frontera `suite_tool`:** toda la flota según `Contracts/suite_products.json` opera `100 %` libre de JUCE y en `/MT` (`binary:deps` + `Tier1Gate` en todos los sintes, verificado con `synth:doctor --all`); `ABDAudioLab_DryApp.exe` también compila en `/MT` Zero-JUCE (`Web Hub` `0` errores).
