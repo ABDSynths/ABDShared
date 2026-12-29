@@ -43,7 +43,7 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'xmod', source: 'osc1_cross_mod', label: 'Cross Mod', min: 0, max: 1, default: 0, step: 0.01, units: '' },
       { id: 'wave', source: 'osc2_wave', label: 'Wave', widget: 'segmented' },
       { id: 'range', source: 'osc2_range', label: 'Range', widget: 'segmented' },
-      { id: 'variant', source: 'osc2_variant', label: 'Bank', widget: 'segmented' },
+      { id: 'variant', source: 'osc2_variant', label: 'Bank', widget: 'segmented', choices: ['STD', 'EXT'], tier: 'basic' },
       { id: 'ring', source: 'osc2_ring', label: 'Ring Mod', widget: 'toggle', tier: 'expanded' },
     ],
   },

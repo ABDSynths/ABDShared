@@ -119,21 +119,32 @@ export function mountKitSegmented(host, scope, bridge, spec, options = {}) {
   const cell = createCell(host, spec, labelText, 'abd-kit-cell--wide');
   const ctrlSlot = createCtrlSlot(cell);
   const SegCtor = ctx.resolveComponent('segmented');
-  const items = (spec.choices || spec.options || []).map((c, idx) => (
+  const bankKey = spec.bankKey || '';
+  const bankSize = Math.max(1, Number(spec.bankSize) || 6);
+  const sourceList = bankKey ? (spec.bankChoices || spec.choices || spec.options || []) : (spec.choices || spec.options || []);
+  const items = sourceList.map((c, idx) => (
     typeof c === 'object'
       ? { value: c.value ?? idx, label: locale === 'es' ? (c.labelEs || c.label) : c.label, glyph: c.glyph || c.svg, disabled: c.disabled, note: c.note }
       : { value: idx, label: String(c) }
   ));
   const tracker = createDiscreteAliasTracker(spec, items, bridge);
-  let shownIdx = tracker.nearestIndex(tracker.noteRaw(kitRoundSym(getSpecDefault(spec))));
+  let curBank = bankKey ? Math.max(0, Math.round(Number(bridge?.getParam?.(bankKey) ?? 0))) : 0;
+  let curWave = Math.max(0, Math.round(Number(bridge?.getParam?.(key) ?? tracker.noteRaw(kitRoundSym(getSpecDefault(spec))))));
+  let shownIdx = bankKey ? Math.max(0, Math.min(items.length - 1, curBank * bankSize + curWave)) : tracker.nearestIndex(curWave);
   const seg = new SegCtor(ctrlSlot, {
     id: spec.domId, label: '', skin: ctx.skin, variant: options.variant || spec.variant,
     options: items.map((it) => (it.glyph || it.disabled || it.note ? { label: it.label, glyph: it.glyph, disabled: it.disabled, note: it.note } : it.label)),
     value: shownIdx,
     onChange: (idx) => {
       if (idx === shownIdx) return;
-      const write = tracker.writeValueFor(idx);
       shownIdx = idx;
+      if (bankKey) {
+        curBank = Math.floor(idx / bankSize); curWave = idx % bankSize;
+        safeSetBridgeParam(bridge, bankKey, curBank); safeSetBridgeParam(bridge, key, curWave);
+        options.onParamInput?.(bankKey, curBank, spec); options.onParamInput?.(key, curWave, spec);
+        return;
+      }
+      const write = tracker.writeValueFor(idx);
       safeSetBridgeParam(bridge, key, write);
       options.onParamInput?.(key, write, spec);
     },
@@ -143,9 +154,11 @@ export function mountKitSegmented(host, scope, bridge, spec, options = {}) {
   if (options.compact || spec.compact || options.variant === 'compact' || spec.variant === 'compact') {
     cell.classList.add('abd-segmented--compact');
   }
+  const syncBanked = () => { shownIdx = Math.max(0, Math.min(items.length - 1, curBank * bankSize + curWave)); seg.setValue?.(shownIdx); };
   scope?.register(key, seg, (raw) => {
-    shownIdx = tracker.nearestIndex(tracker.noteRaw(raw));
-    seg.setValue?.(shownIdx);
+    if (bankKey) { curWave = Math.max(0, Math.round(Number(raw) || 0)); syncBanked(); }
+    else { shownIdx = tracker.nearestIndex(tracker.noteRaw(raw)); seg.setValue?.(shownIdx); }
   });
+  if (bankKey) scope?.register(bankKey, null, (raw) => { curBank = Math.max(0, Math.round(Number(raw) || 0)); syncBanked(); });
   return { cell, control: seg };
 }

@@ -27,6 +27,8 @@ const OSC_EXT_WAVE_CHOICES = [
   { value: 4, label: 'VOWEL', glyph: EXTENDED_WAVEFORM_GLYPHS.vowel }, { value: 5, label: 'CBLL', glyph: EXTENDED_WAVEFORM_GLYPHS.cowbell },
 ];
 
+const OSC_ALL_WAVE_CHOICES = [...OSC_WAVE_CHOICES, ...OSC_EXT_WAVE_CHOICES.map((c, i) => ({ ...c, value: 6 + i }))];
+
 const JACK_SRC_CHOICES = ['NORM', 'O1', 'O2', 'MIX', 'LFO', 'P.E', 'F.E', 'A.E', 'MAIN'];
 const MOD_ASSIGN_CHOICES = ['LPF', 'HPF', 'RES', 'CLR', 'PORT', 'CRSH', 'XMOD'];
 const DUAL_MODE_CHOICES = {
@@ -112,9 +114,8 @@ export const SYS1M_BLOCK_ROWS = [
         id: 'osc1', title: 'OSC 1', titleEs: 'OSC 1',
         basic: [
           sp('osc1_color', { size: 'md' }), sp('osc1_cross_mod'),
-          sp('osc1_wave', { when: { osc1_variant: 0 } }),
-          sp('osc1_wave', { choices: OSC_EXT_WAVE_CHOICES, when: { osc1_variant: 1 }, scope: 'synth_normalled' }),
-          sp('osc1_variant'), sp('osc1_range'), sp('osc1_color_mod'),
+          sp('osc1_wave', { bankKey: 'osc1_variant', bankSize: 6, bankChoices: OSC_ALL_WAVE_CHOICES }),
+          sp('osc1_range'), sp('osc1_color_mod'),
         ],
         expanded: [sp('jack_osc1_sync_in', { scope: 'synth_normalled' })],
         ports: [SYS1M_OUT_PORTS[0], SYS1M_IN_PORTS[0]],
@@ -123,9 +124,8 @@ export const SYS1M_BLOCK_ROWS = [
         id: 'osc2', title: 'OSC 2', titleEs: 'OSC 2',
         basic: [
           sp('osc2_color', { size: 'md' }), sp('osc2_coarse'), sp('osc2_fine'),
-          sp('osc2_wave', { when: { osc2_variant: 0 } }),
-          sp('osc2_wave', { choices: OSC_EXT_WAVE_CHOICES, when: { osc2_variant: 1 }, scope: 'synth_normalled' }),
-          sp('osc2_variant'), sp('osc2_range'), sp('osc2_color_mod'), sp('osc2_ring'), sp('osc2_sync'),
+          sp('osc2_wave', { bankKey: 'osc2_variant', bankSize: 6, bankChoices: OSC_ALL_WAVE_CHOICES }),
+          sp('osc2_range'), sp('osc2_color_mod'), sp('osc2_ring'), sp('osc2_sync'),
         ],
         expanded: [sp('jack_ring_in', { scope: 'synth_normalled' })],
         ports: [
