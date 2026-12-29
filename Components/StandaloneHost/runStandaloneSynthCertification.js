@@ -125,8 +125,9 @@ export function runStandaloneSynthCertification({
     const withBridge = (fn) => async () => { const b = createBridge(); try { await fn(b); } finally { b.destroy?.(); } };
     it('bridge exposes matching engine descriptor', withBridge((b) => { if (typeof b.getDescriptor === 'function') expect(b.getDescriptor().typeId).toBe(manifest.engine.typeId); else expect(typeof b.getParam).toBe('function'); }));
     it('bridge initAudio resolves cleanly', withBridge(async (b) => { expect(typeof (await b.initAudio())).toBe('boolean'); }));
-    it('bridge lists factory presets and metadata', withBridge((b) => { expect(b.listFactoryPresets().length).toBeGreaterThan(0); }));
-    it('bridge clamps out-of-range factory preset indices', withBridge((b) => { b.loadFactoryPreset(-5); expect(b.getPresetIndex()).toBe(0); b.loadFactoryPreset(99999); expect(b.getPresetIndex()).toBe(b.listFactoryPresets().length - 1); }));
+    const readPresets = (b) => (typeof b.getFactoryPresets === 'function' ? b.getFactoryPresets() : b.listFactoryPresets());
+    it('bridge lists factory presets and metadata', withBridge((b) => { expect(readPresets(b).length).toBeGreaterThan(0); }));
+    it('bridge clamps out-of-range factory preset indices', withBridge((b) => { b.loadFactoryPreset(-5); expect(b.getPresetIndex()).toBe(0); b.loadFactoryPreset(99999); expect(b.getPresetIndex()).toBe(readPresets(b).length - 1); }));
     it('bridge updates and reads parameters', withBridge((b) => { if (sampleParamKey) { b.setParam(sampleParamKey, sampleParamValue); expect(b.getParam(sampleParamKey)).toBeCloseTo(sampleParamValue, 3); } }));
     it('bridge ignores NaN and Infinity parameter writes', withBridge((b) => { if (!sampleParamKey) return; const prev = b.getParam(sampleParamKey); b.setParam(sampleParamKey, Number.NaN); b.setParam(sampleParamKey, Infinity); expect(b.getParam(sampleParamKey)).toBe(prev); }));
     it('bridge supports setPresetName and getPresetName', withBridge((b) => { b.setPresetName('FactoryTest'); expect(b.getPresetName()).toBe('FactoryTest'); }));
