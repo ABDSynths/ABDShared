@@ -1,5 +1,7 @@
 # Mapa de la comunidad del Roland System-8 — COMMUNITY_MAP.md
 
+> **Tipo:** Mapa de referencia · **Alcance:** Roland SYSTEM-8 (ingeniería inversa comunitaria, Electra One) · **Estado:** Borrador (2026-12-28) — sin verificar contra hardware
+
 Fecha: 2026-12-28. Fase A del encargo `ENCARGO_FREEBUFF_SYSEX_SYSTEM8.md`.
 Fuentes: hilo de Electra One «Roland System-8 owners: an attempt to reverse engineer its
 SysEx» (https://forum.electra.one/t/roland-system-8-owners-an-attempt-to-reverse-engineer-its-sysex/3308,

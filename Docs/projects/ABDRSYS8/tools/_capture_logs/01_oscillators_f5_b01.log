@@ -1,0 +1,43 @@
+LOGBEGIN
+START n=37 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/37 f5_var2_4 ok=true size=691892
+TAKE 2/37 f5_var2_5 ok=true size=691892
+TAKE 3/37 f5_var2_6 ok=true size=691892
+TAKE 4/37 f5_var2_7 ok=true size=691892
+TAKE 5/37 f5_var2_8 ok=true size=691892
+TAKE 6/37 f5_var2_9 ok=true size=691892
+TAKE 7/37 f5_var2_10 ok=true size=691892
+TAKE 8/37 f5_var2_11 ok=true size=691892
+TAKE 9/37 f5_var2_12 ok=true size=691892
+TAKE 10/37 f5_var2_13 ok=true size=691892
+TAKE 11/37 f5_var2_14 ok=true size=691892
+TAKE 12/37 f5_var2_15 ok=true size=691892
+TAKE 13/37 f5_var2_16 ok=true size=691892
+TAKE 14/37 f5_var2_17 ok=true size=691892
+TAKE 15/37 f5_var2_18 ok=true size=691892
+TAKE 16/37 f5_var2_19 ok=true size=691892
+TAKE 17/37 f5_var2_20 ok=true size=691892
+TAKE 18/37 f5_var2_21 ok=true size=691892
+TAKE 19/37 f5_var2_22 ok=true size=691892
+TAKE 20/37 f5_var2_23 ok=true size=691892
+TAKE 21/37 f5_var2_24 ok=true size=691892
+TAKE 22/37 f5_var2_25 ok=true size=691892
+TAKE 23/37 f5_var2_26 ok=true size=691892
+TAKE 24/37 f5_var2_27 ok=true size=691892
+TAKE 25/37 f5_var2_28 ok=true size=691892
+TAKE 26/37 f5_var2_29 ok=true size=691892
+TAKE 27/37 f5_var2_30 ok=true size=691892
+TAKE 28/37 f5_var2_31 ok=true size=691892
+TAKE 29/37 f5_var2_32 ok=true size=691892
+TAKE 30/37 f5_var2_33 ok=true size=691892
+TAKE 31/37 f5_var2_34 ok=true size=691892
+TAKE 32/37 f5_var2_35 ok=true size=691892
+TAKE 33/37 f5_var2_36 ok=true size=691892
+TAKE 34/37 f5_var2_37 ok=true size=691892
+TAKE 35/37 f5_var2_38 ok=true size=691892
+TAKE 36/37 f5_var2_39 ok=true size=691892
+TAKE 37/37 f5_var2_40 ok=true size=691892
+FAILS 0
+ALLDONE
+LOGEND

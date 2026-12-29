@@ -1,5 +1,7 @@
 # Fuentes del Roland System-8 — SOURCES.md
 
+> **Tipo:** Índice de fuentes · **Alcance:** Roland SYSTEM-8 (contrato ABDRSYS8) · **Estado:** Borrador (2026-12-28)
+
 Recopilación para el contrato ABDRSYS8 (`Contracts/roland_system8_parameter_spec.json` +
 `Contracts/roland_system8.json`). Estado: **recopilación de fuentes, no contrato**.
 Regla aplicada (protocolo 13): todo lo que venga solo de ingeniería inversa comunitaria o de

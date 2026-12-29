@@ -11,9 +11,9 @@ const SHARED_ROOT = path.resolve(import.meta.dirname, '..');
 const SUITE_ROOT = path.resolve(SHARED_ROOT, '..');
 
 describe('Fase 6: Web Declarativa, Packager y Suite Installer', () => {
-  it.skipIf(!fs.existsSync(path.join(SUITE_ROOT, 'ABDRD50', 'Assets', 'icons', 'abdrd50_512.png')))('compila el catalogo declarativo de los 24 productos', () => {
+  it.skipIf(!fs.existsSync(path.join(SUITE_ROOT, 'ABDRD50', 'Assets', 'icons', 'abdrd50_512.png')))('compila el catalogo declarativo de los 25 productos', () => {
     const catalog = compileSuiteCatalog(SHARED_ROOT);
-    expect(catalog.length).toBe(24);
+    expect(catalog.length).toBe(25);
     const rd50 = catalog.find((p) => p.productId === 'abdrd50');
     expect(rd50).toBeTruthy();
     expect(rd50.icon).toContain('abdrd50_512.png');
@@ -83,7 +83,7 @@ describe('Fase 6: Web Declarativa, Packager y Suite Installer', () => {
     }
   }, 60000);
 
-  it('expone /api/installer/status con los 24 productos', () => {
+  it('expone /api/installer/status con los 25 productos', () => {
     let statusCode = 0;
     let body = '';
     const res = {
@@ -95,6 +95,6 @@ describe('Fase 6: Web Declarativa, Packager y Suite Installer', () => {
     expect(handled).toBe(true);
     expect(statusCode).toBe(200);
     const parsed = JSON.parse(body);
-    expect(parsed.rows.length).toBe(24);
+    expect(parsed.rows.length).toBe(25);
   }, 15000);
 });

@@ -1,0 +1,16 @@
+LOGBEGIN
+START n=10 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/10 f3l_fenv_r_127 ok=true size=10983092
+TAKE 2/10 f3l_penv_a_64 ok=true size=8679092
+TAKE 3/10 f3l_penv_a_96 ok=true size=8679092
+TAKE 4/10 f3l_penv_a_127 ok=true size=8679092
+TAKE 5/10 f3l_penv_d_64 ok=true size=10215092
+TAKE 6/10 f3l_penv_d_96 ok=true size=10215092
+TAKE 7/10 f3l_penv_d_127 ok=true size=10215092
+TAKE 8/10 f3l_lfo_fade_96 ok=true size=10983092
+TAKE 9/10 f3l_lfo_fade_112 ok=true size=10983092
+TAKE 10/10 f3l_lfo_fade_127 ok=true size=10983092
+FAILS 0
+ALLDONE
+LOGEND

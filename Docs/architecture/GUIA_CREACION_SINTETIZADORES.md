@@ -117,7 +117,7 @@ Prohibido reimplementar bloques DSP estándar localmente. Ensamblar siempre desd
 - **`ABDShared::LutDSP` (`Code/LutDSP/`):** evaluación SIMD de curvas medidas.
 - **`ABDShared::DspEffects` (`Code/DspEffects/`):** `FxEngine`, `PolymorphicFxChassis`, BBD choruses, FDN/Zita/Roland/MS2000 delays y reverbs, `MasterSafetyLimiter`.
 
-Reglas: cada `.h`/`.cpp` `< 300` líneas; promover bloques genéricos según [`DSP_MODULE_PROMOTION_WORKFLOW.md`](DSP_MODULE_PROMOTION_WORKFLOW.md); implementar `abd::engines::ISoundEngine` en `Code/SynthEngines/<Modelo>/` según [`SYNTH_ENGINE_INTEGRATION_GUIDE.md`](../integration/SYNTH_ENGINE_INTEGRATION_GUIDE.md).
+Reglas: cada `.h`/`.cpp` `< 300` líneas (recomendación, no orden estricta — ver [08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md](../factory/08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md) §1.1.1); promover bloques genéricos según [`DSP_MODULE_PROMOTION_WORKFLOW.md`](DSP_MODULE_PROMOTION_WORKFLOW.md); implementar `abd::engines::ISoundEngine` en `Code/SynthEngines/<Modelo>/` según [`SYNTH_ENGINE_INTEGRATION_GUIDE.md`](../integration/SYNTH_ENGINE_INTEGRATION_GUIDE.md).
 
 ### 4.8 Clean-Room DSP: Fórmulas Propias, Oráculo Offline y LUTs Generadas
 1. **Fórmula analítica propia primero:** curvas de corte, resonancia, envolventes, LFOs y ganancia/pan deben implementarse con funciones matemáticas propias continuas o por tramos.

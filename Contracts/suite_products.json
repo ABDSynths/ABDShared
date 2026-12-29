@@ -237,6 +237,19 @@
       "parameterSpecId": "roland_system1m_parameter_spec"
     },
     {
+      "productId": "abdrsys8",
+      "repo": "ABDRSYS8",
+      "archetype": "dedicated_synth",
+      "bundleId": "com.abdsynths.abdrsys8",
+      "vst3Tuid": "414244535253593853594E5448303031",
+      "auSubtype": "RSY8",
+      "shortBadge": "SYS8",
+      "devPort": 5371,
+      "engineTypeId": "sys8_synth",
+      "contractId": "roland_system8",
+      "parameterSpecId": "roland_system8_parameter_spec"
+    },
+    {
       "productId": "abdru220",
       "repo": "ABDRU220",
       "archetype": "dedicated_synth",

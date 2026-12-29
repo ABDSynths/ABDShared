@@ -72,7 +72,7 @@ La regla es estricta: **los datos, la lógica de parámetros, el DSP, las máqui
 
 Todo motor o migración hacia este estándar debe cumplir las siguientes compuertas antes de darse por cerrado:
 
-1. **Modularidad `< 200` líneas:** ningún fichero `.js`, `.ts` o `.css` nuevo o refactorizado supera las `199` líneas.
+1. **Modularidad `< 200` líneas (recomendación):** los ficheros `.js`, `.ts` o `.css` nuevos o refactorizados se mantienen por debajo de las `200` líneas cuando partirlos no perjudica; si partir perjudica, se conservan con entrada en la allowlist (ver [08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md](../factory/08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md) §1.1.1).
 2. **Estética 100 % tokenizada:** `0` literales `#hex`, `rgb(...)` ni `rgba(...)` en CSS ni tokens JS; paridad obligatoria de tema claro y oscuro mediante variables CSS (`--color-*`).
 3. **Cero acoplamiento de puente:** `0` llamadas a `window.__JUCE__` dentro de `ABDShared/Components/`. Toda comunicación entra y sale por el objeto `bridge` inyectado y por `safeSetBridgeParam`.
 4. **Cero emojis en UI o código:** toda iconografía funcional utiliza glifos SVG vectoriales monocromáticos (`data-icon-state` en iconos de estado) o texto plano.

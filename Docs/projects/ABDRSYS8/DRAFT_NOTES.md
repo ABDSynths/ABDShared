@@ -1,6 +1,6 @@
 # BORRADOR del contrato System-8 — DRAFT_NOTES.md
 
-**Fecha:** 2026-12-28. **Estado:** BORRADOR (no es un contrato). **Versión:** 0.2.0
+**Fecha:** 2026-12-28. **Tipo:** Nota de trabajo. **Alcance:** Contrato System-8 (borrador). **Estado:** BORRADOR (no es un contrato). **Versión:** 0.2.0
 (mapa SysEx aplicado, ver decisiones 17-22). **Ubicación:** VM,
 `~/workspace/sys8-sources/draft/`, y PC del usuario
 (`ABDShared\Contracts\roland_system8_parameter_spec.json`,

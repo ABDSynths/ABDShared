@@ -1,0 +1,26 @@
+LOGBEGIN
+START n=20 plugin=SYSTEM-8 (Roland Cloud)
+SHARED_FX 0
+TAKE 1/20 f3l_amp_a_96 ok=true size=7911092
+TAKE 2/20 f3l_amp_a_112 ok=true size=7911092
+TAKE 3/20 f3l_amp_a_127 ok=true size=7911092
+TAKE 4/20 f3l_amp_d_96 ok=true size=17127092
+TAKE 5/20 f3l_amp_d_112 ok=true size=17127092
+TAKE 6/20 f3l_amp_d_127 ok=true size=17127092
+TAKE 7/20 f3l_amp_r_80 ok=true size=6375092
+TAKE 8/20 f3l_amp_r_96 ok=true size=12519092
+TAKE 9/20 f3l_amp_r_112 ok=true size=18663092
+TAKE 10/20 f3l_amp_r_127 ok=true size=23271092
+TAKE 11/20 f3l_fenv_a_96 ok=true size=7143092
+TAKE 12/20 f3l_fenv_a_112 ok=true size=7143092
+TAKE 13/20 f3l_fenv_a_127 ok=true size=7143092
+TAKE 14/20 f3l_fenv_d_64 ok=true size=7143092
+TAKE 15/20 f3l_fenv_d_80 ok=true size=7143092
+TAKE 16/20 f3l_fenv_d_96 ok=true size=7143092
+TAKE 17/20 f3l_fenv_d_112 ok=true size=7143092
+TAKE 18/20 f3l_fenv_d_127 ok=true size=7143092
+TAKE 19/20 f3l_fenv_r_96 ok=true size=10983092
+TAKE 20/20 f3l_fenv_r_112 ok=true size=10983092
+FAILS 0
+ALLDONE
+LOGEND

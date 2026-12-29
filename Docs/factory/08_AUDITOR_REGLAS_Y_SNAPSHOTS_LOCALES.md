@@ -20,6 +20,17 @@ Evaluación arquitectónica e implementación de dos herramientas complementaria
 | `low` | Aviso preventivo o metadato incompleto | `PATH-002` (`.css` fuera de `styles/` o `components/`), `DOC-001` (enlace Obsidian desactualizado) |
 | `cosmetic` | Estilo o limpieza menor no bloqueante | `UI-002` (emojis Unicode en código/UI), `HYG-002` (comentarios `TODO` antiguos) |
 
+### 1.1.1 El tope de líneas (HYG-001) es una recomendación, no una orden estricta
+
+Los topes (C++ y Python `< 300` líneas; Web/JS/TS/CSS `< 200` líneas; `main.js < 150` líneas) son una **recomendación**, no una orden estricta. Su motivo es triple: que los LLM no tengan que leer tanto contenido ni consumir tanto contexto, limpieza del árbol y poder reaprovechar funciones por filosofía DRY.
+
+La decisión es por archivo:
+
+- **Si partirlo perjudica** (cohesión de un único algoritmo, fixture de test, código generado o cualquier caso en que la partición rompa más de lo que arregla), **se conserva entero** y la decisión queda registrada: entrada en `Scripts/line_limits_allowlist.txt` del repositorio con el tope exacto (el fichero debe tener exactamente esas líneas), o banner `EXCEPCIÓN` en las primeras 10 líneas del fichero (única exención que también vale en modo `--strict`). Precedente: `ABDMCX0X/Scripts/line_limits_allowlist.txt` fija `Tests/MikroViusSoundEngineTests.cpp` en `538` líneas.
+- **Si partirlo evita un archivo monolítico, se parte**, aunque el archivo tenga pocas líneas.
+
+`audit_line_limits.py` (regla `HYG-001`, severidad `medium`) señala el exceso para que alguien decida; no es un veredicto de que el archivo deba partirse.
+
 ### 1.2 Tipos de Motores de Regla y Selectores de Ámbito
 
 - **Motores deterministas soportados:** `regex-content` (patrones sobre texto línea a línea), `path-policy` (rutas prohibidas o extensiones fuera de carpeta), `line-limit` (conteo exacto por extensión), `json-contract` (validación contra esquemas de `Contracts/`).

@@ -1,5 +1,7 @@
 # Inventario de parámetros del Roland System-8 — PARAMETER_INVENTORY.md
 
+> **Tipo:** Inventario · **Alcance:** Roland SYSTEM-8 (189 parámetros del contrato) · **Estado:** Borrador (2026-12-28)
+
 Primera lista para el contrato ABDRSYS8 (`roland_system8_parameter_spec.json` +
 `roland_system8.json`). Fecha: 2026-12-28.
 

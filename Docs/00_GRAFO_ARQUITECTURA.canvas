@@ -81,6 +81,36 @@
 			"label": "Synth Factory v3 (100% DRY & Bancos)"
 		},
 		{
+			"id": "grp-dsp-met",
+			"type": "group",
+			"x": -340,
+			"y": -1330,
+			"width": 420,
+			"height": 220,
+			"color": "4",
+			"label": "DSP · Metodologías"
+		},
+		{
+			"id": "grp-s8",
+			"type": "group",
+			"x": 100,
+			"y": -1330,
+			"width": 820,
+			"height": 460,
+			"color": "3",
+			"label": "System-8 · Proyecto ABDRSYS8"
+		},
+		{
+			"id": "grp-fac-proto",
+			"type": "group",
+			"x": 940,
+			"y": -1330,
+			"width": 420,
+			"height": 140,
+			"color": "4",
+			"label": "Factory · Protocolo 13"
+		},
+		{
 			"id": "adr12",
 			"type": "file",
 			"file": "decisions/ADR-012-2026-arquitectura-declarativa-synth-factory-y-bancos.md",
@@ -538,6 +568,114 @@
 			"y": 605,
 			"width": 230,
 			"height": 75
+		},
+		{
+			"id": "dsp-acb",
+			"type": "file",
+			"file": "dsp/ACB_MODELING_METHODOLOGY.md",
+			"x": -300,
+			"y": -1280,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "dsp-base",
+			"type": "file",
+			"file": "dsp/AUDIO_BASELINE_METHODOLOGY.md",
+			"x": -300,
+			"y": -1195,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-brief",
+			"type": "file",
+			"file": "projects/ABDRSYS8/RESEARCH_BRIEF.md",
+			"x": 140,
+			"y": -1280,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-inv",
+			"type": "file",
+			"file": "projects/ABDRSYS8/PARAMETER_INVENTORY.md",
+			"x": 140,
+			"y": -1195,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-sysex",
+			"type": "file",
+			"file": "projects/ABDRSYS8/SYSEX_MAP.md",
+			"x": 140,
+			"y": -1110,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-comm",
+			"type": "file",
+			"file": "projects/ABDRSYS8/COMMUNITY_MAP.md",
+			"x": 140,
+			"y": -1025,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-src",
+			"type": "file",
+			"file": "projects/ABDRSYS8/SOURCES.md",
+			"x": 140,
+			"y": -940,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-draft",
+			"type": "file",
+			"file": "projects/ABDRSYS8/DRAFT_NOTES.md",
+			"x": 535,
+			"y": -1280,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-s8p",
+			"type": "file",
+			"file": "projects/ABDRSYS8/S8P_LAYOUT.md",
+			"x": 535,
+			"y": -1195,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-enc-sysex",
+			"type": "file",
+			"file": "projects/ABDRSYS8/ENCARGO_FREEBUFF_SYSEX_SYSTEM8.md",
+			"x": 535,
+			"y": -1110,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "s8-enc-med",
+			"type": "file",
+			"file": "projects/ABDRSYS8/ENCARGO_FREEBUFF_MEDICIONES_SYSTEM8.md",
+			"x": 535,
+			"y": -1025,
+			"width": 380,
+			"height": 70
+		},
+		{
+			"id": "fac-proto13",
+			"type": "file",
+			"file": "factory/13_NEW_MODEL_RESEARCH_PROTOCOL.md",
+			"x": 980,
+			"y": -1280,
+			"width": 380,
+			"height": 70
 		}
 	],
 	"edges": [
@@ -840,6 +978,41 @@
 			"fromNode": "fac-lego",
 			"fromSide": "bottom",
 			"toNode": "modcat",
+			"toSide": "top"
+		},
+		{
+			"id": "e44",
+			"fromNode": "dsp-acb",
+			"fromSide": "bottom",
+			"toNode": "dspfilt",
+			"toSide": "top"
+		},
+		{
+			"id": "e45",
+			"fromNode": "dsp-base",
+			"fromSide": "bottom",
+			"toNode": "lutdsp",
+			"toSide": "top"
+		},
+		{
+			"id": "e46",
+			"fromNode": "s8-brief",
+			"fromSide": "bottom",
+			"toNode": "s8-inv",
+			"toSide": "top"
+		},
+		{
+			"id": "e47",
+			"fromNode": "s8-sysex",
+			"fromSide": "right",
+			"toNode": "s8-draft",
+			"toSide": "left"
+		},
+		{
+			"id": "e48",
+			"fromNode": "s8-sysex",
+			"fromSide": "bottom",
+			"toNode": "s8-comm",
 			"toSide": "top"
 		}
 	]

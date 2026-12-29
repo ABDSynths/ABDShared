@@ -2,7 +2,7 @@
 
 **Fichero:** `S8_V120_Pat.s8p` (1.078.928 bytes, banco de fábrica SYSTEM-8 For V120, 64 patches)
 **Fecha de análisis:** 2026-12-28. **Método:** solo lectura y parseo con Python; no se ha ejecutado nada del fichero (son datos, no código).
-**Estado:** BORRADOR de trabajo — todo lo afirmado como verificado lo está por el propio fichero; el resto son hipótesis marcadas con su confianza.
+**Tipo:** Referencia. **Alcance:** Formato de banco .s8p del Roland SYSTEM-8. **Estado:** BORRADOR de trabajo — todo lo afirmado como verificado lo está por el propio fichero; el resto son hipótesis marcadas con su confianza.
 
 > Nota: el fichero `S8_V120_Pat.txt` (lista de 64 patches, nombres de 24 caracteres) **no estaba en la VM**; no se ha podido contrastar. Todos los nombres de este informe proceden de la tabla NAME (16 bytes por nombre) y del nombre embebido en cada registro (coinciden 64/64). La cuestión de los 24 caracteres queda abierta (ver §7).
 > En la misma carpeta de la VM hay también `SYSTEM8_UP.BIN` (5.560.320 bytes, actualización de firmware), fuera del alcance de este análisis.

@@ -28,9 +28,10 @@ const HOST_ONLY_IDS = new Set(['external_midi', 'juno601_synth', 'ms2000_synth']
 
 /**
  * Specs de plugins standalone con motor propio fuera de Code/SynthEngines (no son
- * motores seleccionables en el catalogo compartido): NEURONiK vive en ABDNeural.
+ * motores seleccionables en el catalogo compartido): NEURONiK vive en ABDNeural
+ * y SYSTEM-8 incuba en ABDRSYS8 hasta su promocion Dual-Host a ABDMCX0X.
  */
-const STANDALONE_SPEC_IDS = new Set(['neuronik_synth']);
+const STANDALONE_SPEC_IDS = new Set(['neuronik_synth', 'sys8_synth']);
 
 const TYPE_ID_PATTERN = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 

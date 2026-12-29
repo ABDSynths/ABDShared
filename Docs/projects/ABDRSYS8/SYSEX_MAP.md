@@ -1,5 +1,7 @@
 # Mapa SysEx del Roland System-8 — SYSEX_MAP.md
 
+> **Tipo:** Mapa de referencia · **Alcance:** Roland SYSTEM-8 (SysEx, VST2/VST3, firmware 1.32) · **Estado:** Borrador (2026-12-28) — sin verificar contra hardware
+
 Fecha: 2026-12-28. Encargo: `ENCARGO_FREEBUFF_SYSEX_SYSTEM8.md`.
 Fuentes: recursos `Script.xml` del VST3 instalado (Roland SYSTEM-8 v1.4.1.0) y del VST2
 instalado (v1.3.3, 20-ene-2020), binario `SYSTEM-8.vst3` analizado con Ghidra 12.1.4,

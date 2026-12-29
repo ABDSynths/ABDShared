@@ -603,11 +603,11 @@ def analyze2():
 def _cent_frame(x, sr):
     if rms(x) < 1e-5:
         return 0.0
-    fr, sp = fft_mag(x, sr, 4096)
+    fr, sp = fft_mag(x, sr)
     return float((fr * sp).sum() / (sp.sum() + 1e-20))
 
 
-def _cent_track(d, t0, t1, hop=0.005, win=0.012):
+def _cent_track(d, t0, t1, hop=0.01, win=0.03):
     sr = d["sr"]
     ts = []; cs = []
     tt = t0
@@ -743,13 +743,19 @@ def analyze3():
         nm = T("fenv_r", v); d = load(nm)
         gate = 0.3
         ts, cs = _cent_track(d, 0.0, min(d["n"] / d["sr"], 3.5) - 0.01)
-        off = float(np.median(cs[(ts >= gate - 0.06) & (ts <= gate - 0.01)]))
+        off = float(np.median(cs[(ts >= gate - 0.09) & (ts <= gate - 0.01)]))
+        end = float(np.median(cs[ts >= ts[-1] - 0.2]))
         i0 = int(np.searchsorted(ts, gate + 0.01))
-        t50 = t_cross(ts, cs, 0.5 * off, i0, False)
-        t15 = t_cross(ts, cs, 0.15 * off, i0, False)
-        frows.append({"stage": "release", "cc": v, "cNoteOffHz": round(off, 0),
-                      "t50ms": round((t50 - gate) * 1000.0, 1) if t50 is not None else None,
-                      "t85ms": round((t15 - gate) * 1000.0, 1) if t15 is not None else None,
+        if off - end > 20:
+            l50 = end + 0.5 * (off - end)
+            l15 = end + 0.15 * (off - end)
+            t50 = t_cross(ts, cs, l50, i0, False)
+            t15 = t_cross(ts, cs, l15, i0, False)
+        else:
+            t50 = None; t15 = None
+        frows.append({"stage": "release", "cc": v, "cNoteOffHz": round(off, 0), "cEndHz": round(end, 0),
+                      "t50ms": round((t50 - gate) * 1000.0, 0) if t50 is not None else None,
+                      "t85ms": round((t15 - gate) * 1000.0, 0) if t15 is not None else None,
                       "cappedAtEnd": bool(t15 is None)})
     out["tables"]["filter_adsr_centroid"] = frows
 
@@ -950,6 +956,179 @@ def analyze3():
                 rows.append({"target": target, "sensCC": sens, "velocity": vel,
                              "rmsDb": round(db(rms(x)), 2), "centroidHz": round(centroid(d, 0.15, 0.45), 0)})
     out["tables"]["velocity"] = rows
+
+    # ---- Long takes (f3l_*): cells capped by the short windows
+    if "f3l_amp_a_96" in _results():
+        # 30 ms RMS window (~4 periods of C3): the 4 ms window of the short takes ripples +-3 dB
+        # against the 130.8 Hz carrier and biases the near-peak timing (peakDb/attack) for slow attacks.
+        rows = []
+        for v in (96, 112, 127):
+            d = load(f"f3l_amp_a_{v}")
+            gate = 9.5
+            t, e = env_db(d, 0.0, gate + 0.05, hop=0.004, win=0.030)
+            m = t <= gate
+            pk = float(e[m].max()); idx = np.where(m)[0]
+            ipk = int(idx[np.argmax(e[m])])
+            plat = float(np.median(e[m & (t >= gate - 0.5)]))
+            t10 = t_cross(t, e, pk - 20.0, 0, True, ipk + 1)
+            t90 = t_cross(t, e, pk - 0.915, 0, True, ipk + 1)
+            t99 = t_cross(t, e, pk - 0.09, 0, True, ipk + 1)
+            a = round((t90 - t10) * 1000.0, 1) if (t10 is not None and t90 is not None) else None
+            rows.append({"stage": "attack", "cc": v, "gateS": gate, "plateauDb": round(plat, 2),
+                         "attack10_90ms": a,
+                         "timeTo99pctMs": round(t99 * 1000.0, 0) if t99 is not None else None,
+                         "cappedAtGate": bool(t99 is None)})
+        out["tables"]["long_amp_attack"] = rows
+
+        rows = []
+        for v in (96, 112, 127):
+            d = load(f"f3l_amp_d_{v}")
+            gate = 20.0
+            t, e = env_db(d, 0.0, gate + 0.02, hop=0.004, win=0.008)
+            m = t <= gate
+            idx = np.where(m)[0]
+            seg_i = idx[t[idx] <= 0.2]
+            pk = float(e[seg_i].max()); ipk = int(seg_i[np.argmax(e[seg_i])])
+            t20 = t_cross(t, e, pk - 20.0, ipk, False, int(idx[-1]) + 1)
+            t40 = t_cross(t, e, pk - 40.0, ipk, False, int(idx[-1]) + 1)
+            t60 = t_cross(t, e, pk - 60.0, ipk, False, int(idx[-1]) + 1)
+            rows.append({"stage": "decay", "cc": v, "gateS": gate, "peakDb": round(pk, 2),
+                         "decayTo20ms": round((t20 - t[ipk]) * 1000.0, 1) if t20 is not None else None,
+                         "decayTo40ms": round((t40 - t[ipk]) * 1000.0, 1) if t40 is not None else None,
+                         "decayTo60ms": round((t60 - t[ipk]) * 1000.0, 1) if t60 is not None else None,
+                         "cappedAtGate": bool(t60 is None or (t60 - t[ipk]) > gate - 0.06)})
+        out["tables"]["long_amp_decay"] = rows
+
+        rows = []
+        for v, dur in ((80, 8.0), (96, 16.0), (112, 24.0), (127, 30.0)):
+            d = load(f"f3l_amp_r_{v}")
+            gate = 0.3
+            t, e = env_db(d, 0.0, min(d["n"] / d["sr"], dur - 0.05), hop=0.004, win=0.008)
+            i0 = int((gate + 0.01) / 0.004)
+            lvl = float(np.median(e[max(0, i0 - 10):i0]))
+            t20 = t_cross(t, e, lvl - 20.0, i0, False)
+            t40 = t_cross(t, e, lvl - 40.0, i0, False)
+            t60 = t_cross(t, e, lvl - 60.0, i0, False)
+            rows.append({"stage": "release", "cc": v, "wavS": dur, "noteOffDb": round(lvl, 2),
+                         "releaseTo20ms": round((t20 - gate) * 1000.0, 1) if t20 is not None else None,
+                         "releaseTo40ms": round((t40 - gate) * 1000.0, 1) if t40 is not None else None,
+                         "releaseTo60ms": round((t60 - gate) * 1000.0, 1) if t60 is not None else None,
+                         "cappedAtEnd": bool(t60 is None)})
+        out["tables"]["long_amp_release"] = rows
+
+        rows = []
+        for v in (96, 112, 127):
+            d = load(f"f3l_fenv_a_{v}")
+            gate = 8.0
+            ts, cs = _cent_track(d, 0.0, gate - 0.02)
+            base = float(np.median(cs[(ts >= 0.01) & (ts <= 0.04)]))
+            m = (ts >= 0.04) & (ts <= gate - 0.05)
+            idx = np.where(m)[0]
+            pk = float(cs[idx].max()); ipk = int(idx[np.argmax(cs[idx])])
+            hold = float(np.median(cs[ts >= gate - 1.0]))
+            c10 = t_cross(ts, cs, base + 0.1 * (pk - base), 0, True, ipk + 1)
+            c90 = t_cross(ts, cs, base + 0.9 * (pk - base), 0, True, ipk + 1)
+            rows.append({"stage": "attack", "cc": v, "gateS": gate, "cBaseHz": round(base, 0),
+                         "cPeakHz": round(pk, 0), "cHoldHz": round(hold, 0),
+                         "t10_90ms": round((c90 - c10) * 1000.0, 1) if (c10 is not None and c90 is not None) else None,
+                         "timeToPeakMs": round(ts[ipk] * 1000.0, 0),
+                         "cappedAtGate": bool(c90 is None or ts[ipk] >= gate - 0.08)})
+        out["tables"]["long_filter_attack"] = rows
+
+        rows = []
+        for v in (64, 80, 96, 112, 127):
+            d = load(f"f3l_fenv_d_{v}")
+            gate = 8.0
+            ts, cs = _cent_track(d, 0.0, gate - 0.02)
+            pk = float(np.median(cs[(ts >= 0.008) & (ts <= 0.035)]))
+            floor = float(np.median(cs[ts >= gate - 0.5]))
+            prev = float(np.median(cs[(ts >= gate - 1.5) & (ts <= gate - 0.5)]))
+            i0 = int(np.searchsorted(ts, 0.04))
+            if pk - floor > 20:
+                t50 = t_cross(ts, cs, floor + 0.5 * (pk - floor), i0, False)
+                t10 = t_cross(ts, cs, floor + 0.1 * (pk - floor), i0, False)
+            else:
+                t50 = None; t10 = None
+            rows.append({"stage": "decay", "cc": v, "gateS": gate, "cPeakHz": round(pk, 0),
+                         "cFloorHz": round(floor, 0), "cFloorMinus1sHz": round(prev, 0),
+                         "t50ms": round((t50 - ts[i0]) * 1000.0, 1) if t50 is not None else None,
+                         "t90ms": round((t10 - ts[i0]) * 1000.0, 1) if t10 is not None else None,
+                         "cappedAtGate": bool(t10 is None)})
+        out["tables"]["long_filter_decay"] = rows
+
+        rows = []
+        for v in (96, 112, 127):
+            d = load(f"f3l_fenv_r_{v}")
+            gate = 0.3
+            ts, cs = _cent_track(d, 0.0, min(d["n"] / d["sr"], 14.0) - 0.01)
+            off = float(np.median(cs[(ts >= gate - 0.09) & (ts <= gate - 0.01)]))
+            end = float(np.median(cs[ts >= ts[-1] - 0.2]))
+            prev = float(np.median(cs[(ts >= ts[-1] - 1.2) & (ts <= ts[-1] - 0.2)]))
+            i0 = int(np.searchsorted(ts, gate + 0.01))
+            if off - end > 20:
+                t50 = t_cross(ts, cs, end + 0.5 * (off - end), i0, False)
+                t15 = t_cross(ts, cs, end + 0.15 * (off - end), i0, False)
+            else:
+                t50 = None; t15 = None
+            settled = abs(prev - end) < 5.0
+            rows.append({"stage": "release", "cc": v, "cNoteOffHz": round(off, 0), "cEndHz": round(end, 0),
+                         "cEndMinus1sHz": round(prev, 0),
+                         "t50ms": round((t50 - gate) * 1000.0, 0) if t50 is not None else None,
+                         "t85ms": round((t15 - gate) * 1000.0, 0) if t15 is not None else None,
+                         "settledAtEnd": settled, "cappedAtEnd": bool(t15 is None or not settled)})
+        out["tables"]["long_filter_release"] = rows
+
+        # Pitch env long takes (FFT peak track, 40 ms window)
+        rows = []
+        for v in (64, 96, 127):
+            d = load(f"f3l_penv_a_{v}")
+            gate = 10.0
+            ts, fs, st = fft_peak_track(d, 0.005, gate - 0.03, win=0.04, hop=0.02)
+            pk = float(st.max()); ipk = int(np.argmax(st))
+            t90 = t_cross(ts, st, 0.9 * pk, 0, True, ipk + 1) if pk > 0 else None
+            rows.append({"stage": "attack", "cc": v, "gateS": gate, "peakSemitones": round(pk, 1),
+                         "f0AtPeakHz": round(float(fs[ipk]), 1),
+                         "attackTo90ms": round((t90 - 0.025) * 1000.0, 0) if t90 is not None else None,
+                         "timeToPeakMs": round((ts[ipk] - 0.025) * 1000.0, 0),
+                         "cappedAtGate": bool(t90 is None)})
+        out["tables"]["long_pitch_attack"] = rows
+
+        rows = []
+        for v in (64, 96, 127):
+            d = load(f"f3l_penv_d_{v}")
+            gate = 12.0
+            ts, fs, st = fft_peak_track(d, 0.005, gate - 0.03, win=0.04, hop=0.02)
+            pk = float(st.max()); ipk = int(np.argmax(st))
+            t50 = t_cross(ts, st, 0.5 * pk, ipk, False) if pk > 0 else None
+            t10 = t_cross(ts, st, 0.1 * pk, ipk, False) if pk > 0 else None
+            rows.append({"stage": "decay", "cc": v, "gateS": gate, "peakSemitones": round(pk, 1),
+                         "decayTo50ms": round((t50 - ts[ipk]) * 1000.0, 0) if t50 is not None else None,
+                         "decayTo10ms": round((t10 - ts[ipk]) * 1000.0, 0) if t10 is not None else None,
+                         "cappedAtGate": bool(t10 is None)})
+        out["tables"]["long_pitch_decay"] = rows
+
+        rows = []
+        for v in (96, 112, 127):
+            d = load(f"f3l_lfo_fade_{v}")
+            gate = 13.8
+            t, e = env_db(d, 0.1, gate - 0.08, hop=0.005, win=0.010)
+            win = int(0.3 / 0.005)
+            step = int(0.05 / 0.005)
+            dep = []
+            for i in range(0, len(e) - win, step):
+                w = e[i:i + win]
+                dep.append((t[i + win // 2], float(np.percentile(w, 95) - np.percentile(w, 5))))
+            fin = float(np.median([x[1] for x in dep[-5:]])) if dep else 0.0
+            tf = next((x[0] - 0.15 for x in dep if x[1] >= 0.9 * fin), None) if dep else None
+            at5 = min(dep, key=lambda x: abs(x[0] - 5.0)) if dep else None
+            rows.append({"fadeCC": v, "gateS": gate, "finalDepthDb": round(fin, 2),
+                         "fadeTo90pctMs": round((tf - 0.15) * 1000.0, 0) if tf is not None else None,
+                         "depthAt5sDb": round(at5[1], 2) if at5 is not None else None,
+                         "firstWinDepthDb": round(dep[0][1], 2) if dep else None})
+        mfin = max([r["finalDepthDb"] for r in rows] or [1.0])
+        for r in rows:
+            r["cappedAtGate"] = bool(r["finalDepthDb"] < 0.8 * mfin)
+        out["tables"]["long_lfo_fade"] = rows
     return out
 
 
@@ -1290,6 +1469,33 @@ def analyze_extra():
             rows.append({"varCC": ccv, "wave": w, "f0Hz": round(f, 1), "centroidHz": round(centroid(d, 0.15, 0.55), 0),
                          "h2db": h[1], "h3db": h[2], "rmsDb": round(db(rms(x)), 2)})
     out["tables"]["osc_wave_at_var42_85"] = rows
+    rows = []
+    for osc, pref in (("osc1", "f5_var1_"), ("osc2", "f5_var2_")):
+        for cc in range(0, 41):
+            nm = f"{pref}{cc}"
+            if nm not in _results():
+                continue
+            d = load(nm)
+            x = seg(d, 0.12, 0.42)
+            f = f0_ac(x, d["sr"])
+            h = harm_db(x, d["sr"], f, 4)
+            rows.append({"osc": osc, "varCC": cc, "centroidHz": round(centroid(d, 0.12, 0.42), 0),
+                         "rmsDb": round(db(rms(x)), 2), "h1db": h[0], "h2db": h[1], "h3db": h[2]})
+    out["tables"]["osc_variation_fine"] = rows
+    bands = []
+    for osc in ("osc1", "osc2"):
+        rr = [r for r in rows if r["osc"] == osc]
+        cur = None
+        for r in rr:
+            if cur is None or abs(r["centroidHz"] - cur["c1"]) / max(cur["c1"], 1) > 0.05 or abs(r["rmsDb"] - cur["r1"]) > 0.3:
+                if cur:
+                    bands.append(cur)
+                cur = {"osc": osc, "ccFrom": r["varCC"], "ccTo": r["varCC"], "c1": r["centroidHz"], "r1": r["rmsDb"]}
+            else:
+                cur["ccTo"] = r["varCC"]
+        if cur:
+            bands.append(cur)
+    out["tables"]["osc_variation_bands"] = [{"osc": b["osc"], "ccFrom": b["ccFrom"], "ccTo": b["ccTo"]} for b in bands]
     return out
 
 

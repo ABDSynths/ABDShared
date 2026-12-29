@@ -86,4 +86,4 @@ En la tabla, `→` es serie (la salida alimenta la siguiente bahía) y `||` es c
 - Cuando un sinte corre embebido en `ABDMCX0X`, no monta ni activa su propio rack: los envíos pertenecen a `ABDMCX0X` y los FX internos del sinte (si los tiene) se editan en sus bloques/drawer.
 
 ## Límites
-Cada archivo C++ `< 300` líneas; JS/TS/CSS `< 200` líneas; punto de entrada `main.js` de sinte `< 150` líneas; `0` literales de color (`#hex`/`rgb`/`rgba`) en CSS; `0 %` JUCE en `ABDShared/Code/` ni en nuevos targets `{dry,Source}/`.
+Cada archivo C++ `< 300` líneas; JS/TS/CSS `< 200` líneas; punto de entrada `main.js` de sinte `< 150` líneas (recomendación, no orden estricta — ver [08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md](../factory/08_AUDITOR_REGLAS_Y_SNAPSHOTS_LOCALES.md) §1.1.1); `0` literales de color (`#hex`/`rgb`/`rgba`) en CSS; `0 %` JUCE en `ABDShared/Code/` ni en nuevos targets `{dry,Source}/`.
