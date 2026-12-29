@@ -16,29 +16,27 @@ export class CableInteraction {
         this.listeners = [];
     }
 
+    _bind(el, type, handler) {
+        if (!el) return;
+        el.addEventListener(type, handler);
+        this.listeners.push({ el, type, handler });
+    }
+
     attach() {
         if (!this.rackWrap) return;
-        this.rackWrap.addEventListener('pointerdown', (e) => this.onPointerDown(e));
-        this.rackWrap.addEventListener('pointermove', (e) => this.onPointerMove(e));
-        this.rackWrap.addEventListener('pointerup', (e) => this.onPointerUp(e));
-        this.rackWrap.addEventListener('pointerleave', () => this.cancelDrag());
-        this.rackWrap.addEventListener('dblclick', (e) => this.onDoubleClick(e));
-        if (this.svg) {
-            this.svg.addEventListener('pointerdown', (e) => this.selectCableAtPointer(e));
-        }
-        this.addEventListener('keydown', (e) => this.onKeyDown(e));
+        this.detach();
+        this._bind(this.rackWrap, 'pointerdown', (e) => this.onPointerDown(e));
+        this._bind(this.rackWrap, 'pointermove', (e) => this.onPointerMove(e));
+        this._bind(this.rackWrap, 'pointerup', (e) => this.onPointerUp(e));
+        this._bind(this.rackWrap, 'pointerleave', () => this.cancelDrag());
+        this._bind(this.rackWrap, 'dblclick', (e) => this.onDoubleClick(e));
+        this._bind(this.svg, 'pointerdown', (e) => this.selectCableAtPointer(e));
+        this._bind(document, 'keydown', (e) => this.onKeyDown(e));
     }
 
     detach() {
-        for (const { el, type, handler } of this.listeners) {
-            el.removeEventListener(type, handler);
-        }
+        for (const { el, type, handler } of this.listeners) el.removeEventListener(type, handler);
         this.listeners = [];
-    }
-
-    addEventListener(type, handler) {
-        document.addEventListener(type, handler);
-        this.listeners.push({ el: document, type, handler });
     }
 
     onKeyDown(e) {
@@ -55,7 +53,7 @@ export class CableInteraction {
     }
 
     onPointerDown(e) {
-        const socket = e.target.closest('[data-jack-id]');
+        const socket = e.target?.closest?.('[data-jack-id]') || e.target?.closest?.('.preview-port')?.querySelector?.('[data-jack-id]');
         if (!socket) return;
 
         const jackId = socket.getAttribute('data-jack-id');
@@ -102,7 +100,11 @@ export class CableInteraction {
 
     onPointerUp(e) {
         if (!this.pendingDrag) return;
-        const target = e.target.closest('[data-jack-id]') || this.rackWrap.querySelector('[data-jack-id].target-highlight');
+        const direct = e.target?.closest?.('[data-jack-id]') || e.target?.closest?.('.preview-port')?.querySelector?.('[data-jack-id]');
+        const hi = this.rackWrap.querySelector('[data-jack-id].target-highlight');
+        const directDir = direct?.getAttribute('data-jack-direction') || 'in';
+        const compat = direct && ((this.pendingDrag.direction === 'out' && directDir === 'in') || (this.pendingDrag.direction === 'in' && directDir === 'out'));
+        const target = compat ? direct : (hi || direct);
         if (this.pendingDrag.moved && target) {
             const targetId = target.getAttribute('data-jack-id');
             const targetDir = target.getAttribute('data-jack-direction') || 'in';
