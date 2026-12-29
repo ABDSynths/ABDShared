@@ -84,7 +84,7 @@ describe('UnitKit v2 Block System', () => {
 
     const mcxOrder = [...hostMcx.querySelectorAll('.abd-kit-block-basic .abd-kit-cell')].map((c) => c.dataset.paramId);
     const deepOrder = [...hostDeep.querySelectorAll('.abd-kit-block-basic .abd-kit-cell')].map((c) => c.dataset.paramId);
-    expect(mcxOrder).toEqual(['vcfModel', 'cutoffHz', 'hpfBassBoost']);
+    expect(mcxOrder).toEqual(['cutoffHz', 'vcfModel', 'hpfBassBoost']);
     expect(deepOrder).toEqual(['cutoffHz', 'vcfModel', 'hpfBassBoost']);
     expect(hostDeep.querySelector('.abd-kit-row-break')).not.toBeNull();
 

@@ -84,6 +84,10 @@ describe('modular:from-blocks, exposeIn, and UnitKit v3 suprablocks', () => {
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
-    expect(await runModularFromBlocksCli(['--synth', 'sys1m', '--check'], io)).toBe(0);
+    // Paridad con el repo hermano ABDModular solo si esta presente (falta en el job web aislado de tests.yml;
+    // synth-factory-gate.yml lo clona y lo verifica).
+    if (fs.existsSync(path.resolve(process.cwd(), '../ABDModular/specs/modules'))) {
+      expect(await runModularFromBlocksCli(['--synth', 'sys1m', '--check'], io)).toBe(0);
+    }
   });
 });
