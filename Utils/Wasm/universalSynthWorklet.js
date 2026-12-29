@@ -52,7 +52,7 @@ export function createUniversalSynthWorkletProcessorClass(BaseClass = globalThis
       this.isReady = false; this.wasm = null; this.handle = 0; this.HEAPU8 = null; this.HEAPF32 = null;
       this.outLPtr = 0; this.outRPtr = 0; this.midiPtr = 0; this.jsonPtr = 0; this.telCounter = 0;
       this.probeEnabled = false; this.probeFreqHz = 440; this.probeLevel = 0.25; this.probeWaveform = 0;
-      this.probePhase = 0; this.probeSampleCounter = 0; this.sr = 48000; this.heldNotes = new Set();
+      this.probePhase = 0; this.probeSampleCounter = 0; this.sr = 48000; this.heldNotes = new Set(); this.pendingStateSync = false;
       this.port.onmessage = (ev) => this.handleMessage(ev.data);
     }
 
@@ -132,6 +132,8 @@ export function createUniversalSynthWorkletProcessorClass(BaseClass = globalThis
           for (let i = 0; i < len; ++i) this.HEAPU8[ptr + i] = d.bytes[i] & 0xff;
           w.abd_wasm_handle_raw_midi(this.handle, ptr, len >>> 0);
           if (ptr !== this.midiPtr) w.free(ptr);
+          const st = d.bytes[0] & 0xf0;
+          if (st === 0xc0 || st === 0xb0) this.pendingStateSync = true;
         }
       } else if (d.type === 'SET_PROBE') {
         this.probeEnabled = Boolean(d.enabled);
@@ -181,6 +183,10 @@ export function createUniversalSynthWorkletProcessorClass(BaseClass = globalThis
           outL[off + i] = l; if (outR) outR[off + i] = r;
           if (Math.abs(l) > pkL) pkL = Math.abs(l); if (Math.abs(r) > pkR) pkR = Math.abs(r);
         }
+      }
+      if (this.pendingStateSync) {
+        this.pendingStateSync = false;
+        this.port.postMessage({ type: 'STATE_JSON', stateJson: this._readCStr(this.wasm.abd_wasm_get_state_json(this.handle)) });
       }
       if (++this.telCounter >= 10) {
         this.telCounter = 0;

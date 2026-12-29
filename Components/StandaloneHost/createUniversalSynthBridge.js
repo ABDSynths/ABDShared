@@ -109,7 +109,7 @@ export function createUniversalSynthBridge({
     getDescriptor: () => descriptor,
     initAudio: async () => {
       if (isNative) { audioListeners.forEach((fn) => fn('ready', 'Native')); return true; }
-      if (wasm && !wasm.isReady) { await wasm.initAudio(); audioListeners.forEach((fn) => fn('ready', 'WASM 48kHz')); }
+      if (wasm && !wasm.ready) { await wasm.initAudio(); audioListeners.forEach((fn) => fn('ready', 'WASM 48kHz')); }
       return true;
     },
     getState: () => ({ ...state, presetIndex, presetName }),
@@ -151,7 +151,7 @@ export function createUniversalSynthBridge({
       presetIndex = i;
       presetName = factoryMeta[i]?.name || factoryPresets[i] || `Preset ${i + 1}`;
       if (isNative) void Promise.resolve(rpc('loadFactoryPreset', { index: i })).then(applyJson).catch(() => {});
-      else if (wasm) { wasm.post({ type: 'RAW_MIDI', bytes: [0xc0, i & 0x7f] }); wasm.post({ type: 'GET_STATE_JSON' }); }
+      else if (wasm) { if (!wasm.ready) void wasm.initAudio(); wasm.post({ type: 'RAW_MIDI', bytes: [0xc0, i & 0x7f] }); }
       emit();
       return true;
     },
@@ -161,7 +161,7 @@ export function createUniversalSynthBridge({
       midiListeners.forEach((fn) => fn({ dir: 'INT', bytes: [0x90, n, Math.round(v * 127)] }));
       if (isNative) void rpc('noteOn', { note: n, velocity: v });
       else if (wasm) {
-        if (!wasm.isReady) void wasm.initAudio().then(() => wasm.post({ type: 'NOTE_ON', note: n, velocity: v }));
+        if (!wasm.ready) void wasm.initAudio().then(() => wasm.post({ type: 'NOTE_ON', note: n, velocity: v }));
         else wasm.post({ type: 'NOTE_ON', note: n, velocity: v });
       }
     },
