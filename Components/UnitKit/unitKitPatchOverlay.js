@@ -177,6 +177,7 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
   };
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(renderRaf) : null;
   ro?.observe(faceplateEl);
+  faceplateEl.addEventListener('abd-suprablock-tab-change', renderRaf);
   const scrollParent = faceplateEl.parentElement;
   scrollParent?.addEventListener('scroll', renderRaf, { passive: true });
   renderRaf();
@@ -195,6 +196,7 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
     setSignalVisible,
     destroy: () => {
       if (typeof window !== 'undefined') window.removeEventListener('keydown', onKeyDown);
+      faceplateEl.removeEventListener('abd-suprablock-tab-change', renderRaf);
       ro?.disconnect();
       scrollParent?.removeEventListener('scroll', renderRaf);
       mgr.detach();

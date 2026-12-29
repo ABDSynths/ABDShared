@@ -38,15 +38,20 @@ export class JackRegistry {
     getPositionsByIds(ids, rackWrap) {
         const result = {};
         const hostRect = rackWrap.getBoundingClientRect();
+        const tabs = [...rackWrap.querySelectorAll('[data-suprablock-tab][data-tab-ports]')];
         for (const id of ids) {
-            const el = rackWrap.querySelector(`[data-jack-id="${CSS.escape(id)}"]`);
-            if (el) {
-                const rect = el.getBoundingClientRect();
-                result[id] = {
-                    x: rect.left - hostRect.left + rect.width / 2,
-                    y: rect.top - hostRect.top + rect.height / 2,
-                };
+            const safeId = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(id) : String(id).replace(/"/g, '\\"');
+            const el = rackWrap.querySelector(`[data-jack-id="${safeId}"]`);
+            if (!el) continue;
+            if (el.closest('[hidden]')) {
+                const tab = tabs.find((t) => (t.dataset.tabPorts || '').split(',').includes(id));
+                if (!tab) continue;
+                const rect = tab.getBoundingClientRect();
+                result[id] = { x: rect.left - hostRect.left + rect.width / 2, y: rect.top - hostRect.top + rect.height / 2, ghost: true, tabEl: tab };
+                continue;
             }
+            const rect = el.getBoundingClientRect();
+            result[id] = { x: rect.left - hostRect.left + rect.width / 2, y: rect.top - hostRect.top + rect.height / 2 };
         }
         return result;
     }

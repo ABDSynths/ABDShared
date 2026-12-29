@@ -7,6 +7,7 @@
 
 import { mountKitBlock } from './unitKitBlocks.js';
 import { resolveUnitContext } from './unitKitRegistry.js';
+import { createSuprablockShell } from './unitKitSuprablock.js';
 
 export const CHASSIS_SURFACES = Object.freeze(['metal-brushed', 'anodized-dark', 'powder-coated', 'polycarbonate']);
 export const CHASSIS_CHEEKS = Object.freeze(['wood-walnut', 'wood-rosewood', 'rack-ears', 'none']);
@@ -101,28 +102,21 @@ export function mountUnitKitV3Surface(host, scope, bridge, layoutSpec = {}, opti
 
   const sortedBlocks = [...(layoutSpec.blocks || [])].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
   const supraByBlock = new Map();
-  const supraContainers = new Map();
+  const supraShells = new Map();
   for (const sb of layoutSpec.suprablocks || []) {
     if (!sb?.id || !Array.isArray(sb.blocks)) continue;
     for (const bid of sb.blocks) supraByBlock.set(bid, sb);
   }
-  const ensureSupraGrid = (sb) => {
-    if (supraContainers.has(sb.id)) return supraContainers.get(sb.id);
-    const sec = document.createElement('section');
-    sec.className = 'abd-kit-suprablock';
-    sec.dataset.suprablock = sb.id;
-    const head = document.createElement('div');
-    head.className = 'abd-kit-suprablock-head';
-    const titleEl = document.createElement('h3');
-    titleEl.className = 'abd-kit-suprablock-title';
-    titleEl.textContent = locale === 'es' ? (sb.titleEs || sb.title || sb.id) : (sb.title || sb.id);
-    head.appendChild(titleEl);
-    const subGrid = document.createElement('div');
-    subGrid.className = 'abd-kit-grid abd-kit-grid--blocks abd-kit-suprablock-grid';
-    sec.append(head, subGrid);
-    grid.appendChild(sec);
-    supraContainers.set(sb.id, subGrid);
-    return subGrid;
+  const ensureSupraShell = (sb) => {
+    if (supraShells.has(sb.id)) return supraShells.get(sb.id);
+    const shell = createSuprablockShell(grid, sb, {
+      locale,
+      hostTarget: options.hostTarget || 'synth',
+      patchInstanceId: options.patchInstanceId || options.unitId || 'synth',
+      blocks: sortedBlocks,
+    });
+    supraShells.set(sb.id, shell);
+    return shell;
   };
   const mounted = [];
   for (const rawBlock of sortedBlocks) {
@@ -131,10 +125,11 @@ export function mountUnitKitV3Surface(host, scope, bridge, layoutSpec = {}, opti
     const block = hydrateBlockV3(rawBlock, cddIndex, uiDefaults, sbSkin);
     const skin = sbSkin.variant || block.skin?.variant || uiDefaults.variant || options.skin || 'ms2000';
     const ctx = resolveUnitContext(options.unitId || layoutSpec.productId || '', { ...options, skin });
-    const targetGrid = sb ? ensureSupraGrid(sb) : grid;
-    const api = mountKitBlock(targetGrid, scope, bridge, block, {
-      ...options, locale, context: ctx, onOpenDrawer: options.onOpenDrawer,
+    const shell = sb ? ensureSupraShell(sb) : null;
+    const api = mountKitBlock(shell ? shell.gridEl : grid, scope, bridge, block, {
+      ...options, locale, context: ctx, suppressPorts: Boolean(shell?.suppressChildPorts), onOpenDrawer: options.onOpenDrawer,
     });
+    if (shell) shell.registerBlock(rawBlock.id, api);
     if (Array.isArray(rawBlock.subgroups) && rawBlock.subgroups.length > 0 && api?.card?.cardEl) {
       api.card.cardEl.dataset.subgroups = rawBlock.subgroups.map((s) => `${s.id}:${s.frame || 'silkscreen'}`).join(',');
     }

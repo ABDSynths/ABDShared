@@ -187,7 +187,7 @@ export function mountKitBlock(host, scope, bridge, blockSpec = {}, options = {})
   }
   if (instances) setActiveInstance(activeInstId);
   else evaluateConditions(options.initialState || {});
-  if (Array.isArray(blockSpec.ports) && blockSpec.ports.length > 0) {
+  if (!options.suppressPorts && Array.isArray(blockSpec.ports) && blockSpec.ports.length > 0) {
     mountBlockPortsStrip(card.bodyEl, blockSpec.ports, options.patchInstanceId || options.unitId || 'synth', options.hostTarget || 'synth');
   }
   card.cardEl.dataset.expanded = expanded ? 'true' : 'false';
