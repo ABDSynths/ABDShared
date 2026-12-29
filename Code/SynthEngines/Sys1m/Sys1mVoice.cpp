@@ -139,7 +139,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     if (pSec > 0.002f)
     {
         const float u = std::sqrt(pSec / 1.15f);
-        const float tau = 0.17f * std::exp(4.24f * (u - 0.504f));
+        const float tau = 0.17f * std::exp(3.5f * (u - 0.504f)); // glide mas rapido en CC alta vs HW (antes 4.24f)
         currentPitchNote_ += (1.0f - std::exp(-dt / tau)) * (targetPitchNote_ - currentPitchNote_);
     }
     else

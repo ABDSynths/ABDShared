@@ -1292,6 +1292,93 @@ def analyze56():
     return out
 
 
+# ---------------------------------------------------------------- Dense Color sweep (f6)
+def analyze_dense():
+    """Dense Color sweep for OSC variation idx 1 (band CC 8..23 = "var 2") and 2/4/6/7."""
+    out = {"tables": {}}
+    rows = []
+    for name, osc, idx, wave, c in _parse("o([12])cd_i([0-9]+)_w([0-5])_c([0-9]+)", "01_oscillators"):
+        if name not in _results():
+            continue
+        d = load(name)
+        x = seg(d, 0.15, 0.55)
+        f = f0_ac(x, d["sr"])
+        h = harm_db(x, d["sr"], f, 6)
+        h1 = h[0]
+        rel = [round(v - h1, 2) if (v is not None and h1 is not None) else None for v in h]
+        pwm = None
+        if int(wave) in (1, 4) and h[0] is not None and h[1] is not None:
+            ratio = 10 ** ((h[1] - h[0]) / 20.0)
+            if ratio <= 4.0:
+                pwm = round(100.0 * math.acos(min(1.0, ratio / 4.0)) / math.pi, 1)
+        m = rs(name)["metrics"]
+        rows.append({"name": name, "osc": int(osc), "idx": int(idx), "wave": int(wave), "colorCC": int(c),
+                     "f0Hz": round(f, 1), "rmsDb": round(db(rms(x)), 2),
+                     "centroidHz": round(centroid(d, 0.15, 0.55), 0),
+                     "rolloff95Hz": round(m["spectralRolloff95Hz"], 0),
+                     "harmRelDb": rel, "h2relDb": rel[1], "h3relDb": rel[2],
+                     "pwmPct": pwm, "stereoCorr": round(m["stereoCorr"], 4)})
+    rows.sort(key=lambda r: (r["osc"], r["idx"], r["wave"], r["colorCC"]))
+    out["tables"]["o1_color_dense"] = [r for r in rows if r["osc"] == 1]
+    out["tables"]["o2_color_dense"] = [r for r in rows if r["osc"] == 2]
+
+    def pt(rows_, key):
+        return {(r["osc"], r["idx"], r["wave"], r["colorCC"]): r[key] for r in rows_}
+
+    cent = pt(rows, "centroidHz"); rmsd = pt(rows, "rmsDb"); h2 = pt(rows, "h2relDb")
+    colors = sorted({r["colorCC"] for r in rows})
+    idxs = sorted({r["idx"] for r in rows})
+    waves = sorted({r["wave"] for r in rows})
+    # Pivot: centroid / rms per osc x idx x wave (rows) x color (cols)
+    pivot = []
+    for osc in (1, 2):
+        for idx in idxs:
+            for w in waves:
+                row = {"osc": osc, "idx": idx, "wave": w}
+                for c in colors:
+                    row[f"c{c}"] = cent.get((osc, idx, w, c))
+                    row[f"rms{c}"] = rmsd.get((osc, idx, w, c))
+                    row[f"h2rel{c}"] = h2.get((osc, idx, w, c))
+                pivot.append(row)
+    out["tables"]["dense_pivot"] = pivot
+    # Spread across indices 2/4/6/7 (and vs idx 1) for every osc x wave x color
+    cmp_rows = []
+    for osc in (1, 2):
+        for w in waves:
+            for c in colors:
+                vals = [cent[(osc, i, w, c)] for i in idxs if (osc, i, w, c) in cent]
+                rv = [rmsd[(osc, i, w, c)] for i in idxs if (osc, i, w, c) in rmsd]
+                vals_hi = [cent[(osc, i, w, c)] for i in (2, 4, 6, 7) if (osc, i, w, c) in cent]
+                rv_hi = [rmsd[(osc, i, w, c)] for i in (2, 4, 6, 7) if (osc, i, w, c) in rmsd]
+                cmp_rows.append({"osc": osc, "wave": w, "colorCC": c,
+                                 "centSpreadAll": round(max(vals) - min(vals), 0),
+                                 "rmsSpreadAll": round(max(rv) - min(rv), 2),
+                                 "centSpread247": round(max(vals_hi) - min(vals_hi), 0) if vals_hi else None,
+                                 "rmsSpread247": round(max(rv_hi) - min(rv_hi), 2) if rv_hi else None})
+    out["tables"]["dense_idx_spread"] = cmp_rows
+    summary = []
+    for osc in (1, 2):
+        for idx in idxs:
+            rs_ = [r for r in rows if r["osc"] == osc and r["idx"] == idx]
+            per_c = {}
+            for c in colors:
+                cs = [r["centroidHz"] for r in rs_ if r["colorCC"] == c]
+                per_c[c] = round(sum(cs) / len(cs), 0) if cs else None
+            summary.append({"osc": osc, "idx": idx, "takes": len(rs_),
+                            "centMeanByColor": per_c,
+                            "centMinHz": min(r["centroidHz"] for r in rs_),
+                            "centMaxHz": max(r["centroidHz"] for r in rs_),
+                            "rmsMinDb": min(r["rmsDb"] for r in rs_),
+                            "rmsMaxDb": max(r["rmsDb"] for r in rs_)})
+    out["tables"]["dense_summary"] = summary
+    out["counts"] = {"takes": len(rows), "colors": colors, "indices": idxs,
+                     "osc1": sum(1 for r in rows if r["osc"] == 1),
+                     "osc2": sum(1 for r in rows if r["osc"] == 2),
+                     "nanInf": sum(1 for r in rows if (rs(r["name"])["metrics"].get("nanInfCount") or 0) != 0),
+                     "ok": sum(1 for r in rows if rs(r["name"]).get("ok"))}
+    return out
+
+
 # ---------------------------------------------------------------- manifest
 def midi_events(tk):
     sr = tk["sr"]
@@ -1324,7 +1411,7 @@ def midi_events(tk):
 def build_manifest():
     meta = {
         "suite": "ABDRSYS8 SYSTEM-8 capture corpus",
-        "generated": "2026-12-28",
+        "generated": "2026-12-29",
         "captureHost": "REAPER v7.86 (C:\\Program Files\\REAPER (x64)\\reaper.exe), offline render, waveOut/Null audio",
         "plugin": {"name": "SYSTEM-8 (Roland Cloud) VST2 64-bit", "version": "1.3.3",
                    "path": "C:\\Program Files\\Roland VS\\SYSTEM-8\\SYSTEM-8(VST2 64bit).dll"},
@@ -1583,6 +1670,12 @@ def main():
         a = analyze56(); (STATE / "analysis_56.json").write_text(json.dumps(a, indent=1))
         md = "".join(tables_md(k, rows) for k, rows in a["tables"].items())
         (STATE / "tables_56.md").write_text(md); print("phase 5/6 done", {k: len(v) for k, v in a["tables"].items()})
+    if "dense" in args:
+        a = analyze_dense(); (STATE / "analysis_dense.json").write_text(json.dumps(a, indent=1))
+        md = ""
+        for k in ("o1_color_dense", "o2_color_dense", "dense_pivot", "dense_summary", "dense_idx_spread"):
+            md += tables_md(k, a["tables"][k])
+        (STATE / "tables_dense.md").write_text(md); print("dense done", a["counts"])
     if "extra" in args:
         a = analyze_extra(); (STATE / "analysis_extra.json").write_text(json.dumps(a, indent=1))
         md = "".join(tables_md(k, rows) for k, rows in a["tables"].items())

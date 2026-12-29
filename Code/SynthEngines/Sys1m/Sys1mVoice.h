@@ -32,7 +32,7 @@ public:
 
     [[nodiscard]] bool isActive() const noexcept
     {
-        return gate_ || !ampEnv_.isIdle() || stealSamplesLeft_ > 0;
+        return gate_ || !ampEnv_.isIdle() || stealSamplesLeft_ > 0 || ampEnv_.level() > 1e-3f; // mantener voz activa mientras haya cola audible (B24 colas G08/G16)
     }
     [[nodiscard]] bool isGateOpen() const noexcept { return gate_; }
     [[nodiscard]] int note() const noexcept { return note_; }
