@@ -215,7 +215,7 @@ private:
         case 5: // CB / option 5: silent below ~Color 50 %, bell partials near 3x f0 at Color 100 % (HW wave 120/127)
         default:
         {
-            const float env = 0.002f + 0.998f * abd::dsp::pow(color, 8.6f);
+            const float env = 6.0e-5f + 0.99994f * abd::dsp::pow(color, 8.6f);
             bellPhase_ = abd::synth::wrapPhase01(bellPhase_ + inc * 1.5f);
             const float c1 = abd::dsp::tanh(1.6f * abd::dsp::sin(3.0f * kTwoPi * p));
             const float c2 = abd::dsp::tanh(1.6f * abd::dsp::sin(3.0f * kTwoPi * bellPhase_));

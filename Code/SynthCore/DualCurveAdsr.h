@@ -99,9 +99,10 @@ public:
             if (expShape)
             {
                 const float target = expUnder ? -0.05f : 0.0f;
+                const float stopEps = expUnder ? 1.0e-4f : 1.0e-6f;
                 const float k = std::exp(-dt / (0.46f * safeTr));
                 level_ = target + (level_ - target) * k;
-                if (level_ <= 1.0e-4f)
+                if (level_ <= stopEps)
                 {
                     level_ = 0.0f;
                     stage_ = Stage::Idle;

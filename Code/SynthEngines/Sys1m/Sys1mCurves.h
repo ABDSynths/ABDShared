@@ -96,9 +96,9 @@ inline constexpr float kHwFltDecTau[5]  { 0.005f, 0.170f, 0.340f, 1.810f, 5.450f
 inline constexpr float kHwDelayMs[9]    { 15.0f, 36.7f, 75.8f, 121.6f, 192.2f, 289.7f, 411.2f, 577.4f, 796.3f };
 
 [[nodiscard]] inline float hwAmpAttackTa(float sec) noexcept { return hw_detail::interp(kHwAmpAtkT90, 9, hw_detail::envU(sec, 0.0005f, 4.45f, 0.5714286f)) / 0.915f; }
-[[nodiscard]] inline float hwAmpDecayTd(float sec) noexcept { return hw_detail::interp(kHwAmpDecTau, 9, hw_detail::envU(sec, 0.005f, 2.205f, 0.6451613f)) / 0.3634f; }
-[[nodiscard]] inline float hwAmpReleaseTr(float sec) noexcept { return hw_detail::interp(kHwAmpRelTau, 9, hw_detail::envU(sec, 0.015f, 2.265f, 0.7407407f)) / 0.2155f; }
-[[nodiscard]] inline float hwPitchDecayTd(float sec) noexcept { return hw_detail::interp(kHwPitDecTau, 9, hw_detail::envU(sec, 0.005f, 2.205f, 0.6451613f)) / 0.38f; } // decay mas lento vs HW (antes /0.46f) para mantener mas rango de pitch env
+[[nodiscard]] inline float hwAmpDecayTd(float sec) noexcept { return hw_detail::interp(kHwAmpDecTau, 9, hw_detail::envU(sec, 0.005f, 2.205f, 0.6451613f)) / 0.46f; }
+[[nodiscard]] inline float hwAmpReleaseTr(float sec) noexcept { return hw_detail::interp(kHwAmpRelTau, 9, hw_detail::envU(sec, 0.015f, 2.265f, 0.7407407f)) / 0.46f; }
+[[nodiscard]] inline float hwPitchDecayTd(float sec) noexcept { return hw_detail::interp(kHwPitDecTau, 9, hw_detail::envU(sec, 0.005f, 2.205f, 0.6451613f)) / 0.56f; }
 [[nodiscard]] inline float hwFilterAttackTa(float sec) noexcept { return hw_detail::interp(kHwFltAtkT90, 5, hw_detail::envU(sec, 0.0005f, 4.45f, 0.5714286f)) / 1.20f; } // ataque mas rapido vs HW (antes /0.915f)
 [[nodiscard]] inline float hwFilterDecayTd(float sec) noexcept { return hw_detail::interp(kHwFltDecTau, 5, hw_detail::envU(sec, 0.005f, 2.205f, 0.6451613f)) / 0.46f; }
 [[nodiscard]] inline float hwFilterReleaseTr(float sec) noexcept { return 0.65f * hw_detail::interp(kHwFltDecTau, 5, hw_detail::envU(sec, 0.015f, 2.265f, 0.7407407f)) / 0.46f; } // release mas rapido vs HW (antes 0.82f*)

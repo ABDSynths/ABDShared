@@ -160,7 +160,7 @@ void Sys1mVoice::renderSample(const Sys1mPatch& patch, float pitchBendSt, float 
     const float aEnv = ampEnv_.tick(dt, hwAmpAttackTa(patch.ampAttackSec),
                                     hwAmpDecayTd(patch.ampDecaySec),
                                     std::clamp(patch.ampSustainPct * 0.01f, 0.0f, 1.0f),
-                                    hwAmpReleaseTr(patch.ampReleaseSec), true, true);
+                                    hwAmpReleaseTr(patch.ampReleaseSec), true, false);
 
     const bool monoJacks = (patch.voiceMode == 1);
     auto pickJack = [&](Sys1mPatch::JackSource src, float fallback) noexcept -> float {
