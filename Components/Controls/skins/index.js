@@ -15,11 +15,13 @@ import { ms2000Skin } from './controlSkinMs2000.js';
 import { junioSkin } from './controlSkinJunio.js';
 import { mc303Skin } from './controlSkinMc303.js';
 import { pg1000Skin } from './controlSkinPg1000.js';
+import { airaSkin } from './controlSkinAira.js';
 
 registerSkin('vector', vectorSkin);
 registerSkin('ms2000', ms2000Skin);
 registerSkin('junio', junioSkin);
 registerSkin('mc303', mc303Skin);
 registerSkin('pg1000', pg1000Skin);
+registerSkin('aira', airaSkin);
 
 export { CONTROL_KIND, registerSkin, getSkin, skinNames, applySkin };

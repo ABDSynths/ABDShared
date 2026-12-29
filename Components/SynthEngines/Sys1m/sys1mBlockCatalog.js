@@ -135,9 +135,9 @@ export const SYS1M_BLOCK_ROWS = [
         expanded: [sp('jack_filter_lfo_in', { scope: 'synth_normalled' }), sp('jack_filter_env_in', { scope: 'synth_normalled' })],
         ports: [mPort('in', 'IN', 'in', 'audio'), SYS1M_IN_PORTS[2], SYS1M_IN_PORTS[4], SYS1M_IN_PORTS[3], mPort('v_oct', 'V/OCT', 'in', 'cv'), mPort('out', 'OUT', 'out', 'audio')],
       },
-      { id: 'pitchEnv', title: 'PITCH ENV', titleEs: 'ENV PITCH', basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay')], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[4]] },
-      { id: 'filterEnv', title: 'FILTER ENV', titleEs: 'ENV FILTRO', basic: [sp('filter_attack'), sp('filter_decay'), sp('filter_sustain'), sp('filter_release')], expanded: [], ports: [SYS1M_OUT_PORTS[5]] },
-      { id: 'ampEnv', title: 'AMP ENV', titleEs: 'ENV AMP', basic: [sp('amp_attack'), sp('amp_decay'), sp('amp_sustain'), sp('amp_release')], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[6]] },
+      { id: 'pitchEnv', title: 'PITCH ENV', titleEs: 'ENV PITCH', basic: [sp('pitch_env_depth'), sp('pitch_env_attack', { kind: 'fader' }), sp('pitch_env_decay', { kind: 'fader' })], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[4]] },
+      { id: 'filterEnv', title: 'FILTER ENV', titleEs: 'ENV FILTRO', basic: [sp('filter_attack', { kind: 'fader' }), sp('filter_decay', { kind: 'fader' }), sp('filter_sustain', { kind: 'fader' }), sp('filter_release', { kind: 'fader' })], expanded: [], ports: [SYS1M_OUT_PORTS[5]] },
+      { id: 'ampEnv', title: 'AMP ENV', titleEs: 'ENV AMP', basic: [sp('amp_attack', { kind: 'fader' }), sp('amp_decay', { kind: 'fader' }), sp('amp_sustain', { kind: 'fader' }), sp('amp_release', { kind: 'fader' })], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[6]] },
       {
         id: 'amp', title: 'AMP', titleEs: 'AMP',
         basic: [sp('master_volume'), sp('patch_level_db'), sp('master_pan')],
