@@ -7,7 +7,7 @@
   "version": "1.30.0",
   "engineId": "sys1m_synth",
   "topology": "fixed",
-  "totalParameters": 71,
+  "totalParameters": 73,
   "parameters": [
     {
       "id": "osc1_wave",

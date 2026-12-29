@@ -1,6 +1,7 @@
 #include "Sys1mSoundEngine.h"
 
 #include "Sys1mFactoryPresets.h"
+#include "DspCore/DspCore.h"
 #include "SynthCore/SemanticRoleHash.h"
 
 #include <algorithm>
@@ -140,6 +141,7 @@ void Sys1mSoundEngine::setSustainPedal(bool down) noexcept
 bool Sys1mSoundEngine::renderBlock(float* outL, float* outR, int numSamples) noexcept
 {
     if (outL == nullptr || numSamples <= 0) return false;
+    const abd::dsp::ScopedNoDenormals noDenormals;
     float* right = outR ? outR : outL;
 
     if (!hasTriggered_ || (engine_.activeVoiceCount() == 0 && silentSamples_ >= 2048))
