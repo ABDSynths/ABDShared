@@ -6,7 +6,7 @@
 
 import { UnitEngineShell, mountKitBlockGroup, mountKitVoiceLeds } from '../../UnitKit/index.js';
 import { registerEngineDefinition } from '../enginePanelRegistry.js';
-import { SYS1M_BLOCK_ROWS } from './sys1mBlocks.js';
+import { SYS1M_BLOCK_ROWS, SYS1M_SUPRABLOCKS } from './sys1mBlocks.js';
 import { SYS1M_FACTORY_PRESETS, SYS1M_MANIFEST, SYS1M_PARAM_SPECS } from './sys1mParamSpecs.js';
 import { createSys1mBrowserBridge } from './sys1mPrmBankStore.js';
 
@@ -119,6 +119,8 @@ export class Sys1mEnginePanel {
       faceplate.appendChild(grid);
       const grp = mountKitBlockGroup(grid, shell.scope, this.bridge, row.sections, {
         unitId: options.unitId || 'sys1m_synth',
+        hostTarget: 'mcx0x',
+        suprablocks: SYS1M_SUPRABLOCKS,
         locale: this.locale,
         onOpenDrawer: options.onOpenDrawer,
       });

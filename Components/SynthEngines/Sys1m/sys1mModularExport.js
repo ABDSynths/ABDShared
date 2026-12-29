@@ -80,7 +80,7 @@ export const SYS1M_MODULAR_EXPORT = [
   },
   {
     id: 'sys1m_pitch_env',
-    blockId: 'pitchVoice',
+    blockId: 'pitchEnv',
     metadata: {
       name: 'SYS-1m PITCH ENV', family: 'env', version: '1.0.0',
       description: 'Envolvente AD bipolar de Pitch con curvas calibradas de ataque y decaimiento del Roland SYSTEM-1m.',
@@ -116,7 +116,7 @@ export const SYS1M_MODULAR_EXPORT = [
   },
   {
     id: 'sys1m_env',
-    blockId: 'amp',
+    blockId: 'ampEnv',
     metadata: {
       name: 'SYS-1m ENV', family: 'env', version: '1.0.0',
       description: 'Envolvente ADSR polifónica compartida con curvas calibradas AMP y FILTER del Roland SYSTEM-1m.',
@@ -130,10 +130,6 @@ export const SYS1M_MODULAR_EXPORT = [
       { id: 'sustain', source: 'amp_sustain', label: 'Sustain', min: 0, max: 1, default: 0.7, step: 0.01, units: '' },
       { id: 'release', source: 'amp_release', label: 'Release', min: 0, max: 1, default: 0.3, step: 0.01, units: '' },
       { id: 'curve', label: 'Curve', default: 0, widget: 'segmented', tier: 'expanded', choices: ['AMP', 'FILTER'] },
-    ],
-    ports: [
-      { id: 'gate', label: 'GATE IN', direction: 'in', type: 'gate' },
-      { id: 'out', label: 'ENV OUT', direction: 'out', type: 'cv' },
     ],
   },
   {
@@ -149,11 +145,6 @@ export const SYS1M_MODULAR_EXPORT = [
     params: [
       { id: 'level', label: 'Level', min: 0, max: 1, default: 0.85, step: 0.01, units: '' },
       { id: 'cv_amt', label: 'Env Amt', min: 0, max: 1, default: 1, step: 0.01, units: '' },
-    ],
-    ports: [
-      { id: 'in', label: 'IN', direction: 'in', type: 'audio' },
-      { id: 'amp_cv', label: 'AMP ENV', direction: 'in', type: 'cv' },
-      { id: 'out', label: 'OUT', direction: 'out', type: 'audio' },
     ],
   },
   {

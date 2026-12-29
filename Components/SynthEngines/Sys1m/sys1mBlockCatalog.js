@@ -1,6 +1,6 @@
 /**
  * ABDShared — Components/SynthEngines/Sys1m/sys1mBlockCatalog.js
- * Pure JS SSOT block rows, suprablocks, exposeIn ports & CDD v2.0 lookup for SYSTEM-1m.
+ * Pure JS SSOT atomic blocks, suprablocks, exposeIn ports & CDD v2.0 lookup for SYSTEM-1m.
  * Strictly < 198 lines.
  */
 
@@ -61,9 +61,9 @@ export const SYS1M_OUT_PORTS = [
   { port: 'mix_out', idx: 3, label: 'MIX OUT', modularId: 'out', modularLabel: 'MIX OUT', signal: 'audio', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
   { port: 'lfo_out', idx: 4, label: 'LFO OUT', modularId: 'out', modularLabel: 'OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
   { port: 'penv_out', idx: 5, label: 'P.ENV OUT', modularId: 'out', modularLabel: 'CV OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
-  { port: 'fenv_out', idx: 6, label: 'F.ENV OUT', modularId: 'out', modularLabel: 'OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
-  { port: 'aenv_out', idx: 7, label: 'A.ENV OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x'] },
-  { port: 'main_out', idx: 8, label: 'MAIN OUT', signal: 'audio', direction: 'out', exposeIn: ['synth', 'mcx0x'] },
+  { port: 'fenv_out', idx: 6, label: 'F.ENV OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x'] },
+  { port: 'aenv_out', idx: 7, label: 'A.ENV OUT', modularId: 'out', modularLabel: 'ENV OUT', signal: 'cv', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
+  { port: 'main_out', idx: 8, label: 'MAIN OUT', modularId: 'out', modularLabel: 'OUT', signal: 'audio', direction: 'out', exposeIn: ['synth', 'mcx0x', 'modular'] },
 ];
 
 export const SYS1M_IN_PORTS = [
@@ -88,7 +88,8 @@ export const SYS1M_NORMALLED_ROUTES = Object.freeze([
 ]);
 
 export const SYS1M_SUPRABLOCKS = [
-  { id: 'oscillators', title: 'OSCILLATORS & NOISE', titleEs: 'OSCILADORES Y RUIDO', blocks: ['osc1', 'osc2', 'noise'] },
+  { id: 'oscillators', title: 'OSCILLATORS & NOISE', titleEs: 'OSCILADORES Y RUIDO', mode: 'tabs', blocks: ['osc1', 'osc2', 'noise'] },
+  { id: 'envelopes', title: 'ENVELOPES', titleEs: 'ENVOLVENTES', mode: 'tabs', blocks: ['pitchEnv', 'filterEnv', 'ampEnv'] },
 ];
 
 export const SYS1M_BLOCK_ROWS = [
@@ -116,20 +117,12 @@ export const SYS1M_BLOCK_ROWS = [
           mPort('sync_in', 'SYNC IN', 'in', 'audio'), SYS1M_IN_PORTS[1], SYS1M_OUT_PORTS[1], mPort('sub_1', 'SUB -1', 'out', 'audio'), mPort('sub_2', 'SUB -2', 'out', 'audio'),
         ],
       },
-      {
-        id: 'noise', title: 'NOISE', titleEs: 'RUIDO',
-        basic: [sp('noise_type')],
-        expanded: [],
-        ports: [mPort('out', 'OUT', 'out', 'audio')],
-      },
+      { id: 'noise', title: 'NOISE', titleEs: 'RUIDO', basic: [sp('noise_type')], expanded: [], ports: [mPort('out', 'OUT', 'out', 'audio')] },
       {
         id: 'mixer', title: 'MIXER', titleEs: 'MEZCLADOR',
         basic: [sp('mix_osc1'), sp('mix_osc2'), sp('mix_sub'), sp('mix_noise'), sp('sub_type')],
         expanded: [sp('jack_ext_in', { scope: 'synth_normalled' })],
-        ports: [
-          mPort('in_1', 'OSC 1', 'in', 'audio'), mPort('in_2', 'OSC 2', 'in', 'audio'), mPort('in_sub', 'SUB/EXT', 'in', 'audio'),
-          mPort('in_noise', 'NOISE', 'in', 'audio'), SYS1M_IN_PORTS[2], SYS1M_OUT_PORTS[2],
-        ],
+        ports: [mPort('in_1', 'OSC 1', 'in', 'audio'), mPort('in_2', 'OSC 2', 'in', 'audio'), mPort('in_sub', 'SUB/EXT', 'in', 'audio'), mPort('in_noise', 'NOISE', 'in', 'audio'), SYS1M_IN_PORTS[2], SYS1M_OUT_PORTS[2]],
       },
     ],
   },
@@ -137,28 +130,31 @@ export const SYS1M_BLOCK_ROWS = [
     row: 'bottom',
     sections: [
       {
-        id: 'pitchVoice', title: 'PITCH & VOICE', titleEs: 'PITCH Y VOZ',
-        basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay'), sp('portamento'), sp('voice_mode'), sp('legato')],
-        expanded: [sp('bend_range'), sp('transpose_st'), sp('master_pan'), sp('master_volume'), sp('tempo_sync'), sp('mod_assign')],
-        ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[4]],
+        id: 'filter', title: 'VCF', titleEs: 'FILTRO',
+        basic: [sp('lpf_cutoff', { size: 'lg' }), sp('lpf_res', { size: 'md' }), sp('hpf_cutoff'), sp('filter_env_depth'), sp('filter_key_follow'), sp('lpf_type')],
+        expanded: [sp('jack_filter_lfo_in', { scope: 'synth_normalled' }), sp('jack_filter_env_in', { scope: 'synth_normalled' })],
+        ports: [mPort('in', 'IN', 'in', 'audio'), SYS1M_IN_PORTS[2], SYS1M_IN_PORTS[4], SYS1M_IN_PORTS[3], mPort('v_oct', 'V/OCT', 'in', 'cv'), mPort('out', 'OUT', 'out', 'audio')],
+      },
+      { id: 'pitchEnv', title: 'PITCH ENV', titleEs: 'ENV PITCH', basic: [sp('pitch_env_depth'), sp('pitch_env_attack'), sp('pitch_env_decay')], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[4]] },
+      { id: 'filterEnv', title: 'FILTER ENV', titleEs: 'ENV FILTRO', basic: [sp('filter_attack'), sp('filter_decay'), sp('filter_sustain'), sp('filter_release')], expanded: [], ports: [SYS1M_OUT_PORTS[5]] },
+      { id: 'ampEnv', title: 'AMP ENV', titleEs: 'ENV AMP', basic: [sp('amp_attack'), sp('amp_decay'), sp('amp_sustain'), sp('amp_release')], expanded: [], ports: [mPort('gate', 'GATE IN', 'in', 'gate'), SYS1M_OUT_PORTS[6]] },
+      {
+        id: 'amp', title: 'AMP', titleEs: 'AMP',
+        basic: [sp('master_volume'), sp('patch_level_db'), sp('master_pan')],
+        expanded: [sp('jack_amp_env_in', { scope: 'synth_normalled' })],
+        ports: [mPort('in', 'IN', 'in', 'audio'), SYS1M_IN_PORTS[5], SYS1M_OUT_PORTS[7]],
+      },
+      {
+        id: 'voice', title: 'VOICE', titleEs: 'VOZ',
+        basic: [sp('portamento'), sp('voice_mode'), sp('legato')],
+        expanded: [sp('bend_range'), sp('transpose_st'), sp('tempo_sync'), sp('mod_assign')],
+        ports: [],
       },
       {
         id: 'scatter', title: 'SCATTER', titleEs: 'SCATTER',
         basic: [sp('scatter_type'), sp('scatter_depth')],
         expanded: [],
         ports: [mPort('in_l', 'IN L', 'in', 'audio'), mPort('in_r', 'IN R', 'in', 'audio'), mPort('depth_cv', 'DEPTH CV', 'in', 'cv'), mPort('out_l', 'OUT L', 'out', 'audio'), mPort('out_r', 'OUT R', 'out', 'audio')],
-      },
-      {
-        id: 'filter', title: 'VCF & FILTER ENV', titleEs: 'FILTRO Y ENV',
-        basic: [sp('lpf_cutoff', { size: 'lg' }), sp('lpf_res', { size: 'md' }), sp('hpf_cutoff'), sp('filter_env_depth'), sp('filter_key_follow'), sp('lpf_type')],
-        expanded: [sp('filter_attack'), sp('filter_decay'), sp('filter_sustain'), sp('filter_release'), sp('jack_filter_lfo_in', { scope: 'synth_normalled' }), sp('jack_filter_env_in', { scope: 'synth_normalled' })],
-        ports: [mPort('in', 'IN', 'in', 'audio'), SYS1M_IN_PORTS[2], SYS1M_IN_PORTS[4], SYS1M_IN_PORTS[3], mPort('v_oct', 'V/OCT', 'in', 'cv'), SYS1M_OUT_PORTS[5]],
-      },
-      {
-        id: 'amp', title: 'AMP', titleEs: 'AMP',
-        basic: [sp('amp_attack'), sp('amp_decay'), sp('amp_sustain'), sp('amp_release')],
-        expanded: [sp('patch_level_db'), sp('jack_amp_env_in', { scope: 'synth_normalled' })],
-        ports: [SYS1M_OUT_PORTS[6], SYS1M_OUT_PORTS[7], SYS1M_IN_PORTS[5]],
       },
     ],
   },

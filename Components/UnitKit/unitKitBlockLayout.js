@@ -7,6 +7,7 @@
 import { createKitSubTabs } from './unitKitCards.js';
 import { mountKitBlock } from './unitKitBlocks.js';
 import { resolveUnitContext } from './unitKitRegistry.js';
+import { createSuprablockShell } from './unitKitSuprablock.js';
 
 export function resolveBlocksForLayout(blocks = [], instanceLayout = 'switcher') {
   if (instanceLayout !== 'split') return blocks;
@@ -39,13 +40,30 @@ export function resolveBlocksForLayout(blocks = [], instanceLayout = 'switcher')
 export function mountKitBlockGroup(host, scope, bridge, blocks = [], options = {}) {
   const ctx = options.context || resolveUnitContext(options.unitId, options);
   const resolved = resolveBlocksForLayout(blocks, options.instanceLayout || ctx.instanceLayout);
+  const supraByBlock = new Map();
+  const supraShells = new Map();
+  for (const sb of options.suprablocks || []) {
+    if (!sb?.id || !Array.isArray(sb.blocks)) continue;
+    for (const bid of sb.blocks) supraByBlock.set(bid, sb);
+  }
+  const ensureShell = (sb) => {
+    if (supraShells.has(sb.id)) return supraShells.get(sb.id);
+    const shell = createSuprablockShell(host, sb, {
+      locale: options.locale, hostTarget: options.hostTarget || 'synth',
+      patchInstanceId: options.patchInstanceId || options.unitId || 'synth', blocks: resolved,
+    });
+    supraShells.set(sb.id, shell);
+    return shell;
+  };
   const mounted = [];
   for (const sec of resolved) {
-    const api = mountKitBlock(host, scope, bridge, sec, {
-      ...options,
-      context: ctx,
+    const sb = supraByBlock.get(sec.id) || null;
+    const shell = sb ? ensureShell(sb) : null;
+    const api = mountKitBlock(shell ? shell.gridEl : host, scope, bridge, sec, {
+      ...options, context: ctx, suppressPorts: Boolean(shell?.suppressChildPorts),
       cardId: options.cardIdPrefix ? `${options.cardIdPrefix}${sec.id}` : sec.id,
     });
+    if (shell) shell.registerBlock(sec.id, api);
     mounted.push(api);
   }
   return {
@@ -55,6 +73,7 @@ export function mountKitBlockGroup(host, scope, bridge, blocks = [], options = {
     },
     destroy() {
       for (const api of mounted) api.destroy();
+      for (const s of supraShells.values()) s.sectionEl.remove();
     },
   };
 }

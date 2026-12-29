@@ -16,9 +16,12 @@ import {
 describe('modular:from-blocks, exposeIn, and UnitKit v3 suprablocks', () => {
   it('derives all 9 sys1m modules, filters exposeIn ports, and excludes synth_normalled params', () => {
     const blocks = catalog.buildSys1mBlocks();
-    expect(blocks.some((b) => b.id === 'noise')).toBe(true);
-    expect(blocks.some((b) => b.id === 'scatter')).toBe(true);
+    for (const id of ['lfo', 'osc1', 'osc2', 'noise', 'mixer', 'filter', 'pitchEnv', 'filterEnv', 'ampEnv', 'amp', 'voice', 'scatter']) {
+      expect(blocks.some((b) => b.id === id)).toBe(true);
+    }
+    expect(catalog.SYS1M_SUPRABLOCKS.map((s) => s.id)).toEqual(['oscillators', 'envelopes']);
     expect(catalog.SYS1M_SUPRABLOCKS[0].blocks).toEqual(['osc1', 'osc2', 'noise']);
+    expect(catalog.SYS1M_SUPRABLOCKS[1].blocks).toEqual(['pitchEnv', 'filterEnv', 'ampEnv']);
 
     const modules = compileModulesFromBlockCatalog(catalog);
     expect(modules.map((m) => m.id)).toEqual([
