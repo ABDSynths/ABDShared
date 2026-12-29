@@ -18,6 +18,14 @@ on:
         required: false
         type: boolean
         default: false
+      run_pluginval:
+        required: false
+        type: boolean
+        default: true
+      pluginval_strictness:
+        required: false
+        type: number
+        default: 10
 
 env:
   ABD_ALLOW_MISSING_LOCAL_BANKS: '1'
@@ -135,6 +143,36 @@ jobs:
       - name: Verify zero legacy / dynamic CRT DLL dependencies (Windows)
         if: runner.os == 'Windows'
         run: node ABDShared/Scripts/abd-tools.mjs binary:deps --product ${{ inputs.synth_repo }}
+
+      - name: Run pluginval VST3 gate (strictness ${{ inputs.pluginval_strictness }})
+        if: runner.os == 'Windows' && inputs.run_pluginval
+        shell: pwsh
+        run: |
+          $vst3 = (Get-ChildItem -Path "${{ inputs.synth_repo }}/build-dry" -Recurse -Filter *.vst3 -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          if (-not $vst3) { Write-Host "No .vst3 bundle found under ${{ inputs.synth_repo }}/build-dry; skipping pluginval."; exit 0 }
+          $pvDir = Join-Path $env:RUNNER_TEMP 'pluginval'
+          New-Item -ItemType Directory -Force -Path $pvDir | Out-Null
+          $pvZip = Join-Path $pvDir 'pluginval.zip'
+          Invoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip" -OutFile $pvZip
+          Expand-Archive -Path $pvZip -DestinationPath $pvDir -Force
+          $exe = (Get-ChildItem -Path $pvDir -Recurse -Filter pluginval.exe | Select-Object -First 1).FullName
+          if (-not $exe) { throw "pluginval.exe not found after extracting pluginval_Windows.zip" }
+          $repDir = "${{ inputs.synth_repo }}/reports"
+          New-Item -ItemType Directory -Force -Path $repDir | Out-Null
+          $pvArgs = @('--strictness-level', '${{ inputs.pluginval_strictness }}', '--skip-gui-tests', '--timeout-ms', '120000', '--output-dir', $repDir, '--validate', "`"$vst3`"")
+          $proc = Start-Process -FilePath $exe -ArgumentList $pvArgs -NoNewWindow -Wait -PassThru
+          Write-Host "pluginval exit code: $($proc.ExitCode)"
+          if ($proc.ExitCode -ne 0) { throw "pluginval failed with exit code $($proc.ExitCode)" }
+          $reports = @(Get-ChildItem -Path $repDir -Filter *.txt -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 0 })
+          if ($reports.Count -eq 0) { throw "pluginval emitted no non-empty .txt report in $repDir" }
+
+      - name: Upload pluginval report
+        if: always() && runner.os == 'Windows' && inputs.run_pluginval
+        uses: actions/upload-artifact@v4
+        with:
+          name: pluginval-report
+          path: ${{ inputs.synth_repo }}/reports/
+          if-no-files-found: ignore
 
       - name: Ad-hoc sign macOS bundles (0 EUR free local/CI trust)
         if: runner.os == 'macOS'
