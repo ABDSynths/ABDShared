@@ -60,6 +60,7 @@
   }
 }
 
+.abd-standalone-stage.abd-faceplate-patch-host,
 .abd-faceplate-patch-host {
   position: relative;
   --sig-audio: var(--color-info);

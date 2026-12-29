@@ -15,6 +15,7 @@ import {
     normalizeModularBayState,
 } from './modularBayModel.js';
 
+const isBayId = (id) => String(id || '').startsWith('bay.') || String(id || '').startsWith('slot_');
 const TXT = {
     es: { title: 'MODULAR BAY', slots: (a, t) => `${a}/${t} slots`, cables: (n) => `${n} cables`, bypass: 'BYPASS', matrix: 'Matriz', add: 'Añadir módulo...' },
     en: { title: 'MODULAR BAY', slots: (a, t) => `${a}/${t} slots`, cables: (n) => `${n} cables`, bypass: 'BYPASS', matrix: 'Matrix', add: 'Add module...' },
@@ -63,28 +64,33 @@ export function createModularBayBar({
     root.append(header, tray, svg);
 
     let syncing = false;
+    let activeMgr = null;
+    let unsubShared = null;
+    let extraPorts = null;
     const mgr = new PatchCableManager({
         svg,
         rackWrap: root,
         onStateChange: () => {
-            if (syncing) return;
+            if (activeMgr !== mgr || syncing) return;
             state.cables = [...mgr.cables.values()].map((c) => ({ from: c.fromId, to: c.toId }));
             updateHeader();
             onStateChange?.(getState());
             mgr.render();
         },
     });
+    activeMgr = mgr;
     mgr.attach();
 
     const matrixModal = createSemiModularMatrixModal({
-        title: 'Matriz Modular Bay',
-        titleEn: 'Modular Bay Matrix',
-        size: 'xl',
-        locale: loc,
-        searchable: true,
-        verticalHeaders: true,
-        showNormRow: false,
-        getPorts: () => collectModularBayMatrixPorts(state.slots, specById, 'bay'),
+        title: 'Matriz Modular Bay', titleEn: 'Modular Bay Matrix', size: 'xl', locale: loc,
+        searchable: true, verticalHeaders: true, showNormRow: false,
+        getPorts: () => {
+            const base = collectModularBayMatrixPorts(state.slots, specById, 'bay');
+            if (!extraPorts) return base;
+            const sOut = (extraPorts.outPorts || []).map((o) => ({ id: `${extraPorts.instanceId}.${o.port}`, port: o.port, signal: o.signal || 'audio', label: `SYNTH · ${o.label || o.port}` }));
+            const sIn = (extraPorts.inPorts || []).map((i) => ({ id: `${extraPorts.instanceId}.${i.port}`, port: i.port, signal: i.signal || 'cv', label: `SYNTH · ${i.label || i.port}` }));
+            return { outPorts: [...base.outPorts, ...sOut], inPorts: [...base.inPorts, ...sIn] };
+        },
         getActiveCount: () => state.cables.length,
         getConnection: (op, ip) => ({ active: state.cables.some((c) => c.from === op.id && c.to === ip.id) }),
         toggleConnection: (op, ip) => {
@@ -113,21 +119,35 @@ export function createModularBayBar({
 
     const syncCables = () => {
         syncing = true;
-        mgr.cables.clear();
-        const portTypes = new Map(MODULAR_BAY_BOUNDARY_PORTS.map((p) => [`bay.${p.id}`, p.signal]));
+        for (const [id, c] of [...activeMgr.cables.entries()]) {
+            if (activeMgr === mgr || isBayId(c.fromId) || isBayId(c.toId)) activeMgr.cables.delete(id);
+        }
+        if (!activeMgr.portTypes) activeMgr.portTypes = new Map();
+        for (const bp of MODULAR_BAY_BOUNDARY_PORTS) activeMgr.portTypes.set(`bay.${bp.id}`, bp.signal);
         for (const s of state.slots) {
             const spec = s.moduleId ? specById.get(s.moduleId) : null;
-            for (const p of spec?.ports || []) portTypes.set(`slot_${s.slot}.${p.id}`, p.type || 'audio');
+            for (const p of spec?.ports || []) activeMgr.portTypes.set(`slot_${s.slot}.${p.id}`, p.type || 'audio');
         }
-        mgr.portTypes = portTypes;
         for (const c of state.cables) {
             if (state.collapsed && !isBoundaryCable(c, 'bay')) continue;
             const [fInst, fPort] = c.from.split('.');
             const [tInst, tPort] = c.to.split('.');
-            if (fInst && fPort && tInst && tPort) mgr.addCable(fInst, fPort, tInst, tPort, null, false);
+            if (fInst && fPort && tInst && tPort) activeMgr.addCable(fInst, fPort, tInst, tPort, null, false);
         }
         syncing = false;
-        mgr.render();
+        activeMgr.render();
+    };
+
+    const bindPatchManager = (sharedMgr, { synthPorts = null } = {}) => {
+        unsubShared?.(); unsubShared = null; extraPorts = synthPorts;
+        if (!sharedMgr || sharedMgr === mgr) { activeMgr = mgr; svg.hidden = false; mgr.attach(); syncCables(); return; }
+        mgr.detach(); mgr.cables.clear(); svg.hidden = true; activeMgr = sharedMgr;
+        unsubShared = sharedMgr.addStateListener?.(() => {
+            if (syncing) return;
+            state.cables = [...sharedMgr.cables.values()].filter((c) => isBayId(c.fromId) || isBayId(c.toId)).map((c) => ({ from: c.fromId, to: c.toId }));
+            updateHeader(); onStateChange?.(getState()); sharedMgr.render();
+        }) || null;
+        syncCables();
     };
 
     const renderTray = () => {
@@ -179,20 +199,20 @@ export function createModularBayBar({
     bypassBtn.addEventListener('click', () => { state.bypassed = !state.bypassed; updateHeader(); onStateChange?.(getState()); });
     matrixBtn.addEventListener('click', () => matrixModal.open());
 
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => mgr.render()) : null;
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => activeMgr.render()) : null;
     ro?.observe(root);
 
     return {
         el: root,
         mount: (hostEl) => { if (!hostEl) return; hostEl.innerHTML = ''; hostEl.appendChild(root); renderTray(); updateHeader(); syncCables(); },
+        bindPatchManager,
         setCollapsed: (v) => { state.collapsed = Boolean(v); updateHeader(); syncCables(); },
         toggle: () => { state.collapsed = !state.collapsed; updateHeader(); syncCables(); },
         setBypassed: (v) => { state.bypassed = Boolean(v); updateHeader(); },
-        setSlotModule,
-        getState,
+        setSlotModule, getState,
         setState: (next) => { state = normalizeModularBayState(next, maxSlots); renderTray(); updateHeader(); syncCables(); },
         sync: () => { updateHeader(); syncCables(); matrixModal.sync(); },
         setLocale: (nextLoc) => { loc = nextLoc === 'en' ? 'en' : 'es'; updateHeader(); renderTray(); matrixModal.setLocale(loc); },
-        destroy: () => { ro?.disconnect(); matrixModal.destroy(); mgr.detach(); root.remove(); },
+        destroy: () => { unsubShared?.(); ro?.disconnect(); matrixModal.destroy(); mgr.detach(); root.remove(); },
     };
 }

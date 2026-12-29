@@ -61,15 +61,17 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
   inPorts = [],
   monoParamKey = 'voice_mode',
   monoValue = 1,
+  overlayHostEl = null,
 } = {}) {
   if (!faceplateEl) return null;
-  faceplateEl.classList.add('abd-faceplate-patch-host');
+  const patchHost = overlayHostEl || faceplateEl;
+  patchHost.classList.add('abd-faceplate-patch-host');
   faceplateEl.dataset.monoActive = 'false';
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'abd-faceplate-patch-svg');
   svg.setAttribute('aria-hidden', 'true');
-  faceplateEl.appendChild(svg);
+  patchHost.appendChild(svg);
 
   const outByPort = new Map(outPorts.map((o) => [o.port, o]));
   const outByIdx = new Map(outPorts.map((o) => [o.idx, o]));
@@ -89,7 +91,7 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
   let syncing = false;
   const mgr = new PatchCableManager({
     svg,
-    rackWrap: faceplateEl,
+    rackWrap: patchHost,
     onStateChange: () => {
       if (syncing) return;
       for (const ip of inPorts) {
@@ -117,7 +119,9 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
       faceplateEl.dataset.monoActive = isMono ? 'true' : 'false';
     }
     syncing = true;
-    mgr.cables.clear();
+    for (const [id, c] of [...mgr.cables.entries()]) {
+      if (c.from?.instance === instanceId && c.to?.instance === instanceId) mgr.cables.delete(id);
+    }
     for (const ip of inPorts) {
       const idx = Math.round(readParam(ip.paramKey));
       const out = outByIdx.get(idx);
@@ -177,23 +181,16 @@ export function mountFaceplatePatchOverlay(faceplateEl, bridge, {
   };
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(renderRaf) : null;
   ro?.observe(faceplateEl);
+  if (patchHost !== faceplateEl) ro?.observe(patchHost);
   faceplateEl.addEventListener('abd-suprablock-tab-change', renderRaf);
   const scrollParent = faceplateEl.parentElement;
   scrollParent?.addEventListener('scroll', renderRaf, { passive: true });
   renderRaf();
 
   return {
-    mgr,
-    svg,
-    syncFromBridge,
-    clearCables,
-    toggleCables,
-    setDimmed,
-    getCablePrefs,
-    setCableTension,
-    setSignalPulse,
-    setShowNormalled,
-    setSignalVisible,
+    mgr, svg, syncFromBridge, clearCables, toggleCables, setDimmed,
+    getCablePrefs, setCableTension, setSignalPulse, setShowNormalled, setSignalVisible,
+    getPorts: () => ({ outPorts, inPorts, instanceId }),
     destroy: () => {
       if (typeof window !== 'undefined') window.removeEventListener('keydown', onKeyDown);
       faceplateEl.removeEventListener('abd-suprablock-tab-change', renderRaf);

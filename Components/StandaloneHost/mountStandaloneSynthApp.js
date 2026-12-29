@@ -172,7 +172,7 @@ export async function mountStandaloneSynthApp(rootEl, {
   shell.bodyEl.classList.add(`${unitId}-body`, 'abd-theme-bg');
   topLcd = mountCanonicalTopLcdBar(shell.topStripEl, bridge, { badge: synthName.replace(/^ABD/, ''), displayBus, t, onAction: handleAction });
   const notices = createNoticeService({ host: shell.topStripEl, t });
-  panel = createPanel(shell.bodyEl, bridge, { engineTypeId: manifest?.engine?.typeId, locale, showHeaderBar: false, showTabBar: false });
+  panel = createPanel(shell.bodyEl, bridge, { engineTypeId: manifest?.engine?.typeId, locale, showHeaderBar: false, showTabBar: false, overlayHostEl: shell.stageEl });
   compareBtn = document.createElement('button');
   compareBtn.type = 'button'; compareBtn.className = 'abd-engine-btn';
   compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = t('navbar.compare');
@@ -184,6 +184,9 @@ export async function mountStandaloneSynthApp(rootEl, {
     bayHost.id = `${unitId}-modular-bay-host`;
     shell.keyboardEl?.parentElement?.insertBefore(bayHost, shell.keyboardEl);
     modularBay.mount(bayHost);
+    if (panel?.patchOverlay?.mgr && modularBay?.bindPatchManager) {
+      modularBay.bindPatchManager(panel.patchOverlay.mgr, { synthPorts: panel.patchOverlay.getPorts?.() });
+    }
   }
   if (fxRack) {
     const fxHost = document.createElement('div');
