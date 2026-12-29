@@ -45,6 +45,7 @@ Procedimiento paso a paso para operar `Synth Factory v3` sin desviaciones. El de
 
 6. **Interfaz `UnitKit v3`, `i18n` de 2 Capas y Límites:**
    - Montar `mountStandaloneSynthApp` con sub-paths directos, `i18n` de 2 capas (`@abdsynths/shared/i18n`: `SHARED_ES`/`SHARED_EN` + `deepMergeLocales`), tokens CSS (`0` `#hex`/`rgb()`, `0` emojis, `< 200` L en Web/MJS y `< 300` L en `Scripts/**/*.py`).
+   - **Atomización de bloques y suprabloques (`UnitKit v3`):** definir cada sección funcional como bloque atómico independiente (`<modelo>BlockCatalog.js` + `exposeIn` por puerto para proyección `modular:from-blocks` a `ABDModular`) y agrupar visualmente en el sinte/`ABDMCX0X` mediante `suprablocks` (`mode: "tabs"` → `mountTabbedSuprablock`, tarjeta única de 4 bandas estilo `ABDRD50`: cabecera + pestañas debajo + continuos arriba / tiras de botones debajo + jacks híbridos `shared-strip`/`per-tab`).
    - Cablear en `extraActions` cualquier acción fuera de las integradas por defecto (`importSyx`, `exportSyx`, `openWorkspaceBackup`, `factoryReset`, `openChordMemory`, `perfDeck`, `openScope`, `openRecordWav`).
 
 7. **Baseline `golden_audio.json`, WASM y Certificación Final:**
