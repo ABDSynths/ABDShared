@@ -4,7 +4,7 @@
   "displayName": "Roland SYSTEM-8",
   "description": "Roland SYSTEM-8 virtual analog synthesizer (ACB) with plug-out host (SYSTEM-8 + PLG1-3). DRAFT 2026-12-28 (mapa aplicado, v0.2.0): parameter map from the official manuals; SysEx map from the installed VSTs' Script.xml (SYSEX_MAP.md, 114/189 addresses), UNVERIFIED against hardware. See DRAFT_NOTES.md.",
   "status": "quarantined",
-  "statusReason": "DRAFT 2026-12-28 (mapa aplicado, v0.2.0): parameter map derived from the official Owner's Manual and Reference Manual v1.30 plus the MIDI Implementation Chart 1.02, with the SysEx map from the installed VSTs' Script.xml (SYSEX_MAP.md: 114/189 addresses, VST2 v1.3.3 + VST3 v1.4.1; Resonance corrected 03 00 00 3B -> 03 00 00 3E). Addresses NOT verified against hardware. Firmware 1.32 confirmed to exist (SYSTEM8_UP.BIN). See DRAFT_NOTES.md.",
+  "statusReason": "DRAFT 2026-12-29 (v0.3.0): parameter map from official manuals + Script.xml Init defaults (VST2 v1.3.3 / VST3 v1.4.1, MEASUREMENTS_SYSTEM8.md §9) and SysEx 0..255 bipolar bus notes; 114/189 SysEx addresses UNVERIFIED against hardware (sysexAddressVerified=false). See DRAFT_NOTES.md.",
   "deviceType": "AUTOMATED_SYSEX",
   "category": "Virtual Analog Synthesizer",
   "brand": "Roland",
@@ -81,7 +81,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 255,
-          "defaultVal": 0,
+          "defaultVal": 255,
           "unit": "normalized",
           "semanticRole": "FilterCutoff",
           "sysexAddress": "03 00 00 3A"
@@ -199,7 +199,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 5,
-          "defaultVal": 0,
+          "defaultVal": 3,
           "unit": "enum",
           "options": [
             "64'",
@@ -287,7 +287,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 5,
-          "defaultVal": 0,
+          "defaultVal": 3,
           "unit": "enum",
           "options": [
             "64'",
@@ -375,7 +375,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 255,
-          "defaultVal": 0,
+          "defaultVal": 255,
           "unit": "normalized",
           "semanticRole": "FilterCutoff",
           "sysexAddress": "03 00 00 3A"
@@ -455,7 +455,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 255,
-          "defaultVal": 0,
+          "defaultVal": 84,
           "unit": "normalized",
           "semanticRole": "Lfo1Rate",
           "sysexAddress": "03 00 00 04"
@@ -547,7 +547,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 255,
-          "defaultVal": 0,
+          "defaultVal": 128,
           "unit": "normalized",
           "sysexAddress": "03 00 00 78"
         }
@@ -621,7 +621,7 @@
           "controlMethod": "MIDI_CC",
           "minVal": 0,
           "maxVal": 5,
-          "defaultVal": 0,
+          "defaultVal": 4,
           "unit": "enum",
           "options": [
             "AMBI",

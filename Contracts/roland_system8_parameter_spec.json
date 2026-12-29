@@ -4,11 +4,11 @@
   "id": "roland_system8",
   "synth": "ABDRSYS8",
   "displayName": "Roland SYSTEM-8 Parameter Spec",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "engineId": "sys8_synth",
   "topology": "fixed",
   "status": "quarantined",
-  "statusReason": "DRAFT 2026-12-28 (mapa aplicado, v0.2.0): parameter map from the official Owner's Manual and Reference Manual v1.30 plus the MIDI Implementation Chart 1.02, with the SysEx map from the installed VSTs' Script.xml (SYSEX_MAP.md: 114/189 addresses, VST2 v1.3.3 + VST3 v1.4.1, Excel post #24 on 84 rows; Resonance corrected 03 00 00 3B -> 03 00 00 3E). Addresses NOT verified against hardware. See DRAFT_NOTES.md.",
+  "statusReason": "DRAFT 2026-12-29 (v0.3.0): parameter map from official manuals + Script.xml Init defaults (VST2 v1.3.3 / VST3 v1.4.1, MEASUREMENTS_SYSTEM8.md §9) and SysEx 0..255 bipolar bus notes; 114/189 SysEx addresses UNVERIFIED against hardware (sysexAddressVerified=false). See DRAFT_NOTES.md.",
   "totalParameters": 189,
   "parameters": [
     {
@@ -82,7 +82,7 @@
       "type": "choice",
       "min": 0,
       "max": 5,
-      "default": 0,
+      "default": 3,
       "domainMin": 0,
       "domainMax": 5,
       "unit": "enum",
@@ -161,7 +161,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": "03 00 04 20",
       "electraVirtualIndex": 551,
-      "draftNote": "Unidad cents (fine tune); el mapeo fisico exacto -128..+127 esta pendiente de vst3 inspect. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 04 20 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 92); SIN VERIFICAR contra hardware.",
+      "draftNote": "Unidad cents (fine tune); el mapeo fisico exacto -128..+127 esta pendiente de vst3 inspect. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 04 20 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 92); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 2123618347,
       "sysexAddressVerified": false
     },
@@ -322,7 +322,7 @@
       "type": "choice",
       "min": 0,
       "max": 5,
-      "default": 0,
+      "default": 3,
       "domainMin": 0,
       "domainMax": 5,
       "unit": "enum",
@@ -399,7 +399,7 @@
       "automationInterp": "linear",
       "wireZeroCenter": 64,
       "sysexAddress": "03 00 00 20",
-      "draftNote": "Unidad cents (fine tune); mapeo fisico pendiente de vst3 inspect. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 20 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 18); SIN VERIFICAR contra hardware.",
+      "draftNote": "Unidad cents (fine tune); mapeo fisico pendiente de vst3 inspect. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 20 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 18); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 833995270,
       "sysexAddressVerified": false
     },
@@ -535,7 +535,7 @@
       "type": "choice",
       "min": 0,
       "max": 5,
-      "default": 0,
+      "default": 1,
       "domainMin": 0,
       "domainMax": 5,
       "unit": "enum",
@@ -614,7 +614,7 @@
       "electraVirtualIndex": 583,
       "clapId": 1468332464,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 04 40 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 96); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 04 40 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 96); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "mixer_osc1_level",
@@ -626,7 +626,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 128,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -730,7 +730,7 @@
       "type": "boolean",
       "min": 0,
       "max": 1,
-      "default": 0,
+      "default": 1,
       "domainMin": 0,
       "domainMax": 1,
       "unit": "enum",
@@ -779,7 +779,7 @@
       "sysexAddress": "03 00 00 34",
       "clapId": 419270218,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 34 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 27); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 34 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 27); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "pitch_env_attack",
@@ -904,7 +904,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 84,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -947,7 +947,7 @@
       "sysexAddress": "03 00 00 06",
       "clapId": 1713885857,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 06 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 5); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 06 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 5); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "lfo_filter",
@@ -976,7 +976,7 @@
       "sysexAddress": "03 00 00 08",
       "clapId": 1504062535,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 08 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 6); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 08 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 6); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "lfo_amp",
@@ -1005,7 +1005,7 @@
       "sysexAddress": "03 00 00 0A",
       "clapId": 957746281,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 0A (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 7); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 0A (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 7); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "lfo_fade_time",
@@ -1165,7 +1165,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 255,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -1235,7 +1235,7 @@
       "sysexAddress": "03 00 00 42",
       "clapId": 130797095,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 42 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 33); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 42 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 33); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "filter_key",
@@ -1265,7 +1265,7 @@
       "sysexAddress": "03 00 00 4C",
       "clapId": 1049501223,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 4C (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 38); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 4C (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 38); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "filter_velocity_sens",
@@ -1475,7 +1475,7 @@
       "sysexAddress": "03 00 00 56",
       "clapId": 2062171338,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 56 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 43); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 00 56 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 43); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "amp_level",
@@ -1486,7 +1486,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 128,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -1564,7 +1564,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 255,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -1650,7 +1650,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 128,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -1737,7 +1737,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 128,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -1788,7 +1788,7 @@
       "type": "choice",
       "min": 0,
       "max": 5,
-      "default": 0,
+      "default": 4,
       "domainMin": 0,
       "domainMax": 5,
       "unit": "enum",
@@ -1823,7 +1823,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 180,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -2379,7 +2379,7 @@
       "type": "integer",
       "min": 1,
       "max": 24,
-      "default": 1,
+      "default": 12,
       "domainMin": 1,
       "domainMax": 24,
       "unit": "st",
@@ -2453,7 +2453,7 @@
       "automationInterp": "linear",
       "wireZeroCenter": 64,
       "sysexAddress": "03 00 03 50",
-      "draftNote": "Defecto 0 segun el manual (sin envejecimiento); simulacion de envejecimiento; se guarda en el patch. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 03 50 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 82); SIN VERIFICAR contra hardware.",
+      "draftNote": "Defecto 0 segun el manual (sin envejecimiento); simulacion de envejecimiento; se guarda en el patch. Mapa SysEx (SYSEX_MAP.md §3.1): 03 00 03 50 (Script.xml VST2 v1.3.3 + VST3 v1.4.1 + Excel fila 82); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 1376975550,
       "sysexAddressVerified": false
     },
@@ -2741,7 +2741,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 255,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -2767,7 +2767,7 @@
       "type": "continuous",
       "min": 0,
       "max": 255,
-      "default": 0,
+      "default": 255,
       "domainMin": 0,
       "domainMax": 255,
       "unit": "normalized",
@@ -3053,7 +3053,7 @@
       "sysexAddress": "06 00 00 05",
       "clapId": 1415507614,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.3): 06 00 00 05 (Script.xml VST2 v1.3.3 + VST3 v1.4.1); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.3): 06 00 00 05 (Script.xml VST2 v1.3.3 + VST3 v1.4.1); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "seq_shuffle",
@@ -3082,7 +3082,7 @@
       "sysexAddress": "06 00 00 07",
       "clapId": 1468178322,
       "sysexAddressVerified": false,
-      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.3): 06 00 00 07 (Script.xml VST2 v1.3.3 + VST3 v1.4.1); SIN VERIFICAR contra hardware."
+      "draftNote": "Mapa SysEx (SYSEX_MAP.md §3.3): 06 00 00 07 (Script.xml VST2 v1.3.3 + VST3 v1.4.1); SIN VERIFICAR contra hardware. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "seq_step_length",
@@ -3338,7 +3338,7 @@
       "automationInterp": "linear",
       "wireZeroCenter": 64,
       "sysexAddress": null,
-      "draftNote": "-INF pendiente (valor wire sin determinar); el centro wire 64 corresponde a -21.5 dB, no a 0 dB. Sin direccion en el mapa: performance; nombre en el binario (fm.PERFORM.COM.*), sin Script.xml de performance.",
+      "draftNote": "-INF pendiente (valor wire sin determinar); el centro wire 64 corresponde a -21.5 dB, no a 0 dB. Sin direccion en el mapa: performance; nombre en el binario (fm.PERFORM.COM.*), sin Script.xml de performance. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 458792667
     },
     {
@@ -3368,7 +3368,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 1345735303,
-      "draftNote": "Sin direccion en el mapa: performance; nombre en el binario (fm.PERFORM.COM.*), sin Script.xml de performance."
+      "draftNote": "Sin direccion en el mapa: performance; nombre en el binario (fm.PERFORM.COM.*), sin Script.xml de performance. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "tempo_src",
@@ -3756,7 +3756,7 @@
       "automationInterp": "linear",
       "wireZeroCenter": 64,
       "sysexAddress": null,
-      "draftNote": "-INF pendiente (valor wire sin determinar); el centro wire 64 corresponde a -21.5 dB, no a 0 dB. Sin direccion en el mapa: Part Edit; sin Script.xml de performance en la instalacion.",
+      "draftNote": "-INF pendiente (valor wire sin determinar); el centro wire 64 corresponde a -21.5 dB, no a 0 dB. Sin direccion en el mapa: Part Edit; sin Script.xml de performance en la instalacion. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 1034288825
     },
     {
@@ -3919,7 +3919,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 316941668,
-      "draftNote": "Sin direccion en el mapa: Part Edit; sin Script.xml de performance en la instalacion."
+      "draftNote": "Sin direccion en el mapa: Part Edit; sin Script.xml de performance en la instalacion. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "part_rx_bend",
@@ -4345,7 +4345,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 336927817,
-      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada."
+      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "hold_polarity",
@@ -4487,7 +4487,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 1280718474,
-      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada."
+      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "patch_tempo_system",
@@ -4945,7 +4945,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 1611547318,
-      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada."
+      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "cvgate_fine_tune",
@@ -4973,7 +4973,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 528787399,
-      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada."
+      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "cvgate_ref_note",
@@ -5252,7 +5252,7 @@
       "wireZeroCenter": 64,
       "sysexAddress": null,
       "clapId": 720959138,
-      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada."
+      "draftNote": "Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128)."
     },
     {
       "id": "input_voc_balance",
@@ -5279,7 +5279,7 @@
       "automationInterp": "linear",
       "wireZeroCenter": 64,
       "sysexAddress": null,
-      "draftNote": "D128 = dry (seco), W127 = wet (mojado); rango bipolar asimetrico -128..+127. Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada.",
+      "draftNote": "D128 = dry (seco), W127 = wet (mojado); rango bipolar asimetrico -128..+127. Sin direccion en el mapa: ajuste de sistema; nombre en el binario (fm.SYSTEM.COM.*), sin direccion asociada. SysEx bipolar wire bus: 0..255 (2 nibbles, center 128).",
       "clapId": 524908275
     }
   ],

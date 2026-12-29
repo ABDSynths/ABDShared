@@ -81,7 +81,7 @@ export function mountKitBlockGroup(host, scope, bridge, blocks = [], options = {
     },
     destroy() {
       for (const api of mounted) api.destroy();
-      for (const s of supraShells.values()) s.sectionEl.remove();
+      for (const s of supraShells.values()) s.sectionEl?.remove();
     },
   };
 }
