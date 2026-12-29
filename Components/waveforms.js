@@ -69,6 +69,12 @@ export const EXTENDED_WAVEFORM_GLYPHS = Object.freeze({
     supersqr: svg(`<path d="M2 12 L2 5 L10 5 L10 12 L18 12 L18 5 M5 11 L5 4 L13 4 L13 11 L21 11 L21 4" ${STROKE}/>`),
     supertri: svg(`<path d="M2 11 L6 4 L10 12 L14 4 L18 12 M5 11 L9 4 L13 12 L17 4 L21 12" ${STROKE}/>`),
     chaos: svg(`<path d="M2 8 L4 4 L6 12 L8 5 L10 13 L12 4 L14 11 L16 3 L18 12 L20 6 L22 9" ${STROKE}/>`),
+    noisesaw: svg(`<path d="M2 12 L5 6 L6 8 L9 4 L10 7 L12 4 L12 12 L15 6 L16 8 L19 4 L21 7 L21 12" ${STROKE}/>`),
+    logicop: svg(`<path d="M2 12 L2 5 L6 5 L6 8 L10 8 L10 4 L14 4 L14 12 L18 12 L18 6 L22 6 L22 12" ${STROKE}/>`),
+    fm: svg(`<path d="M2 8 C3.5 3, 5 3, 6 8 C7 13, 8.5 13, 9.5 8 C10.5 3, 12 3, 13.5 8 C15 13, 17 13, 19 8 C20.5 4, 21.5 5, 22 8" ${STROKE}/>`),
+    fmsync: svg(`<path d="M2 8 C3.5 3, 5 3, 6.5 8 C8 13, 9.5 13, 11 8 L11 12 L11 4 C13 4, 14.5 13, 16.5 8 C18.5 3, 20.5 3, 22 8" ${STROKE}/>`),
+    vowel: svg(`<path d="M5 13 L5 8 A6 5 0 0 1 17 8 L17 9 L19 10 L17 11 L17 13 M10 7 L13 7" ${STROKE}/>`),
+    cowbell: svg(`<path d="M8 5 L16 5 L18 13 L6 13 Z M10 5 L10 3 L14 3 L14 5" ${STROKE}/>`),
 });
 
 const WAVEFORM_GLYPH_ALIASES = Object.freeze({
@@ -91,6 +97,15 @@ const WAVEFORM_GLYPH_ALIASES = Object.freeze({
     'S-TRI': EXTENDED_WAVEFORM_GLYPHS.supertri,
     SUPERTRI: EXTENDED_WAVEFORM_GLYPHS.supertri,
     CHAOS: EXTENDED_WAVEFORM_GLYPHS.chaos,
+    'N-SAW': EXTENDED_WAVEFORM_GLYPHS.noisesaw,
+    NOISESAW: EXTENDED_WAVEFORM_GLYPHS.noisesaw,
+    LOGIC: EXTENDED_WAVEFORM_GLYPHS.logicop,
+    FM: EXTENDED_WAVEFORM_GLYPHS.fm,
+    'FM+S': EXTENDED_WAVEFORM_GLYPHS.fmsync,
+    FMSYNC: EXTENDED_WAVEFORM_GLYPHS.fmsync,
+    VOWEL: EXTENDED_WAVEFORM_GLYPHS.vowel,
+    CBLL: EXTENDED_WAVEFORM_GLYPHS.cowbell,
+    COWBELL: EXTENDED_WAVEFORM_GLYPHS.cowbell,
 });
 
 /** Resolves an inline SVG waveform glyph from a discrete option label, or '' if none matches. */
