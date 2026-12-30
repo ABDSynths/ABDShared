@@ -4,6 +4,8 @@ node_modules/
 
 # Build artefacts
 build*/
+!.github/actions/build-synth-release-pkg/
+!.github/actions/build-synth-release-pkg/**
 build/
 bin/
 dist/

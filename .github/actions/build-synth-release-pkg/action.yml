@@ -1,0 +1,112 @@
+name: Build Synth Release Package
+description: >-
+  Installs OS build dependencies, caches SDKs and pnpm store, bootstraps workspace,
+  builds native plugin formats, packages the OS ZIP bundle and uploads the artifact.
+
+inputs:
+  synth_repo:
+    required: true
+    type: string
+  product_id:
+    required: true
+    type: string
+  version:
+    required: true
+    type: string
+  channel:
+    required: true
+    type: string
+  os_key:
+    required: true
+    type: string
+  formats:
+    required: true
+    type: string
+  node_version:
+    required: false
+    type: string
+    default: '22'
+
+runs:
+  using: composite
+  steps:
+    - name: Install Linux build dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ninja-build pkg-config zip \
+          libasound2-dev libjack-jackd2-dev libfreetype6-dev \
+          libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+          libxinerama-dev libxrandr-dev libgtk-3-dev libwebkit2gtk-4.1-dev
+
+    - name: Cache ABDShared SDKs
+      uses: actions/cache@v6
+      with:
+        path: ABDShared/SDKs
+        key: abd-sdks-${{ runner.os }}-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
+
+    - name: Setup pnpm & Node.js & Python
+      uses: pnpm/action-setup@v6
+      with:
+        version: 12.8.1
+        run_install: false
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node_version }}
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    - name: Get pnpm store directory
+      id: pnpm-store
+      shell: bash
+      run: echo "dir=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.pnpm-store.outputs.dir }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/package.json') }}
+        restore-keys: |
+          pnpm-store-${{ runner.os }}-
+
+    - name: Bootstrap SDKs and workspace
+      shell: bash
+      run: |
+        node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo "${{ inputs.synth_repo }}"
+        if [ -f "pnpm-lock.yaml" ]; then
+          pnpm install --frozen-lockfile
+        else
+          pnpm install --no-frozen-lockfile
+        fi
+
+    - name: Build and verify product
+      shell: bash
+      env:
+        CMAKE_OSX_ARCHITECTURES: ${{ runner.os == 'macOS' && 'x86_64;arm64' || '' }}
+      run: node ABDShared/Scripts/abd-tools.mjs synth:build --repo "${{ inputs.synth_repo }}" --skip-wasm --formats "${{ inputs.formats }}"
+
+    - name: Verify zero dynamic CRT DLL dependencies (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: node ABDShared/Scripts/abd-tools.mjs binary:deps --product "${{ inputs.synth_repo }}"
+
+    - name: Ad-hoc sign macOS bundles
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+        find "${{ inputs.synth_repo }}/build-dry" -maxdepth 3 \( -name "*.clap" -o -name "*.vst3" -o -name "*.component" -o -name "*.app" \) -exec codesign --force --deep --sign - {} +
+
+    - name: Package OS bundle ZIP
+      shell: bash
+      run: node ABDShared/Scripts/abd-tools.mjs synth:package --product "${{ inputs.product_id }}" --version "${{ inputs.version }}" --channel "${{ inputs.channel }}" --out dist-pkg
+
+    - name: Upload OS package artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: pkg-${{ inputs.os_key }}
+        path: dist-pkg/${{ inputs.product_id }}/${{ inputs.channel }}/${{ inputs.version }}/*.zip
+        if-no-files-found: error
