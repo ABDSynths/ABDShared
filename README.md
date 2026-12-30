@@ -47,6 +47,7 @@ ABDShared/
 ├── Contracts/      # Schemas JSON, perfiles y contratos
 ├── Components/     # Componentes WebUI (JS + CSS)
 ├── Assets/         # Tokens de diseño, temas, iconos
+├── _Deprecados/    # Archivo legacy histórico excluido del auditor de docs (DOC-002 lo excluye junto con Docs/decisions/; sin imports desde código vivo)
 └── Docs/           # Documentación técnica organizada (índice en Docs/README.md)
     ├── architecture/   # Normas y patrones de la suite
     ├── integration/    # Cómo se integra cada módulo
@@ -83,7 +84,7 @@ El workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) y [`syn
 - **Build C++20 + CTest (MSVC Windows)** sobre `DspCore`, `SynthCore`, `DspEffects`, `LutDSP`, `P4Core` y `BanksWorkspace`.
 - **Suite JS (`vitest`)** y **ESLint (`eslint.config.js`)**.
 - **Documentación y gobernanza**: `docs:check` y `audit:orphans --report`.
-- **En cada sinte** ([`reusable-synth-ci.yml`](.github/workflows/reusable-synth-ci.yml)): `suite:audit`, `wasm:stamp` (verificación de frescura C++↔WASM sin recompilar Emscripten por defecto), `synth:build` (CMake + CTest), `audio:baseline --check` y `sanitize-linux` (ASan + UBSan).
+- **En cada sinte** ([`reusable-synth-ci.yml`](.github/workflows/reusable-synth-ci.yml)): `suite:audit`, `wasm:stamp` (verificación de frescura C++↔WASM sin recompilar Emscripten por defecto), `synth:build` (CMake + CTest), gate de `pluginval` en Windows (versión fijada en [`Scripts/ci/pluginval-pins.json`](Scripts/ci/pluginval-pins.json)), `audio:baseline --check` y `sanitize-linux` (ASan + UBSan).
 
 Ni `vitest`/`jsdom` ni `eslint` se instalan con `npm install` en la raíz: el
 manifiesto declara `@abdsynths/i18n` y `@abdsynths/scope` como `workspace:*`, un
@@ -99,14 +100,15 @@ npm install --no-save --no-package-lock --prefix ../abdshared-deps vitest@4.1.11
 
 `eslint.config.js` activa reglas que delatan bugs (identificadores no definidos o
 duplicados, ramas inalcanzables, `catch` vacíos) y deja como aviso lo que suele
-ser deuda pendiente. Los tests C++ son targets CMake apagados por defecto y **100 % libres de JUCE** (el parámetro `-DJUCE_PATH` ya no es necesario desde [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)):
+ser deuda pendiente.
+
+Al configurar `ABDShared` como proyecto top-level (`enable_testing()` + `include(CTest)` con `BUILD_TESTING=ON`), los tests C++20 de `DspCore`, `SynthCore`, `LutDSP`, `P4Core` y `BanksWorkspace` se habilitan **por defecto** y son **100 % libres de JUCE** (el parámetro `-DJUCE_PATH` ya no es necesario desde [`ADR-010`](Docs/decisions/ADR-010-2026-deprecacion-juce-clap-wrapper-choc.md)). Las suites pesadas u opcionales (`ABDSHARED_BUILD_DSPEFFECTS_TESTS`, `ABDSHARED_BUILD_AKAI_S2000_TESTS`, `ABDSHARED_BUILD_PLUGINWRAPPER_TESTS`) y `ABDSHARED_BUILD_PLUGINWRAPPER` permanecen `OFF` por defecto (se activan explícitamente o desde los productos vía `abd_init_dry_project()`):
 
 ```bash
 cmake -S . -B build_tests -G "Visual Studio 17 2022" -A x64 ^
-  -DABDSHARED_BUILD_DSPCORE_TESTS=ON ^
-  -DABDSHARED_BUILD_SYNTHCORE_TESTS=ON ^
   -DABDSHARED_BUILD_DSPEFFECTS_TESTS=ON
-cmake --build build_tests --config Release --target ABDShared_DspCore_Tests ABDShared_SynthCore_Tests ABDShared_DspEffects_Tests
+cmake --build build_tests --config Release --parallel
+ctest --test-dir build_tests -C Release --output-on-failure
 ```
 
 En Git Bash o Linux, cambia `^` por `\` y usa `-G "Visual Studio 17 2022"` solo

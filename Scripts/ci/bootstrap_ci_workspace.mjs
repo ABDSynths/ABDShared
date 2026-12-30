@@ -15,6 +15,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SHARED_ROOT = path.resolve(HERE, '..', '..');
 const DEFAULT_SUITE_ROOT = path.resolve(DEFAULT_SHARED_ROOT, '..');
 const PINS_FILE = path.join(HERE, 'sdk-pins.json');
+const SUITE_WORKSPACE_TEMPLATE = path.join(HERE, 'pnpm-workspace.suite.yaml');
 
 function parseArgs(argv) {
   const out = { repo: '', suiteRoot: '', skipSdks: false, skipWorkspace: false, dryRun: false, check: false };
@@ -36,7 +37,9 @@ export function loadSdkPins(pinsPath = PINS_FILE) {
 
 export function patchLibremidiMsvc(sdksDir, io = console) {
   const hdr = path.join(sdksDir, 'libremidi', 'include', 'libremidi', 'system_error2.hpp');
-  if (!fs.existsSync(hdr)) return false;
+  if (!fs.existsSync(hdr)) {
+    throw new Error(`[ci:bootstrap] Falta ${hdr}; no se puede verificar ni aplicar el parche MSVC.`);
+  }
   let src = fs.readFileSync(hdr, 'utf8');
   const orig = src;
   const legacyPat = '#if !defined(_MSC_VER) || _MSC_VER < 1950';
@@ -51,10 +54,18 @@ export function patchLibremidiMsvc(sdksDir, io = console) {
     /static error_value<> move_constructor\(error&& e\) noexcept\(\r?\n(\s+std::is_nothrow_move_constructible<T>::value\r?\n\s+\))/,
     'static error_value<> move_constructor(error&& e)\n#if !defined(_MSC_VER)\n      noexcept(\n$1\n#endif',
   );
-  if (src === orig) return false;
-  fs.writeFileSync(hdr, src, 'utf8');
-  io.log('[ci:bootstrap] Parche MSVC aplicado en libremidi/system_error2.hpp');
-  return true;
+  if (src !== orig) {
+    fs.writeFileSync(hdr, src, 'utf8');
+    io.log('[ci:bootstrap] Parche MSVC aplicado en libremidi/system_error2.hpp');
+    return true;
+  }
+
+  const alreadyPatched = !src.includes(legacyPat)
+    && /static error_value<> copy_constructor\(const error& e\)\r?\n#if !defined\(_MSC_VER\)\r?\n\s+noexcept\(/.test(src)
+    && /static error_value<> move_constructor\(error&& e\)\r?\n#if !defined\(_MSC_VER\)\r?\n\s+noexcept\(/.test(src);
+  if (alreadyPatched) return false;
+
+  throw new Error('[ci:bootstrap] El parche MSVC de libremidi/system_error2.hpp no aplico (patron no encontrado). Revisa Scripts/ci/sdk-pins.json.');
 }
 
 export function ensureSdks({ sharedRoot, pins, dryRun = false, check = false, io = console, execFn = execFileSync }) {
@@ -99,18 +110,14 @@ export function ensurePnpmWorkspace({ suiteRoot, synthRepo = '', dryRun = false,
   if (!fs.existsSync(wsPath)) {
     actions.push('pnpm-workspace.yaml');
     if (!check && !dryRun) {
-      const pkgs = [
-        'ABDShared', 'ABDShared/Packages/MidiKeyboard', 'ABDShared/Packages/Scope/WebUI',
-        'ABDShared/Components/I18n', 'ABDShared/Contracts', 'ABDBankManager/packages/*',
-      ];
+      let yaml = fs.readFileSync(SUITE_WORKSPACE_TEMPLATE, 'utf8');
       if (synthRepo) {
         const wsTarget = synthRepo === 'ABDNeural' ? 'ABDNeural/WebUI' : synthRepo;
-        if (!pkgs.includes(wsTarget)) pkgs.push(wsTarget);
+        const entryRegex = new RegExp(`^\\s*-\\s+${wsTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm');
+        if (!entryRegex.test(yaml)) {
+          yaml = yaml.replace(/\r?\nallowBuilds:/, `\n  - ${wsTarget}\n\nallowBuilds:`);
+        }
       }
-      const yaml = [
-        'packages:', ...pkgs.map((p) => `  - ${p}`), '',
-        'allowBuilds:', '  core-js: false', '  esbuild: true', '  midi: false', '  puppeteer: false', '',
-      ].join('\n');
       fs.writeFileSync(wsPath, yaml, 'utf8');
     }
   }

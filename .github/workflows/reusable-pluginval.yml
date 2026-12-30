@@ -54,55 +54,72 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout consumer repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: consumer
 
       - name: Checkout ABDShared sibling
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager sibling
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDBankManager
           path: ABDBankManager
 
       - name: Cache ABDShared SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ABDShared/SDKs
           key: abd-sdks-Windows-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 12.8.1
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      - name: Get pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: echo "dir=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.dir }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
 
       - name: Bootstrap SDKs and workspace
         shell: pwsh
         run: |
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo consumer
           if ($LASTEXITCODE -ne 0) { throw "ci:bootstrap failed" }
-          pnpm install --no-frozen-lockfile
+          if (Test-Path 'pnpm-lock.yaml') {
+            pnpm install --frozen-lockfile
+          } else {
+            pnpm install --no-frozen-lockfile
+          }
           if ($LASTEXITCODE -ne 0) { throw "pnpm install failed" }
 
       - name: Download prebuilt WebUI dist
         if: inputs.webui-dist-artifact != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.webui-dist-artifact }}
           path: consumer/WebUI/dist
@@ -191,7 +208,13 @@ jobs:
         working-directory: consumer
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip" -OutFile pluginval.zip
+          $pvPins = Get-Content "${{ github.workspace }}/ABDShared/Scripts/ci/pluginval-pins.json" -Raw | ConvertFrom-Json
+          Invoke-WebRequest -Uri $pvPins.windows.url -OutFile pluginval.zip
+          $actualHash = (Get-FileHash -Path pluginval.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expectedHash = $pvPins.windows.sha256.ToLowerInvariant()
+          if ($actualHash -ne $expectedHash) {
+            throw "pluginval SHA-256 mismatch: expected $expectedHash, got $actualHash"
+          }
           Expand-Archive pluginval.zip -DestinationPath pluginval
 
       - name: Run pluginval (strictness ${{ inputs.strictness-level }})
@@ -226,7 +249,7 @@ jobs:
 
       - name: Upload pluginval report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pluginval-report
           path: consumer/reports/

@@ -30,15 +30,24 @@ describe('CI bootstrap & workflow sync', () => {
     expect(logs.some((l) => l.includes('sdks=7'))).toBe(true);
   });
 
-  it('ensurePnpmWorkspace genera package.json y pnpm-workspace.yaml en un runner limpio', () => {
+  it('pluginval-pins.json declara version, url y sha256 validos', () => {
+    const pinsPath = path.resolve(import.meta.dirname, 'pluginval-pins.json');
+    const pins = JSON.parse(fs.readFileSync(pinsPath, 'utf8'));
+    expect(pins.version).toMatch(/^v\d+\.\d+\.\d+/);
+    expect(pins.windows?.url).toMatch(/^https:\/\/github\.com\/Tracktion\/pluginval\/releases\/download\//);
+    expect(pins.windows?.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('ensurePnpmWorkspace usa pnpm-workspace.suite.yaml y anade repo externo si falta', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'abd-ci-ws-'));
     try {
-      const actions = ensurePnpmWorkspace({ suiteRoot: tmp, synthRepo: 'ABDRD50', io: { log() {} } });
+      const actions = ensurePnpmWorkspace({ suiteRoot: tmp, synthRepo: 'consumer', io: { log() {} } });
       expect(actions).toEqual(['package.json', 'pnpm-workspace.yaml']);
       const ws = fs.readFileSync(path.join(tmp, 'pnpm-workspace.yaml'), 'utf8');
       expect(ws).toContain('ABDShared');
       expect(ws).toContain('ABDBankManager/packages/*');
       expect(ws).toContain('ABDRD50');
+      expect(ws).toContain('  - consumer');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
@@ -46,11 +55,11 @@ describe('CI bootstrap & workflow sync', () => {
 
   it.skipIf(!hasSiblingWorkspace)('ci:sync-workflows --repo ABDRD50 --check pasa y genera ci.yml + release.yml validos', () => {
     const ciYml = renderSynthCiYml({ repoName: 'ABDRD50' });
-    expect(ciYml).toContain('reusable-synth-ci.yml@main');
+    expect(ciYml).toContain('reusable-synth-ci.yml@v1.1.0');
     expect(ciYml).toContain('synth_repo: ABDRD50');
 
     const relYml = renderSynthReleaseYml({ repoName: 'ABDRD50', productId: 'abdrd50', appName: 'ABDRD50' });
-    expect(relYml).toContain('reusable-synth-release.yml@main');
+    expect(relYml).toContain('reusable-synth-release.yml@v1.1.0');
     expect(relYml).toContain('workflow_dispatch:');
     expect(relYml).toContain('- "v*"');
 
@@ -110,6 +119,18 @@ describe('CI bootstrap & workflow sync', () => {
       expect(patched).toContain('#if !defined(_MSC_VER)\n      noexcept(');
       expect(patched.match(/#if !defined\(_MSC_VER\)/g)?.length).toBe(2);
       expect(patchLibremidiMsvc(tmp, { log() {} })).toBe(false);
+
+      fs.writeFileSync(hdrPath, '// unexpected upstream header\n', 'utf8');
+      expect(() => patchLibremidiMsvc(tmp, { log() {} })).toThrow(/no aplico/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('patchLibremidiMsvc falla si falta system_error2.hpp', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'abd-libremidi-missing-'));
+    try {
+      expect(() => patchLibremidiMsvc(tmp, { log() {} })).toThrow(/Falta/);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

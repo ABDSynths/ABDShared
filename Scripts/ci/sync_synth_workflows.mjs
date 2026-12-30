@@ -14,6 +14,7 @@ import { loadSuiteProducts } from '../installer/installer_paths.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SHARED_ROOT = path.resolve(HERE, '..', '..');
 const DEFAULT_SUITE_ROOT = path.resolve(DEFAULT_SHARED_ROOT, '..');
+const REUSABLE_REF = 'v1.1.0';
 
 function parseArgs(argv) {
   const out = { repo: '', all: false, dryRun: false, check: false };
@@ -46,7 +47,7 @@ export function renderSynthCiYml({ repoName }) {
     '',
     'jobs:',
     '  synth-ci:',
-    '    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-ci.yml@main',
+    `    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-ci.yml@${REUSABLE_REF}`,
     '    with:',
     `      synth_repo: ${repoName}`,
     '',
@@ -84,7 +85,7 @@ export function renderSynthReleaseYml({ repoName, productId, appName }) {
     '',
     'jobs:',
     '  synth-release:',
-    '    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-release.yml@main',
+    `    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-release.yml@${REUSABLE_REF}`,
     '    with:',
     `      synth_repo: ${repoName}`,
     `      product_id: ${productId}`,

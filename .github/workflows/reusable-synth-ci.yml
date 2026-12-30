@@ -42,24 +42,24 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout synth repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ${{ inputs.synth_repo }}
 
       - name: Checkout ABDShared
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDBankManager
           path: ABDBankManager
 
       - name: Checkout ABDFactoryBanks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDFactoryBanks
           path: ABDFactoryBanks
@@ -67,7 +67,7 @@ jobs:
       # Specs .module.json de la ModularBay (repo ajabadia/ABDAXModular, carpeta local ABDModular).
       - name: Checkout ABDModular
         if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDAXModular
           path: ABDModular
@@ -75,7 +75,7 @@ jobs:
       # ABDShared::Pro008Synth compila fuentes del repo hermano ABDPro008.
       - name: Checkout ABDPro008
         if: inputs.synth_repo == 'ABDMCX0X'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDPro008
           path: ABDPro008
@@ -90,31 +90,49 @@ jobs:
             libxinerama-dev libxrandr-dev libgtk-3-dev libwebkit2gtk-4.1-dev
 
       - name: Cache ABDShared SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ABDShared/SDKs
           key: abd-sdks-${{ runner.os }}-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 12.8.1
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
+      - name: Get pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: echo "dir=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.dir }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
       - name: Bootstrap SDKs and workspace
+        shell: bash
         run: |
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo ${{ inputs.synth_repo }}
-          pnpm install --no-frozen-lockfile
+          if [ -f "pnpm-lock.yaml" ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
 
       - name: Verify synth version and ABDShared core version compatibility
         run: node ABDShared/Scripts/abd-tools.mjs synth:sync-version --repo ${{ inputs.synth_repo }} --check
@@ -153,7 +171,13 @@ jobs:
           $pvDir = Join-Path $env:RUNNER_TEMP 'pluginval'
           New-Item -ItemType Directory -Force -Path $pvDir | Out-Null
           $pvZip = Join-Path $pvDir 'pluginval.zip'
-          Invoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip" -OutFile $pvZip
+          $pvPins = Get-Content 'ABDShared/Scripts/ci/pluginval-pins.json' -Raw | ConvertFrom-Json
+          Invoke-WebRequest -Uri $pvPins.windows.url -OutFile $pvZip
+          $actualHash = (Get-FileHash -Path $pvZip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expectedHash = $pvPins.windows.sha256.ToLowerInvariant()
+          if ($actualHash -ne $expectedHash) {
+            throw "pluginval SHA-256 mismatch: expected $expectedHash, got $actualHash"
+          }
           Expand-Archive -Path $pvZip -DestinationPath $pvDir -Force
           $exe = (Get-ChildItem -Path $pvDir -Recurse -Filter pluginval.exe | Select-Object -First 1).FullName
           if (-not $exe) { throw "pluginval.exe not found after extracting pluginval_Windows.zip" }
@@ -168,7 +192,7 @@ jobs:
 
       - name: Upload pluginval report
         if: always() && runner.os == 'Windows' && inputs.run_pluginval
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pluginval-report
           path: ${{ inputs.synth_repo }}/reports/
@@ -188,24 +212,24 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout synth repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ${{ inputs.synth_repo }}
 
       - name: Checkout ABDShared
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDBankManager
           path: ABDBankManager
 
       - name: Checkout ABDFactoryBanks
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDFactoryBanks
           path: ABDFactoryBanks
@@ -213,7 +237,7 @@ jobs:
       # Specs .module.json de la ModularBay (repo ajabadia/ABDAXModular, carpeta local ABDModular).
       - name: Checkout ABDModular
         if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDAXModular
           path: ABDModular
@@ -221,7 +245,7 @@ jobs:
       # ABDShared::Pro008Synth compila fuentes del repo hermano ABDPro008.
       - name: Checkout ABDPro008
         if: inputs.synth_repo == 'ABDMCX0X'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDPro008
           path: ABDPro008
@@ -235,30 +259,47 @@ jobs:
             libxinerama-dev libxrandr-dev libgtk-3-dev libwebkit2gtk-4.1-dev
 
       - name: Cache ABDShared SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ABDShared/SDKs
           key: abd-sdks-${{ runner.os }}-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
 
       - name: Setup pnpm & Node.js
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 12.8.1
           run_install: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      - name: Get pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: echo "dir=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.dir }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('**/package.json') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
 
       - name: Bootstrap SDKs, workspace and WebUI dist
         run: |
           node ABDShared/Scripts/abd-tools.mjs ci:bootstrap --repo ${{ inputs.synth_repo }}
           node ABDShared/Scripts/abd-tools.mjs banks:micro-fixture --out ${{ inputs.synth_repo }}/Tests/fixtures/micro.abdbank
-          pnpm install --no-frozen-lockfile
+          if [ -f "pnpm-lock.yaml" ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install --no-frozen-lockfile
+          fi
           if [ -f "${{ inputs.synth_repo }}/package.json" ] && node -e "const s=(require('./${{ inputs.synth_repo }}/package.json').scripts||{}); process.exit(s.bundle?0:1)"; then
             pnpm --dir ${{ inputs.synth_repo }} run bundle
           elif [ -f "${{ inputs.synth_repo }}/WebUI/vite.config.js" ] && [ ! -f "${{ inputs.synth_repo }}/vite.config.js" ]; then
