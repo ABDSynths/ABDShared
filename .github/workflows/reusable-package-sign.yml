@@ -35,7 +35,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout consumer repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check Debug CRT Dependencies via dumpbin
         shell: pwsh
@@ -78,7 +78,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout consumer repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Codesign, Notarize & Verify Strict Gate
         shell: bash

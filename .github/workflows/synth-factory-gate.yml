@@ -10,12 +10,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout ABDShared
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ABDShared
 
       - name: Checkout ABDModular
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ajabadia/ABDAXModular
           path: ABDModular
