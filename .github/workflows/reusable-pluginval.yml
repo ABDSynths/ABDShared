@@ -47,6 +47,9 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 jobs:
   pluginval:
     name: pluginval VST3 (strictness ${{ inputs.strictness-level }})
@@ -62,6 +65,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ABDSynths/ABDShared
+          ref: ${{ job.workflow_sha }}
           path: ABDShared
 
       - name: Checkout ABDBankManager sibling

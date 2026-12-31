@@ -150,3 +150,31 @@ jobs:
           if ($failed.Count -gt 0) {
             throw "Fallaron: $($failed -join ', ')"
           }
+
+  dsp-linux:
+    name: Tests C++ (GCC)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Todos los targets nativos de test son C++20 puro; sin -G elige el generador por defecto en Linux.
+      - name: Configurar
+        run: >-
+          cmake -S . -B build_ci
+          -DABDSHARED_BUILD_DSPCORE_TESTS=ON
+          -DABDSHARED_BUILD_SYNTHCORE_TESTS=ON
+          -DABDSHARED_BUILD_DSPEFFECTS_TESTS=ON
+          -DABDSHARED_BUILD_LUTDSP_TESTS=ON
+          -DABDSHARED_BUILD_P4CORE_TESTS=ON
+
+      - name: Compilar
+        run: >-
+          cmake --build build_ci --config Release
+          --target ABDShared_DspCore_Tests ABDShared_SynthCore_Tests ABDShared_LegoEmbedded_Tests ABDShared_DspEffects_Tests ABDShared_LutDSP_Tests ABDShared_P4Core_Tests ABDShared_BanksWorkspace_Tests ABDShared_AbyssMindSynth
+
+      - name: Ejecutar
+        shell: bash
+        run: |
+          ctest --test-dir build_ci -C Release --output-on-failure

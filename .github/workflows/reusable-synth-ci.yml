@@ -30,16 +30,20 @@ on:
 env:
   ABD_ALLOW_MISSING_LOCAL_BANKS: '1'
 
+permissions:
+  contents: read
+
 jobs:
-  # macos-latest omitido de la matrix por defecto por indisponibilidad prolongada de runners arm64 en GitHub Free;
+  # macos-latest incluido como no bloqueante (continue-on-error) por decision 31-12 (P0-1) para cazar errores macOS en CI sin frenar merges;
   # la frescura WASM se verifica en cada push con wasm:stamp (compilacion Emscripten opcional via run_wasm=true).
   certify-synth:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Checkout synth repository
         uses: actions/checkout@v7
@@ -50,6 +54,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ABDSynths/ABDShared
+          ref: ${{ job.workflow_sha }}
           path: ABDShared
 
       - name: Checkout ABDBankManager
@@ -220,6 +225,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ABDSynths/ABDShared
+          ref: ${{ job.workflow_sha }}
           path: ABDShared
 
       - name: Checkout ABDBankManager

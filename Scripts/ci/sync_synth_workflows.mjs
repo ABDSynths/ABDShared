@@ -14,7 +14,7 @@ import { loadSuiteProducts } from '../installer/installer_paths.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SHARED_ROOT = path.resolve(HERE, '..', '..');
 const DEFAULT_SUITE_ROOT = path.resolve(DEFAULT_SHARED_ROOT, '..');
-const REUSABLE_REF = 'v1.2.0';
+const REUSABLE_REF = 'v1.3.0';
 
 function parseArgs(argv) {
   const out = { repo: '', all: false, dryRun: false, check: false };
@@ -82,6 +82,10 @@ export function renderSynthReleaseYml({ repoName, productId, appName }) {
     '',
     'permissions:',
     '  contents: read',
+    '',
+    'concurrency:',
+    `  group: ${repoName.toLowerCase()}-release-\${{ github.ref }}`,
+    '  cancel-in-progress: false',
     '',
     'jobs:',
     '  synth-release:',

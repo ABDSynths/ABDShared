@@ -53,7 +53,7 @@ on:
   workflow_dispatch:
 jobs:
   synth-ci:
-    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.2.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.3.0
     with:
       synth_repo: ${ctx.repoName}
 `;
@@ -69,9 +69,14 @@ on:
         description: 'Release SemVer (e.g. 0.1.0)'
         required: true
         default: '0.1.0'
+permissions:
+  contents: read
+concurrency:
+  group: ${ctx.repoName.toLowerCase()}-release-\${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   synth-release:
-    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-release.yml@v1.2.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-release.yml@v1.3.0
     with:
       synth_repo: ${ctx.repoName}
       product_id: ${ctx.productId}
