@@ -33,6 +33,33 @@ constexpr const char* kSerializableKeys[] = {
     "drum.padMuteGroup", "drum.padWave", "drum.padTrigger", "drum.padCutoff",
     "drum.padResonance", "drum.padAttack", "drum.padDecay"
 };
+
+bool parseBoundedFloat(std::string_view sv, float& outVal, std::size_t& consumed)
+{
+    consumed = 0;
+    if (sv.empty() || sv[0] == '+') return false;
+    char buf[64];
+    std::size_t len = 0;
+    while (len < sv.size() && len < sizeof(buf) - 1)
+    {
+        const char c = sv[len];
+        if ((c >= '0' && c <= '9') || c == '-' || c == '+' || c == '.' || c == 'e' || c == 'E')
+            buf[len++] = c;
+        else
+            break;
+    }
+    if (len == 0) return false;
+    buf[len] = '\0';
+    std::istringstream iss(buf);
+    iss.imbue(std::locale::classic());
+    float parsed = 0.0f;
+    if (!(iss >> parsed) || !std::isfinite(parsed)) return false;
+    const auto pos = iss.tellg();
+    consumed = (iss.eof() || pos < 0) ? len : static_cast<std::size_t>(pos);
+    if (consumed == 0) return false;
+    outVal = parsed;
+    return true;
+}
 } // namespace
 
 std::string Mc303SoundEngine::serializeStateJson() const
@@ -110,8 +137,8 @@ bool Mc303SoundEngine::deserializeStateJson(std::string_view jsonText)
         else if (jsonText.substr(i, 5) == "false") { val = 0.0f; ok = true; i += 5; }
         else
         {
-            const auto res = std::from_chars(jsonText.data() + i, jsonText.data() + n, val);
-            if (res.ec == std::errc {} && std::isfinite(val)) { ok = true; i = static_cast<std::size_t>(res.ptr - jsonText.data()); }
+            std::size_t consumed = 0;
+            if (parseBoundedFloat(jsonText.substr(i), val, consumed)) { ok = true; i += consumed; }
         }
         if (ok) applied = setParamByKey(key, val) || applied;
     }
