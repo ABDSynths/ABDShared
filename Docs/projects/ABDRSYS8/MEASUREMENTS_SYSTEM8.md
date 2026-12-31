@@ -1,6 +1,6 @@
 # Mediciones ACB y corpus A/B del Roland SYSTEM-8
 
-> **Tipo:** Mediciones empíricas DSP/LUT + corpus A/B · **Alcance:** leyes del VST2 v1.3.3 (prioritario) y puerta VST3 v1.4.1 · **Autor:** Freebuff · **Fecha:** 2026-12-28 (barrido denso de Color f6 completo, bordes de la banda 8..23, portamento limpio CC5 ≥96 y CC109 = Mod Sens Filter añadidos 2026-12-29) · **Encargo:** `ENCARGO_FREEBUFF_MEDICIONES_SYSTEM8.md` · **Estado:** ejecutado; pendientes anotados en §11
+> **Tipo:** Mediciones empíricas DSP/LUT + corpus A/B · **Alcance:** leyes del VST2 v1.3.3 (prioritario) y contraste VST3 v1.4.1 · **Autor:** Freebuff · **Fecha:** 2026-12-28 (barrido denso de Color f6 completo, bordes de las bandas 8..23 y 24..127, portamento limpio CC5 ≥96 y CC109 = Mod Sens Filter añadidos 2026-12-29; borde CC 7/8 añadido 2026-12-30; puntos clave VST3 v1.4.1 añadidos 2026-12-31) · **Encargo:** `ENCARGO_FREEBUFF_MEDICIONES_SYSTEM8.md` · **Estado:** ejecutado; pendientes anotados en §11
 >
 > **Sala limpia:** este documento contiene solo hechos medidos (frecuencias, RMS, tiempos, mapas CC→modelo) y rutas/versiones de los binarios. No copia código, DSP, muestras ni presets propietarios. Todas las recetas de §8 son originales (vectores CC completos, 8 presets `P01..P08`, `PRESET_BENCHMARK_RECIPES.json`).
 >
@@ -14,21 +14,22 @@
 ## 1. Resumen ejecutivo
 
 - **Host:** REAPER v7.86 (`C:\Program Files\REAPER (x64)\reaper.exe`, render offline con `-newinst -nonewinst <script.lua>`), plugin VST2 `SYSTEM-8 (Roland Cloud)` v1.3.3 (`C:\Program Files\Roland VS\SYSTEM-8\SYSTEM-8(VST2 64bit).dll`). REAPER no admite dos instancias a la vez → captura secuencial.
-- **Corpus:** `D:\desarrollos\ABDSynths\_captures\SYSTEM-8\` — **2569 WAV** 32-bit float estéreo (2171.6 MB) + `manifest.json` (18.87 MB). **0 tomas con NaN/Inf, 0 `ok=false`, 0 SHA-256 ausente.** Fases 1–4 a **96 kHz**; fases 0, 5 y 6 a **48 kHz**. Contiene las 1564 tomas originales + 864 del barrido denso de Color `f6` completo (§4.2.1: 540 de la primera tanda + 324 de los índices 3/5/8) + 108 de bordes de la banda 8..23 (`cb_*`, §4.2.2) + 3 tomas largas limpias de portamento `f3p_porta_*` (§6.5) + 30 del test de Mod Sens Filter `mx_*` (§3.2.1).
-- **Transporte CC:** **VST2 y VST3 responden a los CC por eventos del host** en REAPER (no hace falta puerto MIDI virtual). Fase 0 y todo el corpus usan VST2; VST3 v1.4.1 solo se midió en Fase 0 (8 tomas).
+- **Corpus:** `D:\desarrollos\ABDSynths\_captures\SYSTEM-8\` — **3391 WAV** 32-bit float estéreo (2585.3 MB) + `manifest.json` (25.5 MB). **0 tomas con NaN/Inf, 0 `ok=false`, 0 SHA-256 ausente.** Fases 1–4 a **96 kHz**; fases 0, 5 y 6 a **48 kHz**; `vst3_key` a **96 kHz** (VST3 v1.4.1). Contiene las 3109 tomas VST2 v1.3.3: 1564 originales + 864 del barrido denso de Color `f6` completo (§4.2.1: 540 de la primera tanda + 324 de los índices 3/5/8) + 108 de bordes de la banda 8..23 (`cb_*`, §4.2.2) + 504 de bordes de las demás bandas (`ce_*`, §4.2.3) + 3 tomas largas limpias de portamento `f3p_porta_*` (§6.5) + 30 del test de Mod Sens Filter `mx_*` (§3.2.1) + 36 del borde CC 7/8 (`o{1,2}cb_v7_*`, §4.2.4); más **282 puntos clave VST3 v1.4.1** (`vst3_key`, §13).
+- **Transporte CC:** **VST2 y VST3 responden a los CC por eventos del host** en REAPER (no hace falta puerto MIDI virtual). Fase 0 y todo el corpus de leyes usan VST2; VST3 v1.4.1 se midió en Fase 0 (8 tomas) y en los puntos clave de §13 (282 tomas).
 - **No determinismo en fase:** 3 renders idénticos del mismo Init dan correlación de forma de onda 0.84 y −0.58 con ΔRMS ≤ 0.04 dB → **no usar `maxAbsDiff == 0`**; comparar con RMS, centroide, bandas y envolvente.
 - **Escalado CC:** los parámetros de selección usan **escalado lineal 0..127 → rango del modelo** (verificado con OSC Wave `CC46`, Bend Range `CC41`, OSC3 Wave `CC107`, Reverb Time `CC74`, LFO Rate `CC29`, todos coherentes con `Script.xml`). **Excepción medida:** `CC103/CC104` (Variación OSC1/OSC2) usa bandas `0–7`, `8–23`, `24–39`, `40–127` (§3.3, §4.2): `round(CC*8/127)`.
 - **Hallazgo principal de osciladores [M] (actualizado con el barrido denso f6, §4.2):** con `CC103/CC104` hay **tres leyes distintas** según la banda:
   - **Índice 1 (`CC 8..23`, variación 2):** cada una de las 6 ondas tiene su propia curva de Color (p. ej. sierra: centroide 4039→2974 Hz; triángulo: 164→4112 Hz; `w5` es casi muda a Color ≤48, −75.8 dB, y sube hasta −19.0 dB a Color 127).
   - **Índice 2 (`CC 24..39`):** morph suave y propio (centroide 164 → 471/657/823/1534/5544 Hz a Color 127 según onda; `w5` casi plano 909→983 Hz).
-  - **Índices 4, 6 y 7 (`CC 56..119`):** **idénticos entre sí** (Δcentroide ≤ 286 Hz, ΔRMS ≤ 0.01 dB) → una sola ley morph: centroide 164 Hz a Color 0 → 6557–8340 Hz a Color 127 (sierra 8321, triángulo 7079, `w5` 6557). Los índices 3, 5 y 8 (`CC 42/85/127` del grid antiguo de 3 puntos) coinciden con esta ley dentro del no-determinismo (Δcentroide medio 34–41 Hz, ΔRMS ≤ 0.01 dB).
+  - **Índices 3–8 (`CC 40..127`):** **una sola ley morph** (Δcentroide ≤ 323 Hz entre los 6 índices, ΔRMS ≤ 0.01 dB): centroide 164 Hz a Color 0 → 6515–8384 Hz a Color 127 según onda. Comprobados los bordes de cada banda (CC 40/55/56/63/71/72/87/88/103/104/119/120, §4.2.3): dentro de cada banda todos los CC dan el mismo timbre que su centro (ΔRMS ≤ 0.01 dB, Δcentroide medio 27–44 Hz) y no hay salto entre los índices 3–8.
+  - **Bordes de banda (§4.2.2, §4.2.3, §4.2.4):** no hay discontinuidad dentro de ninguna banda 2..8 (108 tomas `cb_*` + 504 `ce_*`); las fronteras reales con salto de timbre son CC 7/8 (variación 1 → variación 2; salto medio 1808/1836 Hz en OSC1/OSC2 con las 6 ondas y 3 colores, §4.2.4), CC 23/24 (variación 2 → índice 2; distancia media 2464 Hz, igual que entre referencias) y CC 39/40 (índice 2 → ley C; 2963 Hz).
 - **Metadatos (DRAFT_NOTES #17–22):** `Script.xml` de ambos VST extraído a `_state/cleanroom_metadata.json` (defaults reales del patch Init usados en todo el corpus); `TextCodeTable.dat` (VST2 9315 B / VST3 8829 B, 147 entradas) contiene solo mensajes de UI/error/URLs, **sin** etiquetas de tipos de FX (§9).
 
 ---
 
 ## 2. Método
 
-- **Directorio de corpus:** `_captures/SYSTEM-8/{00_transport,00_extra,00_probe,01_oscillators,02_filters,03_envelopes_lfo,04_effects,05_complex_presets,06_baseline_4take}`; estados/análisis en `_captures/SYSTEM-8/_state/` (`*_takes.json`, `*_results.json`, `analysis_*.json`, `tables_*.md`, `cleanroom_metadata.json`; el barrido denso f6 está en `01_oscillators_f6_{takes,results}.json`, `analysis_dense.json` y `tables_dense.md`; el portamento largo está en `03_envelopes_lfo_f3p_{takes,results}.json`; el test de Mod Sens Filter está en `00_extra_modflt_{takes,results}.json`, `analysis_modflt.json` y `tables_modflt.md`).
+- **Directorio de corpus:** `_captures/SYSTEM-8/{00_transport,00_extra,00_probe,01_oscillators,02_filters,03_envelopes_lfo,04_effects,05_complex_presets,06_baseline_4take,vst3_key}`; estados/análisis en `_captures/SYSTEM-8/_state/` (`*_takes.json`, `*_results.json`, `analysis_*.json`, `tables_*.md`, `cleanroom_metadata.json`; los puntos clave VST3 están en `vst3_key_{takes,results}.json`, `analysis_vst3_key.json` y `tables_vst3_key.md`; el barrido denso f6 está en `01_oscillators_f6_{takes,results}.json`, `analysis_dense.json` y `tables_dense.md`; los bordes de bandas están en `01_oscillators_f6b_{takes,results}.json`/`analysis_dense_border.json`/`tables_dense_border.md` (8..23) y `01_oscillators_f6c_{takes,results}.json`/`analysis_dense_border2.json`/`tables_dense_border2.md` (bandas 2..8); el portamento largo está en `03_envelopes_lfo_f3p_{takes,results}.json`; el test de Mod Sens Filter está en `00_extra_modflt_{takes,results}.json`, `analysis_modflt.json` y `tables_modflt.md`; el borde CC 7/8 está en `01_oscillators_f6d_{takes,results}.json`, `analysis_border78.json` y `tables_border78.md`).
 - **WAV:** estéreo, 32-bit float PCM. Fases 1–4: 96 kHz. Fases 0/5/6: 48 kHz. Nombres y parámetros exactos por toma: `manifest.json` (`id`, `phase`, `plugin`, `wav`, `sha256`, `sr`, `frames`, `ok`, `rmsDb`, `peakDb`, `ccState` completo, `ccBase`, `ccVariation`, `midiEvents` en segundos y samples, `metrics`, `notes`).
 - **Reseteo entre tomas:** `CC123=0 → CC121=0 → CC120=0` al inicio del pre-roll; luego vector completo de CC del parche base (80 CC de `INIT`, `_state/cleanroom_metadata.json`); las variaciones se envían en t=0 (inicio de la nota). Pre-roll: 0.3 s (0.4 s en `00_extra`, 0.35 s en fases 5/6) sin FX; 1.5 s en delay/chorus; 3.0 s con efectos/reverb (drenaje). El pre-roll se recorta del WAV final: **t=0 del WAV = inicio de la nota**.
 - **Init (`D.INIT`, `s8_defs.py`; 80 CC, valores 0..127):** valores distintos de 0: `3=127, 11=127, 13=64, 16=127, 20=64, 21=64, 22=64, 26=64, 28=64, 29=42, 30=64, 41=61, 47=76, 48=64, 56=64, 62=76, 68=127, 69=64, 71=64, 73=102, 74=90, 75=127, 81=64, 82=64, 87=64, 96=127, 107=25, 110=64, 114=127`; los otros 51 CC = 0. Claves: `41=61` → Bend Range 11; `29=42` → LFO Rate 84/255; `47/62=76` → octava 8' en OSC1/OSC2; `73=102` → Reverb Type 4; `74=90` → Reverb Time 180; `107=25` → OSC3 Wave 1; `3=127` → Cutoff abierto; `96=127` → Amp Sustain a tope; `16=127` → Mixer OSC1 a tope (en `Script.xml` el default es 128/255, CC 64: el Init del corpus lo sube a 127; `11=127` no corresponde a ninguno de los parámetros identificados en `Script.xml`, [H] parámetro de apoyo). Este es el Init real de todas las tomas del corpus. Las tomas de `00_transport` se grabaron antes de fijar `D.INIT` y usan una base previa (CC68=0, 75=0, 80=64, 110=80, 114=0, 107=0, 73=0, 74=64).
@@ -110,11 +111,12 @@
 - **[M]** Idéntico para OSC1 (`CC103`) y OSC2 (`CC104`, barrido 0..40 + 48/64/85/112/127). La frontera exacta es CC=8 y CC=24 en ambos. El índice del modelo se obtiene como `round(CC*8/127)`: 0..7→0, 8..23→1, 24..39→2, 40..55→3, 56..71→4, 72..87→5, 88..103→6, 104..119→7, 120..127→8. Con Color=0/Wave=0 se midieron los índices 2..8 (CC 24..40, 48, 64, 85, 96, 112, 127) y todos dan el mismo timbre (163–164 Hz). En el grid Color {0, 64, 127} × 6 ondas sólo se probaron CC103 = 42 (índice 3), 85 (índice 5) y 127 (índice 8), con resultados iguales entre sí dentro de ±2–4 % de centroide (§4.2).
 - **[M] Barrido denso f6 completo (2026-12-29, `01_oscillators_f6`, 864 tomas, 96 kHz):** `CC103/CC104` en un punto por banda (índices 1..8 → CC 16, 32, 48, 64, 79, 95, 111, 127) × 6 ondas × Color `CC50`/`CC55` en 9 puntos (`0, 16, 32, 48, 64, 80, 96, 112, 127`) × OSC1/OSC2. Resultado: **el índice 2 no es igual a los índices 3–8** (la extrapolación anterior queda refutada); los índices 3, 4, 5, 6, 7 y 8 son la misma ley (Δcentroide máximo 323 Hz entre los 6 índices, media 74 Hz sobre centroides de 164–8366 Hz; ΔRMS ≤ 0.01 dB); el índice 1 (variación 2) tiene una curva de Color distinta por onda. Detalle y tablas en §4.2.
 - **[M] Bordes de la banda 8..23 (2026-12-29, `01_oscillators_f6b`, 108 tomas, 96 kHz):** `CC103/CC104` = 8, 15 y 23 × 6 ondas × Color {0, 64, 127} × OSC1/OSC2. Los tres CC dan la misma variación 2 en las 6 ondas (frente a CC 16: Δcentroide medio 32–40 Hz, máx. 271 Hz; ΔRMS ≤ 0.15 dB en ondas 0–4; sólo `w5`, casi muda a Color ≤64, difiere 1.4–2.0 dB) → detalle en §4.2.2.
-- **[H]** Pendiente: bordes de las demás bandas de variación (sólo se midió un representante por banda) y confirmación en hardware.
+- **[M] Bordes de las demás bandas (2026-12-29, `01_oscillators_f6c`, 504 tomas, 96 kHz):** `CC103/CC104` = 24, 39, 40, 55, 56, 63, 71, 72, 87, 88, 103, 104, 119, 120 × 6 ondas × Color {0, 64, 127} × OSC1/OSC2. Cada CC da el mismo timbre que el centro de su banda (ΔRMS ≤ 0.01 dB en los 504 puntos; Δcentroide medio 3–44 Hz, máx. 299 Hz; Δf0 ≤ 0.1 Hz) → las bandas 2..8 son uniformes en toda su extensión y los índices 3–8 comparten ley también en sus bordes; sólo hay salto en CC 23/24 y CC 39/40 → detalle en §4.2.3.
+- **[M] Borde CC 7/8 (2026-12-30, `01_oscillators_f6d`, 36 tomas nuevas de CC 7 + 36 de CC 8 ya existentes, 96 kHz):** `CC103/CC104` = 7, 8 × 6 ondas × Color {0, 64, 127} × OSC1/OSC2. CC 7 coincide con la variación 1 (referencia CC 103/104 = 0: Δcentroide medio 82 Hz en OSC1, máx. 560 Hz en `w5` Color 64; en OSC2 Color 0, 62/286 Hz) y CC 8 con la variación 2 (CC 16: Δcentroide medio 36–37 Hz, máx. 175 Hz; 36/36 puntos en su propia banda). El salto CC 7→8 es grande en ambos osciladores (Δcentroide medio 1808/1836 Hz, máx. 4879/4940 Hz; ΔRMS hasta 63.7 dB en `w5` Color 0) → el borde real está entre CC 7 y CC 8; detalle en §4.2.4.
 
 ---
 
-## 4. Fase 1 — Osciladores y mezclador (96 kHz, 436 tomas + 864 densas f6 + 108 de bordes)
+## 4. Fase 1 — Osciladores y mezclador (96 kHz, 436 tomas + 864 densas f6 + 108 de bordes 8..23 + 504 de bordes de bandas 2..8 + 36 del borde CC 7/8)
 
 ### 4.1 Formas de onda, Variación 1 (CC103=0), C3, Color=0 [M]
 
@@ -209,7 +211,7 @@ Centroide medido en [0.15, 0.55] s; armónicos relativos al pico de la fundament
 | i8 (CC127) w5 | 164 | 2152 | 2653 | 3610 | 4054 | 4816 | 5345 | 5901 | 6602 |
 
 - **[M]** Los índices 3, 5 y 8 reproducen la ley C (tabla anterior, medida en 4/6/7): dispersión interna 3/5/8 ≤ 307 Hz (media 46 Hz), diferencia 3/5/8 frente a 4/6/7 ≤ 323 Hz por punto (media de medias 20.6 Hz; por onda el máximo va de 125 Hz en w5 a 323 Hz en w3), ΔRMS ≤ 0.01 dB. Las mayores diferencias caen en centroides altos (4–8 kHz, ~4 %), compatibles con el no-determinismo de fase y la cuantización de 1/3 de octava del modelo; no hay una ley propia para 3/5/8. RMS a Color 0/64/127 por onda (media 3/5/8 y ambos osciladores): w0 −13.43/−13.64/−17.90; w1 −13.43/−13.54/−15.97; w2 −13.43/−14.02/−15.70; w3 −13.43/−13.84/−15.41; w4 −13.43/−14.24/−16.02; w5 −13.43/−13.76/−14.49 dB. n=54 tomas por índice y oscilador (6 ondas × 9 colores). Las 324 filas están en `_state/tables_dense.md` y `_state/analysis_dense.json`.
-- **Límite:** representante único por banda (48, 79 y 127); los bordes de la banda 8..23 sí se comprobaron aparte (§4.2.2), pero no los de las demás bandas (p. ej. CC 40/55/56/63/72/87/88/104/119/120). No hay verificación en hardware.
+- **Límite:** el barrido denso de Color usa un representante por banda; los bordes de todas las bandas 2..8 se comprobaron aparte con Color {0, 64, 127} (§4.2.2 y §4.2.3). No hay verificación en hardware.
 
 ### 4.2.2 Bordes de la banda 8..23 de CC103/CC104 (variación 2) — `01_oscillators_f6b` (108 tomas, 96 kHz) [M]
 
@@ -232,6 +234,119 @@ Centroide medido en [0.15, 0.55] s; armónicos relativos al pico de la fundament
 - **[M] Las 6 ondas siguen presentes y distintas en cada CC y Color:** p. ej. a Color 127 (OSC1) el rango de centroides entre ondas es 2490–6428 Hz (CC 8), 2464–6386 (CC 15), 2499–6400 (CC 23), 2460–6394 (CC 16); a Color 0, w2/w3 quedan en 164/187–193 Hz y w0/w1/w4/w5 en 2.9–5.2 kHz. Las cuadrado-símil `w1`/`w4` mantienen el ciclo de trabajo medido (PWM 49.2 % / 41.8 % a Color 127 en los 3 CC) y los armónicos relativos coinciden con la referencia.
 - **[M] Conclusión:** dentro de la banda **8..23** la variación 2 se comporta igual en los 3 CC probados (8, 15, 23) y para las **6 ondas** y los 2 osciladores; no hay discontinuidad en los bordes. Con la referencia CC 16 forman una sola variación. Los bordes con las bandas vecinas (CC 7 → variación 1 y CC 24 → índice 2) se midieron antes con Wave 0/Color 0 (`osc_variation_fine`, §3.3); este test no repite CC 7/24 con las 6 ondas.
 - **Límite:** un solo valor de Color por zona (0, 64, 127 de los 9 del barrido) y un representante por fuera de la banda; no hay verificación en hardware.
+
+### 4.2.3 Bordes de las demás bandas de CC103/CC104 (índices 2..8) — `01_oscillators_f6c` (504 tomas, 96 kHz) [M]
+
+**Diseño:** C3 (MIDI 48), vel 100, 96 kHz, 0.65 s (ventana 0.15–0.55 s), parche Init con OSC1 solo (`CC46`, `CC50`, `CC103`) u OSC2 solo (`CC61`, `CC55`, `CC104`). `CC103/CC104` = **24, 39, 40, 55, 56, 63, 71, 72, 87, 88, 103, 104, 119, 120** (bordes inferior y superior de las bandas 2..8, más el centro CC 63 de la banda 4) × 6 ondas × Color `CC50`/`CC55` = {0, 64, 127} × 2 osciladores = **504 tomas** nuevas (`o{1,2}ce_v{cc}_w{0-5}_c{0,64,127}.wav`, 499 244 B cada una, 251.6 MB). Referencia de cada banda: las tomas f6 del centro (`o{1,2}cd_i{idx}_w{wave}_c{color}`, CC 32, 48, 64, 79, 95, 111, 127 = índices 2..8); para el borde 23/24 se usan las tomas `cb_*` de CC 23 (§4.2.2). 504/504 `ok=true`, 0 NaN/Inf, 0 REAPER abiertos al terminar. Tablas completas: `_state/analysis_dense_border2.json` y `_state/tables_dense_border2.md`.
+
+**Diferencia frente al centro de la propia banda (36 puntos por CC: 6 ondas × 3 colores × 2 osc):**
+
+| banda (idx) | CC probados | ref | Δcentroide máx Hz | Δcentroide medio Hz | ΔRMS máx dB | Δf0 máx Hz | ΔPWM máx % |
+|---|---|---|---|---|---|---|---|
+| 2 | 24, 39 | 32 | 44 | 3.1 | 0.00 | 0.1 | 0.0 |
+| 3 | 40, 55 | 48 | 196 | 29.5 | 0.00 | 0.0 | 0.4 |
+| 4 | 56, 63, 71 | 64 | 299 | 37.6 | 0.00 | 0.0 | 0.8 |
+| 5 | 72, 87 | 79 | 120 | 29.2 | 0.00 | 0.0 | 0.2 |
+| 6 | 88, 103 | 95 | 137 | 28.5 | 0.00 | 0.0 | 0.5 |
+| 7 | 104, 119 | 111 | 238 | 37.1 | 0.00 | 0.0 | 0.3 |
+| 8 | 120 | 127 | 267 | 36.7 | 0.00 | 0.0 | 0.3 |
+
+- **[M] Dentro de cada banda:** todos los CC probados de una banda dan el mismo timbre que el centro de esa banda en las 6 ondas, los 3 colores y los 2 osciladores. ΔRMS ≤ 0.01 dB en los 504 puntos (máximo medido 0.00 dB), Δf0 ≤ 0.1 Hz y ΔPWM ≤ 0.8 puntos porcentuales (w1 37.0–37.9 %, w4 49.3 %, constantes en todos los CC). Δcentroide máximo global **299 Hz** (`o1ce_v56_w2_c127`, 7378 vs 7079 Hz, 4.2 %), medio por CC 3–44 Hz, sobre centroides de 164–8384 Hz; los mayores Δ caen en centroides altos (> 6.5 kHz) → compatible con el no-determinismo de fase y la cuantización del modelo, no con un cambio de ley. (El estimador de f0 da submúltiplos en algunas ondas ricas en armónicos, igual en la toma y en su referencia; el centroide y los armónicos no se ven afectados.)
+
+**Centroide (Hz) por CC y onda — media de OSC1 y OSC2. Color CC 64:**
+
+| banda (idx) y CC | w0 | w1 | w2 | w3 | w4 | w5 |
+|---|---|---|---|---|---|---|
+| idx2 CC 24 | 372 | 376 | 474 | 847 | 3376 | 956 |
+| idx2 CC 39 | 372 | 376 | 473 | 846 | 3384 | 956 |
+| idx2 CC 32 (ref) | 372 | 376 | 474 | 846 | 3376 | 956 |
+| idx3 CC 40 | 4966 | 4024 | 4420 | 3935 | 4394 | 4103 |
+| idx3 CC 55 | 4965 | 4038 | 4424 | 3920 | 4412 | 4104 |
+| idx3 CC 48 (ref) | 4970 | 4037 | 4448 | 3935 | 4414 | 4133 |
+| idx4 CC 56 | 4984 | 4034 | 4434 | 3918 | 4386 | 4076 |
+| idx4 CC 63 | 5012 | 4038 | 4432 | 3903 | 4418 | 4196 |
+| idx4 CC 71 | 5026 | 4018 | 4429 | 3926 | 4413 | 4194 |
+| idx4 CC 64 (ref) | 5041 | 4014 | 4412 | 3926 | 4413 | 4104 |
+| idx5 CC 72 | 4974 | 4020 | 4426 | 3938 | 4395 | 4102 |
+| idx5 CC 87 | 4980 | 4026 | 4412 | 3986 | 4400 | 4128 |
+| idx5 CC 79 (ref) | 5020 | 4030 | 4435 | 3963 | 4426 | 4096 |
+| idx6 CC 88 | 4974 | 4013 | 4398 | 3930 | 4395 | 4142 |
+| idx6 CC 103 | 4980 | 4109 | 4432 | 3925 | 4436 | 4120 |
+| idx6 CC 95 (ref) | 4960 | 4042 | 4399 | 3922 | 4405 | 4061 |
+| idx7 CC 104 | 4977 | 4022 | 4420 | 3951 | 4384 | 4109 |
+| idx7 CC 119 | 5058 | 4003 | 4419 | 3916 | 4401 | 4207 |
+| idx7 CC 111 (ref) | 4960 | 4030 | 4419 | 3940 | 4430 | 4080 |
+| idx8 CC 120 | 4970 | 4020 | 4414 | 3911 | 4404 | 4197 |
+| idx8 CC 127 (ref) | 5024 | 4016 | 4406 | 3932 | 4450 | 4074 |
+
+**Centroide (Hz) por CC y onda — media de OSC1 y OSC2. Color CC 127:**
+
+| banda (idx) y CC | w0 | w1 | w2 | w3 | w4 | w5 |
+|---|---|---|---|---|---|---|
+| idx2 CC 24 | 471 | 658 | 820 | 1532 | 5512 | 982 |
+| idx2 CC 39 | 470 | 658 | 820 | 1533 | 5520 | 981 |
+| idx2 CC 32 (ref) | 471 | 658 | 821 | 1534 | 5516 | 983 |
+| idx3 CC 40 | 8286 | 7349 | 7220 | 6527 | 7152 | 6608 |
+| idx3 CC 55 | 8334 | 7402 | 7162 | 6571 | 7138 | 6546 |
+| idx3 CC 48 (ref) | 8309 | 7302 | 7128 | 6634 | 7158 | 6550 |
+| idx4 CC 56 | 8336 | 7260 | 7270 | 6572 | 7156 | 6518 |
+| idx4 CC 63 | 8332 | 7394 | 7159 | 6575 | 7168 | 6516 |
+| idx4 CC 71 | 8308 | 7456 | 7175 | 6613 | 7124 | 6550 |
+| idx4 CC 64 (ref) | 8362 | 7386 | 7120 | 6576 | 7158 | 6539 |
+| idx5 CC 72 | 8280 | 7292 | 7153 | 6528 | 7162 | 6521 |
+| idx5 CC 87 | 8336 | 7330 | 7142 | 6568 | 7276 | 6504 |
+| idx5 CC 79 (ref) | 8338 | 7326 | 7121 | 6606 | 7188 | 6524 |
+| idx6 CC 88 | 8356 | 7344 | 7188 | 6600 | 7184 | 6502 |
+| idx6 CC 103 | 8298 | 7344 | 7154 | 6580 | 7142 | 6540 |
+| idx6 CC 95 (ref) | 8346 | 7362 | 7172 | 6574 | 7168 | 6560 |
+| idx7 CC 104 | 8360 | 7270 | 7285 | 6602 | 7156 | 6518 |
+| idx7 CC 119 | 8290 | 7402 | 7160 | 6590 | 7157 | 6560 |
+| idx7 CC 111 (ref) | 8328 | 7302 | 7214 | 6546 | 7158 | 6484 |
+| idx8 CC 120 | 8322 | 7375 | 7194 | 6664 | 7142 | 6534 |
+| idx8 CC 127 (ref) | 8304 | 7368 | 7208 | 6573 | 7150 | 6584 |
+
+- **[M] Color 0:** índice 2 → w0–w4 en 164 Hz y w5 en 908–909 Hz en CC 24, 32 y 39; índices 3–8 → las 6 ondas en 164 Hz en todos sus CC.
+
+**Límites entre bandas vecinas (36 puntos por par: 6 ondas × 3 colores × 2 osc):**
+
+| par CC | idx | puntos que se parecen más a su ref (bajo / alto) | distancia media entre lados Hz | misma distancia entre refs Hz |
+|---|---|---|---|---|
+| 23/24 | 1→2 | 34/36 y 34/36 | 2464.4 | 2456.9 |
+| 39/40 | 2→3 | 26/36 y 26/36 | 2963.2 | 2965.6 |
+| 55/56 | 3→4 | 16/36 y 6/36 | 29.1 | 29.7 |
+| 71/72 | 4→5 | 13/36 y 13/36 | 40.0 | 28.8 |
+| 87/88 | 5→6 | 15/36 y 10/36 | 22.4 | 23.2 |
+| 103/104 | 6→7 | 9/36 y 14/36 | 36.5 | 24.3 |
+| 119/120 | 7→8 | 7/36 y 11/36 | 46.3 | 23.3 |
+
+- **[M] Fronteras reales (23/24 y 39/40):** en 23/24, CC 23 (variación 2) dista 40.3 Hz de media (máx 271 Hz) de su referencia CC 16 y CC 24 (índice 2) dista 3.0 Hz (máx 36 Hz) de CC 32; la distancia media entre 23 y 24 es **2464 Hz**, igual que entre sus referencias (2457 Hz) → hay salto de timbre en la frontera, con 34/36 puntos clasificados bien a cada lado (los 2 restantes son Color 0, donde var2 e índice 2 coinciden en 164 Hz). En 39/40, CC 39 (índice 2) dista 3.2 Hz (máx 44 Hz) de CC 32 y CC 40 (ley C) dista 26.9 Hz (máx 159 Hz) de CC 48; la distancia media entre 39 y 40 es **2963 Hz** (refs 2966 Hz), con 26/36 puntos correctos a cada lado y los otros 10 son empates en Color 0 (centroide 164 Hz en las dos bandas para w0–w4).
+- **[M] Fronteras entre las bandas de la ley C (55/56, 71/72, 87/88, 103/104, 119/120):** no hay salto. La distancia media entre los dos lados (22–46 Hz) es igual o menor que la distancia entre sus referencias (23–30 Hz) y cada lado dista de su propia referencia 27–44 Hz de media → **los índices 3–8 comparten la misma ley también en sus bordes**; la frontera administrativa entre bandas no cambia el timbre (confirma §4.2.1 ley C).
+- **[M] Las 6 ondas siguen presentes y distintas en todos los CC:** rango de centroides entre ondas (ambos osciladores): Color 127 → índice 2: 470–5544 Hz (rango 5017–5073 Hz por CC); índices 3–8: 6515–8384 Hz (rango 1718–1884 Hz por CC). Color 64 → índice 2: 371–3393 Hz (rango 2988–3021 Hz); índices 3–8: 3911–4989 Hz (rango 952–1188 Hz por CC). Color 0 → índice 2: 164–909 Hz (rango 744–745 Hz); índices 3–8: 164 Hz en las 6 ondas. Las cuentas w1/w4 mantienen PWM 37.0–37.9 % / 49.3 % a Color 127 en todos los CC de la ley C; `w5` de la ley C mantiene RMS −13.43 / −13.76 / −14.49 dB en Color 0/64/127 y `w5` de índice 2 −13.45 / −13.46 / −13.49 dB.
+- **[M] Conclusión:** las bandas 2..8 de `CC103/CC104` se comportan igual en todos sus CC probados (bordes, centro y CC 63 en la banda 4) para las 6 ondas y los 2 osciladores. No hay discontinuidad dentro de ninguna banda; las fronteras con salto de timbre son **CC 23/24** (variación 2 → índice 2) y **CC 39/40** (índice 2 → ley C). Los índices 3–8 (CC 40..127) no muestran frontera entre ellos. La ley de bandas `round(CC*8/127)` queda confirmada en toda la extensión.
+- **Límite:** Color {0, 64, 127} de los 9 del barrido y 2–3 CC por banda; el borde CC 7/8 (variación 1 → variación 2) con las 6 ondas se midió en §4.2.4 (frontera en CC 8); no hay verificación en hardware.
+
+### 4.2.4 Borde CC 7/8 de CC103/CC104 (variación 1 → variación 2) — `01_oscillators_f6d` (36 tomas nuevas, 96 kHz) [M]
+
+**Diseño:** C3 (MIDI 48), vel 100, 96 kHz, 0.65 s (ventana 0.15–0.55 s), parche Init con OSC1 solo (`CC46`, `CC50`, `CC103`) u OSC2 solo (`CC61`, `CC55`, `CC104`). `CC103/CC104` = **7** (36 tomas nuevas: `o{1,2}cb_v7_w{0-5}_c{0,64,127}.wav`, 499 244 B cada una, 18.0 MB) y **8** (las 36 tomas `o{1,2}cb_v8_*` de §4.2.2, mismo parche y receta) × 6 ondas × Color `CC50`/`CC55` = {0, 64, 127} × 2 osciladores = **72 puntos**. Referencias: variación 1 = `o1col_v1_w{wave}_c{color}` (CC103=0; OSC1, 18 puntos) y `o2_v1_w{wave}` (CC104=0; OSC2 Color 0, 6 puntos; no hay barrido de Color de var1 para OSC2 en el corpus); variación 2 (índice 1) = `o{1,2}cd_i1_w{wave}_c{color}` (CC 16, 36 puntos). 36/36 tomas nuevas `ok=true`, 0 NaN/Inf, 0 REAPER abiertos al terminar. Tablas completas: `_state/analysis_border78.json` y `_state/tables_border78.md`; manifiesto actualizado (3109 tomas, 3109/3109 `ok=true`).
+
+**Centroide (Hz) por onda y Color — OSC1; CC7/CC8 = tomas nuevas/existentes, var1 = CC103 0, var2 = CC 16 (índice 1). OSC2 coincide con OSC1 (diferencias ≤ 81 Hz excepto en `w3`: 116 Hz a Color 0 y 406 Hz a Color 64 —3266 vs 3150 y 4310 vs 3904 Hz—, misma dispersión que en f6):**
+
+| onda | c0 CC7 | c0 CC8 | c0 var1 | c0 var2 | c64 CC7 | c64 CC8 | c64 var1 | c64 var2 | c127 CC7 | c127 CC8 | c127 var1 | c127 var2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| w0 | 2463 | 4032 | 2465 | 4039 | 2528 | 3255 | 2502 | 3305 | 2877 | 2990 | 2865 | 2974 |
+| w1 | 2206 | 3882 | 2211 | 3878 | 2087 | 4687 | 2079 | 4794 | 2870 | 6428 | 2916 | 6394 |
+| w2 | 207 | 164 | 207 | 164 | 306 | 263 | 308 | 264 | 995 | 4134 | 1001 | 4112 |
+| w3 | 3150 | 190 | 2900 | 191 | 3904 | 1117 | 3875 | 1119 | 3074 | 3097 | 3006 | 3129 |
+| w4 | 2141 | 2990 | 2226 | 2976 | 3874 | 2309 | 4207 | 2332 | 3281 | 2490 | 3279 | 2460 |
+| w5 | 262 | 5141 | 262 | 5187 | 585 | 3651 | 1145 | 3563 | 549 | 2699 | 503 | 2874 |
+
+- **[M] CC 7 pertenece a la variación 1:** frente a la referencia CC 0, Δcentroide medio **82 Hz** (máx. 560 Hz, `o1cb_v7_w5_c64` 585 vs 1145 Hz) en los 18 puntos de OSC1; 17/18 puntos quedan más cerca de var1 que de var2. La excepción es `o1cb_v7_w3_c127` (CC7 3074 Hz vs var1 3006 / var2 3129 Hz; 68 vs 55 Hz, 2 %), dentro de la dispersión de esa onda. En OSC2 (Color 0) Δcentroide medio **62 Hz**, máx. 286 Hz (`w3`: 3266 vs 3552 Hz), 6/6 puntos en var1. Frente a var2, CC 7 está a 2.1–4.9 kHz (`w0` 1569, `w1` 1676–3558, `w5` 2150–4879 Hz).
+- **[M] CC 8 pertenece a la variación 2 (índice 1):** frente a CC 16, Δcentroide medio **36 Hz** (máx. 175 Hz) en OSC1 y **37 Hz** (máx. 158 Hz) en OSC2; 36/36 puntos coinciden con var2 (Δ ≤ 175 Hz) y, en los 24 puntos con referencia var1 disponible (18 de OSC1 + 6 de OSC2 Color 0), CC 8 queda más cerca de var2 que de var1. ΔRMS entre CC 8 y CC 16 ≤ 0.15 dB en ondas 0–4 (sólo `w5` a Color ≤64, casi muda, difiere 1.3–1.9 dB), igual que en §4.2.2.
+- **[M] Salto CC 7 → CC 8:** Δcentroide medio **1808 Hz** (OSC1) y **1836 Hz** (OSC2); mínimo 23/6 Hz (coincidencia de centroide en `w3` Color 127, pero con ΔRMS 3.5 dB) y máximo **4879/4940 Hz** (`w5` Color 0). ΔRMS medio 8.96/8.95 dB y máximo **63.7 dB** en `w5` Color 0 (CC7 −12.09 dB activo frente a CC8 −75.79 dB mudo); también `w1` Color 127 (10.9 dB), `w5` Color 64 (49.5 dB). El cambio de variación se ve en todas las ondas y colores.
+- **[M] PWM (w1/w4) cambia con la variación:** CC 7 → w1 49.6 / 44.5 / 42.0 % y w4 50.0 / 50.0 / 50.0 % (Color 0/64/127); CC 8 → w1 45.3 / 49.1 / 49.2 % y w4 43.4 / 47.4 / 41.8 %. ΔPWM máximo 7.2 puntos (w1 Color 127) y 8.2 puntos (w4 Color 127) en ambos osciladores.
+- **[M] f0:** 130.6–131.0 Hz en las 36 tomas de CC 7 (sin cambio de pitch). armónicos relativos y RMS de CC 7 coinciden con la variación 1 (p. ej. `w2` Color 0: h2 ≈ −110 dB, centroide 207 Hz; `w4` Color 0 PWM 50.0 %).
+- **[M] Conclusión:** el borde entre variación 1 y variación 2 está exactamente entre **CC 7 y CC 8** para `CC103` (OSC1) y `CC104` (OSC2), en las 6 ondas y los 3 colores; confirma el reparto `0..7` → variación 1 y `8..23` → variación 2 de §3.3. La única diferencia grande de CC 7 frente a la referencia var1 es `w5` Color 64 (zona de nivel bajo, −18.3 dB; 560 Hz), compatible con dispersión de fase/medida, no con un cambio de banda.
+- **Límite:** 3 puntos de Color (0, 64, 127 de los 9 del barrido), referencia var1 de OSC2 sólo medida a Color 0, sin verificación en hardware.
 
 ### 4.3 Modulación de osciladores, OSC3, afinación y ruido [M]
 
@@ -592,8 +707,8 @@ Salida: `_captures/SYSTEM-8/_state/cleanroom_metadata.json` (solo nombres, rango
 
 | Fuente | Qué cubre aquí | Estado |
 |---|---|---|
-| **VST2 v1.3.3** (REAPER, offline) | Todas las mediciones de fases 1–6 + 00_extra + 00_probe + barrido denso f6 completo (864) + bordes de banda 8..23 `cb_*` (108) + portamento limpio f3p + test Mod Sens Filter `mx_*` (2561 tomas) | **Medido** [M] |
-| **VST3 v1.4.1** (REAPER, offline) | Fase 0: 8 tomas (base, CC3 0/127, CC46=1, CC51=1, CC91=127, PC0/1) | **Medido** [M]; coincide con VST2 en que responde a CC y en PC sin efecto; difiere en CC3=0 (§3.1) |
+| **VST2 v1.3.3** (REAPER, offline) | Todas las mediciones de fases 1–6 + 00_extra + 00_probe + barrido denso f6 completo (864) + bordes de banda 8..23 `cb_*` (108) + bordes de bandas 2..8 `ce_*` (504) + borde CC 7/8 `cb_v7_*` (36) + portamento limpio f3p + test Mod Sens Filter `mx_*` (3101 tomas) | **Medido** [M] |
+| **VST3 v1.4.1** (REAPER, offline) | Fase 0: 8 tomas (base, CC3 0/127, CC46=1, CC51=1, CC91=127, PC0/1) + §13: 282 puntos clave (bordes CC103/104, centros de banda OSC1, PWM y CC109) | **Medido** [M]; coincide con VST2 en que responde a CC y en PC sin efecto; difiere en CC3=0 (§3.1); en §13 coincide con VST2 en centros (0.5 % medio), RMS (0.02 dB medio), PWM y CC109, y reproduce los mismos saltos CC 23/24 y 39/40 |
 | `Script.xml` VST2 + VST3 (recursos instalados) | Defaults/hojas de parámetros (§9) | **Leído** [M] (2 revisiones) |
 | Manual de referencia v1.30, Chart MIDI 1.02, `PARAMETER_INVENTORY.md` | Nombres y rangos de CC, orden de tipos de filtro/FX/OSC | **Coincide** con lo medido en los casos comprobables (nombres de tipo FX/reverb, rango 0..255, variaciones 1..8) |
 | Hardware SYSTEM-8 | Nada | **No medido** |
@@ -605,7 +720,7 @@ Salida: `_captures/SYSTEM-8/_state/cleanroom_metadata.json` (solo nombres, rango
 
 ## 11. Anomalías, límites de medida y pendientes
 
-1. **OSC variaciones (resuelto 2026-12-29, barrido denso f6 completo, 864 tomas, §4.2.1):** el índice 1 (CC 8..23) tiene 6 curvas de Color; el índice 2 (CC 24..39) es una ley morph suave propia; los índices 3–8 (CC 40..127) colapsan en una sola ley (Δcentroide ≤ 323 Hz entre los 6 índices, media 74 Hz; ΔRMS ≤ 0.01 dB), con el barrido de 9 puntos de Color × 6 ondas × 2 osciladores ya completo también para 3/5/8. Los bordes de la banda 8..23 (CC 8, 15, 23) se comprobaron el 2026-12-29 para las 6 ondas y los 2 osciladores (§4.2.2, 108 tomas): misma variación 2 que CC 16 (Δcentroide medio 32–40 Hz, máx. 271 Hz; ΔRMS ≤ 0.15 dB en ondas 0–4). Queda pendiente: bordes exactos de las demás bandas de variación (sólo un representante por banda: CC 32, 48, 64, 79, 95, 111, 127) y confirmación en hardware.
+1. **OSC variaciones (resuelto 2026-12-29, barrido denso f6 completo, 864 tomas, §4.2.1):** el índice 1 (CC 8..23) tiene 6 curvas de Color; el índice 2 (CC 24..39) es una ley morph suave propia; los índices 3–8 (CC 40..127) colapsan en una sola ley (Δcentroide ≤ 323 Hz entre los 6 índices, media 74 Hz; ΔRMS ≤ 0.01 dB), con el barrido de 9 puntos de Color × 6 ondas × 2 osciladores ya completo también para 3/5/8. Los bordes de la banda 8..23 (CC 8, 15, 23) se comprobaron el 2026-12-29 para las 6 ondas y los 2 osciladores (§4.2.2, 108 tomas): misma variación 2 que CC 16 (Δcentroide medio 32–40 Hz, máx. 271 Hz; ΔRMS ≤ 0.15 dB en ondas 0–4). **Bordes de las demás bandas resueltos 2026-12-29 (§4.2.3, 504 tomas `ce_*`):** CC103/CC104 = 24, 39, 40, 55, 56, 63, 71, 72, 87, 88, 103, 104, 119, 120 con 6 ondas × Color {0, 64, 127} × 2 osciladores; cada CC coincide con el centro de su banda (ΔRMS ≤ 0.01 dB, Δcentroide medio 3–44 Hz, máx. 299 Hz) y hay salto real en CC 23/24 y CC 39/40, pero no entre los índices 3–8. **Borde CC 7/8 resuelto 2026-12-30 (§4.2.4, 36 tomas nuevas `cb_v7_*` + 36 existentes `cb_v8_*`):** con las 6 ondas × Color {0, 64, 127} × 2 osciladores, CC 7 = variación 1 (Δcentroide medio 82 Hz frente a var1 en OSC1, 36/36 puntos de CC 8 en var2; salto CC 7→8 medio 1808/1836 Hz) → el borde real está entre 7 y 8. Queda pendiente la confirmación en hardware.
 2. **LFO variaciones 2 y 3** (CC14=64/127): profundidad de tremolo anulada o reducida en la mayoría de CC29; no se ha aislado el porqué (forma/objetivo/trigger). Usar var. 1 como LUT provisional.
 3. **LFO Rate > ~50 Hz:** el método de envolvente por periodo subestima (CC96 52.6 bien; CC112 43.5, mal); re-medido con espectro de envolvente: CC112 ≈ 87 Hz. CC127 no es medible con envolvente (la modulación se confunde con la portadora a 130.8 Hz) → [H] ≳ 124 Hz. Falta un método de demodulación para el extremo alto.
 4. **Filtros:** la respuesta variación × tipo se entrega como LUT de 4 puntos × 6 tipos (192 tomas) sin comprimir a fórmula; los tipos HPF x variación se reducen casi a silencio en varios casos (v1 t3–t5); el orden exacto de tipos LPF/HPF se asume del Manual/Chart [H]. Depth CC81 (`f3_fenv_d*`) y Filter Env (`f3_fenv_*`) se midieron sólo con 5 valores de CC (0/32/64/96/127) sobre la base cutoff 30: falta una rejilla fina y otra base de cutoff.
@@ -616,26 +731,118 @@ Salida: `_captures/SYSTEM-8/_state/cleanroom_metadata.json` (solo nombres, rango
 9. **Tomadas originales de Fase 4 (100) y Fase 3–1 parciales:** se conservan en el corpus con sus nombres originales (`fx_*`, `dch_*`, `rev_*`, `lfo_rate_*`, etc.) pero el análisis usa las versiones corregidas (`f3_*`, `f4_*`, `f5_*`, `00_extra`). No mezclar: nombres `f3_/f4_/f5_` = series definitivas.
 10. **Determinismo:** no se puede exigir igualdad muestra a muestra entre renders; el umbral de aceptación A/B debe basarse en métricas (p. ej. |ΔRMS| ≤ 0.1 dB, Δcentroide ≤ 3 %, correlación de envolvente y distancia espectral).
 11. **Hardware:** ninguna cifra verificada contra SYSTEM-8 real; SysEx/DT1/RQ1 sin probar (falta loopMIDI o interfaz MIDI).
+12. **Alcance VST3 v1.4.1 (§13):** los 282 puntos clave (bordes CC103/104, centros de banda OSC1, PWM y CC109) coinciden con VST2 v1.3.3 (centroide medio 0.5 %, |ΔRMS| medio 0.02 dB, PWM 0.03 pp, CC109 idéntico). Diferencias locales: |ΔRMS| máximo 1.4 dB en `o1cb_v23_w5_c127` (y 0.82–1.35 dB en `w5` de `idx1`/Color 64–127, señales de −67 dB); Δcentroide máximo 309 Hz (4.2 %, `i6_w1_c127`). Queda pendiente ampliar VST3 a filtros, FX, envolventes/LFO y corpus A/B completo, además de la confirmación en hardware.
 
 ---
 
 ## 12. Reproducción y ficheros
 
-- **Toma completa:** `manifest.json` (18.87 MB, 2569 tomas; el campo `wav` es la ruta relativa a `_captures/SYSTEM-8/`, p. ej. `01_oscillators/o1_v1_w0_n48.wav`; campos `ccState`, `midiEvents` con sample exacto para REAPER/DAW; `sha256` por WAV; 2171.6 MB de WAV verificados 2569/2569 presentes, 2569/2569 `ok=true`). Las tomas f6 (`o1cd_*`, `o2cd_*`) están en la fase `01_oscillators` con `ccState`/`ccBase` completos (80 CC) y `notes` con `osc`, `model_idx`, `band`, `var_cc`, `osc_wave`, `wave_cc`, `color_cc`. Las tomas `f3p_porta_*` están en `03_envelopes_lfo` con `ccState`/`ccBase` completos y `notes` con `porta_cc`, `note_from`, `note_to`, `legatoAt`, `targetHz`, `freshInstance`.
-- **Tablas completas:** `_captures/SYSTEM-8/_state/tables_{0,1,2,3,4,56,extra,dense}.md` + JSON `analysis_*.json` (todos los valores por toma, incluidas las celdas no reproducidas en este resumen).
+- **Toma completa:** `manifest.json` (25.5 MB, 3391 tomas; incluye 3109 VST2 y 282 VST3 de `vst3_key`; el campo `wav` es la ruta relativa a `_captures/SYSTEM-8/`, p. ej. `01_oscillators/o1_v1_w0_n48.wav`; campos `ccState`, `midiEvents` con sample exacto para REAPER/DAW; `sha256` por WAV; 3391/3391 WAV presentes, 3391/3391 `ok=true`). Las tomas f6 (`o1cd_*`, `o2cd_*`) están en la fase `01_oscillators` con `ccState`/`ccBase` completos (80 CC) y `notes` con `osc`, `model_idx`, `band`, `var_cc`, `osc_wave`, `wave_cc`, `color_cc`. Las tomas `f3p_porta_*` están en `03_envelopes_lfo` con `ccState`/`ccBase` completos y `notes` con `porta_cc`, `note_from`, `note_to`, `legatoAt`, `targetHz`, `freshInstance`.
+- **Tablas completas:** `_captures/SYSTEM-8/_state/tables_{0,1,2,3,4,56,extra,dense,dense_border,dense_border2}.md` + JSON `analysis_*.json` (todos los valores por toma, incluidas las celdas no reproducidas en este resumen).
 - **Recetas A/B:** `ABDShared/Docs/projects/ABDRSYS8/PRESET_BENCHMARK_RECIPES.json` (8 presets × 5 notas × 4 variaciones, vectores CC completos, eventos MIDI con tiempos y samples, reglas de V1/V2/V3).
-- **Scripts:** `tools/s8_capture_lib.py` (render REAPER→Lua, recorte, métricas), `s8_defs.py` (80 CC, INIT, `sc`, `patch`), `s8_phases.py` (fases 1–4), `s8_presets.py` (fases 5–6), `s8_extra0.py` (fase 0 extra: determinismo, bend, mod, escala variación), `s8_fix3.py` / `s8_fix4.py` / `s8_fix5.py` (series corregidas), `s8_long3.py` (tomas largas `f3l_*` de la Fase 3), `s8_dense.py` + `s8_dense_resume.py` (barrido denso de Color `f6`: 864 tomas, índices 1–8; `s8_dense_resume.py` mide las ya presentes y renderiza las que faltan en lotes de 30), `s8_dense_border.py` (bordes de la banda 8..23 `cb_*`: captura y análisis; `S8_INSTANCE=f6 python s8_dense_border.py capture analyze`), `s8_porta.py` (portamento limpio `f3p_porta_*`; el piloto de método fue `s8_porta_pilot.py`, sus WAV se borraron y no están en el corpus), `s8_modsens.py` (captura y análisis del test Mod Sens Filter: `S8_INSTANCE=f6 python s8_modsens.py capture analyze`), `s8_analyze.py` (análisis + manifest + recipes; `dense` genera `analysis_dense.json`/`tables_dense.md`), `s8_meta.py` (metadatos `Script.xml`/`TextCodeTable.dat`).
+- **Scripts:** `tools/s8_capture_lib.py` (render REAPER→Lua, recorte, métricas), `s8_defs.py` (80 CC, INIT, `sc`, `patch`), `s8_phases.py` (fases 1–4), `s8_presets.py` (fases 5–6), `s8_extra0.py` (fase 0 extra: determinismo, bend, mod, escala variación), `s8_fix3.py` / `s8_fix4.py` / `s8_fix5.py` (series corregidas), `s8_long3.py` (tomas largas `f3l_*` de la Fase 3), `s8_dense.py` + `s8_dense_resume.py` (barrido denso de Color `f6`: 864 tomas, índices 1–8; `s8_dense_resume.py` mide las ya presentes y renderiza las que faltan en lotes de 30), `s8_dense_border.py` (bordes de la banda 8..23 `cb_*`: captura y análisis; `S8_INSTANCE=f6 python s8_dense_border.py capture analyze`), `s8_dense_border2.py` (bordes de las demás bandas 2..8 `ce_*`: captura y análisis; `S8_INSTANCE=f6 python s8_dense_border2.py capture analyze`), `s8_porta.py` (portamento limpio `f3p_porta_*`; el piloto de método fue `s8_porta_pilot.py`, sus WAV se borraron y no están en el corpus), `s8_modsens.py` (captura y análisis del test Mod Sens Filter: `S8_INSTANCE=f6 python s8_modsens.py capture analyze`), `s8_border78.py` (borde CC 7/8: 36 tomas nuevas `cb_v7_*` y análisis frente a CC 8/var1/var2; `S8_INSTANCE=f6 python s8_border78.py capture analyze`), `s8_analyze.py` (análisis + manifest + recipes; `dense` genera `analysis_dense.json`/`tables_dense.md`), `s8_vst3_key.py` (puntos clave VST3 v1.4.1 frente a VST2: 282 tomas; `S8_INSTANCE=v3 python s8_vst3_key.py capture analyze`), `s8_meta.py` (metadatos `Script.xml`/`TextCodeTable.dat`).
 - **Comandos:**
   - `S8_INSTANCE=a python s8_phases.py 1 2 3 4 6 5` (núcleo; una instancia REAPER a la vez)
   - `S8_INSTANCE=b python s8_fix3.py` · `S8_INSTANCE=c python s8_extra0.py` · `S8_INSTANCE=d python s8_fix4.py` · `S8_INSTANCE=e python s8_fix5.py` · `S8_INSTANCE=a python s8_long3.py` (tomas largas de Fase 3)
   - `S8_INSTANCE=f6 python s8_dense.py` (barrido denso f6; si un lanzamiento de REAPER queda vivo y bloquea el siguiente lote: `S8_INSTANCE=f6 python s8_dense_resume.py`)
   - `S8_INSTANCE=f6 python s8_dense_border.py capture analyze` (108 tomas `cb_*`; `analyze` solo regenera `analysis_dense_border.json`/`tables_dense_border.md`)
+  - `S8_INSTANCE=f6 python s8_dense_border2.py capture analyze` (504 tomas `ce_*`; `analyze` solo regenera `analysis_dense_border2.json`/`tables_dense_border2.md`)
   - `S8_INSTANCE=f6 python s8_modsens.py capture analyze` (30 tomas `mx_*`; `analyze` solo regenera `analysis_modflt.json`/`tables_modflt.md`)
+  - `S8_INSTANCE=f6 python s8_border78.py capture analyze` (36 tomas nuevas `cb_v7_*`; `analyze` solo regenera `analysis_border78.json`/`tables_border78.md`)
   - `python s8_analyze.py 0 1 2 3 4 5 6 extra dense manifest recipes`
-- **Tamaño y limpieza:** `_captures/SYSTEM-8` ocupa ~2.4 GB (WAV + manifest + `_ab`), fuera de Git; `_raw` y los temporales `%TEMP%\s8_cap*` se borraron tras validar. No se han hecho commits ni se ha tocado `ABDShared/Contracts/`.
+- **Tamaño y limpieza:** `_captures/SYSTEM-8` ocupa ~2.7 GB (WAV + manifest + `_ab`), fuera de Git; `_raw` y los temporales `%TEMP%\s8_cap*` se borraron tras validar. No se han hecho commits ni se ha tocado `ABDShared/Contracts/`.
 - **Re-render 2026-12-28:** `05_complex_presets` (160 WAV, 490 s), `06_baseline_4take` (4 WAV, 17 s), `03_envelopes_lfo` (30 tomas largas `f3l_*`, 308.7 MB de WAV, 154 s), `manifest.json` (1564 tomas, 10.76 MB), `_state/analysis_{3,56}.json`, `_state/tables_{3,56}.md`, `_state/03_envelopes_lfo_f3l_{takes,results}.json`, `_state/05_complex_presets_{takes,results}.json`, `_state/06_baseline_4take_{takes,results}.json` y `PRESET_BENCHMARK_RECIPES.json` (23.4 KB) regenerados. Los WAV anteriores de fases 5/6 se sustituyeron.
 - **Añadido 2026-12-29 — portamento limpio CC5 ≥96:** 3 WAV nuevos en `03_envelopes_lfo` (`f3p_porta_96.wav` 12 s, `f3p_porta_112.wav` 16 s, `f3p_porta_127.wav` 20 s; 36.9 MB en total), `_state/03_envelopes_lfo_f3p_{takes,results}.json`, `analysis_3.json` y `tables_3.md` regenerados (claves `portamento` y `long_portamento`), `manifest.json` regenerado (2107 tomas, 15.14 MB) y §6.5/§6.5.1/§11.5 actualizadas. Las tomas `f3l_porta_*` de la primera prueba (método contaminado: la nota 1 no llegaba a C3 antes del legato y el estado venía de la toma anterior) se borraron del corpus antes de grabar las `f3p_porta_*`.
 - **Añadido 2026-12-29 — bordes de la banda 8..23 (`cb_*`):** 108 WAV nuevos en `01_oscillators` (`o{1,2}cb_v{8,15,23}_w{0-5}_c{0,64,127}.wav`, 499 244 B cada uno, 53.9 MB en total; 96 kHz, 0.65 s, C3 vel 100), `_state/01_oscillators_f6b_{takes,results}.json`, `_state/analysis_dense_border.json`, `_state/tables_dense_border.md`, `manifest.json` regenerado (2569 tomas, 18.87 MB, 2569/2569 `ok=true`) y §1/§3.3/§4/§4.2.1/§4.2.2/§10/§11.1/§12 actualizadas. Render en 4 lotes (160 s); el proceso REAPER de cada lote se cerró al terminar (0 procesos vivos).
+- **Añadido 2026-12-29 — bordes de las demás bandas (`ce_*`):** 504 WAV nuevos en `01_oscillators` (`o{1,2}ce_v{24,39,40,55,56,63,71,72,87,88,103,104,119,120}_w{0-5}_c{0,64,127}.wav`, 499 244 B cada uno, 251.6 MB en total; 96 kHz, 0.65 s, C3 vel 100), `_state/01_oscillators_f6c_{takes,results}.json`, `_state/analysis_dense_border2.json`, `_state/tables_dense_border2.md`, `manifest.json` regenerado (3073 tomas, 22.93 MB, 3073/3073 `ok=true`) y §1/§2/§3.3/§4/§4.2.1/§4.2.3/§10/§11.1/§12 actualizadas. Render en 17 lotes (867 s); el proceso REAPER de cada lote se cerró al terminar (0 procesos vivos).
 - **Añadido 2026-12-29 — barrido denso de Color completo (índices 3/5/8):** 324 WAV nuevos en `01_oscillators` (`o{1,2}cd_i{3,5,8}_w{0-5}_c{0,16,32,48,64,80,96,112,127}.wav`, 499 244 B cada uno, 161.8 MB en total; 96 kHz, 0.65 s, C3 vel 100), `_state/01_oscillators_f6_{takes,results}.json` reescritos con las 864 tomas (las 540 previas se re-midieron desde disco, mismas WAV), `_state/analysis_dense.json` (864 tomas, 864/864 ok, 0 NaN/Inf; `dense_idx_spread` con `centSpreadMorph`/`centSpread358`/`centSpread467`/`centDiff358_467`), `_state/tables_dense.md`, `manifest.json` regenerado (2461 tomas, 18.0 MB, 2461/2461 `ok=true`) y §1/§3.3/§4/§4.2/§4.2.1/§10/§11.1/§12 actualizadas. Render en 11 lotes de 30 tomas (573 s); el proceso REAPER de cada lote se cerró al terminar (0 procesos vivos).
 - **Añadido 2026-12-29 — MOD SENS FILTER = CC109 (`mx_*`):** 30 WAV nuevos en `00_extra` (`mx_cc{49,68,75,80,109}_v{0,64,127}_mw{0,127}.wav`, 1.229 MB cada uno, 36.9 MB en total; 96 kHz, 1.6 s, C3 vel 100), `_state/00_extra_modflt_{takes,results}.json`, `_state/analysis_modflt.json`, `_state/tables_modflt.md`, `manifest.json` regenerado (2137 tomas, 15.38 MB, 2137/2137 `ok=true`) y §1/§3.2.1/§10/§11.7/§12 actualizadas. El proceso REAPER del lote se cerró al terminar (0 procesos vivos).
 - **Añadido 2026-12-29 — barrido denso de Color f6:** 540 WAV nuevos en `01_oscillators` (`o1cd_i{1,2,4,6,7}_w{0-5}_c{...}.wav`, `o2cd_...`, 0.499 MB cada uno), `_state/01_oscillators_f6_{takes,results}.json`, `_state/analysis_dense.json`, `_state/tables_dense.md`, `manifest.json` regenerado (2104 tomas, 15.12 MB) y las tablas de §3.3/§4.2.1 de este documento. Nota de captura: REAPER dejó un proceso vivo tras el primer lote y los 8 lotes siguientes arrancaron vacíos (1.6 s, log sin `ALLDONE`); se cerró ese proceso y `s8_dense_resume.py` re-midió las 60 tomas ya hechas y renderizó las 480 restantes en lotes de 30 cerrando el proceso de REAPER de cada lote (540/540 `ok=true`, 0 NaN/Inf, ningún REAPER abierto al terminar).
+- **Añadido 2026-12-30 — borde CC 7/8 (`cb_v7_*`):** 36 WAV nuevos en `01_oscillators` (`o{1,2}cb_v7_w{0-5}_c{0,64,127}.wav`, 499 244 B cada uno, 18.0 MB en total; 96 kHz, 0.65 s, C3 vel 100), `_state/01_oscillators_f6d_{takes,results}.json`, `_state/analysis_border78.json`, `_state/tables_border78.md`, `manifest.json` regenerado (3109 tomas, 23.22 MB, 3109/3109 `ok=true`) y §1/§2/§3.3/§4/§4.2.4/§10/§11.1/§12 actualizadas. Render en 2 lotes (55 s); 0 NaN/Inf, 0 REAPER abiertos al terminar.
+---
+
+## 13. VST3 v1.4.1 — puntos clave frente a VST2 v1.3.3 (2026-12-31, 282 tomas, 96 kHz) [M]
+
+- **Objetivo:** contrastar el plugin VST3 `SYSTEM-8 (Roland)` v1.4.1 frente a las referencias VST2 v1.3.3 de §4.2.1–§4.2.3 y §3.2.1 en los puntos que definen la respuesta a CC.
+- **Recetas:** idénticas al corpus VST2 (C3 vel 100, 96 kHz, 0.65 s; CC109 1.6 s): 144 tomas de bordes CC103/CC104 ∈ {23, 24, 39, 40} × 6 ondas × Color {0, 64, 127} × 2 osciladores; 132 tomas de centros OSC1 (CC103 ∈ {16, 32, 48, 64, 79, 95, 111, 127}, ondas 0/1/4/5 × Color {0, 64, 127}, más barrido de 9 colores en ondas 1/4 para PWM en índices 1/2/4); 6 tomas de CC109 (valor {0, 64, 127} × Mod Wheel {0, 127}).
+- **Captura:** REAPER offline, VST3 `SYSTEM-8 (Roland)` v1.4.1, 12 lotes (24, último 18), 550 s; **282/282 `ok=true`, 0 NaN/Inf, 0 REAPER vivos al terminar**.
+- **Resultado global (276 puntos comunes de oscilador: 144 bordes + 132 centros):**
+
+| Métrica | VST3 vs VST2 |
+|---|---|
+| Diferencia relativa media de centroide | **0.5 %** |
+| Diferencia absoluta media de centroide | **22 Hz** |
+| Diferencia media de |ΔRMS| | **0.02 dB** |
+| Diferencia máxima de |ΔRMS| | 1.4 dB (`o1cb_v23_w5_c127`) |
+| Diferencia media de f0 | 0.0 Hz |
+
+### 13.1 Bordes CC103/CC104 (CC 23/24 y 39/40) [M]
+
+| Borde | Osc | n | Salto V3 (Hz) | Salto V2 (Hz) | CC bajo: media/máx Δ vs V2 (Hz) | CC alto: media/máx Δ vs V2 (Hz) | |ΔRMS| medio/máx (dB) |
+|---|---|---|---|---|---|---|---|
+| 23→24 | 1 | 18 | 2454 | 2454 | 27 / 108 | 3 / 31 | 0.07 / 1.40 |
+| 23→24 | 2 | 18 | 2454 | 2475 | 31 / 115 | 3 / 30 | 0.04 / 0.85 |
+| 39→40 | 1 | 18 | 2957 | 2957 | 2 / 9 | 20 / 81 | 0.00 / 0.00 |
+| 39→40 | 2 | 18 | 2949 | 2970 | 2 / 15 | 27 / 186 | 0.00 / 0.00 |
+
+→ **[M]** VST3 reproduce las mismas fronteras que VST2: salto nulo/pequeño dentro de cada banda y salto grande exactamente al cruzar CC 23/24 y CC 39/40 (salto medio V3 2454 y 2949–2957 Hz, igual al VST2).
+
+### 13.2 Centros de banda OSC1 (CC 16..127) y centroide medio por Color [M]
+
+| Índice | CC | n | Centroide V3/V2 (Hz) | Δ medio / máx (Hz) | Δ relativo medio / máx | |ΔRMS| medio / máx (dB) |
+|---|---|---|---|---|---|---|
+| 1 | 16 | 24 | 3918 / 3916 | 39 / 115 | 1.13 % / 3.0 % | 0.11 / 1.35 |
+| 2 | 32 | 24 | 1478 / 1478 | 8 / 77 | 0.28 % / 2.3 % | 0.00 / 0.00 |
+| 3 | 48 | 12 | 3981 / 3961 | 30 / 222 | 0.46 % / 3.0 % | 0.00 / 0.00 |
+| 4 | 64 | 24 | 4040 / 4038 | 37 / 171 | 0.74 % / 3.0 % | 0.00 / 0.00 |
+| 5 | 79 | 12 | 3952 / 3966 | 33 / 145 | 0.58 % / 2.0 % | 0.00 / 0.00 |
+| 6 | 95 | 12 | 3990 / 3960 | 46 / 309 | 0.73 % / 4.2 % | 0.00 / 0.00 |
+| 7 | 111 | 12 | 3960 / 3951 | 22 / 92 | 0.40 % / 1.3 % | 0.00 / 0.00 |
+| 8 | 127 | 12 | 3991 / 3970 | 35 / 272 | 0.54 % / 3.7 % | 0.00 / 0.00 |
+
+| Índice | CC | Color 0 V2/V3 (Hz) | Color 64 V2/V3 (Hz) | Color 127 V2/V3 (Hz) |
+|---|---|---|---|---|
+| 1 | 16 | 4020 / 4021 | 3498 / 3481 | 3676 / 3666 |
+| 2 | 32 | 350 / 350 | 1271 / 1290 | 1914 / 1906 |
+| 3 | 48 | 164 / 164 | 4384 / 4394 | 7336 / 7384 |
+| 4 | 64 | 164 / 164 | 4397 / 4362 | 7326 / 7324 |
+| 5 | 79 | 164 / 164 | 4387 / 4380 | 7348 / 7313 |
+| 6 | 95 | 164 / 164 | 4364 / 4396 | 7353 / 7411 |
+| 7 | 111 | 164 / 164 | 4386 / 4394 | 7304 / 7322 |
+| 8 | 127 | 164 / 164 | 4394 / 4394 | 7352 / 7415 |
+
+- **[M]** Diferencias ≥ 0.05 dB en centros: sólo `idx1/w5/c64` (+1.35 dB) y `idx1/w5/c127` (+1.15 dB); el resto ≤ 0.04 dB. Mayor Δcentroide: `i6_w1_c127` (+309 Hz, 4.2 %); `i8_w1_c127` (+272 Hz, 3.7 %); `i3_w1_c127` (+222 Hz, 3.0 %).
+- **PWM (ondas 1 y 4, 110 puntos comunes):** ver §13.3.
+
+### 13.3 PWM de las ondas 1 y 4 (110 puntos comunes) [M]
+
+| Grupo | n | Δ media absoluta (pp) | Δ máxima absoluta (pp) | Puntos > 1 pp |
+|---|---|---|---|---|
+| Onda 1 (cuadrada) | 60 | 0.05 | 0.6 | 0 |
+| Onda 4 (cuadrada) | 50 | 0.01 | 0.2 | 0 |
+| **Total** | **110** | **0.03** | **0.6** | **0** |
+
+- **[M]** El máximo está en `v3_o1ce_v40_w1_c127`: PWM V2 37.4 % / V3 38.0 % (+0.6 pp), con h2 +3.74 / +3.36 dB. En onda 4 el máximo es `v3_o1cd_i1_w4_c48`: 30.6 % / 30.8 % (+0.2 pp).
+- **[M]** VST3 v1.4.1 reproduce el ancho de pulso de VST2 v1.3.3 en bordes (CC 23/24/39/40) y centros de banda (Color 0/64/127 y barrido de 9 colores en índices 1/2/4), sin ningún punto con diferencia > 1 pp.
+
+### 13.4 CC109 = Mod Sens Filter [M]
+
+| CC109 | Mod Wheel | RMS V2 / V3 (dB) | Centroide medio V2 / V3 (Hz) | Std V2 / V3 (Hz) | Swing P95−P5 V2 / V3 (Hz) | f0 V2 / V3 (Hz) |
+|---|---|---|---|---|---|---|
+| 0 | 0 | −16.12 / −16.13 | 2341 / 2341 | 8 / 8 | 24 / 24 | 130.8 / 130.8 |
+| 0 | 127 | −16.12 / −16.13 | 2341 / 2341 | 8 / 8 | 23 / 23 | 130.8 / 130.8 |
+| 64 | 0 | −16.13 / −16.13 | 2341 / 2340 | 8 / 8 | 23 / 24 | 130.8 / 130.8 |
+| 64 | 127 | −16.12 / −16.13 | 2319 / 2317 | 212 / 211 | 594 / 590 | 130.8 / 130.8 |
+| 127 | 0 | −16.12 / −16.12 | 2341 / 2340 | 8 / 8 | 25 / 25 | 130.8 / 130.8 |
+| 127 | 127 | −16.14 / −16.13 | 2274 / 2274 | 396 / 395 | 1081 / 1078 | 130.8 / 130.8 |
+
+→ **[M]** CC109 se comporta igual en VST3 y VST2: sin modulación con CC109=0 o Mod Wheel=0; con Mod Wheel=127 la oscilación de centroide crece con CC109 (std 211 Hz a v64, 395 Hz a v127; swing 590/1078 Hz) con f0 fija y RMS sin cambio.
+
+### 13.5 Ficheros y reproducción [M]
+
+- **WAV:** `_captures/SYSTEM-8/vst3_key/*.wav` — 282 WAV float32 estéreo 96 kHz (139 MB).
+- **Estado y análisis:** `_captures/SYSTEM-8/_state/vst3_key_{takes,results}.json`, `analysis_vst3_key.json`, `tables_vst3_key.md`; logs `ABDShared/Docs/projects/ABDRSYS8/tools/_capture_logs/vst3_key_r00..r11.log`; `manifest.json` regenerado (3391 tomas, 3391/3391 `ok=true`).
+- **Verificación de reanudación (2026-12-31):** 282/282 WAV presentes, 282/282 resultados `ok=true`, 0 NaN/Inf; `S8_INSTANCE=v3 python s8_vst3_key.py analyze` regeneró `analysis_vst3_key.json` y `tables_vst3_key.md` con los mismos valores.
+- **Script:** `ABDShared/Docs/projects/ABDRSYS8/tools/s8_vst3_key.py`:
+  `S8_INSTANCE=v3 python s8_vst3_key.py capture` y `S8_INSTANCE=v3 python s8_vst3_key.py analyze`.
+  El piloto previo quedó cortado tras 7 tomas del primer lote (sin estado); la campaña actual se ejecutó completa en 12 lotes.

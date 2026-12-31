@@ -5,7 +5,7 @@ Input:
   - reference WAVs: _captures/SYSTEM-8/05_complex_presets/{take}.wav (48 kHz, 32-bit float)
   - DUT WAVs:      _captures/SYSTEM-8/_ab/05_complex_presets/{take}.wav
                    (rendered by ABDRSYS8_AbBenchmark --phase 05_complex_presets --dump-dut <dir>)
-Selection: P01..P08 x (V0_Base, V1_Dry) x (N1_Low, N2_Mid, N3_High) = 48 takes.
+Selection: all 160 takes of phase 05_complex_presets (P01..P08 x V0_Base/V1_Dry/V2_FilterSweep/V3_AltVar x N1..N5).
 Metrics: RMS (mono), peak, spectral centroid (whole take), 9 log bands (dB), stereo
 correlation, RMS envelope (10 ms frames): correlation, mean |dB diff|, onset lag.
 Outputs: _state/ab_results.json, _state/tables_ab.md.
@@ -124,16 +124,12 @@ def main():
         p = tid.split("_")
         if p[0] not in {f"P{i:02d}" for i in range(1, 9)}:
             continue
-        if not tid.endswith(("_V0_Base", "_V1_Dry")):
-            continue
-        if "_N1_Low_" not in tid and "_N2_Mid_" not in tid and "_N3_High_" not in tid:
-            continue
         ids.append(tid)
     ids = sorted(set(ids))
     rows = [r for r in (compare_take(t) for t in ids) if r]
     print("compared", len(rows), "of", len(ids), "takes")
     STATE.mkdir(parents=True, exist_ok=True)
-    out = {"selection": "P01-P08 x {V0_Base,V1_Dry} x {N1_Low,N2_Mid,N3_High}",
+    out = {"selection": "all 160 takes: P01-P08 x {V0_Base,V1_Dry,V2_FilterSweep,V3_AltVar} x N1..N5",
            "reference": "SYSTEM-8 VST2 v1.3.3 corpus 05_complex_presets (48 kHz 32-bit float)",
            "dut": "ABDRSYS8 engine (ABDRSYS8_AbBenchmark, sampleRate 48000, block 64, Init + manifest midiEvents)",
            "bandsEdgesHz": BAND_EDGES, "takes": rows}
@@ -144,8 +140,8 @@ def main():
         for r in rows_:
             md += "| " + " | ".join(str(r.get(c)) for c in cols) + " |\n"
         return md + "\n"
-    md = "# ABDRSYS8 vs SYSTEM-8 VST2 — P01..P08, V0_Base/V1_Dry, N1..N3\n\n"
-    md += tbl("Per take (48)", rows,
+    md = f"# ABDRSYS8 vs SYSTEM-8 VST2 — P01..P08, V0..V3, N1..N5 ({len(rows)} tomas)\n\n"
+    md += tbl(f"Per take ({len(rows)})", rows,
               ["id", "refRmsDb", "dutRmsDb", "dRmsDb", "refCentroidHz", "dutCentroidHz", "centroidRatio",
                "bandMeanAbsDiffDb", "bandMaxAbsDiffDb", "bandCosSim", "envCorr", "envMeanAbsDiffDb",
                "refStereoCorr", "dutStereoCorr"],
