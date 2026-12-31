@@ -278,6 +278,7 @@
     {
       "productId": "abdmodular",
       "repo": "ABDModular",
+      "githubRepo": "ABDAXModular",
       "archetype": "modular_lab",
       "bundleId": "com.abdsynths.abdmodular",
       "vst3Tuid": "414244534D4F44550000000000000008",
