@@ -20,13 +20,13 @@ jobs:
           repository: ABDSynths/ABDAXModular
           path: ABDModular
       - name: Cache ABDShared SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ABDShared/SDKs
           key: abd-sdks-windows-${{ hashFiles('ABDShared/Scripts/ci/sdk-pins.json') }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
