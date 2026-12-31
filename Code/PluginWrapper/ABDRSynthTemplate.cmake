@@ -2,6 +2,16 @@
 # ABDRSynthTemplate.cmake — Plantilla unica compartida para sintes ABDR/Thin-Shell
 # ==============================================================================
 
+# CMake requiere enable_language() en ámbito de fichero (no dentro de una function()).
+# Sin esto, en macOS las variables CMAKE_OBJCXX_COMPILE_OBJECT se pierden al salir de
+# abd_synth_template_dry() y falla la generación de targets AUv2/CHOC (.mm).
+if(APPLE AND NOT EMSCRIPTEN)
+    if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR "${CMAKE_OSX_DEPLOYMENT_TARGET}" STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "13.3" CACHE STRING "Minimum macOS deployment target" FORCE)
+    endif()
+    enable_language(OBJC OBJCXX)
+endif()
+
 function(abd_resolve_shared_code_dir DEFAULT_REL)
     if(DEFINED ENV{ABDSHARED_CODE_DIR} AND NOT DEFINED ABDSHARED_CODE_DIR)
         set(ABDSHARED_CODE_DIR "$ENV{ABDSHARED_CODE_DIR}")

@@ -3,6 +3,13 @@
 # Contracts/suite_products.json (Synth Factory v3, Fase F4.1 / F4.3).
 # ==============================================================================
 
+if(APPLE AND NOT EMSCRIPTEN)
+    if(NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET OR "${CMAKE_OSX_DEPLOYMENT_TARGET}" STREQUAL "")
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "13.3" CACHE STRING "Minimum macOS deployment target" FORCE)
+    endif()
+    enable_language(OBJC OBJCXX)
+endif()
+
 function(_abd_json_str_or_empty json_text out_var)
     string(JSON _val ERROR_VARIABLE _err GET "${json_text}" ${ARGN})
     if(_err)
