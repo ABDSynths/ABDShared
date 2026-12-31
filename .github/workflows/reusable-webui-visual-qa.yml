@@ -30,7 +30,7 @@ jobs:
       - name: Checkout ABDShared sibling
         uses: actions/checkout@v4
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: _deps/ABDShared
 
       - name: Setup Node.js

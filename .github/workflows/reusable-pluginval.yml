@@ -61,13 +61,13 @@ jobs:
       - name: Checkout ABDShared sibling
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager sibling
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
 
       - name: Cache ABDShared SDKs

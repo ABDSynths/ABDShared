@@ -25,7 +25,7 @@ int main(int argc, char** argv)
     // 2. parseReleaseJson: valid release with platform asset match
     AutoUpdaterConfig cfg;
     cfg.currentVersion     = "1.0.0";
-    cfg.repoOwner          = "ajabadia";
+    cfg.repoOwner          = "ABDSynths";
     cfg.repoName           = "TestSynth";
     cfg.appName            = "TestSynthUpdaterUnit";
     cfg.checkOnStartup     = false;
@@ -38,7 +38,7 @@ int main(int argc, char** argv)
         "body": "Bug fixes",
         "published_at": "2026-12-09T10:00:00Z",
         "prerelease": false,
-        "html_url": "https://github.com/ajabadia/TestSynth/releases/tag/v1.2.0",
+        "html_url": "https://github.com/ABDSynths/TestSynth/releases/tag/v1.2.0",
         "assets": [
             { "name": "TestSynth_Win_x64.zip", "browser_download_url": "https://example.com/win.zip" },
             { "name": "TestSynth_macOS.dmg", "browser_download_url": "https://example.com/mac.dmg" },
@@ -59,7 +59,7 @@ int main(int argc, char** argv)
     cfgNoAsset.assetNames = {};
     AutoUpdater::UpdateInfo infoFallback;
     assert(parseReleaseJson(releaseJson, cfgNoAsset, infoFallback, err) == true);
-    assert(infoFallback.downloadUrl == "https://github.com/ajabadia/TestSynth/releases/tag/v1.2.0");
+    assert(infoFallback.downloadUrl == "https://github.com/ABDSynths/TestSynth/releases/tag/v1.2.0");
 
     // 4. parseReleaseJson: GitHub API error JSON & malformed JSON
     AutoUpdater::UpdateInfo errInfo;
@@ -108,11 +108,11 @@ int main(int argc, char** argv)
         "prerelease": false,
         "publishedAt": "2026-12-09T14:00:00Z",
         "releaseNotes": "Centralized manifest test",
-        "releaseUrl": "https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.2.0",
+        "releaseUrl": "https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.2.0",
         "assets": {
-            "windows": "https://github.com/ajabadia/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-win64.zip",
-            "macos": "https://github.com/ajabadia/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-macos.dmg",
-            "linux": "https://github.com/ajabadia/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-linux.tar.gz"
+            "windows": "https://github.com/ABDSynths/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-win64.zip",
+            "macos": "https://github.com/ABDSynths/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-macos.dmg",
+            "linux": "https://github.com/ABDSynths/ABDSynths-releases/releases/download/abdmodular-v0.2.0/ABDModular-0.2.0-linux.tar.gz"
         }
     })";
     AutoUpdater::UpdateInfo manInfo;
@@ -127,14 +127,14 @@ int main(int argc, char** argv)
     const std::string manifestFallbackPre = R"({
         "version": "0.3.0-beta.1",
         "prerelease": true,
-        "releaseUrl": "https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.3.0-beta.1",
+        "releaseUrl": "https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.3.0-beta.1",
         "assets": { "windows": "", "macos": "", "linux": "" }
     })";
     AutoUpdater::UpdateInfo manFallback;
     assert(parseReleaseJson(manifestFallbackPre, cfg, manFallback, err) == true);
     assert(manFallback.version == "0.3.0-beta.1");
     assert(manFallback.isPrerelease == true);
-    assert(manFallback.downloadUrl == "https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.3.0-beta.1");
+    assert(manFallback.downloadUrl == "https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.3.0-beta.1");
     assert(manFallback.fileName.empty());
 
     if (argc >= 4 && std::string(argv[1]) == "--live")

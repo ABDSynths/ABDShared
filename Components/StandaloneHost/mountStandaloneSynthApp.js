@@ -161,7 +161,7 @@ export async function mountStandaloneSynthApp(rootEl, {
         subtitle: t('navbar.aboutSubtitle'),
         version: aboutVersion,
         repo: aboutRepo,
-        manifestUrl: options.aboutManifestUrl || `https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests/${unitId}.json`,
+        manifestUrl: options.aboutManifestUrl || `https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests/${unitId}.json`,
         imageSrc: aboutImageSrc,
       },
       onAction: handleAction,

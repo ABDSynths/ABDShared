@@ -166,7 +166,7 @@ namespace abd::plugin
 const PluginDescriptor& getPluginDescriptor()
 {
     static const PluginDescriptor kDesc {
-        "${ctx.bundleId}", "${ctx.title}", "ABD Synths", "https://github.com/ajabadia/${ctx.repoName}",
+        "${ctx.bundleId}", "${ctx.title}", "ABD Synths", "https://github.com/ABDSynths/${ctx.repoName}",
         "0.1.0", "${ctx.subtitle}", 0x41424453u, 1024, 768, true, true, 0u
     };
     return kDesc;

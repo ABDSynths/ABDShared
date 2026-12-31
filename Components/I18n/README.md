@@ -27,7 +27,7 @@ Motor universal reactivo de internacionalización (i18n) en **2 capas** para la 
 ```json
 {
   "dependencies": {
-    "@abdsynths/i18n": "github:ajabadia/ABDShared#path:Components/I18n"
+    "@abdsynths/i18n": "github:ABDSynths/ABDShared#path:Components/I18n"
   }
 }
 ```

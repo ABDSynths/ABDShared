@@ -58,7 +58,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ajabadia/ABDShared.git",
+    "url": "git+https://github.com/ABDSynths/ABDShared.git",
     "directory": "Packages/Scope/WebUI"
   },
   "engines": {

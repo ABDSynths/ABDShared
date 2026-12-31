@@ -49,27 +49,27 @@ jobs:
       - name: Checkout ABDShared
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
 
       - name: Checkout ABDFactoryBanks
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDFactoryBanks
+          repository: ABDSynths/ABDFactoryBanks
           path: ABDFactoryBanks
 
-      # Specs .module.json de la ModularBay (repo ajabadia/ABDAXModular, carpeta local ABDModular).
+      # Specs .module.json de la ModularBay (repo ABDSynths/ABDAXModular, carpeta local ABDModular).
       - name: Checkout ABDModular
         if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDAXModular
+          repository: ABDSynths/ABDAXModular
           path: ABDModular
 
       # ABDShared::Pro008Synth compila fuentes del repo hermano ABDPro008.
@@ -77,7 +77,7 @@ jobs:
         if: inputs.synth_repo == 'ABDMCX0X'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDPro008
+          repository: ABDSynths/ABDPro008
           path: ABDPro008
 
       - name: Install Linux build dependencies
@@ -219,27 +219,27 @@ jobs:
       - name: Checkout ABDShared
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
 
       - name: Checkout ABDBankManager
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
 
       - name: Checkout ABDFactoryBanks
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDFactoryBanks
+          repository: ABDSynths/ABDFactoryBanks
           path: ABDFactoryBanks
 
-      # Specs .module.json de la ModularBay (repo ajabadia/ABDAXModular, carpeta local ABDModular).
+      # Specs .module.json de la ModularBay (repo ABDSynths/ABDAXModular, carpeta local ABDModular).
       - name: Checkout ABDModular
         if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDAXModular
+          repository: ABDSynths/ABDAXModular
           path: ABDModular
 
       # ABDShared::Pro008Synth compila fuentes del repo hermano ABDPro008.
@@ -247,7 +247,7 @@ jobs:
         if: inputs.synth_repo == 'ABDMCX0X'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDPro008
+          repository: ABDSynths/ABDPro008
           path: ABDPro008
 
       - name: Install Linux build dependencies

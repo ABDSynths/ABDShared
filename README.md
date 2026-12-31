@@ -77,8 +77,8 @@ Guía de consumo y referencias: [`Docs/dsp/LFO_ANALOG_INTEGRATION_GUIDE.md`](Doc
 
 ## Tests, lint y CI
 
-[![Tests](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/tests.yml)
-[![Synth Factory Gate](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml/badge.svg)](https://github.com/ajabadia/ABDShared/actions/workflows/synth-factory-gate.yml)
+[![Tests](https://github.com/ABDSynths/ABDShared/actions/workflows/tests.yml/badge.svg)](https://github.com/ABDSynths/ABDShared/actions/workflows/tests.yml)
+[![Synth Factory Gate](https://github.com/ABDSynths/ABDShared/actions/workflows/synth-factory-gate.yml/badge.svg)](https://github.com/ABDSynths/ABDShared/actions/workflows/synth-factory-gate.yml)
 
 El workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) y [`synth-factory-gate.yml`](.github/workflows/synth-factory-gate.yml) ejecutan y bloquean en rojo sin `continue-on-error` ante cualquier fallo:
 - **Build C++20 + CTest (MSVC Windows)** sobre `DspCore`, `SynthCore`, `DspEffects`, `LutDSP`, `P4Core` y `BanksWorkspace`.

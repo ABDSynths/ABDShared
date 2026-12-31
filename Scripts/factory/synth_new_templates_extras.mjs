@@ -53,7 +53,7 @@ on:
   workflow_dispatch:
 jobs:
   synth-ci:
-    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.1.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.2.0
     with:
       synth_repo: ${ctx.repoName}
 `;
@@ -71,7 +71,7 @@ on:
         default: '0.1.0'
 jobs:
   synth-release:
-    uses: ajabadia/ABDShared/.github/workflows/reusable-synth-release.yml@v1.1.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-release.yml@v1.2.0
     with:
       synth_repo: ${ctx.repoName}
       product_id: ${ctx.productId}

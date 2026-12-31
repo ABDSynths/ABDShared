@@ -75,25 +75,25 @@ jobs:
           path: ${{ inputs.synth_repo }}
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDFactoryBanks
+          repository: ABDSynths/ABDFactoryBanks
           path: ABDFactoryBanks
       - if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDAXModular
+          repository: ABDSynths/ABDAXModular
           path: ABDModular
       - if: inputs.synth_repo == 'ABDMCX0X'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDPro008
+          repository: ABDSynths/ABDPro008
           path: ABDPro008
       - uses: ./ABDShared/.github/actions/build-synth-release-pkg
         with:
@@ -115,25 +115,25 @@ jobs:
           path: ${{ inputs.synth_repo }}
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDFactoryBanks
+          repository: ABDSynths/ABDFactoryBanks
           path: ABDFactoryBanks
       - if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDAXModular
+          repository: ABDSynths/ABDAXModular
           path: ABDModular
       - if: inputs.synth_repo == 'ABDMCX0X'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDPro008
+          repository: ABDSynths/ABDPro008
           path: ABDPro008
       - uses: ./ABDShared/.github/actions/build-synth-release-pkg
         with:
@@ -155,25 +155,25 @@ jobs:
           path: ${{ inputs.synth_repo }}
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDShared
+          repository: ABDSynths/ABDShared
           path: ABDShared
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDBankManager
+          repository: ABDSynths/ABDBankManager
           path: ABDBankManager
       - uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDFactoryBanks
+          repository: ABDSynths/ABDFactoryBanks
           path: ABDFactoryBanks
       - if: inputs.synth_repo != 'ABDAXModular' && inputs.synth_repo != 'ABDModular'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDAXModular
+          repository: ABDSynths/ABDAXModular
           path: ABDModular
       - if: inputs.synth_repo == 'ABDMCX0X'
         uses: actions/checkout@v7
         with:
-          repository: ajabadia/ABDPro008
+          repository: ABDSynths/ABDPro008
           path: ABDPro008
       - uses: ./ABDShared/.github/actions/build-synth-release-pkg
         with:
@@ -208,12 +208,12 @@ jobs:
             echo "::error::ABDSYNTHS_RELEASE_TOKEN no está configurado; publicación de Windows cancelada."
             {
               echo "## Publicación bloqueada (${PROD_ID} v${VER} [${CH}] — windows)"
-              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ajabadia/ABDSynths-releases\`."
+              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ABDSynths/ABDSynths-releases\`."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           OS_ZIP="../release-bundles/${PROD_ID}-${VER}-windows.zip"
-          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ajabadia/ABDSynths-releases.git" releases-repo
+          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ABDSynths/ABDSynths-releases.git" releases-repo
           cd releases-repo
           if [ ! -f "$OS_ZIP" ]; then echo "::error::No se encontró $OS_ZIP"; exit 1; fi
           git config user.name "abdsynths-bot"
@@ -249,12 +249,12 @@ jobs:
             echo "::error::ABDSYNTHS_RELEASE_TOKEN no está configurado; publicación de macOS cancelada."
             {
               echo "## Publicación bloqueada (${PROD_ID} v${VER} [${CH}] — macos)"
-              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ajabadia/ABDSynths-releases\`."
+              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ABDSynths/ABDSynths-releases\`."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           OS_ZIP="../release-bundles/${PROD_ID}-${VER}-macos.zip"
-          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ajabadia/ABDSynths-releases.git" releases-repo
+          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ABDSynths/ABDSynths-releases.git" releases-repo
           cd releases-repo
           if [ ! -f "$OS_ZIP" ]; then echo "::error::No se encontró $OS_ZIP"; exit 1; fi
           git config user.name "abdsynths-bot"
@@ -290,12 +290,12 @@ jobs:
             echo "::error::ABDSYNTHS_RELEASE_TOKEN no está configurado; publicación de Linux cancelada."
             {
               echo "## Publicación bloqueada (${PROD_ID} v${VER} [${CH}] — linux)"
-              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ajabadia/ABDSynths-releases\`."
+              echo "Falta el Secret \`ABDSYNTHS_RELEASE_TOKEN\` con permiso \`repo\` sobre \`ABDSynths/ABDSynths-releases\`."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           OS_ZIP="../release-bundles/${PROD_ID}-${VER}-linux.zip"
-          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ajabadia/ABDSynths-releases.git" releases-repo
+          git clone "https://x-access-token:${RELEASE_TOKEN}@github.com/ABDSynths/ABDSynths-releases.git" releases-repo
           cd releases-repo
           if [ ! -f "$OS_ZIP" ]; then echo "::error::No se encontró $OS_ZIP"; exit 1; fi
           git config user.name "abdsynths-bot"

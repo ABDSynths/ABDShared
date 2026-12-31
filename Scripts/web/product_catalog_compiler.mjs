@@ -10,7 +10,7 @@ import {
   deriveSignalPath, deriveSpecs, extractParamSections,
 } from './product_specs_deriver.mjs';
 
-const RELEASES_REPO = 'ajabadia/ABDSynths-releases';
+const RELEASES_REPO = 'ABDSynths/ABDSynths-releases';
 
 function readJsonSafe(filePath) {
   if (!filePath || !fs.existsSync(filePath)) return null;

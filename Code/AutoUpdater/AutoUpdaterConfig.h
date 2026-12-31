@@ -10,7 +10,7 @@ struct AutoUpdaterConfig
 {
     std::string currentVersion;
 
-    std::string repoOwner = "ajabadia";
+    std::string repoOwner = "ABDSynths";
     std::string repoName;
     std::string apiUrl = "https://api.github.com/repos/";
     /// URL directa de un JSON estatico (manifestUrl). Si no esta vacio,

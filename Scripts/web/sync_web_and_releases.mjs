@@ -41,8 +41,8 @@ async function syncReleasesRepo(products, suiteRoot, checkOnly, diffs) {
   const catalogPath = path.join(relRoot, 'manifests', 'catalog.json');
   const prevCat = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalogPath, 'utf8')) : {};
   const nextCat = {
-    repository: prevCat.repository || 'ajabadia/ABDSynths-releases',
-    manifestBaseUrl: prevCat.manifestBaseUrl || 'https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests',
+    repository: prevCat.repository || 'ABDSynths/ABDSynths-releases',
+    manifestBaseUrl: prevCat.manifestBaseUrl || 'https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests',
     products: {},
   };
 
@@ -74,7 +74,7 @@ async function syncReleasesRepo(products, suiteRoot, checkOnly, diffs) {
       prerelease: prev.prerelease === true,
       publishedAt: prev.publishedAt || '2026-12-24T00:00:00Z',
       releaseNotes: prev.releaseNotes || `${p.name} — ${p.taglineEs}`,
-      releaseUrl: prev.releaseUrl || `https://github.com/ajabadia/ABDSynths-releases/releases`,
+      releaseUrl: prev.releaseUrl || `https://github.com/ABDSynths/ABDSynths-releases/releases`,
       assets: prev.assets || { windows: '', macos: '', linux: '' },
       ...(prev.sha256 ? { sha256: prev.sha256 } : {}),
       ...(prev.channels ? { channels: prev.channels } : {}),

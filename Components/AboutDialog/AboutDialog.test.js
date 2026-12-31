@@ -80,7 +80,7 @@ describe('AboutDialog Component (ABDShared)', () => {
       buildNumber: '624',
       buildDate: 'Oct 14 2026',
       imageSrc: 'splash"art.jpg',
-      repo: 'ajabadia/ABDAudioLab',
+      repo: 'ABDSynths/ABDAudioLab',
       locale: 'es',
     });
 
@@ -110,7 +110,7 @@ describe('AboutDialog Component (ABDShared)', () => {
       subtitle: 'EN Sub',
       subtitleEs: 'ES Sub',
       version: '1.0.0',
-      repo: 'ajabadia/TestSynth',
+      repo: 'ABDSynths/TestSynth',
       locale: 'en',
     });
 
@@ -164,7 +164,7 @@ describe('AboutDialog Component (ABDShared)', () => {
   it('muestra error con reintento sin botón descargar cuando no hay red', async () => {
     const originalFetch = globalThis.fetch;
     globalThis.fetch = vi.fn(() => Promise.reject(new Error('offline')));
-    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ajabadia/TestSynth' });
+    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ABDSynths/TestSynth' });
 
     dialog.checkForUpdates();
     expect(dialog.checkBtn.disabled).toBe(true);
@@ -191,7 +191,7 @@ describe('AboutDialog Component (ABDShared)', () => {
         reject(err);
       });
     }));
-    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ajabadia/TestSynth' });
+    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ABDSynths/TestSynth' });
 
     dialog.checkForUpdates();
     await vi.advanceTimersByTimeAsync(10000);
@@ -235,7 +235,7 @@ describe('AboutDialog Component (ABDShared)', () => {
       json: () => Promise.resolve({ tag_name: 'v2.0.0', html_url: 'https://example.com/v2' }),
     }));
 
-    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ajabadia/TestSynth' });
+    const dialog = new AboutDialog({ appName: 'TestSynth', version: '1.0.0', repo: 'ABDSynths/TestSynth' });
     dialog.open();
     await Promise.resolve();
     expect(dialog.statusEl.textContent).toBe('');
@@ -256,7 +256,7 @@ describe('AboutDialog Component (ABDShared)', () => {
     };
     const dlg = ComponentsBarrel.createAboutDialog({
       appName: 'BarrelSynth',
-      repo: 'ajabadia/BarrelSynth',
+      repo: 'ABDSynths/BarrelSynth',
       getJuceBackend: () => backend,
     });
     const host = document.createElement('div');
@@ -279,14 +279,14 @@ describe('AboutDialog Component (ABDShared)', () => {
 
   it('soporta manifestUrl estático sin repo y filtra prereleases salvo allowPrerelease', async () => {
     const originalFetch = globalThis.fetch;
-    const manifestUrl = 'https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests/abdmodular.json';
+    const manifestUrl = 'https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests/abdmodular.json';
     globalThis.fetch = vi.fn(() => Promise.resolve({
       ok: true,
       json: () => Promise.resolve({
         version: '0.1.0',
         prerelease: false,
         releaseNotes: 'First stable release',
-        releaseUrl: 'https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.1.0',
+        releaseUrl: 'https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.1.0',
         assets: { windows: '', macos: '', linux: '' },
       }),
     }));
@@ -307,7 +307,7 @@ describe('AboutDialog Component (ABDShared)', () => {
       headers: { Accept: 'application/json' },
     }));
     expect(dialog.downloadBtn.hidden).toBe(false);
-    expect(dialog.downloadBtn.href).toBe('https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.1.0');
+    expect(dialog.downloadBtn.href).toBe('https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.1.0');
     dialog.destroy();
 
     // Prerelease ignorado por defecto y aceptado con allowPrerelease: true
@@ -316,7 +316,7 @@ describe('AboutDialog Component (ABDShared)', () => {
       json: () => Promise.resolve({
         version: '0.2.0-beta.1',
         prerelease: true,
-        releaseUrl: 'https://github.com/ajabadia/ABDSynths-releases/releases/tag/abdmodular-v0.2.0-beta.1',
+        releaseUrl: 'https://github.com/ABDSynths/ABDSynths-releases/releases/tag/abdmodular-v0.2.0-beta.1',
         assets: { windows: '', macos: '', linux: '' },
       }),
     }));

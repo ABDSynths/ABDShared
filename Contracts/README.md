@@ -24,7 +24,7 @@ Contratos normativos de datos, esquemas JSON, especificaciones SysEx y perfiles 
 ```json
 {
   "dependencies": {
-    "@abdsynths/contracts": "github:ajabadia/ABDShared#path:Contracts"
+    "@abdsynths/contracts": "github:ABDSynths/ABDShared#path:Contracts"
   }
 }
 ```
