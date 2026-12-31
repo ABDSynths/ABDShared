@@ -108,14 +108,14 @@ export function createCanonicalToolsController(bridge, {
         if (destroyed) return;
         if (!arpModal) arpModal = new GrooveArpeggiatorModal({ partIndex: 0, locale: getLocale(), stepCount: 32, maxOctaves: 3, swingMin: 50, swingMax: 100, rates: DEFAULT_ARP_RATES, onParamChange: (k, v) => arpEngine.setParam(k, v), onStepChange: (i, st) => arpEngine.setStep(i, st) });
         arpModal.open?.();
-      });
+      }).catch((err) => { if (!destroyed) throw err; });
     },
     openPianoRoll: () => {
       void import('../PianoRoll/pianoRollModal.js').then(({ PianoRollModal }) => {
         if (destroyed) return;
         if (!pr) pr = new PianoRollModal({ title: `${synthTitle} — Piano Roll`, locale: getLocale(), bars: seqState.bars, ppq: seqState.ppq, mode: 'chromatic', notes: seqState.notes, onAuditionNote: (n, d) => (d ? fxBridge.noteOn(n, 0.85) : fxBridge.noteOff(n)), onPlay: startPlayback, onStop: stopPlayback, onClose: () => { stopPlayback(); const cur = pr?.getSequence?.(); if (cur) Object.assign(seqState, cur); } });
         pr.open?.();
-      });
+      }).catch((err) => { if (!destroyed) throw err; });
     },
     openMpcPads: () => {
       void import('../Pads/MpcPadModal.js').then(({ MpcPadModal }) => {
@@ -123,14 +123,14 @@ export function createCanonicalToolsController(bridge, {
         if (!padModal) padModal = new MpcPadModal({ partIndex: 0, locale: getLocale(), bpm, allowedModes: ['chromatic', 'chords', '16_levels'], onPadTrigger: (_p, _i, n, v) => fxBridge.noteOn(n, Math.max(0.01, Math.min(1, (v ?? 100) / 127))), onPadRelease: (_p, _i, n) => fxBridge.noteOff(n) });
         padModal.syncPart(0, { kind: 'chromatic', name: bridge.getPresetName?.() || synthTitle, drumKitPads: [] });
         padModal.open(0);
-      });
+      }).catch((err) => { if (!destroyed) throw err; });
     },
     openMidiEffects: (algoId = 'chase') => {
       void import('../MidiFaceplates/MidiFaceplateModal.js').then(({ MidiFaceplateModal }) => {
         if (destroyed) return;
         if (!midiModal) midiModal = new MidiFaceplateModal({ partIndex: 0, partCount: 1, mode: 'fx_rack', algoId, locale: getLocale(), bridge: midiModalBridge });
         midiModal.toggle(0, algoId, midiModalBridge);
-      });
+      }).catch((err) => { if (!destroyed) throw err; });
     },
     openMidiLearn: () => midiLearn.toggleDrawer(),
     startMidiLearn: () => midiLearn.start(),
@@ -140,7 +140,7 @@ export function createCanonicalToolsController(bridge, {
         if (destroyed) return;
         if (!midiMon) { midiMon = new MidiMonitorModal({ id: `${productId}-midi-monitor`, title: `${synthTitle} — MIDI Monitor`, locale: getLocale(), parameters }); midiMon.wrapBridge(bridge, { dir: 'int', source: synthTitle }); }
         midiMon.toggle();
-      });
+      }).catch((err) => { if (!destroyed) throw err; });
     },
     openDiagnosticProbe: () => probeCtrl.open(),
     openSettings: async () => {

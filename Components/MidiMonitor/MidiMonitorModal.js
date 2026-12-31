@@ -23,7 +23,7 @@ export class MidiMonitorModal {
     this.cats = new Set(['note', 'cc', 'expr', 'sysex', 'sys']);
     this.rxCount = 0; this.txCount = 0; this.shell = null;
     this.unwraps = []; this.webMidiBindings = []; this.webMidiAccess = null;
-    this._renderPending = false; this._rateStamps = [];
+    this._renderPending = false; this._rateStamps = []; this._destroyed = false;
     this.nrpnTracker = createNrpnRpnTracker();
     this.resolver = createMidiSemanticResolver(this.options.parameterSpec || this.options.parameters || null);
   }
@@ -185,6 +185,7 @@ export class MidiMonitorModal {
   }
 
   destroy() {
+    this._destroyed = true;
     for (const u of this.unwraps.splice(0)) u();
     for (const [inp, cb] of this.webMidiBindings.splice(0)) inp.removeEventListener?.('midimessage', cb);
     this.shell?.destroy?.(); this.shell = null;

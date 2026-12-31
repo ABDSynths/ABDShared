@@ -28,6 +28,7 @@ export async function attachWebMidiToMonitor(monitor) {
   if (!monitor || monitor.webMidiAccess || typeof navigator === 'undefined' || !navigator.requestMIDIAccess) return;
   try {
     monitor.webMidiAccess = await navigator.requestMIDIAccess({ sysex: true }).catch(() => navigator.requestMIDIAccess({ sysex: false }));
+    if (monitor._destroyed) return;
     let count = 0;
     for (const input of monitor.webMidiAccess.inputs.values()) {
       const cb = (ev) => { if (ev?.data) monitor.logRaw(ev.data, { dir: 'in', source: input.name || 'MIDI IN' }); };
