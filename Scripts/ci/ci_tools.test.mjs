@@ -55,11 +55,11 @@ describe('CI bootstrap & workflow sync', () => {
 
   it.skipIf(!hasSiblingWorkspace)('ci:sync-workflows --repo ABDRD50 --check pasa y genera ci.yml + release.yml validos', () => {
     const ciYml = renderSynthCiYml({ repoName: 'ABDRD50' });
-    expect(ciYml).toContain('reusable-synth-ci.yml@v1.3.0');
+    expect(ciYml).toContain('reusable-synth-ci.yml@v1.4.0');
     expect(ciYml).toContain('synth_repo: ABDRD50');
 
     const relYml = renderSynthReleaseYml({ repoName: 'ABDRD50', productId: 'abdrd50', appName: 'ABDRD50' });
-    expect(relYml).toContain('reusable-synth-release.yml@v1.3.0');
+    expect(relYml).toContain('reusable-synth-release.yml@v1.4.0');
     expect(relYml).toContain('cancel-in-progress: false');
     expect(relYml).toContain('workflow_dispatch:');
     expect(relYml).toContain('- "v*"');

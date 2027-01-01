@@ -19,11 +19,10 @@ const SUITE_ROOT = path.resolve(SHARED_ROOT, '..');
 function parseArgs(argv) {
   const out = { repo: '.', all: false, write: false, check: false };
   for (let i = 0; i < argv.length; i += 1) {
-    const a = argv[i];
-    if (a === '--repo' && argv[i + 1]) out.repo = argv[++i];
-    else if (a === '--all') out.all = true;
-    else if (a === '--write') out.write = true;
-    else if (a === '--check') out.check = true;
+    if (argv[i] === '--repo' && argv[i + 1]) out.repo = argv[++i];
+    else if (argv[i] === '--all') out.all = true;
+    else if (argv[i] === '--write') out.write = true;
+    else if (argv[i] === '--check') out.check = true;
   }
   if (!out.write && !out.check) out.check = true;
   return out;
@@ -95,6 +94,25 @@ function filterGitIgnored(repoRoot, filePaths) {
   return filePaths.filter((_, i) => !ignored.has(rels[i]));
 }
 
+function collectReferencedSynthEngineFiles(repoRoot, repoDspFiles) {
+  const seRoot = path.join(SHARED_ROOT, 'Code', 'SynthEngines');
+  if (!fs.existsSync(seRoot)) return [];
+  const seDirs = fs.readdirSync(seRoot, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'Tests').map((e) => e.name);
+  const scanFiles = [...repoDspFiles, path.join(repoRoot, 'CMakeLists.txt'), path.join(repoRoot, 'wasm/CMakeLists.txt')];
+  const found = new Set();
+  for (const fp of scanFiles) {
+    if (!fs.existsSync(fp) || !fs.statSync(fp).isFile()) continue;
+    const txt = fs.readFileSync(fp, 'utf8');
+    for (const d of seDirs) {
+      if (new RegExp(`SynthEngines/${d}(?:[/"\\s>]|$)|ABDShared::${d}(?:Synth)?\\b`, 'i').test(txt)) found.add(d);
+    }
+  }
+  if (found.size === 0) return [];
+  const out = ['ISoundEngine.h', 'TrackModRouter.h'].map((h) => path.join(seRoot, h)).filter((p) => fs.existsSync(p));
+  for (const d of found) walkCppFiles(path.join(seRoot, d), out);
+  return out;
+}
+
 export function computeSynthWasmMeta(repoRoot) {
   const wasmPath = findWasmBinary(repoRoot);
   if (!wasmPath) return null;
@@ -106,11 +124,12 @@ export function computeSynthWasmMeta(repoRoot) {
   ];
   const dspCfg = path.join(repoRoot, 'DspSources.cmake');
   if (fs.existsSync(dspCfg)) repoDspFiles.push(dspCfg);
-  const sharedDspFiles = walkCppFiles(path.join(SHARED_ROOT, 'Code', 'SynthCore'));
-  const dspFiles = [
-    ...filterGitIgnored(repoRoot, repoDspFiles),
-    ...filterGitIgnored(SHARED_ROOT, sharedDspFiles),
+  const cleanRepoFiles = filterGitIgnored(repoRoot, repoDspFiles);
+  const sharedDspFiles = [
+    ...walkCppFiles(path.join(SHARED_ROOT, 'Code', 'SynthCore')),
+    ...collectReferencedSynthEngineFiles(repoRoot, cleanRepoFiles),
   ];
+  const dspFiles = [...cleanRepoFiles, ...filterGitIgnored(SHARED_ROOT, sharedDspFiles)];
 
   return {
     schema: 'abd.wasmBuildMeta.v1',
@@ -126,24 +145,11 @@ export function verifySynthWasmFreshness(repoRoot) {
   const actual = computeSynthWasmMeta(repoRoot);
   if (!actual) return { ok: true, status: 'no_wasm', wasmFile: null, metaPath: null, reason: '' };
   const metaPath = path.join(path.dirname(path.join(repoRoot, actual.wasmFile)), 'wasm-build-meta.json');
-  if (!fs.existsSync(metaPath)) {
-    return {
-      ok: false,
-      status: 'missing_meta',
-      wasmFile: actual.wasmFile,
-      metaPath,
-      reason: `Falta wasm-build-meta.json; ejecuta wasm/build_wasm.bat y abd-tools wasm:stamp --repo ${path.basename(repoRoot)} --write`,
-    };
-  }
+  const hint = `wasm/build_wasm.bat y abd-tools wasm:stamp --repo ${path.basename(repoRoot)} --write`;
+  if (!fs.existsSync(metaPath)) return { ok: false, status: 'missing_meta', wasmFile: actual.wasmFile, metaPath, reason: `Falta wasm-build-meta.json; ejecuta ${hint}` };
   const saved = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
   if (saved.wasmSha256 !== actual.wasmSha256 || saved.dspSourcesSha256 !== actual.dspSourcesSha256) {
-    return {
-      ok: false,
-      status: 'stale',
-      wasmFile: actual.wasmFile,
-      metaPath,
-      reason: `C++ DSP o .wasm desincronizado respecto a wasm-build-meta.json; regenera con wasm/build_wasm.bat y abd-tools wasm:stamp --repo ${path.basename(repoRoot)} --write`,
-    };
+    return { ok: false, status: 'stale', wasmFile: actual.wasmFile, metaPath, reason: `C++ DSP o .wasm desincronizado respecto a wasm-build-meta.json; regenera con ${hint}` };
   }
   return { ok: true, status: 'fresh', wasmFile: actual.wasmFile, metaPath, reason: '', meta: actual };
 }

@@ -80,4 +80,34 @@ describe('findWasmBinary', () => {
     expect(ver.ok).toBe(false);
     expect(ver.status).toBe('stale');
   });
+
+  it('hashes referenced Code/SynthEngines/* via include or CMake target', () => {
+    const base = makeTempRepo('WebUI/src/wasm/demo_dsp.wasm');
+    fs.mkdirSync(path.join(base.dir, 'Source'), { recursive: true });
+    fs.writeFileSync(path.join(base.dir, 'Source/dsp.cpp'), 'int main() { return 0; }\n');
+
+    const m6k = makeTempRepo('WebUI/src/wasm/demo_dsp.wasm');
+    fs.mkdirSync(path.join(m6k.dir, 'Source'), { recursive: true });
+    fs.writeFileSync(path.join(m6k.dir, 'Source/dsp.cpp'), '#include "SynthEngines/Matrix6k/Matrix6kCurves.h"\n');
+
+    const sys8 = makeTempRepo('WebUI/src/wasm/demo_dsp.wasm');
+    fs.mkdirSync(path.join(sys8.dir, 'Source'), { recursive: true });
+    fs.writeFileSync(path.join(sys8.dir, 'Source/dsp.cpp'), '#include "SynthEngines/Sys8/Sys8Engine.h"\n');
+
+    const cmakeRef = makeTempRepo('WebUI/src/wasm/demo_dsp.wasm');
+    fs.mkdirSync(path.join(cmakeRef.dir, 'Source'), { recursive: true });
+    fs.mkdirSync(path.join(cmakeRef.dir, 'wasm'), { recursive: true });
+    fs.writeFileSync(path.join(cmakeRef.dir, 'Source/dsp.cpp'), 'int main() { return 0; }\n');
+    fs.writeFileSync(path.join(cmakeRef.dir, 'wasm/CMakeLists.txt'), 'target_link_libraries(t ABDShared::Matrix6kSynth)\n');
+
+    const hBase = computeSynthWasmMeta(base.dir).dspSourcesSha256;
+    const hM6k = computeSynthWasmMeta(m6k.dir).dspSourcesSha256;
+    const hSys8 = computeSynthWasmMeta(sys8.dir).dspSourcesSha256;
+    const hCmake = computeSynthWasmMeta(cmakeRef.dir).dspSourcesSha256;
+
+    expect(hM6k).not.toBe(hBase);
+    expect(hM6k).not.toBe(hSys8);
+    expect(hCmake).not.toBe(hBase);
+    expect(hCmake).not.toBe(hSys8);
+  });
 });

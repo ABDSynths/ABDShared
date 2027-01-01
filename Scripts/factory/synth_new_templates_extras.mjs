@@ -53,7 +53,7 @@ on:
   workflow_dispatch:
 jobs:
   synth-ci:
-    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.3.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-ci.yml@v1.4.0
     with:
       synth_repo: ${ctx.repoName}
 `;
@@ -76,7 +76,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   synth-release:
-    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-release.yml@v1.3.0
+    uses: ABDSynths/ABDShared/.github/workflows/reusable-synth-release.yml@v1.4.0
     with:
       synth_repo: ${ctx.repoName}
       product_id: ${ctx.productId}
