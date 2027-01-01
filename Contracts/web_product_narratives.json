@@ -1,6 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "narratives": {
+    "abdomtrx6k": {
+      "category": "Analog",
+      "image": "/images/models/oberheim-matrix6k.webp",
+      "tagline": "Oberheim Matrix-6 / Matrix-1000 CEM3396 Emulation",
+      "taglineEs": "Emulación C++20 de Oberheim Matrix-6 / Matrix-1000",
+      "description": "6/12-voice analog polysynth built on clean-room C++20 CEM3396 voice architecture with dual DCOs, 4-pole resonant VCF, dual VCA and 10-bus modulation matrix.",
+      "descriptionEs": "Polisinte analógico de 6/12 voces basado en arquitectura CEM3396 C++20 con doble DCO, filtro resonante de 4 polos, doble VCA y matriz de modulación de 10 buses."
+    },
     "abdjunio601": {
       "category": "Analog",
       "tagline": "Authentic 80017A VCF/VCA Emulation",

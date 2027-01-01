@@ -28,18 +28,23 @@ void Matrix6kVoice::reset() noexcept
     active_ = false;
     smoothLogGain_ = 0.0f;
     smoothLinGain_ = 0.0f;
+    selfOscKick_ = 0.0f;
 }
 
-void Matrix6kVoice::noteOn(int midiNote, float velocity01, int voiceIdx, const Matrix6kPatch& patch, bool legato) noexcept
+void Matrix6kVoice::noteOn(int midiNote, float velocity01, int voiceIdx, const Matrix6kPatch& patch, bool legato,
+                           float prevGlobalNote, bool hasPrevNote) noexcept
 {
     (void)voiceIdx;
     const bool wasInactive = !active_;
     midiNote_ = std::clamp(midiNote, 0, 127);
     active_ = true;
     controlCountdown_ = 0;
-    mod_.triggerNote(patch, static_cast<float>(midiNote_), velocity01, legato);
+    mod_.triggerNote(patch, static_cast<float>(midiNote_), velocity01, legato, prevGlobalNote, hasPrevNote);
     if (wasInactive)
+    {
         smoothLogGain_ = std::clamp(static_cast<float>(patch.vca1Level) / 63.0f, 0.0f, 1.0f);
+        selfOscKick_ = 0.06f;
+    }
 }
 
 void Matrix6kVoice::noteOff(float relVelocity01) noexcept
@@ -87,12 +92,13 @@ void Matrix6kVoice::computeControlFrame(const Matrix6kPatch& p, const Matrix6kGl
         else if ((keyMode & 2) != 0) pitch += keyIndex;
         if ((levers & 1) != 0) pitch += bendSemis;
         if ((levers & 2) != 0) pitch += vibSemis;
-        if (isDco2)
+        if (p.keyboardMode == 2)
         {
-            pitch += dcoDetuneSemitones(p.dco2Detune);
-            if (p.keyboardMode == 2)
-                pitch += ((voiceIdx & 1) ? -1.0f : 1.0f) * (0.05f * static_cast<float>((voiceIdx / 2) + 1));
+            // Unison stacks all voices with a small spread (measured REF cluster ~ +/-8 cents).
+            pitch += ((voiceIdx & 1) ? -1.0f : 1.0f) * (0.05f * static_cast<float>((voiceIdx / 2) + 1));
         }
+        if (isDco2)
+            pitch += dcoDetuneSemitones(p.dco2Detune);
         pitch += mod_.sumPitchSemis(destId, p, g);
         return std::clamp(pitch, -12.0f, 127.0f);
     };
@@ -161,7 +167,9 @@ void Matrix6kVoice::renderBlock(const Matrix6kPatch& patch, const Matrix6kGlobal
         float convA = 0.0f, convB = 0.0f, noise = 0.0f;
         converter_.processSample(convIn_, convA, convB, noise);
         const float mix = convA * mixGainA_ + convB * (1.0f - mixGainA_);
-        const float filtered = filter_.processSampleFm(mix * 0.5f + noise * 1.0e-4f, vcfCutoffHz_, vcfResK_, convA, vcfFmDepth_);
+        const float kick = selfOscKick_;
+        selfOscKick_ = 0.0f;
+        const float filtered = filter_.processSampleFm(mix * 0.5f + noise * 1.5e-3f + kick, vcfCutoffHz_, vcfResK_, convA, vcfFmDepth_);
 
         smoothLogGain_ += (targetLogGain_ - smoothLogGain_) * cvSmoothK_;
         smoothLinGain_ += (targetLinGain_ - smoothLinGain_) * cvSmoothK_;

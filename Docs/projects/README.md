@@ -22,6 +22,9 @@ Un documento de producto **sí** puede citar estándares; lo que no debe es *ser
 | `ABDJUNiO601` | [ANALOG_MODELING_RESEARCH_KR106.md](ABDJUNiO601/ANALOG_MODELING_RESEARCH_KR106.md) | Investigación de modelado del Juno-106 y comparación con el Ultramaster KR-106: DCO, VCF OTA, ADSR, coro BBD | Referencia de diseño |
 | `ABDJUNiO601` | [HARDWARE_CALIBRATION_REFERENCE.md](ABDJUNiO601/HARDWARE_CALIBRATION_REFERENCE.md) | Referencia de los parámetros de **General Settings → Calibration** y de las tablas CSV exportables | Referencia de producto |
 | `ABDMCS48SE` | [MCS48_ENGINE_ARCHITECTURE.md](ABDMCS48SE/MCS48_ENGINE_ARCHITECTURE.md) | Arquitectura vigente Zero-JUCE de `ABDShared::Mcs48Synth` y Thin-Shell `SynthFactory.cmake` (`Tier1Gate`, Dual-Host `UnitKit`) | Vigente (`2026-12-25`) |
+| `ABDOMtrx6k` | [ENCARGO_FREEBUFF_MEDICIONES_MATRIX6K.md](ABDOMtrx6k/ENCARGO_FREEBUFF_MEDICIONES_MATRIX6K.md) | Encargo de medicion ACB y comparativa A/B 1:1 (`ABDAudioLab_Cli`) frente a `matrix-6000` | Encargo activo (`2027-01-01`) |
+| `ABDOMtrx6k` | [MEASUREMENTS_MATRIX6K.md](ABDOMtrx6k/MEASUREMENTS_MATRIX6K.md) | Tablas numericas de las fases F0–F4, regresiones `knob_law` y deltas frente a `Matrix6kCurves.h` | Medido (`2027-01-01`) |
+| `ABDOMtrx6k` | [AB_COMPARISON_MATRIX6K.md](ABDOMtrx6k/AB_COMPARISON_MATRIX6K.md) | Comparativa A/B de las 32 tomas de F5 y ranking de prioridades de recalibracion | Medido (`2027-01-01`) |
 | `ABDMS2000` | [MS2000_NATIVE_SYSEX_V2.md](ABDMS2000/MS2000_NATIVE_SYSEX_V2.md) | Referencia de protocolo SysEx nativo v2 del Korg MS2000 / microKORG | Referencia de producto |
 | `ABDNeural` (NEURONiK) | [MZ950_REAPROVECHAMIENTO.md](ABDNeural/MZ950_REAPROVECHAMIENTO.md) | Investigación de lo que el emulador Akai S950 (`Mz950`, AGPLv3) ya resuelve y cómo lo reutilizan el motor y la WebUI de NEURONiK | Investigación de referencia |
 

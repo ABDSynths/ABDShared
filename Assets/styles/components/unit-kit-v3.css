@@ -58,6 +58,40 @@
   .abd-kit-cell--visual {
     min-inline-size: 92px;
   }
+
+  .matrix6k-blocks-grid > .abd-kit-card > .abd-kit-block-body,
+  .matrix6k-blocks-grid > .abd-kit-card > .abd-kit-controls {
+    justify-content: flex-start;
+    align-items: center;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+  .matrix6k-blocks-grid .abd-kit-controls {
+    align-items: flex-start;
+    align-content: flex-start;
+    justify-content: center;
+  }
+  .matrix6k-blocks-grid .abd-kit-block-instances {
+    flex-wrap: nowrap;
+    block-size: 24px;
+    min-block-size: 24px;
+    flex: 0 0 24px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  .matrix6k-blocks-grid .abd-kit-inst-btn {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .matrix6k-blocks-grid:has(.abd-kit-block-instances) > .abd-kit-card > .abd-kit-block-body:not(:has(> .abd-kit-block-instances))::before {
+    content: "";
+    display: block;
+    inline-size: 100%;
+    block-size: 24px;
+    flex: 0 0 24px;
+  }
 }
 
 .abd-standalone-stage.abd-faceplate-patch-host,

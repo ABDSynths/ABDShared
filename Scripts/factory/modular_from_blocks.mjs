@@ -17,6 +17,7 @@ const DEFAULT_OUT_DIR = path.resolve(SHARED_ROOT, '../ABDModular/specs/modules')
 export const SYNTH_MODULAR_CATALOGS = Object.freeze({
   sys1m: () => import('../../Components/SynthEngines/Sys1m/sys1mBlockCatalog.js'),
   sys8: () => import('../../Components/SynthEngines/Sys8/sys8BlockCatalog.js'),
+  matrix6k: () => import('../../Components/SynthEngines/Matrix6k/matrix6kBlockCatalog.js'),
 });
 
 const normUnits = (raw) => {

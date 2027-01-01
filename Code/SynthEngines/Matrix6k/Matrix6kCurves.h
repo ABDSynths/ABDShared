@@ -108,21 +108,34 @@ template <std::size_t N>
 
 [[nodiscard]] inline float vcfResonanceToK(float resNorm01) noexcept
 {
-    return std::clamp(resNorm01, 0.0f, 1.0f) * 4.75f;
+    const float r = std::clamp(resNorm01, 0.0f, 1.0f);
+    return 4.95f * abd::dsp::pow(r, 1.75f);
 }
 
 [[nodiscard]] inline float envRateFromParam(float param0To63) noexcept
 {
+    // Calibrated against measured REF envelope stage times (F3 attack/decay/release):
+    // stage time = 131.072 / rate^2 -> 10 ms (param 0) ... 27 s (param 63).
+    static constexpr std::array<std::pair<float, float>, 9> kRatePts { {
+        { 0.0f, 115.0f }, { 8.0f, 58.0f }, { 16.0f, 40.0f }, { 20.0f, 24.5f }, { 24.0f, 17.0f },
+        { 32.0f, 14.6f }, { 44.0f, 10.4f }, { 56.0f, 5.1f }, { 63.0f, 2.2f }
+    } };
+    return std::clamp(piecewiseLerp(std::clamp(param0To63, 0.0f, 63.0f), kRatePts), 2.0f, 256.0f);
+}
+
+[[nodiscard]] inline float envStageTimeSec(float rate) noexcept
+{
+    return 131.072f / std::max(rate * rate, 4.0f);
+}
+
+[[nodiscard]] inline float modParamRateLegacy(float param0To63) noexcept
+{
+    // Rate curve used by ramps and portamento (kept separate from envelope calibration).
     static constexpr std::array<std::pair<float, float>, 7> kRatePts { {
         { 0.0f, 255.0f }, { 2.0f, 254.0f }, { 3.0f, 230.0f }, { 17.0f, 90.0f },
         { 20.0f, 60.0f }, { 22.0f, 47.0f }, { 63.0f, 6.0f }
     } };
     return std::clamp(piecewiseLerp(std::clamp(param0To63, 0.0f, 63.0f), kRatePts), 4.0f, 256.0f);
-}
-
-[[nodiscard]] inline float envStageTimeSec(float rate) noexcept
-{
-    return 131.072f / std::max(rate * rate, 16.0f);
 }
 
 [[nodiscard]] inline float envDelayTimeSec(float delay0To63) noexcept
@@ -144,14 +157,14 @@ template <std::size_t N>
 [[nodiscard]] inline float rampRateToPerSec(float rate0To63) noexcept
 {
     if (rate0To63 <= 0.5f) return 500.0f;
-    const float r = std::max(2.0f, envRateFromParam(rate0To63) - 2.0f);
+    const float r = std::max(2.0f, modParamRateLegacy(rate0To63) - 2.0f);
     return std::max(0.08f, (r * r) / 131.072f);
 }
 
 [[nodiscard]] inline float portamentoTimeSec(float rate0To63) noexcept
 {
     if (rate0To63 <= 0.5f) return 0.0f;
-    const float r = envRateFromParam(rate0To63);
+    const float r = modParamRateLegacy(rate0To63);
     return std::clamp(8.0f / std::max(r * r * 0.01f, 1.2f), 0.004f, 6.0f);
 }
 
@@ -166,12 +179,14 @@ template <std::size_t N>
 {
     const float v = std::clamp(gain0To1, 0.0f, 1.0f) * 5.0f;
     if (v <= 0.3f) return 0.0f;
+    // +2.6 dB global level correction measured in F0/F5 (DUT was below REF).
+    constexpr float kOutTrim = 1.35f;
     if (v < 3.3f)
     {
         const float db = -90.0f + (v - 0.3f) * 25.0f;
-        return abd::dsp::exp2(db * 0.1660964f);
+        return kOutTrim * abd::dsp::exp2(db * 0.1660964f);
     }
-    return 0.178f + (std::min(v, 5.0f) - 3.3f) * (0.822f / 1.7f);
+    return kOutTrim * (0.178f + (std::min(v, 5.0f) - 3.3f) * (0.822f / 1.7f));
 }
 
 [[nodiscard]] inline float cemLinVcaGain(float gain0To1) noexcept

@@ -22,7 +22,8 @@ public:
     void prepare(double sampleRate) noexcept;
     void reset() noexcept;
 
-    void noteOn(int midiNote, float velocity01, int voiceIdx, const Matrix6kPatch& patch, bool legato) noexcept;
+    void noteOn(int midiNote, float velocity01, int voiceIdx, const Matrix6kPatch& patch, bool legato,
+                float prevGlobalNote = 60.0f, bool hasPrevNote = false) noexcept;
     void noteOff(float relVelocity01) noexcept;
     void killImmediate() noexcept;
 
@@ -58,6 +59,7 @@ private:
     float targetLinGain_ { 0.0f };
     float smoothLogGain_ { 0.0f };
     float smoothLinGain_ { 0.0f };
+    float selfOscKick_ { 0.0f };
 };
 
 } // namespace abd::matrix6k::dsp

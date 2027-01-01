@@ -7,7 +7,7 @@ export function deriveCategory(entry, manifest) {
   if (entry.archetype === 'workstation_host' || entry.archetype === 'modular_lab') return 'Modular';
   const hay = `${entry.productId} ${manifest?.engine?.typeId || ''} ${entry.contractId || ''}`.toLowerCase();
   if (/neural|axionik|neumod/.test(hay)) return 'Neural';
-  if (/junio|pro008|mcs48|mikrovius|abdeep|ms2000|rmc303/.test(hay)) return 'Analog';
+  if (/junio|pro008|mcs48|mikrovius|abdeep|ms2000|rmc303|matrix6k|mtrx6k/.test(hay)) return 'Analog';
   return 'Digital';
 }
 

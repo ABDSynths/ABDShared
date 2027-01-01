@@ -74,6 +74,9 @@ export function compileSuiteCatalog(sharedRoot) {
     const autoCopy = buildAutoCopy(entry, manifest, contract, paramCount);
     const colors = extractThemeColors(sharedRoot, manifest?.theme?.defaultFamily || 'd50');
     const iconAbsPath = resolveIconFile(repoDir, entry.productId);
+    const modelBase = nar.image && nar.image.startsWith('/images/models/') ? path.basename(nar.image) : '';
+    const modelCand = modelBase ? path.join(sharedRoot, 'Assets', 'models', modelBase) : '';
+    const modelAbsPath = modelCand && fs.existsSync(modelCand) ? modelCand : '';
     const formats = deriveFormats(entry);
     const version = relManifest?.version || '0.1.0';
     const channels = relManifest?.channels || {};
@@ -91,7 +94,8 @@ export function compileSuiteCatalog(sharedRoot) {
       version,
       icon: iconAbsPath ? `/images/icons/${entry.productId}_512.png` : '/images/instruments/hero_junio_601_render.png',
       iconAbsPath,
-      image: iconAbsPath ? `/images/icons/${entry.productId}_512.png` : '/images/instruments/hero_junio_601_render.png',
+      modelAbsPath,
+      image: nar.image || (iconAbsPath ? `/images/icons/${entry.productId}_512.png` : '/images/instruments/hero_junio_601_render.png'),
       category: nar.category || deriveCategory(entry, manifest),
       price: 'Free / Open Release',
       formats,

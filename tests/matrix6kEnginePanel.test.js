@@ -23,6 +23,12 @@ describe('Matrix6kEnginePanel (Dual-Host)', () => {
     };
     const panel = createMatrix6kEnginePanel(container, bridge, { locale: 'en' });
     expect(container.querySelector('.matrix6k-faceplate')).not.toBeNull();
+    expect(container.querySelectorAll('.preview-port, .abd-kit-block-ports')).toHaveLength(0);
+    expect(container.querySelector('[data-param-id="master_volume"]')).toBeNull();
+    expect(container.querySelector('[data-param-id="master_pan"]')).toBeNull();
+    expect(container.querySelector('[data-param-id="porta_rate"]')).not.toBeNull();
+    const fixedTabs = [...container.querySelectorAll('[data-suprablock="fixedMods"] .abd-kit-inst-btn')].map((b) => b.textContent);
+    expect(fixedTabs).toEqual(['OSC / VCF', 'ENV / LFO']);
     expect(container.querySelector('.mod-matrix')).not.toBeNull();
     expect(container.querySelectorAll('.mod-matrix__row')).toHaveLength(10);
     panel.destroy();

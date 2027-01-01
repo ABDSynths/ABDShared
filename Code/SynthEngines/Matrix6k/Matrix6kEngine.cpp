@@ -25,6 +25,8 @@ void Matrix6kEngine::reset() noexcept
     sustained_.fill(false);
     sustainDown_ = false;
     rotateCursor_ = 0;
+    lastMidiNote_ = 60.0f;
+    hasPlayedNote_ = false;
     vibPhase_ = 0.0f;
     vibLfsr_ = 0xCAFEu;
     vibHeld_ = 0.0f;
@@ -92,9 +94,48 @@ void Matrix6kEngine::noteOn(int midiNote, float velocity01, const Matrix6kPatch&
     const int n = std::clamp(midiNote, 0, 127);
     const float vel = std::clamp(velocity01, 0.01f, 1.0f);
     const bool anyHeld = (activeVoiceCount() > 0);
+    if (patch.keyboardMode == 2) // Unison: stack voices; collapse to one voice per note on chords
+    {
+        const int cap = (patch.voiceCount > 0) ? kMatrixMaxVoices : 6;
+        bool otherHeld = false;
+        for (int i = 0; i < cap; ++i)
+        {
+            const auto& v = voices_[static_cast<std::size_t>(i)];
+            if (v.isActive() && v.isGateOn() && v.assignedNote() != n) { otherHeld = true; break; }
+        }
+        if (!otherHeld)
+        {
+            for (int i = 0; i < cap; ++i)
+            {
+                sustained_[static_cast<std::size_t>(i)] = false;
+                voices_[static_cast<std::size_t>(i)].noteOn(n, vel, i, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
+            }
+            lastMidiNote_ = static_cast<float>(n);
+            hasPlayedNote_ = true;
+            return;
+        }
+        int kept[128];
+        std::fill(kept, kept + 128, -1);
+        for (int i = 0; i < cap; ++i)
+        {
+            auto& v = voices_[static_cast<std::size_t>(i)];
+            if (!v.isActive() || !v.isGateOn() || v.assignedNote() == n) continue;
+            const int m = v.assignedNote();
+            if (kept[m] < 0) kept[m] = i;
+            else v.killImmediate();
+        }
+        const int idx = allocateVoice(n, patch);
+        sustained_[static_cast<std::size_t>(idx)] = false;
+        voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
+        lastMidiNote_ = static_cast<float>(n);
+        hasPlayedNote_ = true;
+        return;
+    }
     const int idx = allocateVoice(n, patch);
     sustained_[static_cast<std::size_t>(idx)] = false;
-    voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld);
+    voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
+    lastMidiNote_ = static_cast<float>(n);
+    hasPlayedNote_ = true;
 }
 
 void Matrix6kEngine::noteOff(int midiNote, float relVelocity01, const Matrix6kPatch& patch) noexcept

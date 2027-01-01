@@ -48,6 +48,8 @@ private:
     double sampleRate_ { 44100.0 };
     int rotateCursor_ { 0 };
     bool sustainDown_ { false };
+    float lastMidiNote_ { 60.0f };
+    bool hasPlayedNote_ { false };
     float vibPhase_ { 0.0f };
     std::uint16_t vibLfsr_ { 0xCAFEu };
     float vibHeld_ { 0.0f };

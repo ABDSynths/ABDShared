@@ -183,7 +183,7 @@ flowchart LR
 - [[WASM_DSP_BUILD_GUIDE]]
 - [[WEBVIEW_BRIDGE_PROTOCOL]]
 
-### `projects/` — 19 documentos
+### `projects/` — 22 documentos
 - [[HARDWARE_CAPTURE_AND_EXCITATION_PROTOCOLS]]
 - [[CZ101_PD_SYSEX_REFERENCE]]
 - [[ANALOG_MODELING_RESEARCH_KR106]]
@@ -191,6 +191,9 @@ flowchart LR
 - [[MCS48_ENGINE_ARCHITECTURE]]
 - [[MS2000_NATIVE_SYSEX_V2]]
 - [[MZ950_REAPROVECHAMIENTO]]
+- [[AB_COMPARISON_MATRIX6K]]
+- [[ENCARGO_FREEBUFF_MEDICIONES_MATRIX6K]]
+- [[MEASUREMENTS_MATRIX6K]]
 - [[AB_COMPARISON_SYSTEM8]]
 - [[COMMUNITY_MAP]]
 - [[DRAFT_NOTES]]
@@ -262,7 +265,7 @@ Este mapa se mantiene sincronizado con `ABDShared/Scripts/docs/sync_obsidian_doc
 | `dsp/` | 12 | 36 |
 | `factory/` | 14 | 95 |
 | `integration/` | 23 | 134 |
-| `projects/` | 19 | 17 |
+| `projects/` | 22 | 20 |
 | `specs/` | 8 | 27 |
 | `status/` | 3 | 13 |
 | `ui-ux/` | 19 | 111 |

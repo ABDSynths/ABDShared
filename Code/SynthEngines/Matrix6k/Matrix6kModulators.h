@@ -58,7 +58,7 @@ struct Matrix6kVoiceModState
     std::array<Matrix6kLfoState, 2> lfo {};
     std::array<Matrix6kRampState, 2> ramp {};
     float trackOut { 0.0f };
-    float glideNote { 60.0f };
+    float glideNote { 60.0f }, glideStartNote { 60.0f };
     float glideSrc { 0.0f };
     float noteHeld { 60.0f };
     float gate { 0.0f };
@@ -75,19 +75,22 @@ struct Matrix6kVoiceModState
         ramp = {};
         trackOut = 0.0f;
         glideNote = defaultNote;
+        glideStartNote = defaultNote;
         noteHeld = defaultNote;
         gate = 0.0f;
     }
 
-    void triggerNote(const Matrix6kPatch& p, float midiNote, float vel01, bool legatoTransition) noexcept
+    void triggerNote(const Matrix6kPatch& p, float midiNote, float vel01, bool legatoTransition,
+                     float prevGlobalNote = 60.0f, bool hasPrevNote = false) noexcept
     {
         const bool wasGateOff = (gate < 0.5f);
         noteHeld = midiNote;
         velocity = std::clamp(vel01, 0.0f, 1.0f);
         gate = 1.0f;
-        if (!p.legato || wasGateOff)
-            glideNote = midiNote;
-        (void)legatoTransition;
+        const bool shouldGlide = (p.portaRate > 0) && hasPrevNote && (!p.legato || legatoTransition);
+        if (!shouldGlide) glideNote = midiNote;
+        else if (wasGateOff) glideNote = prevGlobalNote;
+        glideStartNote = glideNote;
 
         for (int i = 0; i < 3; ++i)
         {
@@ -193,9 +196,10 @@ struct Matrix6kVoiceModState
     {
         const float portaSec = portamentoTimeSec(static_cast<float>(p.portaRate) + sumParamCurve(static_cast<int>(ModDest::PortaRate), p, g) * 63.0f);
         if (portaSec <= 1.0e-4f) glideNote = noteHeld;
-        else if (p.lagMode >= 2) glideNote += (noteHeld - glideNote) * (1.0f - std::exp(-dt / (portaSec * 0.35f)));
+        else if (p.lagMode >= 2) glideNote += (noteHeld - glideNote) * (1.0f - std::exp(-dt / (portaSec * (p.lagMode == 2 ? 0.35f : 0.55f))));
         else {
-            const float maxStep = (12.0f / portaSec) * dt;
+            const float span = (p.lagMode == 1) ? std::max(1.0f, std::fabs(noteHeld - glideStartNote)) : 12.0f;
+            const float maxStep = (span / portaSec) * dt;
             glideNote += std::clamp(noteHeld - glideNote, -maxStep, maxStep);
         }
         glideSrc = std::clamp((glideNote - 36.0f) / 60.0f, 0.0f, 1.0f);
@@ -260,14 +264,14 @@ struct Matrix6kVoiceModState
                 if (es.delayRemaining <= 0.0f) es.stage = Matrix6kEnvState::Stage::Attack;
             }
             if (es.stage == Matrix6kEnvState::Stage::Attack) {
-                const float rAtk = std::clamp(envRateFromParam(static_cast<float>(ep.attack)) - sumParamCurve(baseDst + 1, p, g) * 255.0f, 4.0f, 256.0f);
+                const float rAtk = std::clamp(envRateFromParam(static_cast<float>(ep.attack)) - sumParamCurve(baseDst + 1, p, g) * 255.0f, 2.0f, 256.0f);
                 if (rAtk >= 255.5f) { es.level = 1.0f; es.stage = Matrix6kEnvState::Stage::Decay; }
                 else {
                     es.level = std::min(1.0f, es.level + dt / envStageTimeSec(rAtk));
                     if (es.level >= 1.0f) es.stage = Matrix6kEnvState::Stage::Decay;
                 }
             } else if (es.stage == Matrix6kEnvState::Stage::Decay) {
-                const float rDec = std::clamp(envRateFromParam(static_cast<float>(ep.decay)) - sumParamCurve(baseDst + 2, p, g) * 255.0f, 4.0f, 256.0f);
+                const float rDec = std::clamp(envRateFromParam(static_cast<float>(ep.decay)) - sumParamCurve(baseDst + 2, p, g) * 255.0f, 2.0f, 256.0f);
                 es.level += (sus - es.level) * (1.0f - std::exp(-dt / envStageTimeSec(rDec)));
                 if (std::fabs(es.level - sus) < 0.002f) {
                     es.level = sus;
@@ -277,7 +281,7 @@ struct Matrix6kVoiceModState
                 es.level = sus;
                 if (dadr || gate < 0.5f) es.stage = Matrix6kEnvState::Stage::Release;
             } else if (es.stage == Matrix6kEnvState::Stage::Release) {
-                const float rRel = std::clamp(envRateFromParam(static_cast<float>(ep.release)) - sumParamCurve(baseDst + 3, p, g) * 255.0f, 4.0f, 256.0f);
+                const float rRel = std::clamp(envRateFromParam(static_cast<float>(ep.release)) - sumParamCurve(baseDst + 3, p, g) * 255.0f, 2.0f, 256.0f);
                 es.level *= std::exp(-dt / envStageTimeSec(rRel));
                 if (es.level < 1.0e-4f) {
                     es.level = 0.0f;
