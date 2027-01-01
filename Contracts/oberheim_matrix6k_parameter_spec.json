@@ -6,7 +6,7 @@
   "contractId": "oberheim_matrix6k",
   "engineId": "matrix6k_synth",
   "engineTypeId": "matrix6k_synth",
-  "displayName": "Oberheim Matrix-6 / Matrix-1000 Parameter Spec",
+  "displayName": "Oberheim Matrix-6000 Parameter Spec",
   "version": "1.0.0",
   "topology": "fixed",
   "totalParameters": 136,
@@ -145,7 +145,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 5
+      "cc": 5,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "lag_mode",
@@ -220,7 +221,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "vib_wave",
@@ -472,7 +474,7 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "curve": "SymBipolar",
+      "curve": "PiecewiseLinear",
       "wireZeroCenter": 0,
       "cc": 18
     },
@@ -636,7 +638,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 74
+      "cc": 74,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "vcf_res",
@@ -654,7 +657,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 71
+      "cc": 71,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "vcf_keyb",
@@ -736,7 +740,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 23
+      "cc": 23,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "lfo1_speed",
@@ -754,7 +759,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 24
+      "cc": 24,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "lfo1_trigger",
@@ -913,7 +919,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 26
+      "cc": 26,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "lfo2_trigger",
@@ -1098,7 +1105,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env1_attack",
@@ -1116,7 +1124,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 28
+      "cc": 28,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env1_decay",
@@ -1134,7 +1143,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 29
+      "cc": 29,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env1_sustain",
@@ -1170,7 +1180,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 31
+      "cc": 31,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env1_amp",
@@ -1277,7 +1288,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env2_attack",
@@ -1295,7 +1307,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 73
+      "cc": 73,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env2_decay",
@@ -1313,7 +1326,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 75
+      "cc": 75,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env2_sustain",
@@ -1349,7 +1363,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 72
+      "cc": 72,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env2_amp",
@@ -1456,7 +1471,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env3_attack",
@@ -1474,7 +1490,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 80
+      "cc": 80,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env3_decay",
@@ -1492,7 +1509,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 81
+      "cc": 81,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env3_sustain",
@@ -1528,7 +1546,8 @@
       "step": 1,
       "unit": "",
       "automatable": true,
-      "cc": 83
+      "cc": 83,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "env3_amp",
@@ -1733,7 +1752,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "ramp1_mode",
@@ -1773,7 +1793,8 @@
       "domainMax": 63,
       "step": 1,
       "unit": "",
-      "automatable": true
+      "automatable": true,
+      "curve": "PiecewiseLinear"
     },
     {
       "id": "ramp2_mode",
@@ -3298,5 +3319,7 @@
         "DARK"
       ]
     }
-  }
+  },
+  "status": "quarantined",
+  "sysexNote": "SysEx 275-byte patch map (bytes 0..133) and remote edit (0x06) are defined in Matrix6kSysExCodec.cpp and oberheim_matrix6k_modulation_matrix.json."
 }

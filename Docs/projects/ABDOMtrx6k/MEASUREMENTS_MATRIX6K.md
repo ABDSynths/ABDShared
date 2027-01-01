@@ -11,17 +11,17 @@ Todas las cifras salen de `results.json` (medido). Las columnas `Curves.h` eval�
 
 | Toma | REF Hz | REF cents | DUT Hz | DUT cents | REF RMS dBFS | DUT RMS dBFS | ΔRMS dB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| f0_saw_a4 | 440.003 | 0.011 | 440.000 | 0.000 | -21.17 | -23.77 | -2.60 |
-| f0_vcf_closed | 440.003 | 0.011 | 440.000 | 0.001 | -23.34 | -25.94 | -2.61 |
+| f0_saw_a4 | 440.003 | 0.011 | 439.999 | -0.005 | -21.17 | -21.18 | -0.01 |
+| f0_vcf_closed | 440.003 | 0.011 | 440.000 | 0.002 | -23.34 | -23.35 | -0.01 |
 
 Deltas A/B (`compare --align`):
 
 | Comparación | ESR dB | ΔRMS dB | ΔCentroide Hz | Correlación espectral | Banda dominante |
 |---|---:|---:|---:|---:|---|
 | REF closed vs REF open | -7.99 | -2.16 | -440.6 | 0.9961 | air (-58.94 dB, 8000-20000 Hz) |
-| DUT closed vs DUT open | -7.96 | -2.17 | -444.4 | 0.9830 | air (-60.00 dB, 8000-20000 Hz) |
-| REF open vs DUT open | -11.55 | -2.60 | 2.3 | 0.9999 | sub (-36.03 dB, 20-120 Hz) |
-| REF closed vs DUT closed | -11.56 | -2.61 | 0.6 | 0.9870 | sub (-37.98 dB, 20-120 Hz) |
+| DUT closed vs DUT open | -7.98 | -2.17 | -443.3 | 0.9790 | air (-60.00 dB, 8000-20000 Hz) |
+| REF open vs DUT open | -23.10 | -0.01 | 2.5 | 0.9988 | sub (-33.30 dB, 20-120 Hz) |
+| REF closed vs DUT closed | -24.28 | -0.01 | 0.6 | 0.9876 | sub (-32.58 dB, 20-120 Hz) |
 
 ## F1 — Osciladores CEM3396 y Wave Converter
 
@@ -122,12 +122,12 @@ Deltas A/B (`compare --align`):
 
 | res | REF Q | DUT Q | REF pico res dB | DUT pico res dB | REF corte Hz | DUT corte Hz | REF f0 dBFS | DUT f0 dBFS |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 0.00 | 0.00 | 1.71 | 1.65 | 188.4 | 259.9 | -25.62 | -28.14 |
-| 16 | 0.00 | 1.66 | 1.42 | 4.02 | 363.9 | 406.6 | -28.73 | -31.69 |
-| 32 | 2.58 | 2.83 | 7.02 | 9.77 | 443.0 | 469.6 | -30.62 | -33.64 |
-| 48 | 4.87 | 7.44 | 13.15 | 19.24 | 503.0 | 543.1 | -31.80 | -34.88 |
-| 56 | 6.84 | 9.09 | 17.40 | 25.02 | 525.1 | 568.1 | -32.29 | -35.84 |
-| 63 | 12.35 | 10.92 | 29.66 | 28.58 | 531.8 | 556.4 | -35.03 | -37.00 |
+| 0 | 0.00 | 0.00 | 1.71 | 1.65 | 188.4 | 259.9 | -25.62 | -25.55 |
+| 16 | 0.00 | 0.00 | 1.42 | 0.54 | 363.9 | 294.6 | -28.73 | -27.10 |
+| 32 | 2.58 | 1.38 | 7.02 | 5.25 | 443.0 | 426.3 | -30.62 | -29.70 |
+| 48 | 4.87 | 5.67 | 13.15 | 14.67 | 503.0 | 508.4 | -31.80 | -31.76 |
+| 56 | 6.84 | 9.02 | 17.40 | 23.36 | 525.1 | 562.0 | -32.29 | -32.80 |
+| 63 | 12.35 | 11.23 | 29.66 | 28.83 | 531.8 | 540.2 | -35.03 | -34.84 |
 
 ### F2.3 Auto-oscilación (`vcf_res=63`, DCOs apagados)
 
@@ -165,7 +165,7 @@ Deltas A/B (`compare --align`):
 | 0 | 11.16 | 25.56 | 11.79 | 504.49 | 2.02 |
 | 8 | 43.42 | 24.47 | 125.37 | 504.08 | 4.05 |
 | 16 | 88.16 | 31.43 | 968.84 | 502.81 | 13.11 |
-| 24 | 387.03 | 69.37 | 957.62 | 500.43 | 64.73 |
+| 24 | 387.03 | 431.90 | 957.62 | 489.89 | 64.73 |
 | 32 | 569.75 | 92.74 | 955.12 | 498.75 | 95.74 |
 | 44 | 936.44 | 203.02 | 967.07 | 494.97 | 209.72 |
 | 56 | 864.24 | 730.32 | 891.88 | 857.07 | 775.57 |
@@ -255,13 +255,13 @@ Deltas A/B (`compare --align`):
 
 | Parámetro | REF glide ms | DUT glide ms | REF end cents | DUT end cents |
 |---|---:|---:|---:|---:|
-| porta_rate=16 | 0.0 | 0.0 | 0.1 | 0.1 |
-| porta_rate=32 | 0.0 | 0.0 | 0.1 | 0.1 |
-| porta_rate=48 | 0.0 | 0.0 | 0.1 | 0.1 |
-| lag_mode=0 | 0.0 | 0.0 | 0.1 | 0.1 |
-| lag_mode=1 | 210.0 | 0.0 | 0.1 | 0.1 |
-| lag_mode=2 | -1.0 | 0.0 | -435.1 | 0.1 |
-| lag_mode=3 | -1.0 | 0.0 | -435.1 | 0.1 |
+| porta_rate=16 | 0.0 | 100.0 | 0.1 | 0.1 |
+| porta_rate=32 | 0.0 | -1.0 | 0.1 | -878.7 |
+| porta_rate=48 | 0.0 | -1.0 | 0.1 | -1909.0 |
+| lag_mode=0 | 0.0 | -1.0 | 0.1 | -878.7 |
+| lag_mode=1 | 210.0 | 430.0 | 0.1 | 0.1 |
+| lag_mode=2 | -1.0 | 420.0 | -435.1 | -64.3 |
+| lag_mode=3 | -1.0 | 670.0 | -435.1 | -239.8 |
 
 ## F4 — Doble VCA y curvas de matriz de modulación
 
@@ -360,7 +360,7 @@ Deltas A/B (`compare --align`):
 | Familia | REF best | R² | max err | Expresión C++ (REF) | DUT best | R² | max err | Expresión C++ (DUT) |
 |---|---|---:|---:|---|---|---:|---:|---|
 | VCF cutoff vs vcf_freq (Hz) | poly4 | 0.98967 | 1370 | `437.573 + t * (-14047.8 + t * (93591.5 + t * (-200501 + t * (137739))))` | poly4 | 0.98999 | 1267 | `448.315 + t * (-14615.5 + t * (97683.6 + t * (-208449 + t * (142147))))` |
-| Env2 attack vs param (ms) | poly4 | 0.98132 | 85.75 | `31.7873 + t * (-1604.03 + t * (11225.8 + t * (-14327 + t * (5649.8))))` | poly4 | 0.98129 | 79.98 | `11.7982 + t * (790.522 + t * (-4491.76 + t * (7934.55 + t * (-3332.93))))` |
+| Env2 attack vs param (ms) | poly4 | 0.98132 | 85.75 | `31.7873 + t * (-1604.03 + t * (11225.8 + t * (-14327 + t * (5649.8))))` | poly4 | 0.84758 | 261.1 | `-4.73641 + t * (709.525 + t * (-479.361 + t * (-1172.92 + t * (1885.31))))` |
 | Env2 release vs param (ms) | poly4 | 0.98054 | 230.8 | `173.842 + t * (-5918.54 + t * (41354.4 + t * (-59753.7 + t * (26139.5))))` | poly4 | 0.96502 | 263 | `84.3661 + t * (3139.43 + t * (-19528.2 + t * (36258.1 + t * (-17861.2))))` |
 | Pulse duty vs dco1_pw (%) | linear | 1.00000 | 0.01192 | `7.741 + t * (84.4487)` | linear | 1.00000 | 0.02803 | `7.98721 + t * (87.1737)` |
 | VCA1 RMS vs vca1_level (dBFS) | poly4 | 0.99336 | 5.897 | `-121.747 + t * (-6.70701 + t * (635.777 + t * (-905.84 + t * (377.893))))` | poly3 | 0.99961 | 1.21 | `-119.823 + t * (98.4207 + t * (102.471 + t * (-105.469)))` |
@@ -376,4 +376,5 @@ Deltas A/B (`compare --align`):
 - **LFO speed:** `lfoSpeedToHz` queda comparada en F3.LFO1 Speed; la desviación en Hz/hz es directa para ajustar los puntos de la LUT.
 - **VCA1:** la ley `cemLogVcaGain` (dB rel) se compara en escala logarítmica; la diferencia entre `REF` y `DUT` en F4.1 separa la ley del motor de la ganancia global de salida (ΔRMS de F0).
 - **Matriz:** las 4 curvas se miden de forma independiente; las tablas F4.2–F4.5 dan puntos (amount → magnitud) para recalibrar `modAmountPitchSemis`, `modAmountOtherNorm` y `modAmountShapeNorm` sin copiar código del oráculo.
+- **F5 P02 Unison:** el tono fijo de ~61 Hz de REF en las 4 tomas de P02 (dominante en N3) es un artefacto del oráculo al combinar Unison con DCO1 en fuente de portamento y rate 0; no se reproduce en DUT y se documenta como defecto del oráculo.
 - **Nota de sala limpia:** todas las medidas se obtuvieron como caja negra; no se copió código, tablas ni constantes GPL al repositorio.

@@ -40,7 +40,7 @@ struct Matrix6kLfoState
 {
     float phase { 0.0f };
     float lastHalf { 0.0f };
-    float heldRandom { 0.0f };
+    float heldRandom { -1.0f };
     float lagged { 0.0f };
     float out { 0.0f };
     std::uint16_t lfsr { 0xACE1u };
@@ -72,6 +72,8 @@ struct Matrix6kVoiceModState
         lfo = {};
         lfo[0].lfsr = 0xACE1u;
         lfo[1].lfsr = 0xBEEFu;
+        lfo[0].heldRandom = -1.0f;
+        lfo[1].heldRandom = -1.0f;
         ramp = {};
         trackOut = 0.0f;
         glideNote = defaultNote;
@@ -87,7 +89,8 @@ struct Matrix6kVoiceModState
         noteHeld = midiNote;
         velocity = std::clamp(vel01, 0.0f, 1.0f);
         gate = 1.0f;
-        const bool shouldGlide = (p.portaRate > 0) && hasPrevNote && (!p.legato || legatoTransition);
+        (void)legatoTransition;
+        const bool shouldGlide = (p.portaRate > 0) && (p.lagMode != 0) && hasPrevNote && !p.legato;
         if (!shouldGlide) glideNote = midiNote;
         else if (wasGateOff) glideNote = prevGlobalNote;
         glideStartNote = glideNote;
@@ -151,7 +154,7 @@ struct Matrix6kVoiceModState
         case ModSource::Lever1: return g.lever1Bend;
         case ModSource::Lever2: return g.lever2ModWheel;
         case ModSource::Lever3: return g.lever3Breath;
-        default: return 0.0f;
+        default: return -1.0f; // Off: minimum value (also used by LFO Sampled with source Off)
         }
     }
 
@@ -195,11 +198,12 @@ struct Matrix6kVoiceModState
     void stepControl(float dt, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) noexcept
     {
         const float portaSec = portamentoTimeSec(static_cast<float>(p.portaRate) + sumParamCurve(static_cast<int>(ModDest::PortaRate), p, g) * 63.0f);
-        if (portaSec <= 1.0e-4f) glideNote = noteHeld;
-        else if (p.lagMode >= 2) glideNote += (noteHeld - glideNote) * (1.0f - std::exp(-dt / (portaSec * (p.lagMode == 2 ? 0.35f : 0.55f))));
+        if (p.lagMode == 0 || portaSec <= 1.0e-4f) glideNote = noteHeld;
+        else if (p.lagMode >= 2) glideNote += (noteHeld - glideNote) * (1.0f - std::exp(-dt / portaSec));
         else {
-            const float span = (p.lagMode == 1) ? std::max(1.0f, std::fabs(noteHeld - glideStartNote)) : 12.0f;
-            const float maxStep = (span / portaSec) * dt;
+            // Time/Lag mode 1 is linear and about 2.3x faster than the exponential time constant.
+            const float span = std::max(1.0f, std::fabs(noteHeld - glideStartNote));
+            const float maxStep = (span / (portaSec * 0.43f)) * dt;
             glideNote += std::clamp(noteHeld - glideNote, -maxStep, maxStep);
         }
         glideSrc = std::clamp((glideNote - 36.0f) / 60.0f, 0.0f, 1.0f);
@@ -264,14 +268,14 @@ struct Matrix6kVoiceModState
                 if (es.delayRemaining <= 0.0f) es.stage = Matrix6kEnvState::Stage::Attack;
             }
             if (es.stage == Matrix6kEnvState::Stage::Attack) {
-                const float rAtk = std::clamp(envRateFromParam(static_cast<float>(ep.attack)) - sumParamCurve(baseDst + 1, p, g) * 255.0f, 2.0f, 256.0f);
+                const float rAtk = envStageRate(static_cast<float>(ep.attack), sumParamCurve(baseDst + 1, p, g));
                 if (rAtk >= 255.5f) { es.level = 1.0f; es.stage = Matrix6kEnvState::Stage::Decay; }
                 else {
                     es.level = std::min(1.0f, es.level + dt / envStageTimeSec(rAtk));
                     if (es.level >= 1.0f) es.stage = Matrix6kEnvState::Stage::Decay;
                 }
             } else if (es.stage == Matrix6kEnvState::Stage::Decay) {
-                const float rDec = std::clamp(envRateFromParam(static_cast<float>(ep.decay)) - sumParamCurve(baseDst + 2, p, g) * 255.0f, 2.0f, 256.0f);
+                const float rDec = envStageRate(static_cast<float>(ep.decay), sumParamCurve(baseDst + 2, p, g));
                 es.level += (sus - es.level) * (1.0f - std::exp(-dt / envStageTimeSec(rDec)));
                 if (std::fabs(es.level - sus) < 0.002f) {
                     es.level = sus;
@@ -281,7 +285,7 @@ struct Matrix6kVoiceModState
                 es.level = sus;
                 if (dadr || gate < 0.5f) es.stage = Matrix6kEnvState::Stage::Release;
             } else if (es.stage == Matrix6kEnvState::Stage::Release) {
-                const float rRel = std::clamp(envRateFromParam(static_cast<float>(ep.release)) - sumParamCurve(baseDst + 3, p, g) * 255.0f, 2.0f, 256.0f);
+                const float rRel = envStageRate(static_cast<float>(ep.release), sumParamCurve(baseDst + 3, p, g));
                 es.level *= std::exp(-dt / envStageTimeSec(rRel));
                 if (es.level < 1.0e-4f) {
                     es.level = 0.0f;

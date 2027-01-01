@@ -120,12 +120,18 @@ template <std::size_t N>
         { 0.0f, 115.0f }, { 8.0f, 58.0f }, { 16.0f, 40.0f }, { 20.0f, 24.5f }, { 24.0f, 17.0f },
         { 32.0f, 14.6f }, { 44.0f, 10.4f }, { 56.0f, 5.1f }, { 63.0f, 2.2f }
     } };
-    return std::clamp(piecewiseLerp(std::clamp(param0To63, 0.0f, 63.0f), kRatePts), 2.0f, 256.0f);
+    return piecewiseLerp(param0To63, kRatePts);
+}
+
+[[nodiscard]] inline float envStageRate(float param0To63, float mod01) noexcept
+{
+    // Modulation subtracts up to 255 from the rate; negative mod can push the rate above the LUT.
+    return std::clamp(envRateFromParam(param0To63) - mod01 * 255.0f, 2.0f, 256.0f);
 }
 
 [[nodiscard]] inline float envStageTimeSec(float rate) noexcept
 {
-    return 131.072f / std::max(rate * rate, 4.0f);
+    return 131.072f / (rate * rate);
 }
 
 [[nodiscard]] inline float modParamRateLegacy(float param0To63) noexcept
@@ -135,7 +141,7 @@ template <std::size_t N>
         { 0.0f, 255.0f }, { 2.0f, 254.0f }, { 3.0f, 230.0f }, { 17.0f, 90.0f },
         { 20.0f, 60.0f }, { 22.0f, 47.0f }, { 63.0f, 6.0f }
     } };
-    return std::clamp(piecewiseLerp(std::clamp(param0To63, 0.0f, 63.0f), kRatePts), 4.0f, 256.0f);
+    return piecewiseLerp(param0To63, kRatePts);
 }
 
 [[nodiscard]] inline float envDelayTimeSec(float delay0To63) noexcept
@@ -147,11 +153,11 @@ template <std::size_t N>
 
 [[nodiscard]] inline float lfoSpeedToHz(float speed0To63) noexcept
 {
-    static constexpr std::array<std::pair<float, float>, 8> kLfoPts { {
-        { 0.0f, 0.08f }, { 16.0f, 0.85f }, { 24.0f, 1.70f }, { 32.0f, 2.85f },
-        { 40.0f, 4.50f }, { 50.0f, 8.50f }, { 58.0f, 16.0f }, { 63.0f, 25.0f }
+    // Measured REF rates at speeds 0, 16, 32, 48 and 63.
+    static constexpr std::array<std::pair<float, float>, 5> kLfoPts { {
+        { 0.0f, 0.23f }, { 16.0f, 0.33f }, { 32.0f, 0.80f }, { 48.0f, 2.22f }, { 63.0f, 18.9f }
     } };
-    return piecewiseLerp(std::clamp(speed0To63, 0.0f, 63.0f), kLfoPts);
+    return piecewiseLerp(speed0To63, kLfoPts);
 }
 
 [[nodiscard]] inline float rampRateToPerSec(float rate0To63) noexcept
@@ -164,8 +170,13 @@ template <std::size_t N>
 [[nodiscard]] inline float portamentoTimeSec(float rate0To63) noexcept
 {
     if (rate0To63 <= 0.5f) return 0.0f;
-    const float r = modParamRateLegacy(rate0To63);
-    return std::clamp(8.0f / std::max(r * r * 0.01f, 1.2f), 0.004f, 6.0f);
+    // Exponential glide time constant measured from REF (rate 8..63); slow rates grow steeply.
+    static constexpr std::array<std::pair<float, float>, 16> kPortaPts { {
+        { 8.0f, 0.03f }, { 16.0f, 0.084f }, { 24.0f, 0.42f }, { 32.0f, 0.62f }, { 40.0f, 1.0f },
+        { 44.0f, 1.35f }, { 48.0f, 1.91f }, { 52.0f, 2.91f }, { 53.0f, 4.95f }, { 54.0f, 8.42f },
+        { 55.0f, 16.8f }, { 56.0f, 28.1f }, { 57.0f, 42.1f }, { 58.0f, 70.2f }, { 60.0f, 105.3f }, { 63.0f, 421.0f }
+    } };
+    return piecewiseLerp(rate0To63, kPortaPts);
 }
 
 [[nodiscard]] inline float cemDifferentialBalanceA(float mix0To1) noexcept
@@ -179,14 +190,9 @@ template <std::size_t N>
 {
     const float v = std::clamp(gain0To1, 0.0f, 1.0f) * 5.0f;
     if (v <= 0.3f) return 0.0f;
-    // +2.6 dB global level correction measured in F0/F5 (DUT was below REF).
-    constexpr float kOutTrim = 1.35f;
-    if (v < 3.3f)
-    {
-        const float db = -90.0f + (v - 0.3f) * 25.0f;
-        return kOutTrim * abd::dsp::exp2(db * 0.1660964f);
-    }
-    return kOutTrim * (0.178f + (std::min(v, 5.0f) - 3.3f) * (0.822f / 1.7f));
+    return (v < 3.3f)
+        ? abd::dsp::exp2((-90.0f + (v - 0.3f) * 25.0f) * 0.1660964f)
+        : 0.178f + (std::min(v, 5.0f) - 3.3f) * (0.822f / 1.7f);
 }
 
 [[nodiscard]] inline float cemLinVcaGain(float gain0To1) noexcept

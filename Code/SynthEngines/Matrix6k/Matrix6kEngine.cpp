@@ -94,46 +94,40 @@ void Matrix6kEngine::noteOn(int midiNote, float velocity01, const Matrix6kPatch&
     const int n = std::clamp(midiNote, 0, 127);
     const float vel = std::clamp(velocity01, 0.01f, 1.0f);
     const bool anyHeld = (activeVoiceCount() > 0);
+    const auto startVoice = [&](int idx) {
+        sustained_[static_cast<std::size_t>(idx)] = false;
+        voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
+    };
     if (patch.keyboardMode == 2) // Unison: stack voices; collapse to one voice per note on chords
     {
         const int cap = (patch.voiceCount > 0) ? kMatrixMaxVoices : 6;
         bool otherHeld = false;
-        for (int i = 0; i < cap; ++i)
+        for (int i = 0; i < cap && !otherHeld; ++i)
         {
             const auto& v = voices_[static_cast<std::size_t>(i)];
-            if (v.isActive() && v.isGateOn() && v.assignedNote() != n) { otherHeld = true; break; }
+            otherHeld = v.isActive() && v.isGateOn() && v.assignedNote() != n;
         }
         if (!otherHeld)
         {
             for (int i = 0; i < cap; ++i)
-            {
-                sustained_[static_cast<std::size_t>(i)] = false;
-                voices_[static_cast<std::size_t>(i)].noteOn(n, vel, i, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
-            }
-            lastMidiNote_ = static_cast<float>(n);
-            hasPlayedNote_ = true;
-            return;
+                startVoice(i);
         }
-        int kept[128];
-        std::fill(kept, kept + 128, -1);
-        for (int i = 0; i < cap; ++i)
+        else
         {
-            auto& v = voices_[static_cast<std::size_t>(i)];
-            if (!v.isActive() || !v.isGateOn() || v.assignedNote() == n) continue;
-            const int m = v.assignedNote();
-            if (kept[m] < 0) kept[m] = i;
-            else v.killImmediate();
+            bool seen[128] = {};
+            for (int i = 0; i < cap; ++i)
+            {
+                auto& v = voices_[static_cast<std::size_t>(i)];
+                if (!v.isActive() || !v.isGateOn()) continue;
+                const int m = v.assignedNote();
+                if (seen[m]) v.killImmediate();
+                else seen[m] = true;
+            }
+            startVoice(allocateVoice(n, patch));
         }
-        const int idx = allocateVoice(n, patch);
-        sustained_[static_cast<std::size_t>(idx)] = false;
-        voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
-        lastMidiNote_ = static_cast<float>(n);
-        hasPlayedNote_ = true;
-        return;
     }
-    const int idx = allocateVoice(n, patch);
-    sustained_[static_cast<std::size_t>(idx)] = false;
-    voices_[static_cast<std::size_t>(idx)].noteOn(n, vel, idx, patch, anyHeld, lastMidiNote_, hasPlayedNote_);
+    else
+        startVoice(allocateVoice(n, patch));
     lastMidiNote_ = static_cast<float>(n);
     hasPlayedNote_ = true;
 }
@@ -223,7 +217,9 @@ bool Matrix6kEngine::render(float* outL, float* outR, int numSamples, const Matr
         return false;
     }
 
-    const float gain = 0.22f * std::clamp(patch.masterVolume, 0.0f, 1.25f);
+    // +2.6 dB output trim measured in F0/F5 (DUT was below REF); kept out of the VCA1 law.
+    constexpr float kOutputTrim = 1.35f;
+    const float gain = 0.22f * kOutputTrim * std::clamp(patch.masterVolume, 0.0f, 1.25f);
     int offset = 0;
     while (offset < numSamples)
     {

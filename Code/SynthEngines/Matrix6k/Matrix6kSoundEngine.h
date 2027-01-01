@@ -51,7 +51,7 @@ public:
     [[nodiscard]] bool supportsDrumMode() const noexcept override { return false; }
     [[nodiscard]] EngineDescriptor getDescriptor() const noexcept override
     {
-        return { getEngineTypeId(), getEngineDisplayName(), false, true, 32 };
+        return { getEngineTypeId(), getEngineDisplayName(), false, true, 16 };
     }
 
     [[nodiscard]] int getFactoryPresetCount() const noexcept override;

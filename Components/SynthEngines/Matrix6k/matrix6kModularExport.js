@@ -10,6 +10,7 @@ const port = (id, label, direction, type) => ({ id, label, direction, type });
 
 export const MATRIX6K_MODULAR_EXPORT = [
   {
+    // merge: matrix6k_dco unifies the dual-mode CEM3396 converter (dco1+dco2) with detune/noise into one reusable Eurorack oscillator module.
     id: 'matrix6k_dco',
     blockId: 'dco1',
     metadata: {
@@ -83,6 +84,7 @@ export const MATRIX6K_MODULAR_EXPORT = [
     ],
   },
   {
+    // merge: matrix6k_env unifies the 3 identical DADSR envelopes (env1..env3) into one shared polyphonic envelope module.
     id: 'matrix6k_env',
     blockId: 'env1',
     metadata: {

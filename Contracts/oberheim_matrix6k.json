@@ -3,8 +3,8 @@
   "schemaVersion": "2.0",
   "id": "oberheim_matrix6k",
   "hardwareId": "oberheim_matrix6k",
-  "name": "Oberheim Matrix-6 / Matrix-1000",
-  "displayName": "Oberheim Matrix-6 / Matrix-1000",
+  "name": "Oberheim Matrix-6000",
+  "displayName": "Oberheim Matrix-6000",
   "manufacturer": "Oberheim",
   "brand": "Oberheim",
   "category": "Polyphonic Analog Synthesizer",
@@ -31,7 +31,7 @@
   },
   "hardwareSpecs": {
     "manufacturer": "Oberheim",
-    "model": "Matrix-6 / Matrix-1000",
+    "model": "Matrix-6000",
     "polyphony": 6,
     "maxPolyphony": 12,
     "architecture": "Dual CEM3396 + 10-Bus Mod Matrix"
