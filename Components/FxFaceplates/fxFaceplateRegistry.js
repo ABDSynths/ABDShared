@@ -17,6 +17,7 @@ import { createFairCompFaceplate } from './faceplates/FairCompFaceplate.js';
 import { createRolandBossReverbFaceplate, createRolandMt32ReverbFaceplate, createRolandMultiChorusFaceplate, createRolandToneEqFaceplate } from './faceplates/RolandLa50FxFaceplates.js';
 import { createRolandJvReverbFaceplate, createRolandJvChorusFaceplate, createRolandGsDelayFaceplate } from './faceplates/RolandJvGsFxFaceplates.js';
 import { createRolandSys1mToneCrusherFaceplate, createRolandSys1mDelayFaceplate, createRolandSys1mReverbFaceplate } from './faceplates/RolandSys1mFxFaceplates.js';
+import { createRolandSys8PedalFaceplate, createRolandSys8DelayChorusFaceplate, createRolandSys8ReverbFaceplate } from './faceplates/RolandSys8FxFaceplates.js';
 import { createMs2000ChorusFlangerFaceplate, createMs2000EnsembleFaceplate, createMs2000PhaserFaceplate, createMs2000DelayFaceplate, createMs2000DistortionFaceplate, createMs2000EqFaceplate } from './faceplates/Ms2000FxFaceplates.js';
 import { createNeuronSilverFilterFaceplate, createNeuronSilverFreqFaceplate, createNeuronSilverTimeFaceplate, createNeuronSlicerFaceplate } from './faceplates/NeuronFxFaceplates.js';
 import { createGolanaReverbFaceplate, createIterumDelayFaceplate, createRe201WdfFaceplate, createKr106ChorusFaceplate, createVirusSaturationFaceplate, createRolandDac32kFaceplate } from './faceplates/BoutiqueClonesFxFaceplates.js';
@@ -33,6 +34,7 @@ const faceplateFactories = new Map([
   ['roland_multi_chorus', createRolandMultiChorusFaceplate], ['roland_tone_eq', createRolandToneEqFaceplate],
   ['roland_jv_reverb', createRolandJvReverbFaceplate], ['roland_jv_chorus', createRolandJvChorusFaceplate], ['roland_gs_delay', createRolandGsDelayFaceplate],
   ['roland_sys1m_tone_crusher', createRolandSys1mToneCrusherFaceplate], ['roland_sys1m_delay', createRolandSys1mDelayFaceplate], ['roland_sys1m_reverb', createRolandSys1mReverbFaceplate],
+  ['roland_sys8_pedal', createRolandSys8PedalFaceplate], ['roland_sys8_delay_chorus', createRolandSys8DelayChorusFaceplate], ['roland_sys8_reverb', createRolandSys8ReverbFaceplate],
   ['ms2000_chorus_flanger', createMs2000ChorusFlangerFaceplate], ['ms2000_ensemble', createMs2000EnsembleFaceplate], ['ms2000_phaser', createMs2000PhaserFaceplate],
   ['ms2000_delay', createMs2000DelayFaceplate], ['ms2000_distortion', createMs2000DistortionFaceplate], ['ms2000_eq', createMs2000EqFaceplate],
   ['neuron_silver_filter', createNeuronSilverFilterFaceplate], ['neuron_silver_freq', createNeuronSilverFreqFaceplate],

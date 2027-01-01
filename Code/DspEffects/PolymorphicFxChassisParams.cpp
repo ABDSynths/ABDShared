@@ -167,6 +167,12 @@ void PolymorphicFxChassis::applySlotDspParams(int slotIdx) noexcept
         d.sys1mDelay.setParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 2.0f)), 0, 2), st.p4, st.p2, st.p3);
     } else if (st.engineType == PolymorphicFxEngine::RolandSys1mReverb) {
         d.sys1mReverb.setParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 4.0f)), 0, 4), st.p3, st.p2);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8Pedal) {
+        d.sys8Fx.setPedalParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 5.0f)), 0, 5), st.p2, st.p3, st.p4);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8DelayChorus) {
+        d.sys8Fx.setDelayChorusParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 5.0f)), 0, 5), st.p2, st.p3, st.p4);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8Reverb) {
+        d.sys8Fx.setReverbParameters(std::clamp(static_cast<int>(std::lround(st.p1 * 5.0f)), 0, 5), st.p2, st.p3, st.p4);
     }
 }
 
@@ -268,6 +274,15 @@ void PolymorphicFxChassis::applyPresetToSlot(int slotIdx, int presetIdx) noexcep
     } else if (st.engineType == PolymorphicFxEngine::RolandSys1mReverb) {
         static constexpr float kRv[4] { 0.0f, 0.25f, 0.50f, 1.0f }, kPd[4] { 0.05f, 0.12f, 0.25f, 0.18f };
         st.p1 = kRv[i]; st.p2 = kPd[i]; st.p3 = 0.45f;
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8Pedal) {
+        static constexpr float kTp[4] { 0.0f, 0.2f, 0.8f, 1.0f }, kDp[4] { 0.45f, 0.65f, 0.55f, 0.60f };
+        st.p1 = kTp[i]; st.p2 = kDp[i]; st.p3 = 0.5f; st.p4 = 0.5f;
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8DelayChorus) {
+        static constexpr float kTp[4] { 0.0f, 0.2f, 0.4f, 1.0f }, kTm[4] { 0.30f, 0.35f, 0.25f, 0.40f };
+        st.p1 = kTp[i]; st.p2 = kTm[i]; st.p3 = 0.50f; st.p4 = 0.45f;
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8Reverb) {
+        static constexpr float kTp[4] { 0.0f, 0.2f, 0.4f, 0.8f }, kTm[4] { 0.35f, 0.45f, 0.65f, 0.55f };
+        st.p1 = kTp[i]; st.p2 = kTm[i]; st.p3 = 0.15f; st.p4 = 0.40f;
     } else if (presetIdx == 0) { st.p1 = 0.35f; st.p2 = 0.45f; }
     else if (presetIdx == 1) { st.p1 = 0.65f; st.p2 = 0.30f; }
     else if (presetIdx == 2) { st.p1 = 0.80f; st.p2 = 0.70f; }

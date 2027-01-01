@@ -50,9 +50,8 @@ enum class PolymorphicFxEngine : int
     AkaiS2000Delay = 93,
     VirusSaturation = 94,
     RolandDac32k = 95,
-    RolandSys1mToneCrusher = 96,
-    RolandSys1mDelay = 97,
-    RolandSys1mReverb = 98
+    RolandSys1mToneCrusher = 96, RolandSys1mDelay = 97, RolandSys1mReverb = 98,
+    RolandSys8Pedal = 99, RolandSys8DelayChorus = 100, RolandSys8Reverb = 101
 };
 
 struct PolymorphicFxSlotTelemetry
@@ -70,15 +69,11 @@ struct PolymorphicFxSlotState
 {
     int slotIndex { 0 };
     PolymorphicFxEngine engineType { PolymorphicFxEngine::Bypass };
-    char algoId[32] { "" };
-    char customName[32] { "" };
-    bool bypassed { false };
-    bool sleeping { true };
-    float inGain { 1.0f };
-    float dryWetMix { 1.0f };
+    char algoId[32] { "" }; char customName[32] { "" };
+    bool bypassed { false }; bool sleeping { true };
+    float inGain { 1.0f }; float dryWetMix { 1.0f };
     int presetIdx { 0 };
-    bool scDuckEnabled { false };
-    float scDuckAmount { 0.6f };
+    bool scDuckEnabled { false }; float scDuckAmount { 0.6f };
     float p1 { 0.5f };
     float p2 { 0.5f };
     float p3 { 0.5f };
@@ -138,8 +133,10 @@ struct PolymorphicFxSlotState
         case PolymorphicFxEngine::RolandSys1mToneCrusher: return "Roland SYSTEM-1m Tone / Crusher";
         case PolymorphicFxEngine::RolandSys1mDelay:    return "Roland SYSTEM-1m Delay";
         case PolymorphicFxEngine::RolandSys1mReverb:   return "Roland SYSTEM-1m Reverb";
-        case PolymorphicFxEngine::Bypass:
-        default:                                   return "Bypass / Empty";
+        case PolymorphicFxEngine::RolandSys8Pedal:       return "Roland SYSTEM-8 Pedal / Tone";
+        case PolymorphicFxEngine::RolandSys8DelayChorus: return "Roland SYSTEM-8 Delay / Chorus";
+        case PolymorphicFxEngine::RolandSys8Reverb:      return "Roland SYSTEM-8 Reverb";
+        case PolymorphicFxEngine::Bypass: default:     return "Bypass / Empty";
     }
 }
 [[nodiscard]] constexpr const char* getPolymorphicEngineDefaultAlgoId(PolymorphicFxEngine type) noexcept
@@ -185,8 +182,10 @@ struct PolymorphicFxSlotState
         case PolymorphicFxEngine::RolandSys1mToneCrusher: return "roland_sys1m_tone_crusher";
         case PolymorphicFxEngine::RolandSys1mDelay:    return "roland_sys1m_delay";
         case PolymorphicFxEngine::RolandSys1mReverb:   return "roland_sys1m_reverb";
-        case PolymorphicFxEngine::Bypass:
-        default:                                   return "";
+        case PolymorphicFxEngine::RolandSys8Pedal:       return "roland_sys8_pedal";
+        case PolymorphicFxEngine::RolandSys8DelayChorus: return "roland_sys8_delay_chorus";
+        case PolymorphicFxEngine::RolandSys8Reverb:      return "roland_sys8_reverb";
+        case PolymorphicFxEngine::Bypass: default:     return "";
     }
 }
 [[nodiscard]] constexpr PolymorphicFxEngine normalizePolymorphicEngineType(int rawId) noexcept
@@ -235,17 +234,15 @@ struct PolymorphicFxSlotState
         case 96: return PolymorphicFxEngine::RolandSys1mToneCrusher;
         case 97: return PolymorphicFxEngine::RolandSys1mDelay;
         case 98: return PolymorphicFxEngine::RolandSys1mReverb;
-        case 53: return PolymorphicFxEngine::ZitaReverb;
-        case 39: return PolymorphicFxEngine::SpaceEcho;
-        case 36: return PolymorphicFxEngine::BbdChorus;
-        case 58: return PolymorphicFxEngine::Saturation;
-        case 30: return PolymorphicFxEngine::MidasEq;
-        case 31: return PolymorphicFxEngine::FairComp;
+        case 99: return PolymorphicFxEngine::RolandSys8Pedal;
+        case 100: return PolymorphicFxEngine::RolandSys8DelayChorus;
+        case 101: return PolymorphicFxEngine::RolandSys8Reverb;
+        case 53: return PolymorphicFxEngine::ZitaReverb; case 39: return PolymorphicFxEngine::SpaceEcho;
+        case 36: return PolymorphicFxEngine::BbdChorus;  case 58: return PolymorphicFxEngine::Saturation;
+        case 30: return PolymorphicFxEngine::MidasEq;    case 31: return PolymorphicFxEngine::FairComp;
         default: return PolymorphicFxEngine::Bypass;
     }
 }
-
-
 [[nodiscard]] inline PolymorphicFxEngine polymorphicEngineFromAlgoId(std::string_view id, int fxId = 0) noexcept
 {
     const auto has = [id](std::string_view s) noexcept { return id == s; };
@@ -283,6 +280,9 @@ struct PolymorphicFxSlotState
     if (has("roland_sys1m_tone_crusher")) return PolymorphicFxEngine::RolandSys1mToneCrusher;
     if (has("roland_sys1m_delay")) return PolymorphicFxEngine::RolandSys1mDelay;
     if (has("roland_sys1m_reverb")) return PolymorphicFxEngine::RolandSys1mReverb;
+    if (has("roland_sys8_pedal")) return PolymorphicFxEngine::RolandSys8Pedal;
+    if (has("roland_sys8_delay_chorus")) return PolymorphicFxEngine::RolandSys8DelayChorus;
+    if (has("roland_sys8_reverb")) return PolymorphicFxEngine::RolandSys8Reverb;
     if (has("stereo_delay") || has("tc_2290_3tap") || has("tc_2290_4tap") || has("mod_delay_verb") || has("telray_delay")
         || has("decim_delay") || has("analog_tape") || has("shimmer_delay") || has("granular_delay") || has("ducking_delay")
         || has("spectral_delay") || has("akai_s56_delay") || has("akai_z48_delay")) return PolymorphicFxEngine::StereoDelay;

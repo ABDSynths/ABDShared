@@ -35,6 +35,7 @@
 #include "DspEffects/DspVirusSaturation.h"
 #include "DspCore/Dac32kStage.h"
 #include "DspEffects/DspRolandSys1mFx.h"
+#include "DspEffects/DspRolandSys8Fx.h"
 #include "DspEffects/MasterSafetyLimiter.h"
 
 #include <algorithm>
@@ -166,6 +167,7 @@ private:
         abd::dsp::DspRolandSys1mToneCrusher sys1mToneCrusher {};
         abd::dsp::DspRolandSys1mDelay sys1mDelay {};
         abd::dsp::DspRolandSys1mReverb sys1mReverb {};
+        abd::dsp::DspRolandSys8Fx sys8Fx {};
         int tailSamplesRemaining { 0 };
         float smoothBypassGain { 1.0f };
         float smoothDuckGain { 1.0f };

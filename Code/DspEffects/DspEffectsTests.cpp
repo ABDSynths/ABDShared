@@ -8499,6 +8499,48 @@ int main()
 
     testDspEffectsExtraSmoke(check);
 
+    // Fase 6D: Roland SYSTEM-8 FX (#99-#101) en PolymorphicFxChassis
+    {
+        using namespace abd::dsp;
+        PolymorphicFxChassis sys8;
+        sys8.prepare(48000.0);
+        sys8.setLimiterEnabled(false);
+        constexpr int kN = 2048;
+        std::vector<float> inL(kN), inR(kN), outL(kN), outR(kN), altL(kN), altR(kN);
+        for (int i = 0; i < kN; ++i)
+        {
+            inL[i] = 0.4f * std::sin(0.08f * static_cast<float>(i));
+            inR[i] = 0.3f * std::cos(0.11f * static_cast<float>(i));
+        }
+        const PolymorphicFxEngine engines[3] = {
+            PolymorphicFxEngine::RolandSys8Pedal,
+            PolymorphicFxEngine::RolandSys8DelayChorus,
+            PolymorphicFxEngine::RolandSys8Reverb
+        };
+        for (int e = 0; e < 3; ++e)
+        {
+            sys8.setSlotEngine(0, engines[e]);
+            sys8.setSlotParamByKey(0, "p3", 0.0f);
+            sys8.setSlotParamByKey(0, "p4", 0.8f);
+            sys8.setSlotParams(0, 0.0f, 0.02f, 1.0f);
+            for (int off = 0; off < kN; off += 256)
+                sys8.processSlot(0, inL.data() + off, inR.data() + off, outL.data() + off, outR.data() + off, 256);
+            sys8.setSlotParams(0, 0.8f, 0.9f, 1.0f);
+            for (int off = 0; off < kN; off += 256)
+                sys8.processSlot(0, inL.data() + off, inR.data() + off, altL.data() + off, altR.data() + off, 256);
+            float peak = 0.0f, diff = 0.0f;
+            bool finite = true;
+            for (int i = 0; i < kN; ++i)
+            {
+                if (!std::isfinite(outL[i]) || !std::isfinite(outR[i]) || !std::isfinite(altL[i]) || !std::isfinite(altR[i]))
+                    finite = false;
+                peak = std::max(peak, std::max(std::abs(outL[i]), std::abs(outR[i])));
+                diff = std::max(diff, std::max(std::abs(outL[i] - altL[i]), std::abs(outR[i] - altR[i])));
+            }
+            check(finite && peak > 1e-3f && diff > 1e-4f, "Roland SYSTEM-8 FX en PolymorphicFxChassis produce audio finito y reacciona a parametros");
+        }
+    }
+
     if (gFailures == 0)
     {
         std::printf("[OK] DspEffects: %d comprobaciones\n", gChecks);

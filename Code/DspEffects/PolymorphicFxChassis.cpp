@@ -12,9 +12,9 @@ namespace
 {
 float slotTailSeconds(PolymorphicFxEngine t) noexcept
 {
-    if (t == PolymorphicFxEngine::ZitaReverb || t == PolymorphicFxEngine::SpaceEcho || t == PolymorphicFxEngine::RolandJvReverb) return 5.0f;
+    if (t == PolymorphicFxEngine::ZitaReverb || t == PolymorphicFxEngine::SpaceEcho || t == PolymorphicFxEngine::RolandJvReverb || t == PolymorphicFxEngine::RolandSys8Reverb) return 5.0f;
     if (t == PolymorphicFxEngine::RolandBossReverb || t == PolymorphicFxEngine::RolandMt32Reverb || t == PolymorphicFxEngine::GolanaReverb || t == PolymorphicFxEngine::RolandSys1mReverb) return 4.5f;
-    if (t == PolymorphicFxEngine::StereoDelay || t == PolymorphicFxEngine::RolandGsDelay || t == PolymorphicFxEngine::Ms2000Delay || t == PolymorphicFxEngine::IterumDelay || t == PolymorphicFxEngine::RolandSys1mDelay) return 4.0f;
+    if (t == PolymorphicFxEngine::StereoDelay || t == PolymorphicFxEngine::RolandGsDelay || t == PolymorphicFxEngine::Ms2000Delay || t == PolymorphicFxEngine::IterumDelay || t == PolymorphicFxEngine::RolandSys1mDelay || t == PolymorphicFxEngine::RolandSys8DelayChorus) return 4.0f;
     if (t == PolymorphicFxEngine::AkaiDerivedReverb) return 5.0f;
     if (t == PolymorphicFxEngine::AkaiDerivedDelay || t == PolymorphicFxEngine::AkaiS2000Delay) return 4.0f;
     if (t == PolymorphicFxEngine::AkaiDerivedChorus) return 1.2f;
@@ -73,6 +73,7 @@ void PolymorphicFxChassis::prepare(double sampleRate) noexcept
             s.akaiS2000Delay.prepare(sampleRate_);
             s.dac32k.prepare(sampleRate_);
             s.sys1mToneCrusher.prepare(sampleRate_); s.sys1mDelay.prepare(sampleRate_); s.sys1mReverb.prepare(sampleRate_);
+            s.sys8Fx.prepare(sampleRate_);
             s.neuronFreq.setEnabled(true); s.neuronTime.setEnabled(true);
         }
     }
@@ -97,6 +98,7 @@ void PolymorphicFxChassis::reset() noexcept
         s.virusSat.reset();
         s.dac32k.reset();
         s.sys1mToneCrusher.reset(); s.sys1mDelay.reset(); s.sys1mReverb.reset();
+        s.sys8Fx.reset();
         s.neuronFreq.setEnabled(true); s.neuronTime.setEnabled(true);
         s.tailSamplesRemaining = 0; s.smoothBypassGain = s.smoothDuckGain = 1.0f;
         s.toneStateL = s.toneStateR = 0.0f;
@@ -261,6 +263,8 @@ void PolymorphicFxChassis::processSlot(int slotIdx, const float* inL, const floa
         d.sys1mDelay.process(srcL, srcR, outL, outR, n);
     } else if (st.engineType == PolymorphicFxEngine::RolandSys1mReverb) {
         d.sys1mReverb.process(srcL, srcR, outL, outR, n);
+    } else if (st.engineType == PolymorphicFxEngine::RolandSys8Pedal || st.engineType == PolymorphicFxEngine::RolandSys8DelayChorus || st.engineType == PolymorphicFxEngine::RolandSys8Reverb) {
+        d.sys8Fx.process(srcL, srcR, outL, outR, n);
     } else { std::memcpy(outL, srcL, sizeof(float) * n); std::memcpy(outR, srcR, sizeof(float) * n); }
 
     const float wet = st.dryWetMix, dry = 1.0f - wet;
