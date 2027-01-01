@@ -7,7 +7,9 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 
 #include "DspCore/DspMath.h"
 
@@ -17,76 +19,153 @@ namespace abd::matrix6k::dsp
 inline constexpr float kDcoMasterClockHz = 4000000.0f;
 inline constexpr float kRtCtLowSec = 7.34e-4f;
 inline constexpr float kRtCtHighSec = kRtCtLowSec / 13.8f;
-inline constexpr float kHighRangeMidiNote = 60.5f;
+inline constexpr float kHighRangePitchIndex = 60.5f;
 
-[[nodiscard]] inline float midiNoteToDcoPeriodSec(float semitonesFromC0) noexcept
+template <std::size_t N>
+[[nodiscard]] inline float piecewiseLerp(float x, const std::array<std::pair<float, float>, N>& pts) noexcept
 {
-    const float clamped = std::clamp(semitonesFromC0, 0.0f, 128.0f);
-    const float hz = 440.0f * abd::dsp::exp2((clamped - 57.0f) / 12.0f);
-    return 1.0f / std::max(hz, 8.0f);
+    if (x <= pts[0].first) return pts[0].second;
+    for (std::size_t i = 1; i < N; ++i)
+    {
+        if (x <= pts[i].first)
+        {
+            const float span = std::max(1.0e-6f, pts[i].first - pts[i - 1].first);
+            const float t = (x - pts[i - 1].first) / span;
+            return pts[i - 1].second + (pts[i].second - pts[i - 1].second) * t;
+        }
+    }
+    return pts[N - 1].second;
+}
+
+[[nodiscard]] inline float midiNoteToDcoPeriodSec(float pitchIndex) noexcept
+{
+    // A4 (MIDI 69) with keyIndex = 69 - 12 = 57 and dcoFreq = 0 (offset -12) => pitchIndex = 45.0 -> 440.0 Hz
+    const float clamped = std::clamp(pitchIndex, -12.0f, 128.0f);
+    const float hz = std::clamp(440.0f * abd::dsp::exp2((clamped - 45.0f) / 12.0f), 16.0f, 20000.0f);
+    return 1.0f / hz;
 }
 
 [[nodiscard]] inline float dcoDetuneSemitones(int detuneSteps) noexcept
 {
+    static constexpr std::array<std::pair<float, float>, 5> kDetunePts { {
+        { 0.0f, 0.0f }, { 8.0f, 0.03125f }, { 13.0f, 0.0781f }, { 29.0f, 0.3906f }, { 31.0f, 0.4961f }
+    } };
     const int d = std::clamp(detuneSteps, -31, 31);
     const float sign = (d < 0) ? -1.0f : 1.0f;
-    const float norm = static_cast<float>(std::abs(d)) / 31.0f;
-    // Non-linear fine detune curve: gentle near center, wider at extremes (~0.52 semitones max)
-    return sign * (0.14f * norm + 0.38f * norm * norm);
+    return sign * piecewiseLerp(static_cast<float>(std::abs(d)), kDetunePts);
 }
 
-[[nodiscard]] inline float vcfParamToCutoffHz(float vcfCode0To127) noexcept
+[[nodiscard]] inline float modAmountPitchSemis(int amt) noexcept
 {
-    const float clamped = std::clamp(vcfCode0To127, 0.0f, 160.0f);
-    // 0..127 maps exponentially from ~16 Hz to ~20 kHz (12.5 Hz * 2^(x / 12.0))
-    return std::clamp(12.5f * abd::dsp::exp2(clamped / 12.0f), 8.0f, 22000.0f);
+    static constexpr std::array<std::pair<float, float>, 10> kPts { {
+        { 0.0f, 0.0f }, { 6.0f, 0.0234f }, { 12.0f, 0.0703f }, { 24.0f, 0.2344f }, { 36.0f, 0.5625f },
+        { 42.0f, 1.00f }, { 48.0f, 2.375f }, { 54.0f, 4.50f }, { 58.0f, 8.125f }, { 63.0f, 16.25f }
+    } };
+    const int a = std::clamp(amt, -63, 63);
+    return ((a < 0) ? -1.0f : 1.0f) * piecewiseLerp(static_cast<float>(std::abs(a)), kPts);
 }
 
-[[nodiscard]] inline float vcfResonanceToK(float res0To63) noexcept
+[[nodiscard]] inline float modAmountShapeNorm(int amt) noexcept
 {
-    const float norm = std::clamp(res0To63 / 63.0f, 0.0f, 1.0f);
-    return norm * norm * 0.45f + norm * 4.40f;
+    static constexpr std::array<std::pair<float, float>, 8> kPts { {
+        { 0.0f, 0.0f }, { 12.0f, 0.0088f }, { 24.0f, 0.0311f }, { 40.0f, 0.0977f },
+        { 48.0f, 0.2852f }, { 54.0f, 0.5625f }, { 58.0f, 1.00f }, { 63.0f, 2.00f }
+    } };
+    const int a = std::clamp(amt, -63, 63);
+    return ((a < 0) ? -1.0f : 1.0f) * piecewiseLerp(static_cast<float>(std::abs(a)), kPts);
+}
+
+[[nodiscard]] inline float modAmountOtherNorm(int amt) noexcept
+{
+    static constexpr std::array<std::pair<float, float>, 9> kPts { {
+        { 0.0f, 0.0f }, { 6.0f, 0.0015f }, { 16.0f, 0.0073f }, { 32.0f, 0.0244f }, { 40.0f, 0.0713f },
+        { 45.0f, 0.1250f }, { 50.0f, 0.2500f }, { 56.0f, 0.5625f }, { 63.0f, 0.9961f }
+    } };
+    const int a = std::clamp(amt, -63, 63);
+    return ((a < 0) ? -1.0f : 1.0f) * piecewiseLerp(static_cast<float>(std::abs(a)), kPts);
+}
+
+[[nodiscard]] inline float modAmountParamCurve(int amt) noexcept
+{
+    const int a = std::clamp(amt, -63, 63);
+    const int mag = std::abs(a);
+    float val = 1.0f;
+    if (mag <= 44)
+        val = static_cast<float>(mag) / 255.0f;
+    else if (mag < 63)
+        val = (44.0f / 255.0f) * abd::dsp::pow(255.0f / 44.0f, static_cast<float>(mag - 44) / 19.0f);
+    return (a < 0) ? -val : val;
+}
+
+[[nodiscard]] inline float vcfPitchToCutoffHz(float vcfPitch) noexcept
+{
+    const float norm = std::clamp(vcfPitch / 128.0f, 0.0f, 1.0f);
+    const float cal = 0.085f - 0.047f * norm;
+    const float dac = std::clamp(1.0f - norm + cal, 0.0f, 1.0f);
+    const float volts = dac * 5.095f - 3.08f;
+    return std::clamp(974.0f * abd::dsp::exp2(-2.0f * volts), 20.0f, 22000.0f);
+}
+
+[[nodiscard]] inline float vcfResonanceToK(float resNorm01) noexcept
+{
+    return std::clamp(resNorm01, 0.0f, 1.0f) * 4.75f;
+}
+
+[[nodiscard]] inline float envRateFromParam(float param0To63) noexcept
+{
+    static constexpr std::array<std::pair<float, float>, 7> kRatePts { {
+        { 0.0f, 255.0f }, { 2.0f, 254.0f }, { 3.0f, 230.0f }, { 17.0f, 90.0f },
+        { 20.0f, 60.0f }, { 22.0f, 47.0f }, { 63.0f, 6.0f }
+    } };
+    return std::clamp(piecewiseLerp(std::clamp(param0To63, 0.0f, 63.0f), kRatePts), 4.0f, 256.0f);
+}
+
+[[nodiscard]] inline float envStageTimeSec(float rate) noexcept
+{
+    return 131.072f / std::max(rate * rate, 16.0f);
+}
+
+[[nodiscard]] inline float envDelayTimeSec(float delay0To63) noexcept
+{
+    if (delay0To63 <= 0.5f) return 0.0f;
+    const int d = static_cast<int>(std::lround(std::clamp(delay0To63, 0.0f, 63.0f)));
+    return std::fabs(modAmountParamCurve(d)) * 3.5f;
 }
 
 [[nodiscard]] inline float lfoSpeedToHz(float speed0To63) noexcept
 {
-    const float norm = std::clamp(speed0To63 / 63.0f, 0.0f, 1.0f);
-    return 0.08f * abd::dsp::exp2(norm * 8.3f);
-}
-
-[[nodiscard]] inline float envTimeToSeconds(float time0To63, float minSec, float maxSec) noexcept
-{
-    const float norm = std::clamp(time0To63 / 63.0f, 0.0f, 1.0f);
-    const float ratio = maxSec / std::max(minSec, 1.0e-5f);
-    return minSec * abd::dsp::pow(ratio, norm);
+    static constexpr std::array<std::pair<float, float>, 8> kLfoPts { {
+        { 0.0f, 0.08f }, { 16.0f, 0.85f }, { 24.0f, 1.70f }, { 32.0f, 2.85f },
+        { 40.0f, 4.50f }, { 50.0f, 8.50f }, { 58.0f, 16.0f }, { 63.0f, 25.0f }
+    } };
+    return piecewiseLerp(std::clamp(speed0To63, 0.0f, 63.0f), kLfoPts);
 }
 
 [[nodiscard]] inline float rampRateToPerSec(float rate0To63) noexcept
 {
-    const float timeSec = envTimeToSeconds(63.0f - std::clamp(rate0To63, 0.0f, 63.0f), 0.008f, 10.0f);
-    return 1.0f / std::max(timeSec, 0.002f);
+    if (rate0To63 <= 0.5f) return 500.0f;
+    const float r = std::max(2.0f, envRateFromParam(rate0To63) - 2.0f);
+    return std::max(0.08f, (r * r) / 131.072f);
 }
 
 [[nodiscard]] inline float portamentoTimeSec(float rate0To63) noexcept
 {
-    const float r = std::clamp(rate0To63, 0.0f, 63.0f);
-    if (r <= 0.5f)
-        return 0.0f;
-    return envTimeToSeconds(r, 0.004f, 6.5f);
+    if (rate0To63 <= 0.5f) return 0.0f;
+    const float r = envRateFromParam(rate0To63);
+    return std::clamp(8.0f / std::max(r * r * 0.01f, 1.2f), 0.004f, 6.0f);
 }
 
 [[nodiscard]] inline float cemDifferentialBalanceA(float mix0To1) noexcept
 {
-    const float vBal = (std::clamp(mix0To1, 0.0f, 1.0f) - 0.5f) * 4.0f;
-    const float denom = 1.0f + abd::dsp::exp2(6.6364f * vBal);
-    return 1.0f / denom;
+    // mix0To1 = 1.0 (param 63) -> 100% DCO 1; 0.5 (31..32) -> 50/50; 0.0 (0) -> 100% DCO 2
+    const float vBal = (std::clamp(mix0To1, 0.0f, 1.0f) - 0.5f) * 4.92f;
+    return 1.0f / (1.0f + abd::dsp::exp2(-6.6364f * vBal));
 }
 
 [[nodiscard]] inline float cemLogVcaGain(float gain0To1) noexcept
 {
     const float v = std::clamp(gain0To1, 0.0f, 1.0f) * 5.0f;
-    if (v <= 0.3f)
-        return 0.0f;
+    if (v <= 0.3f) return 0.0f;
     if (v < 3.3f)
     {
         const float db = -90.0f + (v - 0.3f) * 25.0f;

@@ -150,7 +150,7 @@ void Matrix6kEngine::stepGlobalVibrato(float dt, const Matrix6kPatch& p) noexcep
     if (p.vibratoWave == 0) w = (vibPhase_ < 0.5f) ? (vibPhase_ * 4.0f - 1.0f) : (3.0f - vibPhase_ * 4.0f);
     else if (p.vibratoWave == 1) w = vibPhase_ * 2.0f - 1.0f;
     else if (p.vibratoWave == 2) w = 1.0f - vibPhase_ * 2.0f;
-    else if (p.vibratoWave == 3) w = (vibPhase_ < 0.5f) ? 1.0f : -1.0f;
+    else if (p.vibratoWave == 3) w = (vibPhase_ < 0.5f) ? 1.0f : 0.0f;
     else
     {
         if (wrapped || p.vibratoWave == 5)

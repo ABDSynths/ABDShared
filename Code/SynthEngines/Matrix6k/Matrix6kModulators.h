@@ -96,9 +96,8 @@ struct Matrix6kVoiceModState
             if (wasGateOff || multi)
             {
                 auto& es = env[static_cast<std::size_t>(i)];
-                if ((ep.trigger & 1) != 0)
-                    es.level = 0.0f;
-                const float dly = envTimeToSeconds(static_cast<float>(ep.delay), 0.0f, 8.0f);
+                if ((ep.trigger & 1) != 0) es.level = 0.0f;
+                const float dly = envDelayTimeSec(static_cast<float>(ep.delay));
                 es.delayRemaining = (ep.delay > 0) ? dly : 0.0f;
                 es.stage = (es.delayRemaining > 0.0f) ? Matrix6kEnvState::Stage::Delay : Matrix6kEnvState::Stage::Attack;
             }
@@ -122,10 +121,7 @@ struct Matrix6kVoiceModState
         releaseVelocity = std::clamp(relVel01, 0.0f, 1.0f);
         gate = 0.0f;
         for (auto& es : env)
-        {
-            if (es.stage != Matrix6kEnvState::Stage::Idle)
-                es.stage = Matrix6kEnvState::Stage::Release;
-        }
+            if (es.stage != Matrix6kEnvState::Stage::Idle) es.stage = Matrix6kEnvState::Stage::Release;
     }
 
     [[nodiscard]] float readSource(int srcId, const Matrix6kGlobalModState& g) const noexcept
@@ -156,7 +152,8 @@ struct Matrix6kVoiceModState
         }
     }
 
-    [[nodiscard]] float sumDest(int destId, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    template <typename LawFn>
+    [[nodiscard]] float sumDestWithLaw(int destId, const Matrix6kPatch& p, const Matrix6kGlobalModState& g, LawFn&& law) const noexcept
     {
         static constexpr std::array<int, kFixedModCount> kFixedSrc {
             4, 5, 4, 5, 1, 15, 13, 2, 13, 13, 13, 7, 8, 13, 3, 15, 15, 9
@@ -169,48 +166,47 @@ struct Matrix6kVoiceModState
         {
             const int amt = p.fixedMods[static_cast<std::size_t>(i)];
             if (amt != 0 && kFixedDst[static_cast<std::size_t>(i)] == destId)
-                sum += readSource(kFixedSrc[static_cast<std::size_t>(i)], g) * (static_cast<float>(amt) / 63.0f);
+                sum += readSource(kFixedSrc[static_cast<std::size_t>(i)], g) * law(amt);
         }
         for (const auto& m : p.matrix)
         {
             if (m.amount != 0 && m.source > 0 && m.destination == destId)
-                sum += readSource(m.source, g) * (static_cast<float>(m.amount) / 63.0f);
+                sum += readSource(m.source, g) * law(m.amount);
         }
-        return std::clamp(sum, -2.0f, 2.0f);
+        return sum;
     }
+
+    [[nodiscard]] float sumPitchSemis(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, modAmountPitchSemis), -36.0f, 36.0f); }
+    [[nodiscard]] float sumShapeNorm(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, modAmountShapeNorm), -2.0f, 2.0f); }
+    [[nodiscard]] float sumOtherNorm(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, modAmountOtherNorm), -1.5f, 1.5f); }
+    [[nodiscard]] float sumLevelNorm(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, [](int a) { return static_cast<float>(a) / 63.0f; }), -1.5f, 1.5f); }
+    [[nodiscard]] float sumParamCurve(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, modAmountParamCurve), -1.5f, 1.5f); }
+    [[nodiscard]] float sumLfoSpeedSteps(int d, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) const noexcept
+    { return std::clamp(sumDestWithLaw(d, p, g, [](int a) { return static_cast<float>(a); }), -63.0f, 63.0f); }
 
     void stepControl(float dt, const Matrix6kPatch& p, const Matrix6kGlobalModState& g) noexcept
     {
-        // Portamento
-        const float portaMod = sumDest(static_cast<int>(ModDest::PortaRate), p, g);
-        const float portaSec = portamentoTimeSec(static_cast<float>(p.portaRate) + portaMod * 32.0f);
-        if (portaSec <= 1.0e-4f)
-            glideNote = noteHeld;
-        else if (p.lagMode >= 2)
-        {
-            const float coeff = 1.0f - std::exp(-dt / (portaSec * 0.35f));
-            glideNote += (noteHeld - glideNote) * coeff;
-        }
-        else
-        {
+        const float portaSec = portamentoTimeSec(static_cast<float>(p.portaRate) + sumParamCurve(static_cast<int>(ModDest::PortaRate), p, g) * 63.0f);
+        if (portaSec <= 1.0e-4f) glideNote = noteHeld;
+        else if (p.lagMode >= 2) glideNote += (noteHeld - glideNote) * (1.0f - std::exp(-dt / (portaSec * 0.35f)));
+        else {
             const float maxStep = (12.0f / portaSec) * dt;
-            const float diff = noteHeld - glideNote;
-            glideNote += std::clamp(diff, -maxStep, maxStep);
+            glideNote += std::clamp(noteHeld - glideNote, -maxStep, maxStep);
         }
         glideSrc = std::clamp((glideNote - 36.0f) / 60.0f, 0.0f, 1.0f);
 
-        // Tracking generator (5-point piecewise linear)
-        const float trkIn = std::clamp(readSource(p.trackSource, g), 0.0f, 1.0f);
-        const float scaled = trkIn * 4.0f;
-        const int idx = std::clamp(static_cast<int>(scaled), 0, 3);
-        const float frac = scaled - static_cast<float>(idx);
+        const float trkIn = std::clamp(readSource(p.trackSource, g), 0.0f, 1.0f) * 4.0f;
+        const int idx = std::clamp(static_cast<int>(trkIn), 0, 3);
         const float ptA = static_cast<float>(p.trackPoints[static_cast<std::size_t>(idx)]) / 63.0f;
         const float ptB = static_cast<float>(p.trackPoints[static_cast<std::size_t>(idx + 1)]) / 63.0f;
-        trackOut = ptA + (ptB - ptA) * frac;
+        trackOut = ptA + (ptB - ptA) * (trkIn - static_cast<float>(idx));
 
-        // Ramps
-        for (int i = 0; i < 2; ++i)
-        {
+        for (int i = 0; i < 2; ++i) {
             auto& r = ramp[static_cast<std::size_t>(i)];
             if (r.active) {
                 r.level = std::min(1.0f, r.level + rampRateToPerSec(static_cast<float>(p.ramp[static_cast<std::size_t>(i)].rate)) * dt);
@@ -218,13 +214,12 @@ struct Matrix6kVoiceModState
             }
         }
 
-        // LFOs 1 & 2
         for (int i = 0; i < 2; ++i) {
             const auto& lp = p.lfo[static_cast<std::size_t>(i)];
             auto& ls = lfo[static_cast<std::size_t>(i)];
             const int spdDst = (i == 0) ? static_cast<int>(ModDest::Lfo1Speed) : static_cast<int>(ModDest::Lfo2Speed);
             const int ampDst = (i == 0) ? static_cast<int>(ModDest::Lfo1Amp) : static_cast<int>(ModDest::Lfo2Amp);
-            const float hz = lfoSpeedToHz(static_cast<float>(lp.speed) + sumDest(spdDst, p, g) * 32.0f);
+            const float hz = lfoSpeedToHz(static_cast<float>(lp.speed) + sumLfoSpeedSteps(spdDst, p, g));
             const float prevPhase = ls.phase;
             ls.phase += hz * dt;
             const bool wrapped = (ls.phase >= 1.0f);
@@ -235,7 +230,7 @@ struct Matrix6kVoiceModState
             if (lp.wave == 0) w = (ls.phase < 0.5f) ? (ls.phase * 4.0f - 1.0f) : (3.0f - ls.phase * 4.0f);
             else if (lp.wave == 1) w = ls.phase * 2.0f - 1.0f;
             else if (lp.wave == 2) w = 1.0f - ls.phase * 2.0f;
-            else if (lp.wave == 3) w = (ls.phase < 0.5f) ? 1.0f : -1.0f;
+            else if (lp.wave == 3) w = (ls.phase < 0.5f) ? 1.0f : 0.0f;
             else if (lp.wave == 4 || lp.wave == 5) {
                 if (wrapped || lp.wave == 5) {
                     const std::uint16_t bit = ((ls.lfsr >> 0) ^ (ls.lfsr >> 2) ^ (ls.lfsr >> 3) ^ (ls.lfsr >> 5)) & 1u;
@@ -248,13 +243,11 @@ struct Matrix6kVoiceModState
                 w = ls.heldRandom;
             }
             if (lp.lag) { ls.lagged += (w - ls.lagged) * (1.0f - std::exp(-dt * hz * 6.0f)); w = ls.lagged; }
-            const float amp = std::clamp(static_cast<float>(lp.amplitude) / 63.0f + sumDest(ampDst, p, g), 0.0f, 1.0f);
+            const float amp = std::clamp(static_cast<float>(lp.amplitude) / 63.0f + sumParamCurve(ampDst, p, g), 0.0f, 1.0f);
             ls.out = w * amp;
         }
 
-        // Envelopes 1, 2, 3
-        for (int i = 0; i < 3; ++i)
-        {
+        for (int i = 0; i < 3; ++i) {
             const auto& ep = p.env[static_cast<std::size_t>(i)];
             auto& es = env[static_cast<std::size_t>(i)];
             const int baseDst = static_cast<int>(ModDest::Env1Delay) + i * 5;
@@ -267,12 +260,15 @@ struct Matrix6kVoiceModState
                 if (es.delayRemaining <= 0.0f) es.stage = Matrix6kEnvState::Stage::Attack;
             }
             if (es.stage == Matrix6kEnvState::Stage::Attack) {
-                const float tAtk = envTimeToSeconds(static_cast<float>(ep.attack) + sumDest(baseDst + 1, p, g) * 32.0f, 0.0012f, 12.0f);
-                es.level = std::min(1.0f, es.level + dt / tAtk);
-                if (es.level >= 1.0f) es.stage = Matrix6kEnvState::Stage::Decay;
+                const float rAtk = std::clamp(envRateFromParam(static_cast<float>(ep.attack)) - sumParamCurve(baseDst + 1, p, g) * 255.0f, 4.0f, 256.0f);
+                if (rAtk >= 255.5f) { es.level = 1.0f; es.stage = Matrix6kEnvState::Stage::Decay; }
+                else {
+                    es.level = std::min(1.0f, es.level + dt / envStageTimeSec(rAtk));
+                    if (es.level >= 1.0f) es.stage = Matrix6kEnvState::Stage::Decay;
+                }
             } else if (es.stage == Matrix6kEnvState::Stage::Decay) {
-                const float tDec = envTimeToSeconds(static_cast<float>(ep.decay) + sumDest(baseDst + 2, p, g) * 32.0f, 0.002f, 14.0f);
-                es.level += (sus - es.level) * (1.0f - std::exp(-dt / (tDec * 0.25f)));
+                const float rDec = std::clamp(envRateFromParam(static_cast<float>(ep.decay)) - sumParamCurve(baseDst + 2, p, g) * 255.0f, 4.0f, 256.0f);
+                es.level += (sus - es.level) * (1.0f - std::exp(-dt / envStageTimeSec(rDec)));
                 if (std::fabs(es.level - sus) < 0.002f) {
                     es.level = sus;
                     es.stage = dadr ? Matrix6kEnvState::Stage::Release : (freeRun && gate > 0.5f ? Matrix6kEnvState::Stage::Attack : Matrix6kEnvState::Stage::Sustain);
@@ -281,14 +277,14 @@ struct Matrix6kVoiceModState
                 es.level = sus;
                 if (dadr || gate < 0.5f) es.stage = Matrix6kEnvState::Stage::Release;
             } else if (es.stage == Matrix6kEnvState::Stage::Release) {
-                const float tRel = envTimeToSeconds(static_cast<float>(ep.release) + sumDest(baseDst + 3, p, g) * 32.0f, 0.002f, 16.0f);
-                es.level *= (1.0f - (1.0f - std::exp(-dt / (tRel * 0.25f))));
+                const float rRel = std::clamp(envRateFromParam(static_cast<float>(ep.release)) - sumParamCurve(baseDst + 3, p, g) * 255.0f, 4.0f, 256.0f);
+                es.level *= std::exp(-dt / envStageTimeSec(rRel));
                 if (es.level < 1.0e-4f) {
                     es.level = 0.0f;
                     es.stage = (freeRun && gate > 0.5f) ? Matrix6kEnvState::Stage::Attack : Matrix6kEnvState::Stage::Idle;
                 }
             }
-            const float envAmp = std::clamp(static_cast<float>(ep.amplitude) / 63.0f + sumDest(baseDst + 4, p, g), 0.0f, 1.0f);
+            const float envAmp = std::clamp(static_cast<float>(ep.amplitude) / 63.0f + sumParamCurve(baseDst + 4, p, g), 0.0f, 1.0f);
             es.out = es.level * envAmp;
         }
     }

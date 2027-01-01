@@ -93,7 +93,7 @@ struct Matrix6kPatch
     int keyboardMode { 0 };    // 0=Reassign, 1=Rotate, 2=Unison, 3=Rob
 
     // DCO 1
-    int dco1Freq { 24 };       // 0..63 (semitones above C0)
+    int dco1Freq { 0 };        // 0..63 (0 = 8' concert pitch)
     int dco1Shape { 0 };       // 0..63 (0=saw, 63=tri)
     int dco1Pw { 31 };         // 0..63
     int dco1Levers { 3 };      // 0=Off, 1=Bend, 2=Vib, 3=Both
@@ -102,7 +102,7 @@ struct Matrix6kPatch
     bool dco1Click { false };
 
     // DCO 2
-    int dco2Freq { 24 };       // 0..63
+    int dco2Freq { 0 };        // 0..63 (0 = 8' concert pitch)
     int dco2Shape { 0 };       // 0..63
     int dco2Pw { 31 };         // 0..63
     int dco2Levers { 3 };      // 0..3
@@ -113,7 +113,7 @@ struct Matrix6kPatch
     int syncMode { 0 };        // 0=Off, 1=Soft, 2=Medium, 3=Hard
 
     // Mix / VCF / VCA
-    int dcoMix { 0 };          // 0..63 (0=DCO1, 63=DCO2)
+    int dcoMix { 63 };         // 0..63 (63=DCO1, 31=50/50, 0=DCO2)
     int vcfFreq { 127 };       // 0..127
     int vcfRes { 0 };          // 0..63
     int vcfLevers { 3 };       // 0..3
@@ -150,10 +150,10 @@ struct Matrix6kPatch
     float stereoSpread { 0.25f };      // 0..1
     int voiceCount { 0 };              // 0=6 voices, 1=12 voices
     int bendRangeSemitones { 2 };      // 0..24
-    int vibratoSpeed { 32 };           // 0..63
+    int vibratoSpeed { 40 };           // 0..63
     int vibratoWave { 0 };             // 0..5
-    int vibratoAmp { 18 };             // 0..63
-    int vibratoModWheel { 32 };        // 0..63
+    int vibratoAmp { 0 };              // 0..63
+    int vibratoModWheel { 28 };        // 0..63
 };
 
 } // namespace abd::matrix6k::dsp
