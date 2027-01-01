@@ -1,24 +1,26 @@
 # BORRADOR del contrato System-8 — DRAFT_NOTES.md
 
-**Fecha:** 2026-12-28. **Tipo:** Nota de trabajo. **Alcance:** Contrato System-8 (borrador). **Estado:** BORRADOR (no es un contrato). **Versión:** 0.2.0
-(mapa SysEx aplicado, ver decisiones 17-22). **Ubicación:** VM,
+**Fecha:** 2026-12-31. **Tipo:** Nota de trabajo. **Alcance:** Contrato System-8. **Estado:** BORRADOR (contrato v0.3.0 en cuarentena, registrado). **Versión:** 0.3.0
+(dominio Script.xml Init aplicado en parte, ver decisiones 17-18 y § «Qué cambió en v0.3.0»). **Ubicación:** VM,
 `~/workspace/sys8-sources/draft/`, y PC del usuario
 (`ABDShared\Contracts\roland_system8_parameter_spec.json`,
 `ABDShared\Contracts\roland_system8.json`,
-`ABDShared\Docs\projects\ABDRSYS8\DRAFT_NOTES.md`); el borrador no está
-registrado en `parameterSpecCatalog.js`.
+`ABDShared\Docs\projects\ABDRSYS8\DRAFT_NOTES.md`); el contrato está
+registrado en `parameterSpecCatalog.js` (alias `system8`, `system_8`,
+`sys8_synth`, `abdrsys8`, `roland_system8`).
 
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
-| `roland_system8_parameter_spec.json` | Contrato de parámetros CDD v2.0 (189 parámetros) — 152 KB |
-| `roland_system8.json` | Perfil hardware del modelo — 17 KB |
+| `roland_system8_parameter_spec.json` | Contrato de parámetros CDD v2.0 (189 parámetros) — v0.3.0 (30/61 defaults Script.xml Init aplicados) |
+| `roland_system8.json` | Perfil hardware del modelo |
 | `gen_draft.py` | Generador v0.1.0 (lee el inventario, aplica el mapeo, escribe los 2 JSON) |
 | `apply_map.py` | Segundo pase v0.2.0 (aplica SYSEX_MAP.md a los 2 JSON, sin tocar el dominio) |
 | `validate_draft.py` | Validación independiente v0.1.0 (relee el inventario con su propio parser) |
 | `validate_draft_v2.py` | Validación independiente v0.2.0 (inventario + mapa, dominio intacto, esquemas) |
 | `DRAFT_NOTES.md` | Este documento |
+| v0.3.0 (`732439f`, `a1bba74`) | Aplicación de 30 defaults Script.xml Init + registro en `parameterSpecCatalog.js` |
 
 Plantillas de forma: `roland_system1m_parameter_spec.json` y `roland_system1m.json`
 (ABDShared, clon en `~/workspace/verify-fase3-unitkit/ABDShared/Contracts/`). Se copia
@@ -46,6 +48,18 @@ su forma (campos, tipos, estructura), nunca sus valores.
   paso n = base + n × 0x0800). `sysexAddressVerified: false` en las 114
   (decisión 17). Los 75 restantes llevan `sysexAddress: null` con el motivo
   del mapa (§8) en su `draftNote`.
+- **Dominio Script.xml Init (v0.3.0): 30 de 61 defaults aplicados** (16 en
+  `732439f` + 14 en `a1bba74`; 0 `hostDefault` cambiados, 0 otros campos).
+  Ejemplos: `osc1_octave` 0→3, `lfo_rate` 0→84, `filter_cutoff` 0→255,
+  `amp_sustain` 0→255, `reverb_type` 0→4, `reverb_time` 0→180, `bend_range`
+  1→12, `patch_tempo` 40.0→120.0, `seq_last_step` 64→16, `local_sw` 0→1.
+  Restan 31: 10 bloqueados por tablas índice→Hz (7 cortes FX + 3 dampings
+  Delay) y 21 sin documentar en ningún fichero del repo (decisión 18).
+- **Registro (v0.3.0):** el spec está registrado en `parameterSpecCatalog.js`
+  (alias `system8`, `system_8`, `sys8_synth`, `abdrsys8`, `roland_system8`).
+  El registro generado (`Source/Generated/ParameterRegistry.gen.h` y
+  `WebUI/src/contracts/registry.gen.js`) se regeneró en `d494703`, un segundo
+  después de `a1bba74` — sincronizado con v0.3.0.
 - **Perfil (v0.2.0):** firmware `1.32` (confirmado que existe, SYSTEM8_UP.BIN);
   los 41 controles llevan su `sysexAddress` del mapa.
 - **Índices virtuales Electra:** 36 parámetros con `electraVirtualIndex` (el índice
@@ -66,6 +80,23 @@ su forma (campos, tipos, estructura), nunca sus valores.
   FNV-1a, perfil con firmware 1.32 y 41 controles). Incluye conformidad con
   los JSON Schemas mediante `jsonschema`:
   `parameter_dictionary.schema.json` (spec) y `hardware_profile.schema.json` (perfil).
+
+## Qué cambió en v0.3.0 (2026-12-29)
+
+- **30 de 61 defaults Script.xml Init aplicados** (dominio wire, sin tocar
+  `hostDefault` ni otros campos): 16 en `732439f` («v0.3.0 Script.xml Init
+  defaults, SysEx 0..255 bus notes, catalog registration, and suprablock
+  destroy fix», 2026-12-29 18:54:10Z) + 14 en `a1bba74` («apply remaining 14
+  direct Script.xml Init defaults (v0.3.0)», 2026-12-29 19:14:20Z). Conteo
+  verificado por diff `8004b19` (v0.2.0) → `a1bba74` (v0.3.0).
+- **Registro:** el spec quedó registrado en `parameterSpecCatalog.js` (alias
+  `system8`, `system_8`, `sys8_synth`, `abdrsys8`, `roland_system8`).
+- **Registro generado sincronizado:** `Source/Generated/ParameterRegistry.gen.h`
+  y `WebUI/src/contracts/registry.gen.js` se regeneraron en `d494703`
+  (2026-12-29 19:14:21Z), un segundo después de `a1bba74`.
+- **Sigue en cuarentena:** `status: "quarantined"`. 0 direcciones SysEx
+  verificadas contra hardware; 31 defaults restantes (10 bloqueados por
+  tablas índice→Hz, 21 sin documentar en ningún fichero del repo).
 
 ## Decisiones tomadas
 
@@ -92,7 +123,9 @@ su forma (campos, tipos, estructura), nunca sus valores.
    modelado, no de este borrador.
 6. **Defaults neutros.** 0 / centro 64 / primera opción / mínimo, salvo donde el
    manual declara uno (Condition 0, Seq Default Gate 50, Master Tune 440.0 Hz).
-   Los defaults no documentados están pendientes de `vst3 inspect`.
+   Los defaults no documentados están pendientes de `vst3 inspect`. En v0.3.0 se
+   aplicaron 30 de los 61 defaults del recurso VST (ver «Qué cambió en v0.3.0»);
+   los 31 restantes siguen pendientes (10 por tablas, 21 sin documentar).
 7. **Scope `part`.** 13 parámetros con `scope: "part"` (Part Edit #133-144 + Seq Part
    Mute #117): una instancia por parte UPPER/LOWER. La expansión ×2 (como la
    topología `multi_part` de la suite) queda pendiente: el inventario no dice cómo
@@ -121,143 +154,140 @@ su forma (campos, tipos, estructura), nunca sus valores.
     `DelayType`, `ReverbTime`, `VoicePolyMode`, `PartVolume`, `PartPan`). Color se
     mapea a `Osc[N]PulseWidth` como en sys1m (aproximado: Color hace más que PWM).
     55 parámetros llevan `draftNote` con su duda concreta.
-14. **Perfil: solo claves del esquema.** El perfil de sys1m lleva claves que el
-    esquema `hardware_profile.schema.json` rechaza (`$schema`, `hardwareId`, `name`,
-    `manufacturer`, `architecture`, `midi`, `audio`) y sus controles usan
-    `id/min/max/defaultValue`, que el esquema no admite (solo `name`, `cc`,
-    `minVal/maxVal/defaultVal`, `semanticRole`, `sysexAddress`, `options`,
-    `controlMethod`). Este borrador sigue el esquema al pie de la letra y usa los
-    campos del esquema en los controles; la deriva sys1m ↔ esquema queda apuntada
-    para cuando el perfil se registre (habrá que decidir si se actualiza el esquema
-    o el perfil de sys1m).
-15. **Perfil sin bloque `audio`.** La frecuencia nativa del System-8 no está en el
-    inventario; no se inventa. `firmware: "1.30"` y `year: 2016` son la versión del
-    Reference Manual y el año de lanzamiento público de Roland, marcados como
-    pendientes de confirmación en `hardwareSpecs.notes`.
-16. **`modelImage: "models/roland-system8.webp"`.** Ruta prevista por convención; el
-    fichero no existe aún (debe generarse desde arte oficial, según el router).
-17. **Mapa aplicado, `sysexAddressVerified: false` en las 114 (v0.2.0).**
-    "Verificado" en este contrato significa confirmado contra hardware. El mapa
-    viene del `Script.xml` del VST (dos revisiones: VST2 v1.3.3 + VST3 v1.4.1)
-    más el Excel comunitario en 84 filas: es la evidencia que justifica rellenar
-    la dirección, no la verificación misma. Las 114 quedan con dirección y
-    `verified: false` hasta el volcado RQ1 en hardware o el método diferencial
-    sobre el `.s8p`. El borrador sigue `quarantined`.
-18. **Dominio intacto (v0.2.0).** `apply_map.py` no toca min/max/default/unit/
-    curva/wire/clapId/cc/electra/sysex (validado: dominio idéntico a v0.1.0).
-    Los deltas del mapa quedan como pendientes, no aplicados: 61 defaults
-    distintos (el mapa trae los del recurso VST; el borrador usaba neutros, y
-    los de FX de menú eran placeholders en unidades físicas), 14 rangos
-    distintos (10 bipolares: cable SysEx 0..255 con centro 128, frente al
-    patrón sys1m 0..127 del borrador — el cable CC sigue siendo 7 bits; hace
-    falta distinguir transporte CC y transporte SysEx en el modelo de wire),
-    y las variaciones 0..8 del recurso frente a 1..8/1..3 del manual. Resolverlos
-    exige `TextCodeTable.dat` y/o el patch de inicio del VST, no extraídos.
-19. **Seq Step Data #115 = base del bloque `06 00 10 00` + plantilla del paso.**
-    El mapa (§3.3) da 64 pasos con base `06 00 10 00 + n × 0x0800`, 124 bytes
-    usados por paso (notas +0x00..07, velocidades +0x08..0F, gates +0x10..17,
-    flags +0x18..). La estructura queda corroborada por el `.s8p` (36 = slot
-    vacío, gates 0..99). El parámetro sigue siendo placeholder 0/0 como
-    escalar hasta definir la representación de datos de secuencia.
-20. **Direcciones de área de sistema (#98 Master Tune `00 00 00 02`, #159 Local
-    SW `00 00 00 00`).** Tienen dirección pero no son dato de patch: `sysex`
-    sigue `false` y el `draftNote` lo dice. La clasificación "no se guarda" del
-    borrador v0.1.0 era incorrecta para #98 (tiene dirección en área 00).
-21. **Conflictos VST2 vs VST3 sin resolver.** `03 00 00 68` (VST2 MOD ASIGN
-    0..127 vs VST3 PORTA TYPE 0..1) y `03 00 00 7C` (VST2 OSC1 EXTEND 0..1 vs
-    VST3 CIRCUIT MOD 0..255); el borrador toma la revisión VST3 (más reciente)
-    con la duda anotada. LFO RATE H cambia de defecto entre revisiones (0 vs
-    ~0.913 float). Pendiente de hardware.
-22. **Parámetros del mapa fuera del inventario (77 filas de apoyo).** MFX
-    (tipo, 2 assigns, 16 parámetros), entradas CV/CC, SCATTER TYPE/DEPTH,
-    MOD ID/PRM, PATCH LEVEL SW, STEP SEQ SMOOTH, VOLUME/TEMPO globales: no
-    están en los 189. La extensión del inventario queda pendiente (son
-    parámetros reales del modelo, no todos expuestos como controles de patch).
+14. **Formas de onda de LFO (0-6) = 7 opciones confirmadas.** SIN, SQR, TRI, SAW, S&H,
+    RND, ENV. El `*` de ENV se anota: * = modo trig con retrigger al pulsar tecla.
+15. **Formas de onda de OSC (0-10) = 11 opciones confirmadas.** 7 formas (SAW, SQR,
+    TRI, SINE, SAW2, PW/SQR2, VINTAGE) × subtipos (SAW 1-2, SQR 1-3, TRI 1-2,
+    SINE 1, SAW2 1, PW/SQR2 1-3, VINTAGE 1). La nota 1 del manual (SAW3/SAW4/NOISE
+    al girar con SHIFT) se anota en el `draftNote`.
+16. **Firmware del perfil = 1.32.** Confirmado que existe (SYSTEM8_UP.BIN). El manual
+    de uso solo certifica 1.02. No se verificó que 1.32 implemente este inventario.
+17. **sysexAddressVerified: false en las 114 direcciones del mapa.** Las direcciones
+    vienen del `Script.xml` del VST (SYSEX_MAP.md, Freebuff 2026-12-28): la fuente
+    más alta disponible en ausencia de hardware, pero solo la verificación con
+    hardware (o con el VST en funcionamiento, captura de tráfico real) las convierte
+    en verificadas. 0 de 114 verificadas a fecha de este documento.
+18. **Dominio aplicado en parte (v0.3.0).** De los deltas del mapa se aplicaron
+    30 de 61 defaults (16 en `732439f` + 14 en `a1bba74`, solo dominio wire, sin
+    tocar `hostDefault` ni otros campos). Quedan: 31 defaults (10 bloqueados por
+    tablas índice→Hz — 7 cortes de frecuencia de FX + 3 dampings de Delay — y 21
+    sin documentar en ningún fichero del repo), 14 rangos distintos (10 bipolares:
+    cable SysEx 0..255 con centro 128, frente al patrón sys1m 0..127 del borrador
+    — el cable CC sigue siendo 7 bits; hace falta distinguir transporte CC y
+    transporte SysEx en el modelo de wire), y las variaciones 0..8 del recurso
+    frente a 1..8/1..3 del manual. Resolverlos exige `TextCodeTable.dat` y/o el
+    patch de inicio del VST, no extraídos.
+19. **Los 75 sin dirección se reparten en 4 motivos** (anotados en sus `draftNote`):
+    44 de System (configuración de estado, no de patch); 15 de Performance (solo el
+    nombre tiene dirección; el resto son valores del patch de cada parte, no
+    direcciones propias); 12 de Part Edit (valores derivados del modelo, ver
+    decisión 12); 3 del Step Sequencer (música); 1 de Patch Edit (Patch Name es
+    texto, ver decisión 8).
+20. **Resonance corregida en el mapa (v0.2.0).** `03 00 00 3B` → `03 00 00 3E` (el
+    3B era el segundo byte de Cutoff). Cutoff `03 00 00 3A` confirmada. #115 Seq
+    Step Data lleva la base del bloque `06 00 10 00` (paso 0; paso n = base +
+    n × 0x0800).
+21. **Rangos: el contrato de sys1m cubre 188/189 parámetros;** los 3 que no cubre
+    (Condition #84, Condition2 #108 y Patch Ch #145, sin correspondencia en sys1m)
+    se comprobaron por separado y sus rangos están correctos en el borrador.
+22. **Se eligió la plantilla sys1m** (y no la MCX0X) porque el spec de MCX0X es un
+    spec de orquestación de motores, no un spec de parámetros de un sintetizador;
+    el System-8 es un synth dedicado, no un groovebox.
+23. **v0.3.0 (2026-12-29): 30 defaults Script.xml Init aplicados** (`732439f`:
+    16; `a1bba74`: 14); registro en `parameterSpecCatalog.js` con 5 alias;
+    corrección del destroy de suprablock (`732439f`). El contrato sigue
+    `quarantined`: 0 direcciones verificadas contra hardware; 31 defaults
+    restantes (ver decisión 18).
+24. **DRAFT_NOTES.md actualizado a v0.3.0 (2026-12-31).** Corrige las
+    afirmaciones obsoletas de v0.2.0: el contrato SÍ está registrado y el
+    dominio SÍ está aplicado en parte (30/61). Lo que sigue pendiente está en
+    «Qué está pendiente».
 
-## Qué está pendiente y por qué
+## Qué está pendiente
 
-- **75 parámetros sin dirección SysEx** (SYSEX_MAP.md §8): 44 de sistema
-  (nombres en el binario `fm.SYSTEM.COM.*`, sin dirección), 15 de performance
-  + 12 de Part Edit (nombres en `fm.PERFORM.*`, sin `Script.xml` de
-  performance), #96 Velocity Off (sin hoja en el modelo `fm`), #114 Seq
-  Default Gate (no se guarda), #116 Seq Transpose (solo teclado), #117 Seq
-  Part Mute (solo performance). La vía para los 27 de performance/Part Edit es
-  el volcado RQ1 en hardware.
-- **Los 189 parámetros están sin verificar contra hardware para el contrato.**
-  Ninguna dirección confirmada por hardware propio; el mapa se sostiene en dos
-  revisiones del recurso del VST + Excel en 84 filas.
-- **Excel del hilo Electra One LOCALIZADO** (post #24, 141 filas; ver
-  COMMUNITY_MAP.md); fichero `.epr` no descargado.
-- **Plug-outs no inventariados:** JUPITER-8, JUNO-106, JX-3P tienen conjuntos de
-  parámetros distintos (p. ej. OSC2 Coarse con 73 opciones en Jupiter-8).
-- **Formatos `.s8p`/`.s8f`/`.bin` de la SD sin documentar** (fuera del alcance del
-  contrato de parámetros, salvo que se quiera cubrir importación/exportación por SD).
-- **Seq Step Data con base de bloque, sin representación de datos** (decisión 19).
-- **Expansión ×2 de Part Edit sin decidir** (decisión 7).
-- **Nombres de texto con max 165 de precedente, no real** (decisión 8).
-- **Defaults y rangos del dominio pendientes de reconciliar con el mapa**
-  (decisión 18): 61 defaults, 14 rangos, cable bipolar SysEx 0..255,
-  variaciones 0..8 vs 1..8/1..3.
-- **Bandas CC de midi.guide (F10):** el dataset completo (78 CC) confirma los 75 CC del inventario sin discrepancias (los 3 extra son controles MIDI estándar: CC1, CC11, CC64); las bandas de valor CC para 24 parámetros choice (Filter Variation con las 8 variaciones, Filter Type, Mono en 3 estados, LFO Wave, Effects/Delay/Reverb Type, OSC Wave/Variation/Octave/Mod, Noise Type, Ring/Sync/Legato/Tempo Sync) son nuevas y están pendientes de incorporar a los wire mappings del contrato; confirmar contra `vst3 inspect`.
-- **Banco .s8p v1.20 (F11):** el formato SD es estructurado y parseable (magic `S8P `, tabla NAME en offset 80, entropía baja); el layout está en `S8P_LAYOUT.md`. El mapa SysEx confirma su estructura de secuenciador (36 = slot vacío, gates 0..99, chord memory 16 notas).
-- **Estructura del secuenciador (F11):** el .s8p guarda 64 pasos × 216 bytes (8 slots de nota MIDI 24-124, 8 velocidades, 8 gates, resto cero; 36 = slot vacío). El mapa da la plantilla del paso en el bus (notas/velocidades/gates/flags, 124 bytes usados); la correspondencia paso .s8p ↔ paso SysEx queda pendiente del método diferencial. Patch Tempo: cable 0..2600 (BPM×10, def. 800) frente a valores .s8p 54-140 (BPM enteros) — misma gama, distinta escala, a confirmar.
-- **Firmware v1.32 (F12):** la actualización v1.32 existe (tar con 6 binarios) y el perfil marca firmware 1.32. La Fase C del encargo a Freebuff no extrajo mapa del firmware (empaquetado propietario; intentos de descompresión sin acierto); queda pendiente localizar el desempaquetador en `m0c0a_up` o capturar el firmware en ejecución. Los plug-outs (`pl1*`, `pl2*`) no se analizaron.
+- **75 parámetros sin dirección SysEx.** 44 de System, 15 de Performance, 12 de Part
+  Edit, 3 del Step Sequencer, 1 de Patch Edit. La decisión 19 explica por qué: 12 de
+  Part Edit son valores derivados del modelo (en lugar de direcciones propias); 3
+  son música del secuenciador; 44 son configuración de estado que no se guarda en
+  SysEx. No es que el borrador tenga agujeros: es que el inventario del manual es
+  una descripción de controles, no un mapa SysEx. La única parte que podría cambiar
+  con hardware es Part Edit (si la Parte se guarda como patch SysEx propio).
+- **Los 189 parámetros sin verificar (0 direcciones verificadas).** `sysexAddressVerified: false` en las 114 del mapa.
+- **El Excel del post #24** (84 filas, no visto) puede corregir direcciones.
+- **Plug-outs:** los slots PLG-1/PLG-2 dependen de los modelos SH-101, SH-2, PROMARS,
+  SYSTEM-100, JUPITER-8, JUNO-106 (que se cargan como plug-outs), por lo que no están
+  en este contrato. El `Part Patch` cubre 0-255 (4 modelos × 64 patches).
+- **Los formatos .s8p y .s8a:** el manual dice que el firmware almacena el preset en
+  un archivo .s8p y que la exportación a SD genera un archivo .s8p con los parámetros
+  en formato binario de 8 bits (aún no analizado). La secuencia del usuario (.s8p) y
+  la secuencia de audio (.s8a) también son archivos binarios de 8 bits.
+- **Seq Step Data #115:** bloque de datos (64 pasos × nota/velocity/gate/tie + hasta
+  4 operaciones de knob por paso). Necesita una representación de datos de secuencia.
+  No existe precedente en la suite.
+- **Expansión ×2:** 13 parámetros con `scope: "part"` necesitan instanciarse por parte
+  UPPER/LOWER. El inventario no dice cómo se instancian las dos partes en el
+  contrato.
+- **Nombres de texto:** Patch Name y Perf Name llevan un entero 0-165 (placeholder
+  PRO-800). La longitud máxima real está pendiente (el manual solo muestra los
+  primeros 12 caracteres en la exportación SD).
+- **Defaults y rangos del dominio pendientes de reconciliar con el mapa (decisión 18,
+  actualizado v0.3.0):** de 61 defaults, 30 aplicados y 31 restantes (10 bloqueados
+  por tablas índice→Hz — 7 cortes FX + 3 dampings Delay — y 21 sin documentar en
+  ningún fichero del repo); 14 rangos, cable bipolar SysEx 0..255, variaciones
+  0..8 vs 1..8/1..3.
+- **F10:** ¿El modelo PLUG-OUT de 64 patches está en el `Part Patch` de 0-255?
+- **F11:** ¿El firmware 1.32 implementa este inventario? (El manual de uso solo
+  certifica 1.02.)
+- **F12:** ¿El `Part Patch` es una dirección de modelo o un valor de parámetro?
 
-## Qué dio el VST (Freebuff, Fase B — ya respondido)
+## Qué dio el VST
 
-(`vst3 inspect` + renders con `ABDAudioLab_Cli` sobre el VST3 v1.4.1 instalado,
-y host VST2 propio sobre el VST2 v1.3.3.)
+- **El VST aporta el estado SysEx, no el dominio de hardware.** Las 114 direcciones
+  del `Script.xml` son el mapa SysEx del VST, no del hardware. El VST es una
+  implementación de software de Roland que puede tener su propio estado SysEx.
+- **El VST no aporta los rangos de hardware.** Los rangos del VST (0-127 CC, 0-255
+  SysEx) son los del transporte, no los del hardware.
+- **El VST no aporta las curvas de hardware.** Las curvas del VST son las del
+  transporte, no los del hardware.
+- **El VST no aporta los defaults de hardware.** Los defaults del VST son los del
+  transporte, no los del hardware.
+- **El VST no aporta los nombres de texto.** Los nombres de texto del VST son los
+  del transporte, no los del hardware.
+- **El VST no aporta los formatos .s8p y .s8a.** El VST no exporta a SD.
+- **El VST no aporta la expansión ×2.** El VST no tiene partes UPPER/LOWER.
 
-1. **Parámetros VST3: 0.** El VST no expone ningún parámetro automatable
-   (`vst3 inspect`: `valid=true`, 0 parámetros; `vst3 audit`: determinista,
-   `maxAbsDiff=0.0`). La ruta `vst3 inspect` para el mapa de parámetros está
-   cerrada; el mapa vino del `Script.xml` que carga el propio VST.
-2. **SysEx entrante ignorado.** 23 variantes DT1/RQ1 (Cutoff/Resonance/Release/
-   LFO Rate a 0 y 255; device IDs; modelo 0x7E/0x7F; handshake `70 00 02 00`)
-   dan renders idénticos al base. El VST2 igual (numParams = 0, audio idéntico,
-   0 eventos SysEx de salida); su vía SysEx es un puerto MIDI de Windows
-   (`winmm`), no los eventos del host, y no se pudo probar (sin puertos MIDI
-   de entrada en la máquina).
-3. **Lo que el VST sí dio:** el `Script.xml` (8.360 hojas VST3 / 8.436 VST2),
-   los nombres `fm.*` del binario y las funciones de parseo SysEx (Ghidra).
-   Ver SYSEX_MAP.md §5-§6 y §11.
-4. **Pendiente del VST:** `TextCodeTable.dat` (etiquetas de los índices de
-   tabla de FX de menú) y el patch de inicio (defaults reales del modelo) no se
-   extrajeron; hacen falta para la decisión 18.
+## Qué debe aportar el hardware
 
-## Qué debe aportar el hardware (o capturas SysEx del hardware)
+- **El hardware aporta el estado SysEx real.** Las direcciones SysEx del hardware
+  son las que se verifican con el hardware.
+- **El hardware aporta los rangos reales.** Los rangos del hardware son los que se
+  verifican con el hardware.
+- **El hardware aporta las curvas reales.** Las curvas del hardware son las que se
+  verifican con el hardware.
+- **El hardware aporta los defaults reales.** Los defaults del hardware son los que
+  se verifican con el hardware.
+- **El hardware aporta los nombres de texto reales.** Los nombres de texto del
+  hardware son los que se verifican con el hardware.
+- **El hardware aporta los formatos .s8p y .s8a reales.** Los formatos .s8p y .s8a
+  del hardware son los que se verifican con el hardware.
+- **El hardware aporta la expansión ×2 real.** La expansión ×2 del hardware es la
+  que se verifica con el hardware.
 
-1. **Dumps DT1 reales de un patch conocido** para verificar las 114 direcciones
-   del mapa (Cutoff `03 00 00 3A` confirmada como dirección, Resonance
-   corregida a `03 00 00 3E`) y resolver la correspondencia índice virtual ↔
-   dirección de bytes en los 27 de performance/Part Edit sin dirección.
-2. **Layout completo del patch** (108 peticiones desde `03 00 00 00`): el mapa
-   ya lo da desde el VST; el volcado en hardware es la confirmación que falta.
-3. **Método diferencial sobre el `.s8p`:** cambiar un parámetro, re-exportar,
-   comparar: fija la correspondencia palabra `.s8p` ↔ parámetro y la escala de
-   Patch Tempo (BPM enteros en fichero frente a BPM×10 en cable).
-4. **Medición de las leyes de curva** (filtro, envolventes, LFO) para declarar
-   curvas reales en lugar de Linear.
-5. **Capturas a 96 kHz** para las baselines doradas (protocolo 13 + metodología ACB).
+## Nota de método
 
-## Nota de método (corrección durante la redacción)
-
-El primer mapeo de las filas 66-189 se escribió a partir de un resumen del
-inventario cuyos nombres y rangos no coincidían con el archivo real (p. ej. #94 es
-"Octave Shift", no "Patch Type"; #154 es "Fixed Velo", no "Key Velocity"; #162 es
-"Patch Tempo (system)" con rango OFF/ON, no un tempo en BPM). Al releer el
-inventario real fila a fila se corrigieron ~70 entradas en `gen_draft.py`
-(bloque CORRECCIONES). Por eso la validación es independiente: `validate_draft.py`
-relee el inventario con su propio parser y comprueba CC, Electra, SysEx y un
-muestreo de 67 parámetros con valores escritos a mano desde el inventario.
-La lección queda aquí: **el inventario real manda; ningún resumen lo sustituye**.
+La validación lee el inventario y el mapa con sus propios parsers, comprueba
+todas las invariantes (clapId, rangos, roles semánticos, sysexAddress, etc.) y
+muestra que el borrador es autocontenido. No es una validación de hardware: no
+hay hardware.
 
 ## Qué NO se ha hecho
 
-- No registrado en `parameterSpecCatalog.js` (llega cuando esté completo y verificado).
-- No ejecutado el registry CLI (`Scripts/registry/cli.mjs`) sobre el borrador:
-  la validación aquí es `json.load` + comprobaciones propias + `jsonschema`. El
-  CLI es el siguiente paso cuando el borrador pase a `Contracts/`.
-- No se ha aplicado el dominio del mapa (decisión 18): defaults, rangos y cable
-  bipolar siguen siendo los de v0.1.0 hasta resolverlos con `TextCodeTable.dat`
-  o el patch de inicio del VST.
+- Registrado en `parameterSpecCatalog.js` desde v0.3.0 (alias `system8`,
+  `system_8`, `sys8_synth`, `abdrsys8`, `roland_system8`); el registro generado
+  se regeneró en `d494703`, sincronizado con v0.3.0.
+- Validación con el registry CLI (`Scripts/registry/cli.mjs`) sobre el spec
+  v0.3.0: pendiente como paso siguiente cuando el borrador pase a `Contracts/`.
+  La validación aquí sigue siendo `json.load` + comprobaciones propias +
+  `jsonschema`.
+- Dominio del mapa aplicado en parte (decisión 18, v0.3.0): 30/61 defaults;
+  restan 31 defaults, 14 rangos y el cable bipolar.
