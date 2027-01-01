@@ -12,6 +12,7 @@
     { "index": 14, "constant": "kMikroViusTypeIndex", "typeId": "mikrovius_synth", "category": "Analog & VA" },
     { "index": 15, "constant": "kMcs48TypeIndex", "typeId": "mcs48_synth", "category": "Analog & VA" },
     { "index": 16, "constant": "kSys1mTypeIndex", "typeId": "sys1m_synth", "category": "Analog & VA" },
+    { "index": 17, "constant": "kSys8TypeIndex", "typeId": "sys8_synth", "category": "Analog & VA" },
     { "index": 20, "constant": "kLa50TypeIndex", "typeId": "la50_synth", "category": "LA / Hybrid" },
     { "index": 21, "constant": "kD110TypeIndex", "typeId": "d110_synth", "category": "LA / Hybrid" },
     { "index": 22, "constant": "kCm32TypeIndex", "typeId": "cm32_synth", "category": "LA / Hybrid" },

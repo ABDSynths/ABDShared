@@ -777,6 +777,60 @@ target_link_libraries(ABDShared_Sys1mSynth PUBLIC
 )
 
 # ==============================================================================
+# SYSTEM-8 — Roland SYSTEM-8 8-Voice ACB Synth (sys8_synth)
+# ==============================================================================
+add_library(ABDShared_Sys8Synth STATIC
+    Sys8/Sys8SoundEngine.cpp
+    Sys8/Sys8SoundEngineParams.cpp
+)
+add_library(ABDShared::Sys8Synth ALIAS ABDShared_Sys8Synth)
+add_library(abd_sys8_synth ALIAS ABDShared_Sys8Synth)
+
+target_sources(ABDShared_Sys8Synth PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Sys8/Sys8SoundEngine.h
+)
+target_include_directories(ABDShared_Sys8Synth PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Sys8"
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+)
+target_compile_features(ABDShared_Sys8Synth PUBLIC cxx_std_20)
+target_link_libraries(ABDShared_Sys8Synth PUBLIC
+    ABDShared::SynthEngines
+    ABDShared::SynthCore
+    ABDShared::DspCore
+)
+
+# ==============================================================================
+# Matrix-6000 — Oberheim Matrix-6 / Matrix-1000 CEM3396 Polysynth (matrix6k_synth)
+# ==============================================================================
+add_library(ABDShared_Matrix6kSynth STATIC
+    Matrix6k/Matrix6kVoice.cpp
+    Matrix6k/Matrix6kSysExCodec.cpp
+    Matrix6k/Matrix6kFactoryPresets.cpp
+    Matrix6k/Matrix6kEngine.cpp
+    Matrix6k/Matrix6kSoundEngine.cpp
+    Matrix6k/Matrix6kSoundEngineParams.cpp
+)
+add_library(ABDShared::Matrix6kSynth ALIAS ABDShared_Matrix6kSynth)
+add_library(abd_matrix6k_synth ALIAS ABDShared_Matrix6kSynth)
+
+target_sources(ABDShared_Matrix6kSynth PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Matrix6k/Matrix6kSoundEngine.h
+)
+target_include_directories(ABDShared_Matrix6kSynth PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Matrix6k"
+    "${CMAKE_CURRENT_SOURCE_DIR}/.."
+)
+target_compile_features(ABDShared_Matrix6kSynth PUBLIC cxx_std_20)
+target_link_libraries(ABDShared_Matrix6kSynth PUBLIC
+    ABDShared::SynthEngines
+    ABDShared::SynthCore
+    ABDShared::DspCore
+)
+
+# ==============================================================================
 # Standalone Tests
 # ==============================================================================
 option(ABDSHARED_BUILD_SYNTHENGINES_TESTS "Build SynthEngines standalone tests" OFF)
@@ -1022,6 +1076,15 @@ if(ABDSHARED_BUILD_SYNTHENGINES_TESTS)
             target_link_libraries(ABDShared_RolandS7xxSoundEngine_Tests PRIVATE ABDShared::RolandS7xxSynth)
             target_compile_features(ABDShared_RolandS7xxSoundEngine_Tests PRIVATE cxx_std_20)
             add_test(NAME ABDShared_RolandS7xxSoundEngine_Tests COMMAND ABDShared_RolandS7xxSoundEngine_Tests)
+        endif()
+
+        if(TARGET ABDShared_Sys8Synth)
+            add_executable(ABDShared_Sys8SoundEngine_Tests
+                Tests/Sys8SoundEngineTests.cpp
+            )
+            target_link_libraries(ABDShared_Sys8SoundEngine_Tests PRIVATE ABDShared::Sys8Synth)
+            target_compile_features(ABDShared_Sys8SoundEngine_Tests PRIVATE cxx_std_20)
+            add_test(NAME ABDShared_Sys8SoundEngine_Tests COMMAND ABDShared_Sys8SoundEngine_Tests)
         endif()
     endif()
 endif()
