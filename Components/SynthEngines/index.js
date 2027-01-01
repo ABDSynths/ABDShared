@@ -161,3 +161,6 @@ export {
 } from './Sys1m/sys1mParamSpecs.js';
 export { parseSys1mPrm, serializeSys1mPrm, createSys1mBrowserBridge } from './Sys1m/sys1mPrmBankStore.js';
 export { SYS1M_UNIFIED_BINDINGS, SYS1M_DRAWER_CAPABILITIES } from './Sys1m/sys1mUnifiedBindings.js';
+export { Sys8EnginePanel, createSys8EnginePanel, SYS8_MANIFEST } from './Sys8/Sys8EnginePanel.js';
+export { SYS8_BLOCK_ROWS, SYS8_SUPRABLOCKS, buildSys8Blocks } from './Sys8/sys8Blocks.js';
+export { SYS8_PARAMETERS_SPEC, SYS8_PARAM_SPECS, SYS8_PARAM_LOOKUP, SYS8_FACTORY_PRESETS } from './Sys8/sys8ParamSpecs.js';

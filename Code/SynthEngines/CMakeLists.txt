@@ -804,6 +804,7 @@ target_link_libraries(ABDShared_Sys8Synth PUBLIC
 # ==============================================================================
 # Matrix-6000 — Oberheim Matrix-6 / Matrix-1000 CEM3396 Polysynth (matrix6k_synth)
 # ==============================================================================
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Matrix6k/Matrix6kSoundEngine.h")
 add_library(ABDShared_Matrix6kSynth STATIC
     Matrix6k/Matrix6kVoice.cpp
     Matrix6k/Matrix6kSysExCodec.cpp
@@ -829,6 +830,7 @@ target_link_libraries(ABDShared_Matrix6kSynth PUBLIC
     ABDShared::SynthCore
     ABDShared::DspCore
 )
+endif()
 
 # ==============================================================================
 # Standalone Tests

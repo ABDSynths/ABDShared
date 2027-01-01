@@ -53,11 +53,6 @@ export const DEFAULT_ENGINE_METADATA = Object.freeze({
     '/assets/models/abd-pro008.webp',
     'Sintetizador polifónico analógico de 8 voces (VCO A/B, Poly-Mod y filtro CEM3320).'
   ),
-  matrix6k_synth: e(
-    'matrix6k_synth', 'Oberheim Matrix-6000', 'MTRX', 'matrix6k', 'analog_va', 'var(--color-cat-0)', I_POLY,
-    '/assets/models/oberheim-matrix6k.webp',
-    'Sintetizador analógico de 6/12 voces basado en CEM3396 con matriz de modulación de 10 buses.'
-  ),
   sys1m_synth: e(
     'sys1m_synth', 'Roland SYSTEM-1m', 'SYS1', 'system1m', 'analog_va', 'var(--color-cat-0)', I_VA,
     '/assets/models/roland-system1m.webp',
