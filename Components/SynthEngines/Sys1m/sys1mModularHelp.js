@@ -4,6 +4,11 @@
  * Strictly < 135 lines.
  */
 
+const DESKTOP_ONLY_NOTE = {
+  es: 'Perfil desktop_only: disponible solo en escritorio (VST3/Standalone); no hay objeto equivalente en Ksoloti y la exportación a hardware queda bloqueada.',
+  en: 'desktop_only profile: desktop only (VST3/Standalone); there is no equivalent Ksoloti object and hardware export is blocked.',
+};
+
 export const SYS1M_MODULAR_HELP = {
   sys1m_lfo: {
     summary: {
@@ -18,6 +23,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Usa la onda CHAOS para deriva orgánica lenta o sube Rate por encima de 20 Hz para modulación en rango de audio.'],
       en: ['Use CHAOS for smooth random drift or push Rate above 20 Hz for audio-rate modulation.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_osc: {
     summary: {
@@ -32,6 +38,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Instancia dos `sys1m_osc` para recrear OSC 1 + OSC 2 con Cross Mod o Hard Sync entre ambos.'],
       en: ['Instantiate two `sys1m_osc` modules to recreate OSC 1 + OSC 2 with Cross Mod or Hard Sync.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_noise: {
     summary: {
@@ -46,6 +53,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['El ruido rosa aporta cuerpo grave ideal para percusión o viento; el blanco añade brillo siseante.'],
       en: ['Pink noise gives warm low-end body for percussion and wind; white noise adds crisp sibilance.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_mixer: {
     summary: {
@@ -60,6 +68,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Al pasar de mitad de recorrido satura musicalmente el filtro Ladder como en el hardware original.'],
       en: ['Pushing channel levels past noon drives the Ladder filter musically just like the hardware.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_pitch_env: {
     summary: {
@@ -74,6 +83,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Con `attack` al mínimo y `decay` corto crea transientes percusivos de bajo o bombos analógicos.'],
       en: ['Set `attack` to minimum with a short `decay` for punchy bass transients or analog kicks.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_vcf: {
     summary: {
@@ -88,6 +98,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Activa `-12 dB` para pads abiertos y `-24 dB` para bajos ácidos con resonancia alta.'],
       en: ['Select `-12 dB` for open pads and `-24 dB` for resonant acid basslines.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_env: {
     summary: {
@@ -102,6 +113,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Selecciona `FILTER` en el ajuste fino para replicar la respuesta exacta de la envolvente de filtro original.'],
       en: ['Switch `Curve` to `FILTER` in the detail drawer to match the original hardware filter envelope response.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_vca: {
     summary: {
@@ -116,6 +128,7 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Combínalo con `fx_rack_io` usando el algoritmo #96 (`Tone/Crusher`) para recrear la etapa AMP completa.'],
       en: ['Pair with `fx_rack_io` algorithm #96 (`Tone/Crusher`) to recreate the full hardware AMP stage.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
   sys1m_scatter: {
     summary: {
@@ -130,5 +143,6 @@ export const SYS1M_MODULAR_HELP = {
       es: ['Usa `depth_cv` con un LFO lento o secuenciador para variar dinámicamente la intensidad del tartamudeo rítmico.'],
       en: ['Modulate `depth_cv` from a slow LFO or sequencer for evolving rhythmic stutter variations.'],
     },
+    ksolotiNote: DESKTOP_ONLY_NOTE,
   },
 };
