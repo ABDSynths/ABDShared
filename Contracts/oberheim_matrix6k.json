@@ -1,0 +1,174 @@
+{
+  "$schema": "./hardware_profile.schema.json",
+  "schemaVersion": "2.0",
+  "id": "oberheim_matrix6k",
+  "hardwareId": "oberheim_matrix6k",
+  "name": "Oberheim Matrix-6 / Matrix-1000",
+  "displayName": "Oberheim Matrix-6 / Matrix-1000",
+  "manufacturer": "Oberheim",
+  "brand": "Oberheim",
+  "category": "Polyphonic Analog Synthesizer",
+  "deviceType": "AUTOMATED_SYSEX",
+  "architecture": "6/12-Voice Dual CEM3396 Analog Synthesizer with 10-Bus Modulation Matrix",
+  "modelImage": "models/oberheim-matrix6k.webp",
+  "isSoftsynth": false,
+  "aliases": [
+    "matrix6k",
+    "matrix-6",
+    "matrix-1000",
+    "matrix1000",
+    "matrix-6000",
+    "matrix6k_synth",
+    "abdomtrx6k",
+    "oberheim_matrix1000"
+  ],
+  "realtimeSync": {
+    "txProtocol": "SYSEX",
+    "rxEnabled": true,
+    "addressEncoding": "DIRECT_OFFSET",
+    "paramThrottleMs": 12,
+    "echoSuppressionWindowMs": 80
+  },
+  "hardwareSpecs": {
+    "manufacturer": "Oberheim",
+    "model": "Matrix-6 / Matrix-1000",
+    "polyphony": 6,
+    "maxPolyphony": 12,
+    "architecture": "Dual CEM3396 + 10-Bus Mod Matrix"
+  },
+  "bankManagement": {
+    "bankCapacity": 100,
+    "banksCount": 10,
+    "programsPerBank": 100,
+    "categories": [
+      "Brass",
+      "Strings",
+      "Bass",
+      "Lead",
+      "Pad",
+      "Pluck",
+      "Keys",
+      "FX"
+    ]
+  },
+  "midiIdentification": {
+    "manufacturer": "Oberheim",
+    "manufacturerIdHex": "10",
+    "model": "Matrix-6 / Matrix-1000",
+    "familyIdHex": "06",
+    "modelIdHex": "02",
+    "sysexHeaderHex": "10 06",
+    "autoDetectSysEx": "F0 7E 7F 06 01 F7",
+    "portNameMatches": [
+      "Matrix-6",
+      "Matrix-1000",
+      "Matrix6R"
+    ]
+  },
+  "midi": {
+    "defaultChannel": 1,
+    "programChangeBank": 0,
+    "supportsSysExIdentity": true
+  },
+  "audio": {
+    "nativeSampleRateHz": 48000,
+    "channels": 2,
+    "maxPeakDbfs": -3
+  },
+  "functions": [
+    {
+      "id": "dco_wave_converters",
+      "name": "Dual CEM3396 Wave Converters",
+      "blockType": "WaveShaper",
+      "controls": [
+        {
+          "id": "dco1_freq",
+          "name": "DCO 1 Frequency",
+          "cc": 14,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 24
+        },
+        {
+          "id": "dco1_shape",
+          "name": "DCO 1 Wave Shape",
+          "cc": 15,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 0
+        },
+        {
+          "id": "dco1_pw",
+          "name": "DCO 1 Pulse Width",
+          "cc": 16,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 31
+        },
+        {
+          "id": "dco2_freq",
+          "name": "DCO 2 Frequency",
+          "cc": 17,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 24
+        },
+        {
+          "id": "dco2_detune",
+          "name": "DCO 2 Detune",
+          "cc": 18,
+          "min": -31,
+          "max": 31,
+          "defaultValue": 0
+        },
+        {
+          "id": "dco_mix",
+          "name": "DCO Balance Mix",
+          "cc": 21,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "id": "cem3396_vcf_vca",
+      "name": "CEM3396 4-Pole VCF & Dual VCA",
+      "blockType": "SpectrumFilter",
+      "controls": [
+        {
+          "id": "vcf_freq",
+          "name": "VCF Cutoff",
+          "cc": 74,
+          "min": 0,
+          "max": 127,
+          "defaultValue": 127
+        },
+        {
+          "id": "vcf_res",
+          "name": "VCF Resonance",
+          "cc": 71,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 0
+        },
+        {
+          "id": "vcf_fm",
+          "name": "VCF FM Amount",
+          "cc": 22,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 0
+        },
+        {
+          "id": "vca1_level",
+          "name": "VCA 1 Level",
+          "cc": 23,
+          "min": 0,
+          "max": 63,
+          "defaultValue": 63
+        }
+      ]
+    }
+  ]
+}

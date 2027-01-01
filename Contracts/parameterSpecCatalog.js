@@ -38,11 +38,12 @@ import rolandU220 from './roland_u220_parameter_spec.json' with { type: 'json' }
 import rolandD70 from './roland_d70_parameter_spec.json' with { type: 'json' };
 import rolandSystem1m from './roland_system1m_parameter_spec.json' with { type: 'json' };
 import rolandSystem8 from './roland_system8_parameter_spec.json' with { type: 'json' };
+import oberheimMatrix6k from './oberheim_matrix6k_parameter_spec.json' with { type: 'json' };
 
 const ALL_SPECS = [
   akaiS5000, akaiS950, akaiS3K, akaiZ48, abdmcs48, abdmcx0x, neuronik, deepmind12, deepmind6, pro800,
   cz101, emax2, emulator1, eos, neuron, ms2000, d110, d50, juno106, jv880, tb303, samplerVoice,
-  moogMinimoog, rolandTr808, rolandTr909, rolandTrDigital, accessVirusBc, rolandMc303, rolandU220, rolandD70, rolandS760, rolandMt32, rolandSystem1m, rolandSystem8,
+  moogMinimoog, rolandTr808, rolandTr909, rolandTrDigital, accessVirusBc, rolandMc303, rolandU220, rolandD70, rolandS760, rolandMt32, rolandSystem1m, rolandSystem8, oberheimMatrix6k,
 ];
 
 /** @type {Record<string, any>} */
@@ -77,6 +78,7 @@ const ENGINE_ALIASES = {
   pro800_synth: 'behringer_pro800', pro800: 'behringer_pro800', pro008: 'behringer_pro800', abdpro008: 'behringer_pro800',
   system1m: 'roland_system1m', system1m_synth: 'roland_system1m', sys1m_synth: 'roland_system1m', abdrsys1m: 'roland_system1m', roland_system1m: 'roland_system1m',
   system8: 'roland_system8', system_8: 'roland_system8', sys8_synth: 'roland_system8', abdrsys8: 'roland_system8', roland_system8: 'roland_system8',
+  matrix6k_synth: 'oberheim_matrix6k', matrix6k: 'oberheim_matrix6k', matrix1000: 'oberheim_matrix6k', oberheim_matrix6k: 'oberheim_matrix6k', oberheim_matrix1000: 'oberheim_matrix6k', abdomtrx6k: 'oberheim_matrix6k',
 };
 
 export function resolveCanonicalSpecId(engineIdOrAlias) {

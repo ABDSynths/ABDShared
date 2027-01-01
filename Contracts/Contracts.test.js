@@ -197,16 +197,16 @@ describe('@abdsynths/contracts', () => {
     expect(getContract('emu_emax2.json').functions.flatMap((f) => f.controls)).toHaveLength(37);
   });
 
-  it('parameterSpecCatalog validates all 34 *_parameter_spec.json files, aliases and performanceDeck targets', async () => {
+  it('parameterSpecCatalog validates all 35 *_parameter_spec.json files, aliases and performanceDeck targets', async () => {
     const {
       listParameterSpecIds, getParameterSpec, resolveCanonicalSpecId,
       findParameterById, getGroupedParameters, getParameterAutomationInterp,
     } = await import('./parameterSpecCatalog.js');
     const ids = listParameterSpecIds();
-    expect(ids).toHaveLength(34);
+    expect(ids).toHaveLength(35);
     expect(ids).toEqual(expect.arrayContaining([
       'abdmcx0x', 'abdmcs48', 'access_virus_bc', 'casio_cz101', 'emu_emulator1', 'roland_juno106', 'roland_tb303',
-      'moog_minimoog', 'roland_tr808', 'roland_tr909', 'roland_tr_digital', 'roland_mc303', 'roland_u220', 'roland_d70', 'roland_jv880', 'roland_s760', 'roland_mt32',
+      'moog_minimoog', 'roland_tr808', 'roland_tr909', 'roland_tr_digital', 'roland_mc303', 'roland_u220', 'roland_d70', 'roland_jv880', 'roland_s760', 'roland_mt32', 'oberheim_matrix6k',
     ]));
     expect(resolveCanonicalSpecId('d70_synth')).toBe('roland_d70');
     expect(resolveCanonicalSpecId('u220_synth')).toBe('roland_u220');

@@ -63,6 +63,11 @@ export const DEFAULT_ENGINE_METADATA = Object.freeze({
     '/assets/models/roland-system8.webp',
     'Sintetizador ACB polifónico de 8 voces con 3 osciladores, variaciones morfeables, filtros múltiples y triple bus de efectos.'
   ),
+  matrix6k_synth: e(
+    'matrix6k_synth', 'Oberheim Matrix-6000', 'MTRX', 'matrix6k', 'analog_va', 'var(--color-cat-0)', I_POLY,
+    '/assets/models/oberheim-matrix6k.webp',
+    'Sintetizador analógico de 6/12 voces basado en CEM3396 con matriz de modulación de 10 buses.'
+  ),
   tb303_synth: e(
     'tb303_synth', 'Roland TB-303', '303', 'mc303', 'analog_va', 'var(--color-cat-1)', I_TB,
     '/assets/models/roland-tb303.webp',

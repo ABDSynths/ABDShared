@@ -173,6 +173,12 @@ const HOSTS = [
     cssFiles: ['ABDRSYS8/WebUI/src/styles/abdrsys8-standalone.css'],
     stripHeightPx: 155,
   },
+  {
+    project: 'ABDOMtrx6k',
+    stripSelector: '.keyboard-container.matrix6k-keyboard-footer',
+    cssFiles: ['ABDOMtrx6k/WebUI/src/styles/abdomtrx6k-standalone.css'],
+    stripHeightPx: 155,
+  },
 ];
 
 /** Specimen de montaje real: import del specifier + llamada al factory. */

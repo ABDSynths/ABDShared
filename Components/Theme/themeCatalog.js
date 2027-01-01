@@ -15,6 +15,7 @@ export const THEME_FAMILIES = Object.freeze([
   { family: 'neuron', label: 'Hartmann Neuron', darkId: 'neuron-dark', lightId: 'neuron-light', legacyLightAlias: 'neuron' },
   { family: 'microkorg', label: 'Korg microKORG', darkId: 'microkorg-dark', lightId: 'microkorg-light', legacyDarkAlias: 'microkorg' },
   { family: 'ms2000', label: 'Korg MS2000', darkId: 'ms2000-dark', lightId: 'ms2000-light', legacyDarkAlias: 'ms2000' },
+  { family: 'matrix6k', label: 'Oberheim Matrix-6 / 1000', darkId: 'matrix6k-dark', lightId: 'matrix6k-light', legacyDarkAlias: 'matrix6k' },
   { family: 'd110', label: 'Roland D-110 / D-10 / D-20', darkId: 'd110-dark', lightId: 'd110-light', legacyDarkAlias: 'd110' },
   { family: 'd50', label: 'Roland D-50', darkId: 'd50-dark', lightId: 'd50-light', legacyDarkAlias: 'd50' },
   { family: 'd70', label: 'Roland D-70 Super LA', darkId: 'd70-dark', lightId: 'd70-light', legacyDarkAlias: 'd70' },

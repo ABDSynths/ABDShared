@@ -2562,6 +2562,7 @@ private:
 // un filtro que no se puede cambiar por otro, que es justo lo que la familia
 // existe para evitar.
 #include "DspEmaxHChipFilter.h"
+#include "DspCem3396Vcf.h"
 #include "DspEnvelopeFollower.h"
 #include "DspFilterEquation.h"
 #include "DspFilterFamily.h"
