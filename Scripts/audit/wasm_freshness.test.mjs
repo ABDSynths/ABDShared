@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { computeSynthWasmMeta, findWasmBinary, verifySynthWasmFreshness } from './wasm_freshness.mjs';
+import { computeFilesSha256, computeSynthWasmMeta, findWasmBinary, verifySynthWasmFreshness } from './wasm_freshness.mjs';
 import { auditCodeOrphansAndHomonyms } from './audit_orphans_homonyms.mjs';
 import { buildStatusMarkdown } from './generate_status_md.mjs';
 
@@ -109,5 +109,15 @@ describe('findWasmBinary', () => {
     expect(hM6k).not.toBe(hSys8);
     expect(hCmake).not.toBe(hBase);
     expect(hCmake).not.toBe(hSys8);
+  });
+
+  it('sorts files by POSIX relative path regardless of input order', () => {
+    const { dir } = makeTempRepo('WebUI/src/wasm/demo_dsp.wasm');
+    const a = path.join(dir, 'Source/DSP/Clds.cpp');
+    const b = path.join(dir, 'Source/DSP/Modules/A.h');
+    fs.mkdirSync(path.dirname(b), { recursive: true });
+    fs.writeFileSync(a, 'int c = 1;\n');
+    fs.writeFileSync(b, 'int a = 2;\n');
+    expect(computeFilesSha256([a, b], dir)).toBe(computeFilesSha256([b, a], dir));
   });
 });

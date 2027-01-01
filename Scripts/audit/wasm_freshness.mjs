@@ -41,10 +41,18 @@ function walkCppFiles(dir, out = []) {
 
 export function computeFilesSha256(filePaths, baseRoot = SUITE_ROOT) {
   const h = crypto.createHash('sha256');
-  const sorted = [...new Set(filePaths)].sort();
-  for (const fp of sorted) {
+  const seen = new Set();
+  const entries = [];
+  for (const fp of filePaths) {
     if (!fs.existsSync(fp) || !fs.statSync(fp).isFile()) continue;
-    h.update(path.relative(baseRoot, fp).replace(/\\/g, '/'));
+    const rel = path.relative(baseRoot, fp).replace(/\\/g, '/');
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    entries.push({ fp, rel });
+  }
+  entries.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
+  for (const { fp, rel } of entries) {
+    h.update(rel);
     h.update('\0');
     const data = /\.(h|hpp|c|cpp|cmake|json|js|mjs|ts)$/i.test(fp)
       ? Buffer.from(fs.readFileSync(fp, 'utf8').replace(/\r\n/g, '\n'), 'utf8')

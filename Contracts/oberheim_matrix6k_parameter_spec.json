@@ -3321,5 +3321,6 @@
     }
   },
   "status": "quarantined",
+  "statusReason": "Calibracion activa contra hardware/VST en curso; ver Docs/projects/ABDOMtrx6k/AB_COMPARISON_MATRIX6K.md.",
   "sysexNote": "SysEx 275-byte patch map (bytes 0..133) and remote edit (0x06) are defined in Matrix6kSysExCodec.cpp and oberheim_matrix6k_modulation_matrix.json."
 }
