@@ -161,3 +161,18 @@ export {
 } from './Sys1m/sys1mParamSpecs.js';
 export { parseSys1mPrm, serializeSys1mPrm, createSys1mBrowserBridge } from './Sys1m/sys1mPrmBankStore.js';
 export { SYS1M_UNIFIED_BINDINGS, SYS1M_DRAWER_CAPABILITIES } from './Sys1m/sys1mUnifiedBindings.js';
+export { Matrix6kEnginePanel, createMatrix6kEnginePanel, MATRIX6K_MANIFEST } from './Matrix6k/Matrix6kEnginePanel.js';
+export { MATRIX6K_BLOCK_ROWS, MATRIX6K_SUPRABLOCKS, buildMatrix6kBlocks } from './Matrix6k/matrix6kBlocks.js';
+export {
+  MATRIX6K_PARAM_SPECS, MATRIX6K_PARAM_LOOKUP, MATRIX6K_FACTORY_PRESETS,
+  MATRIX6K_MOD_SOURCES, MATRIX6K_MOD_DESTS,
+} from './Matrix6k/matrix6kParamSpecs.js';
+export {
+  parseMatrix6kSyxBuffer, decodeMatrix6kNibblePatch, buildMatrix6kParamEditSyx,
+  unpackMatrix6kRawToFlatParams, encodeMatrix6kFlatParamsToSyx,
+} from './Matrix6k/matrix6kSysexCodec.js';
+export {
+  createMatrix6kBrowserBridge, createMatrix6kBankManagerHostBridge,
+  registerImportedMatrix6kBank, listImportedMatrix6kBanks, clearImportedMatrix6kBanks,
+} from './Matrix6k/matrix6kSysexBankStore.js';
+export { MATRIX6K_UNIFIED_BINDINGS, MATRIX6K_DRAWER_CAPABILITIES } from './Matrix6k/matrix6kUnifiedBindings.js';

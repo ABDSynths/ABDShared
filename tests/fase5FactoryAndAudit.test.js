@@ -70,12 +70,12 @@ describe('Fase F5 Factory Generator & Deterministic Rule Auditor', () => {
     }
   });
 
-  it.skipIf(!hasSiblingSynths)('synth:doctor reports all 22 products with manifest=OK', () => {
+  it.skipIf(!hasSiblingSynths)('synth:doctor reports all 23 products with manifest=OK', () => {
     const logs = [];
     const code = runSynthDoctor(['--all'], { log: (m) => logs.push(m), error: (m) => logs.push(m) });
     expect(code).toBe(0);
     const okLines = logs.filter((l) => l.includes('manifest=OK'));
-    expect(okLines.length).toBe(22);
+    expect(okLines.length).toBe(23);
   }, 20000);
 
   it('synth:new allocates collision-free TUID, AU subtype and devPort in --dry-run', () => {

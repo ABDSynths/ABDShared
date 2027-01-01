@@ -39,6 +39,7 @@ packages:
   - ABDRS760
   - ABDRSYS1M
   - ABDRSYS8
+  - ABDOMtrx6k
 
 # allowBuilds, Y POR QUE NO onlyBuiltDependencies. pnpm >= 11 dejo de leer
 # `onlyBuiltDependencies`, ni aqui ni en el campo `pnpm` de package.json (que ya

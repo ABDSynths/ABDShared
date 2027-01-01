@@ -120,6 +120,19 @@
       "parameterSpecId": "neuronik_parameter_spec"
     },
     {
+      "productId": "abdomtrx6k",
+      "repo": "ABDOMtrx6k",
+      "archetype": "dedicated_synth",
+      "bundleId": "com.abdsynths.abdomtrx6k",
+      "vst3Tuid": "414244534F4D545853594E5400000001",
+      "auSubtype": "OMTX",
+      "shortBadge": "MTRX",
+      "devPort": 5372,
+      "engineTypeId": "matrix6k_synth",
+      "contractId": "oberheim_matrix6k",
+      "parameterSpecId": "oberheim_matrix6k_parameter_spec"
+    },
+    {
       "productId": "abdpro008",
       "repo": "ABDPro008",
       "archetype": "dedicated_synth",
