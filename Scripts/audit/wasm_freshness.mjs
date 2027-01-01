@@ -82,18 +82,35 @@ function readGitHead(dir) {
   return r.status === 0 ? r.stdout.trim() : 'nogit';
 }
 
+function filterGitIgnored(repoRoot, filePaths) {
+  if (filePaths.length === 0 || !fs.existsSync(path.join(repoRoot, '.git'))) return filePaths;
+  const rels = filePaths.map((fp) => path.relative(repoRoot, fp).replace(/\\/g, '/'));
+  const r = spawnSync('git', ['check-ignore', '--stdin', '-z'], {
+    cwd: repoRoot,
+    input: rels.join('\0') + '\0',
+    encoding: 'utf8',
+  });
+  if (r.status !== 0 || !r.stdout) return filePaths;
+  const ignored = new Set(r.stdout.split('\0').filter(Boolean));
+  return filePaths.filter((_, i) => !ignored.has(rels[i]));
+}
+
 export function computeSynthWasmMeta(repoRoot) {
   const wasmPath = findWasmBinary(repoRoot);
   if (!wasmPath) return null;
   const manifestPath = path.join(repoRoot, 'synth.manifest.json');
   const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-  const dspFiles = [
+  const repoDspFiles = [
     ...walkCppFiles(path.join(repoRoot, 'Source')),
     ...walkCppFiles(path.join(repoRoot, 'wasm')),
-    ...walkCppFiles(path.join(SHARED_ROOT, 'Code', 'SynthCore')),
   ];
   const dspCfg = path.join(repoRoot, 'DspSources.cmake');
-  if (fs.existsSync(dspCfg)) dspFiles.push(dspCfg);
+  if (fs.existsSync(dspCfg)) repoDspFiles.push(dspCfg);
+  const sharedDspFiles = walkCppFiles(path.join(SHARED_ROOT, 'Code', 'SynthCore'));
+  const dspFiles = [
+    ...filterGitIgnored(repoRoot, repoDspFiles),
+    ...filterGitIgnored(SHARED_ROOT, sharedDspFiles),
+  ];
 
   return {
     schema: 'abd.wasmBuildMeta.v1',
