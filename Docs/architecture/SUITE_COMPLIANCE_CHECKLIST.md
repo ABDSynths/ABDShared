@@ -61,6 +61,10 @@ Checklist de cumplimiento — única fuente de las reglas — para validar cualq
 
 - [ ] **Granularidad del export modular:** el export modular proyecta los bloques del BlockCatalog 1:1 (un módulo por bloque). Toda fusión de bloques en un solo módulo se justifica en el export con un comentario `// merge: <motivo>`; sin justificación, la fusión es un hallazgo menor.
 
+- [ ] **Frontal hardware solo en About:** la cabecera del panel no duplica la foto o el dibujo del frontal del hardware ni lleva botón FRONTAL; la foto, el nombre del modelo y la versión viven en `AboutDialog`. (Decisión de Steve 2027-01-01: aplica a toda la suite.)
+- [ ] **Responsive en 4 tamaños:** el panel es responsive en 1280×720 (Raspberry Pi Touch Display 2), 1366×768, 1920×1080 y 2560×1440 (HiDPI), en oscuro y en claro: sin desbordamiento horizontal ni contenido recortado a ningún tamaño; verificado con el set de capturas de la suite.
+- [ ] **Purga de temas ajenos:** el `main.js` del sinte purga de `localStorage` cualquier tema que no sea de su familia (p. ej. `audiolab`), como hace SYS1M (`main.js:21-23`); un tema ajeno no debe poder quedar activo en un sinte.
+
 ## F. Workspace Disk-First, `BankManager` y Componentes
 - [ ] **Gate & Seeding:** `WorkspaceGateModal` bloqueante al arrancar si falta `WORKING FOLDER`, `ensureModelWorkspace` (`< 2 MB` embebido vs `>= 2 MB` en `FactoryBanks/<Modelo>/`), y `UnifiedBankModal` Zero-Iframe con `createWorkspacePropertiesSaver` ([WORKSPACE_DISK_FIRST_STANDARD.md](WORKSPACE_DISK_FIRST_STANDARD.md), [BANK_MANAGER_INTEGRATION.md](../integration/BANK_MANAGER_INTEGRATION.md)).
 - [ ] **Criterio de bancos y metadatos (`BNK` / `SYX` / `FAC`):** `supportsBankArchives` en C++ (`getDescriptor()`) y `DEFAULT_ENGINE_CATALOG` coinciden 1:1 (`BNK` para `.abdbank`, `SYX` para bancos `.syx`, `FAC` para solo presets de fábrica internos), `shortBadge` es único (`<= 4` chars) y `registerEngineMetadata()` preserva la SSOT de `engineMetadata.js` ([SYNTH_ENGINE_INTEGRATION_GUIDE.md](../integration/SYNTH_ENGINE_INTEGRATION_GUIDE.md)).
