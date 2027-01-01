@@ -153,9 +153,9 @@ template <std::size_t N>
 
 [[nodiscard]] inline float lfoSpeedToHz(float speed0To63) noexcept
 {
-    // Measured REF rates at speeds 0, 16, 32, 48 and 63.
+    // Measured REF rates at speeds 0, 16, 32, 48 and 63 (long captures for slow rates).
     static constexpr std::array<std::pair<float, float>, 5> kLfoPts { {
-        { 0.0f, 0.23f }, { 16.0f, 0.33f }, { 32.0f, 0.80f }, { 48.0f, 2.22f }, { 63.0f, 18.9f }
+        { 0.0f, 0.025f }, { 16.0f, 0.236f }, { 32.0f, 0.80f }, { 48.0f, 2.22f }, { 63.0f, 18.9f }
     } };
     return piecewiseLerp(speed0To63, kLfoPts);
 }

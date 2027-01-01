@@ -44,6 +44,7 @@ struct Matrix6kLfoState
     float lagged { 0.0f };
     float out { 0.0f };
     std::uint16_t lfsr { 0xACE1u };
+    int randWarmup { 6 };
 };
 
 struct Matrix6kRampState
@@ -74,6 +75,8 @@ struct Matrix6kVoiceModState
         lfo[1].lfsr = 0xBEEFu;
         lfo[0].heldRandom = -1.0f;
         lfo[1].heldRandom = -1.0f;
+        lfo[0].randWarmup = 6;
+        lfo[1].randWarmup = 6;
         ramp = {};
         trackOut = 0.0f;
         glideNote = defaultNote;
@@ -240,10 +243,15 @@ struct Matrix6kVoiceModState
             else if (lp.wave == 2) w = 1.0f - ls.phase * 2.0f;
             else if (lp.wave == 3) w = (ls.phase < 0.5f) ? 1.0f : 0.0f;
             else if (lp.wave == 4 || lp.wave == 5) {
-                if (wrapped || lp.wave == 5) {
-                    const std::uint16_t bit = ((ls.lfsr >> 0) ^ (ls.lfsr >> 2) ^ (ls.lfsr >> 3) ^ (ls.lfsr >> 5)) & 1u;
-                    ls.lfsr = static_cast<std::uint16_t>((ls.lfsr >> 1) | (bit << 15));
-                    ls.heldRandom = (static_cast<float>(ls.lfsr & 0xFFu) / 127.5f) - 1.0f;
+                // wave5 = random step each LFO wrap; wave4 holds minimum for its first cycles.
+                if (wrapped) {
+                    if (lp.wave == 5 || ls.randWarmup <= 0) {
+                        const std::uint16_t bit = ((ls.lfsr >> 0) ^ (ls.lfsr >> 2) ^ (ls.lfsr >> 3) ^ (ls.lfsr >> 5)) & 1u;
+                        ls.lfsr = static_cast<std::uint16_t>((ls.lfsr >> 1) | (bit << 15));
+                        ls.heldRandom = (static_cast<float>(ls.lfsr & 0xFFu) / 127.5f) - 1.0f;
+                    } else {
+                        --ls.randWarmup;
+                    }
                 }
                 w = ls.heldRandom;
             } else {
