@@ -162,7 +162,10 @@ export {
 export { parseSys1mPrm, serializeSys1mPrm, createSys1mBrowserBridge } from './Sys1m/sys1mPrmBankStore.js';
 export { SYS1M_UNIFIED_BINDINGS, SYS1M_DRAWER_CAPABILITIES } from './Sys1m/sys1mUnifiedBindings.js';
 export { Sys8EnginePanel, createSys8EnginePanel, SYS8_MANIFEST } from './Sys8/Sys8EnginePanel.js';
-export { SYS8_BLOCK_ROWS, SYS8_SUPRABLOCKS, buildSys8Blocks } from './Sys8/sys8Blocks.js';
+export {
+  SYS8_BLOCK_ROWS, SYS8_SUPRABLOCKS, SYS8_OUT_PORTS, SYS8_IN_PORTS,
+  SYS8_NORMALLED_ROUTES, SYS8_CDD_LOOKUP, buildSys8Blocks,
+} from './Sys8/sys8BlockCatalog.js';
 export { SYS8_PARAMETERS_SPEC, SYS8_PARAM_SPECS, SYS8_PARAM_LOOKUP, SYS8_FACTORY_PRESETS } from './Sys8/sys8ParamSpecs.js';
 export { Matrix6kEnginePanel, createMatrix6kEnginePanel, MATRIX6K_MANIFEST } from './Matrix6k/Matrix6kEnginePanel.js';
 export { MATRIX6K_BLOCK_ROWS, MATRIX6K_SUPRABLOCKS, buildMatrix6kBlocks } from './Matrix6k/matrix6kBlocks.js';
